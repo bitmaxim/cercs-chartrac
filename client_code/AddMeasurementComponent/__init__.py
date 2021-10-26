@@ -22,4 +22,24 @@ class AddMeasurementComponent(AddMeasurementComponentTemplate):
     print("Would have saved the measurement: {} {} {}".format(self.weight, self.date, self.rate))
           
   def sync_data(self):
-    return "THIS WILL ALWAYS FAIL"
+    if not self.text_box_rate.text:
+      return "Heart rate is required."
+    
+    if not self.text_box_weight.text:
+      return "Weight is required."
+    
+    if not self.date_of_measurement.date:
+      return "A measurement date is required."
+    
+    try:
+      self.weight = int(self.text_box_weight.text)
+      self.rate = int(self.text_box_rate.text)
+      self.date = self.date_of_measurement.date
+    except TypeError as te:
+        return "Invalid Format: Could Not Convert Data."
+      
+    except Exception as x:
+        return "Unknown Error {}".format(x)
+    
+    return None
+    
