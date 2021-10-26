@@ -63,7 +63,7 @@ components:
     name: link_gps
     layout_properties: {grid_position: 'JEDKSS,GGYLXJ'}
     data_bindings: []
-    event_bindings: {click: link_gps_click}
+    event_bindings: {}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
     text: CTrac, font_size: null, font: '', spacing_above: small, icon_align: left,
