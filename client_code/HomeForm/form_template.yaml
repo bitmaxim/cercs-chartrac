@@ -32,6 +32,7 @@ components:
     name: link_account
     layout_properties: {slot: default}
     components: []
+    event_bindings: {click: link_account_click}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: Logout, font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
@@ -40,6 +41,7 @@ components:
     name: link_logout
     layout_properties: {grid_position: 'LHIDIM,OWAFUO', slot: default}
     components: []
+    event_bindings: {click: link_logout_click}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: Register, font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
@@ -47,6 +49,7 @@ components:
       italic: false, background: '', bold: false, underline: false, icon: ''}
     name: link_register
     layout_properties: {grid_position: 'KAIUFB,AWYPHD'}
+    event_bindings: {click: link_register_click}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: Login, font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
@@ -55,6 +58,7 @@ components:
     name: link_login
     layout_properties: {}
     components: []
+    event_bindings: {click: link_login_click}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: GPS, font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
@@ -63,7 +67,7 @@ components:
     name: link_gps
     layout_properties: {grid_position: 'JEDKSS,GGYLXJ'}
     data_bindings: []
-    event_bindings: {}
+    event_bindings: {click: link_gps_click}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
     text: CTrac, font_size: null, font: '', spacing_above: small, icon_align: left,
@@ -83,6 +87,7 @@ components:
       italic: false, background: '', bold: false, underline: false, icon: 'fa:home'}
     name: link_home
     layout_properties: {grid_position: 'LPHUAC,HQIBPN'}
+    event_bindings: {click: link_home_click}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: Add, font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
@@ -98,3 +103,4 @@ components:
       italic: false, background: '', bold: false, underline: false, icon: 'fa:tasks'}
     name: link_compare
     layout_properties: {grid_position: 'SGBPLD,PQQPYU'}
+    event_bindings: {click: link_compare_click}

@@ -15,6 +15,41 @@ class HomeForm(HomeFormTemplate):
     self.column_panel_content.clear()
     self.column_panel_content.add_component(cmpt)
 
+  def link_home_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    pass
+
+  def link_compare_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    pass
+
+  def link_account_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    pass
+
+  def link_register_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    pass
+
+  def link_login_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    pass
+
+  def link_logout_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    pass
+
+  def link_gps_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    pass
+
+
+
+
+
+
+
+
 
 
 
