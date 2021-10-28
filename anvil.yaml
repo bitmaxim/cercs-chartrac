@@ -3,7 +3,7 @@ package_name: CTrac
 allow_embedding: false
 name: CTrac
 runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox}
-metadata: {}
+metadata: {description: ''}
 startup_form: HomeForm
 db_schema: {}
 renamed: true
