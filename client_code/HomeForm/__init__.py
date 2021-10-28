@@ -1,32 +1,28 @@
 from ._anvil_designer import HomeFormTemplate
 from anvil import *
-from ..AddMeasurementComponent import AddMeasurementComponent
-from ..HomeAnonComponent import HomeAnonComponent
-from ..CompareComponent import CompareComponent
-from ..AccountComponent import AccountComponent
-from ..HomeDetailsComponent import HomeDetailsComponent
-from ..SetHeightComponent import SetHeightComponent
+from .. import navigation
 
 class HomeForm(HomeFormTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    self.link_home_click()
     # Any code you write here will run when the form opens.
-
+    self.base_title = self.label_title.text
+    navigation.home_form = self
+    navigation.go_home()
+    
   def link_add_click(self, **event_args):
-    # self.link_add.role = 'selected'
-    self.load_component(AddMeasurementComponent())
-
+    navigation.go_add()
+    
   def link_home_click(self, **event_args):
-    self.load_component(HomeAnonComponent())
-
+    navigation.go_home()
+    
   def link_compare_click(self, **event_args):
-    self.load_component(CompareComponent())
-
+    navigation.go_compare()
+    
   def link_account_click(self, **event_args):
-    self.load_component(AccountComponent())
-
+    navigation.go_account()
+    
   def link_register_click(self, **event_args):
     """This method is called when the link is clicked"""
     pass

@@ -6,5 +6,45 @@
 #    Module1.say_hello()
 #
 
-def say_hello():
-  print("Hello, world")
+from AddMeasurementComponent import AddMeasurementComponent
+from HomeAnonComponent import HomeAnonComponent
+from CompareComponent import CompareComponent
+from AccountComponent import AccountComponent
+from HomeDetailsComponent import HomeDetailsComponent
+from SetHeightComponent import SetHeightComponent
+
+home_form = None
+
+def get_form():
+  if home_form is None:
+    raise Exception("You must set the home form first.")
+    
+  return home_form
+
+def go_add():
+    set_title("Add Measurement")
+    form = get_form()
+    form.load_component(AddMeasurementComponent())
+
+def go_home():
+    set_title("")
+    form = get_form()
+    form.load_component(HomeAnonComponent())
+
+def go_compare():
+    set_title("Compare")
+    form = get_form()
+    form.load_component(CompareComponent())
+
+def go_account():
+    set_title("Your Account")
+    form = get_form()
+    form.load_component(AccountComponent())
+
+def set_title(text):
+  form = get_form()
+  base_title = form.base_title
+  if text:
+    form.label_title.text = base_title + " >> " + text
+  else:
+    form.label_title.text = base_title
