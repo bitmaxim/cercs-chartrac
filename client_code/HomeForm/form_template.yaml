@@ -104,3 +104,7 @@ components:
     name: link_compare
     layout_properties: {grid_position: 'SGBPLD,PQQPYU'}
     event_bindings: {click: link_compare_click}
+- type: Label
+  properties: {role: headline}
+  name: headline_1
+  layout_properties: {slot: default}
