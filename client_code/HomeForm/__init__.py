@@ -1,6 +1,6 @@
 from ._anvil_designer import HomeFormTemplate
 from anvil import *
-from .. import navigation
+from .. import navigat
 
 class HomeForm(HomeFormTemplate):
   def __init__(self, **properties):
@@ -8,20 +8,20 @@ class HomeForm(HomeFormTemplate):
     self.init_components(**properties)
     # Any code you write here will run when the form opens.
     self.base_title = self.label_title.text
-    navigation.home_form = self
-    navigation.go_home()
+    navigat.home_form = self
+    navigat.go_home()
     
   def link_add_click(self, **event_args):
-    navigation.go_add()
+    navigat.go_add()
     
   def link_home_click(self, **event_args):
-    navigation.go_home()
+    navigat.go_home()
     
   def link_compare_click(self, **event_args):
-    navigation.go_compare()
+    navigat.go_compare()
     
   def link_account_click(self, **event_args):
-    navigation.go_account()
+    navigat.go_account()
     
   def link_register_click(self, **event_args):
     """This method is called when the link is clicked"""
@@ -38,6 +38,11 @@ class HomeForm(HomeFormTemplate):
   def link_gps_click(self, **event_args):
     """This method is called when the link is clicked"""
     pass
+
+  def set_active_nav(self, state):
+    self.link_home.role = 'selected' if state == 'home' else None
+    self.link_add.role = 'selected' if state == 'add' else None
+    self.link_compare.role = 'selected' if state == 'compare' else None
 
   def load_component(self, cmpt):
     self.column_panel_content.clear()

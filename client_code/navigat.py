@@ -23,23 +23,31 @@ def get_form():
 
 def go_add():
     set_title("Add Measurement")
+    set_active_nav('add')
     form = get_form()
     form.load_component(AddMeasurementComponent())
 
 def go_home():
     set_title("")
+    set_active_nav('home')
     form = get_form()
     form.load_component(HomeAnonComponent())
 
 def go_compare():
     set_title("Compare")
+    set_active_nav('compare')
     form = get_form()
     form.load_component(CompareComponent())
 
 def go_account():
     set_title("Your Account")
+    set_active_nav('account')
     form = get_form()
     form.load_component(AccountComponent())
+
+def set_active_nav(state):
+  form = get_form()
+  form.set_active_nav(state)
 
 def set_title(text):
   form = get_form()

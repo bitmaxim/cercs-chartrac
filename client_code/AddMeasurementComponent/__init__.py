@@ -1,5 +1,6 @@
 from ._anvil_designer import AddMeasurementComponentTemplate
 from anvil import *
+from . import navigat
 
 class AddMeasurementComponent(AddMeasurementComponentTemplate):
   def __init__(self, **properties):
@@ -20,7 +21,9 @@ class AddMeasurementComponent(AddMeasurementComponentTemplate):
       return
     
     print("Would have saved the measurement: {} {} {}".format(self.weight, self.date, self.rate))
-          
+   
+  navigat.go_home()
+  
   def sync_data(self):
     if not self.text_box_rate.text:
       return "Heart rate is required."
