@@ -1,5 +1,12 @@
 from ._anvil_designer import HomeFormTemplate
 from anvil import *
+import anvil.facebook.auth
+import anvil.google.auth, anvil.google.drive
+from anvil.google.drive import app_files
+import anvil.users
+import anvil.tables as tables
+import anvil.tables.query as q
+from anvil.tables import app_tables
 from .. import navigat
 
 class HomeForm(HomeFormTemplate):
@@ -24,8 +31,8 @@ class HomeForm(HomeFormTemplate):
     navigat.go_account()
     
   def link_register_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    pass
+    anvil.users.signup_with_form()
+    navigat.go_home()
 
   def link_login_click(self, **event_args):
     """This method is called when the link is clicked"""
