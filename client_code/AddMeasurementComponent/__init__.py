@@ -1,6 +1,6 @@
 from ._anvil_designer import AddMeasurementComponentTemplate
 from anvil import *
-from .. import navigat
+import CTrac.navigat
 
 class AddMeasurementComponent(AddMeasurementComponentTemplate):
   def __init__(self, **properties):
@@ -20,7 +20,7 @@ class AddMeasurementComponent(AddMeasurementComponentTemplate):
       self.label_error_msg.visible = True
       return
     print("Would have saved the measurement: {} {} {}".format(self.weight, self.date, self.rate))
-    navigat.go_home()
+    CTrac.navigat.go_home()
   
   def sync_data(self):
     if not self.text_box_rate.text:
