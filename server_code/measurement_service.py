@@ -1,0 +1,21 @@
+import datetime
+import anvil.facebook.auth
+import anvil.google.auth, anvil.google.drive, anvil.google.mail
+from anvil.google.drive import app_files
+import anvil.users
+import anvil.tables as tables
+import anvil.tables.query as q
+from anvil.tables import app_tables
+import anvil.server
+
+@anvil.server.callable
+def add_measurement(record_date, weight_in_pounds, resting_heart_rate):
+  created_date = datetime.datetime.now()
+  user = anvil.users.get_user()
+  if not user:
+    raise Exception("You must log in to call this method.")
+  app_tables.measurements.add_row(CreatedDate=created_date,
+                                  RecordDate=record_date,
+                                  RestingHeartRate=resting_heart_rate,
+                                  WeightInPounds=weight_in_pounds, User=user)
+

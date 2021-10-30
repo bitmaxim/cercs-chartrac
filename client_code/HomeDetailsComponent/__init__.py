@@ -1,5 +1,6 @@
 from ._anvil_designer import HomeDetailsComponentTemplate
 from anvil import *
+import anvil.server
 import anvil.facebook.auth
 import anvil.google.auth, anvil.google.drive
 from anvil.google.drive import app_files
@@ -14,3 +15,4 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
+    

@@ -1,5 +1,6 @@
 from ._anvil_designer import AddMeasurementComponentTemplate
 from anvil import *
+import anvil.server
 import anvil.facebook.auth
 import anvil.google.auth, anvil.google.drive
 from anvil.google.drive import app_files
@@ -26,7 +27,8 @@ class AddMeasurementComponent(AddMeasurementComponentTemplate):
       self.label_error_msg.text = error
       self.label_error_msg.visible = True
       return
-    print("Would have saved the measurement: {} {} {}".format(self.weight, self.date, self.rate))
+    
+    anvil.server.call('add_measurement', self.date, self.weight, self.rate)
     CTrac.navigat.go_home()
   
   def sync_data(self):

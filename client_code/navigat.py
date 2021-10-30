@@ -1,3 +1,4 @@
+import anvil.server
 import anvil.facebook.auth
 import anvil.google.auth, anvil.google.drive
 from anvil.google.drive import app_files
@@ -31,6 +32,12 @@ def get_form():
 def go_add():
     set_title("Add Measurement")
     set_active_nav('add')
+    
+    user = require_account()
+    if not user:
+      go_home()
+      return
+    
     form = get_form()
     form.load_component(AddMeasurementComponent())
 
@@ -38,17 +45,33 @@ def go_home():
     set_title("")
     set_active_nav('home')
     form = get_form()
-    form.load_component(HomeAnonComponent())
+    user = anvil.users.get_user()
+    if user:
+      form.load_component(HomeDetailsComponent())
+    else:
+      form.load_component(HomeAnonComponent())
 
 def go_compare():
     set_title("Compare")
     set_active_nav('compare')
+        
+    user = require_account()
+    if not user:
+      go_home()
+      return
+    
     form = get_form()
     form.load_component(CompareComponent())
 
 def go_account():
     set_title("Your Account")
     set_active_nav('account')
+        
+    user = require_account()
+    if not user:
+      go_home()
+      return
+    
     form = get_form()
     form.load_component(AccountComponent())
 
@@ -63,3 +86,14 @@ def set_title(text):
     form.label_title.text = base_title + " >> " + text
   else:
     form.label_title.text = base_title
+
+def require_account():
+  user = anvil.users.get_user()
+  if user:
+    return user
+  
+  user = anvil.users.login_with_form(allow_cancel=True)
+  form = get_form()
+  form.set_account_state(user)
+  return user
+  
