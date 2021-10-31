@@ -8,6 +8,8 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.server
 
+
+
 @anvil.server.callable
 def add_measurement(record_date, weight_in_pounds, resting_heart_rate):
   created_date = datetime.datetime.now()
