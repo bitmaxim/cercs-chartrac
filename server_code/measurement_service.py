@@ -8,7 +8,14 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.server
 
-
+@anvil.server.callable
+def my_measurements():
+  user = anvil.users.get_user()
+  if not user:
+    return []
+  
+  measurements = app_tables
+    
 
 @anvil.server.callable
 def add_measurement(record_date, weight_in_pounds, resting_heart_rate):
