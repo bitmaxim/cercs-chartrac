@@ -14,8 +14,8 @@ def my_measurements():
   if not user:
     return []
   
-  measurements = app_tables
-    
+  measurements = app_tables.measurements.search(tables.order_by("RecordDate", ascending=True), User=user)
+  return measurements
 
 @anvil.server.callable
 def add_measurement(record_date, weight_in_pounds, resting_heart_rate):

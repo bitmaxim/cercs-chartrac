@@ -6,6 +6,7 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+import data_access
 # This is a module.
 # You can define variables and functions here, and use them from any form. For example, in a top-level form:
 #
@@ -88,7 +89,7 @@ def set_title(text):
     form.label_title.text = base_title
 
 def require_account():
-  user = anvil.users.get_user()
+  user = data_access.the_user()
   if user:
     return user
   

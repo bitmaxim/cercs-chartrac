@@ -9,6 +9,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 import CTrac.navigat
+import CTrac.data_access
 
 class AddMeasurementComponent(AddMeasurementComponentTemplate):
   def __init__(self, **properties):
@@ -28,7 +29,7 @@ class AddMeasurementComponent(AddMeasurementComponentTemplate):
       self.label_error_msg.visible = True
       return
     
-    anvil.server.call('add_measurement', self.date, self.weight, self.rate)
+    CTrac.data_access.add_measurement(self.date, self.weight, self.rate)
     CTrac.navigat.go_home()
   
   def sync_data(self):

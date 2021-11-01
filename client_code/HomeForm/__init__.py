@@ -9,6 +9,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 from .. import navigat
+from .. import data_access
 
 class HomeForm(HomeFormTemplate):
   def __init__(self, **properties):
@@ -16,7 +17,7 @@ class HomeForm(HomeFormTemplate):
     self.init_components(**properties)
     # Any code you write here will run when the form opens.
     self.base_title = self.label_title.text
-    user = anvil.users.get_user()
+    user = data_access.the_user()
     self.set_account_state(user)
     navigat.home_form = self
     navigat.go_home()
@@ -46,6 +47,7 @@ class HomeForm(HomeFormTemplate):
   def link_logout_click(self, **event_args):
     anvil.users.logout()
     self.set_account_state(None)
+    data_access.logout()
     navigat.go_home()
     
   def link_gps_click(self, **event_args):

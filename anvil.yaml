@@ -41,6 +41,23 @@ db_schema:
     - name: RestingHeartRate
       admin_ui: {width: 200}
       type: number
+  averages:
+    title: Averages
+    client: none
+    server: full
+    columns:
+    - name: Gender
+      admin_ui: {width: 200}
+      type: string
+    - name: Height
+      admin_ui: {width: 200}
+      type: number
+    - name: Weight
+      admin_ui: {width: 200}
+      type: number
+    - name: Rate
+      admin_ui: {width: 200}
+      type: number
   users:
     title: Users
     client: none
