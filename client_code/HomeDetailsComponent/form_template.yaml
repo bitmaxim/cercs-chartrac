@@ -29,4 +29,8 @@ components:
     properties: {}
     name: image_1
     layout_properties: {grid_position: 'RJMNIQ,ZQZOBV'}
+- type: Label
+  properties: {}
+  name: label_2
+  layout_properties: {grid_position: 'AEMXZF,EGQAVO'}
 is_package: true
