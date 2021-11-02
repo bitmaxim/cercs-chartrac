@@ -4,8 +4,31 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.server
 
-@anvil.server.http_endpoint('/hello')
-def hello():
+@anvil.server.http_endpoint('/authorize')
+def authorize():
+  data = anvil.server.request.body_json
+  if not data:
+    return anvil.server.HttpResponse(400, 'You must submit a JSON body via POST')
+  # Get user name and password
+  email = data.get('email')
+  password = data.get('password')
+  if not email or not password:
+    return anvil.server.HttpResponse(400, 'Email and password are required')
+  user = anvil.users.login_with_email(email, password)
+  if not user:
+    return anvil.server.HttpResponse(403, 'Invalid login.')
+  # Return user's API key
+  return {'key' : 'you made it'}
+
+@anvil.server.http_endpoint('/add_measurement')
+def add_measurement():
+  # Expect an API key
+  pass
+
+@anvil.server.http_endpoint('/hello/:name')
+def hello(name, **query_params):
   return {
-    'message': 'Hello from the API'
+    'message': 'Hello {} from the API'.format(name),
+    'body': anvil.server.request.body_json,
+    'query': query_params
   }
