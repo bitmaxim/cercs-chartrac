@@ -19,7 +19,7 @@ __user = None
 def my_measurements():
   global __measurements
   
-  if __measurements is not None:
+  if __measurements:
     return __measurements
   
   __measurements = list(anvil.server.call('my_measurements'))
