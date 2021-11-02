@@ -3,6 +3,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.server
+import uuid
 
 @anvil.server.http_endpoint('/authorize')
 def authorize():
@@ -14,11 +15,18 @@ def authorize():
   password = data.get('password')
   if not email or not password:
     return anvil.server.HttpResponse(400, 'Email and password are required')
-  user = anvil.users.login_with_email(email, password)
-  if not user:
-    return anvil.server.HttpResponse(403, 'Invalid login.')
+  
+  try:
+    user = anvil.users.login_with_email(email, password)
+    if not user:
+      return anvil.server.HttpResponse(403, 'Invalid login.')
+  except anvil.users.AuthenticationFailed:
+      return anvil.server.HttpResponse(403, 'Invalid login.')
   # Return user's API key
-  return {'key' : 'you made it'}
+  if not user['api_key']:
+    user['api_key'] = str(uuid.uuid4())
+    
+  return {'api_key' : user['api_key']}
 
 @anvil.server.http_endpoint('/add_measurement')
 def add_measurement():
