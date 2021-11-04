@@ -41,23 +41,17 @@ db_schema:
     - name: RestingHeartRate
       admin_ui: {width: 200}
       type: number
-  averages:
-    title: Averages
+  equipmenttype:
+    title: EquipmentType
     client: none
     server: full
     columns:
-    - name: Gender
+    - name: ID
       admin_ui: {width: 200}
       type: string
-    - name: Height
+    - name: Column1
       admin_ui: {width: 200}
-      type: number
-    - name: Weight
-      admin_ui: {width: 200}
-      type: number
-    - name: Rate
-      admin_ui: {width: 200}
-      type: number
+      type: string
   users:
     title: Users
     client: none
@@ -102,4 +96,81 @@ db_schema:
     - name: api_key
       admin_ui: {width: 200}
       type: string
+  locations:
+    title: Locations
+    client: none
+    server: full
+    columns: []
+  biomassform:
+    title: BiomassForm
+    client: none
+    server: full
+    columns:
+    - name: FormID
+      admin_ui: {width: 200}
+      type: string
+    - name: FormType
+      admin_ui: {width: 200}
+      type: string
+  biomass:
+    title: Biomass
+    client: none
+    server: full
+    columns:
+    - name: BiomassID
+      admin_ui: {width: 200}
+      type: string
+    - name: BiomassName
+      admin_ui: {width: 200}
+      type: string
+    - name: FORM1
+      admin_ui: {width: 200}
+      type: link_single
+      target: biomassform
+    - name: FORM2
+      admin_ui: {width: 200}
+      type: link_single
+      target: biomassform
+    - name: FORM3
+      admin_ui: {width: 200}
+      type: link_single
+      target: biomassform
+    - name: FORM4
+      admin_ui: {width: 200}
+      type: link_single
+      target: biomassform
+    - name: FORM5
+      admin_ui: {width: 200}
+      type: link_single
+      target: biomassform
+  equipment:
+    title: Equipment
+    client: none
+    server: full
+    columns:
+    - name: Column0
+      admin_ui: {width: 200}
+      type: string
+  projects:
+    title: Projects
+    client: none
+    server: full
+    columns: []
+  averages:
+    title: Averages
+    client: none
+    server: full
+    columns:
+    - name: Gender
+      admin_ui: {width: 200}
+      type: string
+    - name: Height
+      admin_ui: {width: 200}
+      type: number
+    - name: Weight
+      admin_ui: {width: 200}
+      type: number
+    - name: Rate
+      admin_ui: {width: 200}
+      type: number
 renamed: true
