@@ -35,7 +35,7 @@ class HomeForm(HomeFormTemplate):
     navigat.go_account()
     
   def link_register_click(self, **event_args):
-    anvil.users.signup_with_form(allow_cancel=True)
+    user = anvil.users.signup_with_form(allow_cancel=True)
     self.set_account_state(user)
     navigat.go_home()
 
