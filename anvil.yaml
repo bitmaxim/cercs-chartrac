@@ -17,7 +17,7 @@ package_name: CTrac
 allow_embedding: false
 name: CTrac
 runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox}
-metadata: {description: ''}
+metadata: {description: '', logo_img: 'asset:CERCS Logo ALT.png'}
 startup_form: HomeForm
 db_schema:
   measurements:
