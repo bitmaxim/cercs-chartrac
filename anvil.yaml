@@ -16,9 +16,9 @@ services:
 - source: /runtime/services/facebook.yml
   client_config: {}
   server_config: {}
-package_name: CTrac
+package_name: CERCS
 allow_embedding: false
-name: CTrac
+name: CERCS
 runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox}
 metadata: {description: '', logo_img: 'asset:CERCS Logo ALT.png'}
 startup_form: HomeForm

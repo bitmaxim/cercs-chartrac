@@ -52,12 +52,13 @@ class HomeForm(HomeFormTemplate):
     
   def link_gps_click(self, **event_args):
     """This method is called when the link is clicked"""
-    pass
+    navigat.go_GPS()
 
   def set_active_nav(self, state):
     self.link_home.role = 'selected' if state == 'home' else None
     self.link_add.role = 'selected' if state == 'add' else None
     self.link_compare.role = 'selected' if state == 'compare' else None
+    self.link_gps.role = 'selected' if state == 'gps' else None
 
   def load_component(self, cmpt):
     self.column_panel_content.clear()
@@ -68,6 +69,9 @@ class HomeForm(HomeFormTemplate):
     self.link_logout.visible = user is not None
     self.link_login.visible = user is None
     self.link_register.visible = user is None
+
+
+
 
 
 

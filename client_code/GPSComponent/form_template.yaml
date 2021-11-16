@@ -1,3 +1,18 @@
-container: {type: ColumnPanel}
-components: []
+container:
+  type: ColumnPanel
+  properties: {col_widths: '{}'}
+components:
+- type: GoogleMap
+  properties: {height: 218}
+  name: map_1
+  layout_properties: {grid_position: 'HWIFFL,UZCZXH'}
+- type: Label
+  properties: {}
+  name: label_1
+  layout_properties: {grid_position: 'KUEABR,FYSNUJ'}
+- type: form:FOKWWK77MH3NQR7W:Geolocator
+  properties: {}
+  name: geolocator_1
+  layout_properties: {grid_position: 'KJTJUK,OFRIBL'}
+  event_bindings: {update_location: geolocator_1_update_location}
 is_package: true

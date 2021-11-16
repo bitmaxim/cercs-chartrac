@@ -21,6 +21,7 @@ from CompareComponent import CompareComponent
 from AccountComponent import AccountComponent
 from HomeDetailsComponent import HomeDetailsComponent
 from SetHeightComponent import SetHeightComponent
+from GPSComponent import GPSComponent
 
 home_form = None
 
@@ -64,6 +65,16 @@ def go_compare():
     form = get_form()
     form.load_component(CompareComponent())
 
+def go_GPS():
+  set_title("GPS")
+  set_active_nav('gps')
+  user = require_account()
+  if not user:
+    go_home()
+    return
+  form = get_form()
+  form.load_component(GPSComponent())
+  
 def go_account():
     set_title("Your Account")
     set_active_nav('account')

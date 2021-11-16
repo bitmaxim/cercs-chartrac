@@ -9,8 +9,8 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
-import CTrac.data_access
-import CTrac.navigat
+import CERCS.data_access
+import CERCS.navigat
 
 class HomeDetailsComponent(HomeDetailsComponentTemplate):
   def __init__(self, **properties):
@@ -18,7 +18,7 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
-    measurements = CTrac.data_access.my_measurements()
+    measurements = CERCS.data_access.my_measurements()
     for m in measurements:
       print("{} {} {}".format(m['RecordDate'], m['WeightInPounds'], m["RestingHeartRate"]))
     self.card_no_data.visible = len(measurements) == 0
@@ -55,7 +55,7 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     self.plot_weight_history.layout.yaxis.linewidth = 6
     
   def load_data(self):
-    measurements = CTrac.data_access.my_measurements()
+    measurements = CERCS.data_access.my_measurements()
     if not measurements:
       return
     
@@ -74,5 +74,5 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
 
   def button_add_measurement_click(self, **event_args):
     """This method is called when the button is clicked"""
-    CTrac.navigat.go_add()
+    CERCS.navigat.go_add()
 
