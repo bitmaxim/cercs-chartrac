@@ -6,10 +6,23 @@ services:
   client_config: {}
   server_config: {auto_create_missing_columns: false}
 - source: /runtime/services/anvil/users.yml
-  client_config: {require_secure_passwords: true, use_email: true, allow_remember_me: true,
-    allow_signup: false, enable_automatically: false, confirm_email: true, remember_me_days: 30,
-    use_google: true, use_facebook: false}
-  server_config: {user_table: users}
+  client_config: {email_from_address: accounts@app.cercs.io, require_secure_passwords: true,
+    share_login_status: true, use_email: true, allow_remember_me: true, allow_signup: true,
+    enable_automatically: false, confirm_email: true, remember_me_days: 30, use_google: false,
+    use_facebook: false}
+  server_config:
+    user_table: users
+    email_content:
+      confirm_address: {html: '<p>Thanks for registering your CERCS account. Please
+          click the following link to confirm that this is your account:
+
+
+          <p>{{confirm_link}}
+
+
+          <p>Thanks,
+
+          <p>The CERCS Team', subject: Confirm your email address}
 - source: /runtime/services/google.yml
   client_config: {}
   server_config: {}
