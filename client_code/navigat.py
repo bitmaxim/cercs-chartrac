@@ -31,9 +31,9 @@ def get_form():
     
   return home_form
 
-def go_add():
-    set_title("Add Measurement")
-    set_active_nav('add')
+def go_chartrac():
+    set_title("CharTrac")
+    set_active_nav('chartrac')
     
     user = require_account()
     if not user:
