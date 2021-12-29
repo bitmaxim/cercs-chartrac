@@ -33,7 +33,7 @@ services:
   client_config: {}
   server_config: {}
 package_name: CERCS
-allow_embedding: false
+allow_embedding: true
 name: CERCS
 runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox}
 metadata: {description: '', logo_img: 'asset:CERCS Logo ALT.png'}
@@ -95,7 +95,7 @@ db_schema:
       admin_ui: {width: 200}
       type: bool
     - name: signed_up
-      admin_ui: {width: 136.666666}
+      admin_ui: {width: 205.333666}
       type: datetime
     - name: password_hash
       admin_ui: {width: 524.666666}
