@@ -1,4 +1,4 @@
-from ._anvil_designer import AddMeasurementComponentTemplate
+from ._anvil_designer import CharTracComponentTemplate
 from anvil import *
 import anvil.server
 import anvil.facebook.auth
@@ -10,8 +10,9 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import CERCS.navigat
 import CERCS.data_access
+from datetime import date
 
-class AddMeasurementComponent(AddMeasurementComponentTemplate):
+class CharTracComponent(CharTracComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
@@ -19,7 +20,8 @@ class AddMeasurementComponent(AddMeasurementComponentTemplate):
     # Any code you write here will run when the form opens.
     self.weight = 0
     self.rate = 0
-    self.date = None
+    self.date = date.today()
+    self.date_of_measurement.date = date.today()
     
   def button_save_click(self, **event_args):
     self.label_error_msg.visible = False
@@ -34,7 +36,7 @@ class AddMeasurementComponent(AddMeasurementComponentTemplate):
   
   def sync_data(self):
     if not self.text_box_rate.text:
-      return "Heart rate is required."
+      return "Empty Container Weight Required."
     
     if not self.text_box_weight.text:
       return "Weight is required."
@@ -54,3 +56,8 @@ class AddMeasurementComponent(AddMeasurementComponentTemplate):
     
     return None
     
+
+  def file_loader_1_change(self, file, **event_args):
+    """This method is called when a new file is loaded into this FileLoader"""
+    self.image_1.source = self.file_loader_1.file
+

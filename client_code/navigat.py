@@ -15,7 +15,7 @@ import data_access
 #    Module1.say_hello()
 #
 
-from AddMeasurementComponent import AddMeasurementComponent
+from CharTracComponent import CharTracComponent
 from HomeAnonComponent import HomeAnonComponent
 from CompareComponent import CompareComponent
 from AccountComponent import AccountComponent
@@ -41,7 +41,7 @@ def go_chartrac():
       return
     
     form = get_form()
-    form.load_component(AddMeasurementComponent())
+    form.load_component(CharTracComponent())
 
 def go_home():
     set_title("")
