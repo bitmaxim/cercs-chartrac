@@ -19,6 +19,8 @@ class GPSComponent(GPSComponentTemplate):
   
   def geolocator_1_update_location (self, lat, lng, **event_args):
     # This method is called when the user's location is updated
+    self.lat.text = lat
+    self.lng.text = lng
     if not self.me_marker:
       self.me_marker = GoogleMap.Marker(position=GoogleMap.LatLng(lat,lng))
       self.map_1.add_component(self.me_marker)

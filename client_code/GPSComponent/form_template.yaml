@@ -1,6 +1,6 @@
 container:
   type: ColumnPanel
-  properties: {col_widths: '{}'}
+  properties: {col_widths: '{"NIUFSD":10,"CXOWWK":50,"XMOKQX":10,"UEVDPS":50}'}
 components:
 - type: GoogleMap
   properties: {height: 218}
@@ -15,4 +15,27 @@ components:
   name: geolocator_1
   layout_properties: {grid_position: 'KJTJUK,OFRIBL'}
   event_bindings: {update_location: geolocator_1_update_location}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: Latitude, font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_2
+  layout_properties: {grid_position: 'LVFVCA,XMOKQX'}
+- type: TextBox
+  properties: {}
+  name: lat
+  layout_properties: {grid_position: 'LVFVCA,UEVDPS'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: 'Longitude
+
+      ', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+    italic: false, background: '', bold: false, underline: false, icon: ''}
+  name: label_3
+  layout_properties: {grid_position: 'FWONQV,NIUFSD'}
+- type: TextBox
+  properties: {}
+  name: lng
+  layout_properties: {grid_position: 'FWONQV,CXOWWK'}
 is_package: true
