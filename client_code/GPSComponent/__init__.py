@@ -23,7 +23,8 @@ class GPSComponent(GPSComponentTemplate):
     now = datetime.now(timezone.utc)
     # now = datetime.datetime.now()
     print ("Current date and time : ")
-    print (now.strftime("%Y-%m-%d %H:%M:%S"))
+    self.logged_date_textbox = now.strftime("%Y-%m-%d")
+    self.logged_time_textbox = no
     self.lat.text = lat
     self.lng.text = lng
     if not self.me_marker:

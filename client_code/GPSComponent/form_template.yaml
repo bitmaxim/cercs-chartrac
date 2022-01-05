@@ -35,7 +35,7 @@ components:
   layout_properties: {grid_position: 'XWRVSQ,PQWPAG'}
 - type: TextBox
   properties: {}
-  name: text_box_1
+  name: logged_date_textbox
   layout_properties: {grid_position: 'XWRVSQ,LCPTRP'}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
@@ -46,7 +46,7 @@ components:
   layout_properties: {grid_position: 'IBJZQO,NGBDCJ'}
 - type: TextBox
   properties: {}
-  name: text_box_2
+  name: logged_time_textbox
   layout_properties: {grid_position: 'IBJZQO,ARSMKX'}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
