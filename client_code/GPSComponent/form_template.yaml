@@ -1,6 +1,6 @@
 container:
   type: ColumnPanel
-  properties: {col_widths: '{"NIUFSD":10,"CXOWWK":50,"XMOKQX":10,"UEVDPS":50}'}
+  properties: {col_widths: '{"NIUFSD":10,"CXOWWK":50,"XMOKQX":10,"UEVDPS":50,"XMNRCE":10,"PDOIVA":50,"PQWPAG":10,"LCPTRP":50,"NGBDCJ":10,"ARSMKX":50}'}
 components:
 - type: GoogleMap
   properties: {height: 218}
@@ -17,7 +17,40 @@ components:
   event_bindings: {update_location: geolocator_1_update_location}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
-    text: Latitude, font_size: null, font: '', spacing_above: small, icon_align: left,
+    text: Logged User, font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: logged_user
+  layout_properties: {grid_position: 'ZKDYCL,XMNRCE'}
+- type: Label
+  properties: {}
+  name: label_4
+  layout_properties: {grid_position: 'ZKDYCL,PDOIVA'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: Logged Date (UTC), font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: logged_date
+  layout_properties: {grid_position: 'XWRVSQ,PQWPAG'}
+- type: TextBox
+  properties: {}
+  name: text_box_1
+  layout_properties: {grid_position: 'XWRVSQ,LCPTRP'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: Logged Time (UTC), font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: logged_time
+  layout_properties: {grid_position: 'IBJZQO,NGBDCJ'}
+- type: TextBox
+  properties: {}
+  name: text_box_2
+  layout_properties: {grid_position: 'IBJZQO,ARSMKX'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: Logged Latitude, font_size: null, font: '', spacing_above: small, icon_align: left,
     spacing_below: small, italic: false, background: '', bold: false, underline: false,
     icon: ''}
   name: label_2
@@ -26,9 +59,10 @@ components:
   properties: {}
   name: lat
   layout_properties: {grid_position: 'LVFVCA,UEVDPS'}
+  event_bindings: {change: lat_change}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
-    text: 'Longitude
+    text: 'Logged Longitude
 
       ', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
     italic: false, background: '', bold: false, underline: false, icon: ''}
@@ -38,4 +72,5 @@ components:
   properties: {}
   name: lng
   layout_properties: {grid_position: 'FWONQV,CXOWWK'}
+  event_bindings: {change: lng_change}
 is_package: true

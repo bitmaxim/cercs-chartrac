@@ -8,6 +8,7 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+from datetime import datetime, timezone
 
 class GPSComponent(GPSComponentTemplate):
   def __init__(self, **properties):
@@ -19,6 +20,10 @@ class GPSComponent(GPSComponentTemplate):
   
   def geolocator_1_update_location (self, lat, lng, **event_args):
     # This method is called when the user's location is updated
+    now = datetime.now(timezone.utc)
+    # now = datetime.datetime.now()
+    print ("Current date and time : ")
+    print (now.strftime("%Y-%m-%d %H:%M:%S"))
     self.lat.text = lat
     self.lng.text = lng
     if not self.me_marker:
@@ -29,3 +34,13 @@ class GPSComponent(GPSComponentTemplate):
     
     self.map_1.center = self.me_marker.position
     self.map_1.zoom = 8
+
+  def lat_change(self, **event_args):
+    self.geolocator_1_update_location(self.lat.text,self.lng.text)
+    pass
+
+  def lng_change(self, **event_args):
+    """This method is called when the text in this text box is edited"""
+    pass
+
+
