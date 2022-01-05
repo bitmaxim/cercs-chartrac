@@ -24,14 +24,14 @@ components:
   layout_properties: {grid_position: 'ZKDYCL,XMNRCE'}
 - type: Label
   properties: {}
-  name: label_4
+  name: curr_user
   layout_properties: {grid_position: 'ZKDYCL,PDOIVA'}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
     text: Logged Date (UTC), font_size: null, font: '', spacing_above: small, icon_align: left,
     spacing_below: small, italic: false, background: '', bold: false, underline: false,
     icon: ''}
-  name: logged_date
+  name: log_date
   layout_properties: {grid_position: 'XWRVSQ,PQWPAG'}
 - type: TextBox
   properties: {}
@@ -42,7 +42,7 @@ components:
     text: Logged Time (UTC), font_size: null, font: '', spacing_above: small, icon_align: left,
     spacing_below: small, italic: false, background: '', bold: false, underline: false,
     icon: ''}
-  name: logged_time
+  name: log_time
   layout_properties: {grid_position: 'IBJZQO,NGBDCJ'}
 - type: TextBox
   properties: {}

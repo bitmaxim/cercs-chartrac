@@ -22,9 +22,10 @@ class GPSComponent(GPSComponentTemplate):
     # This method is called when the user's location is updated
     now = datetime.now(timezone.utc)
     # now = datetime.datetime.now()
-    print ("Current date and time : ")
-    self.logged_date_textbox = now.strftime("%Y-%m-%d")
-    self.logged_time_textbox = no
+    
+    self.curr_user.text = anvil.server.call('get_curr_user')
+    self.logged_date_textbox.text = now.strftime("%Y-%m-%d")
+    self.logged_time_textbox.text = now.strftime("%H:%M:%S")
     self.lat.text = lat
     self.lng.text = lng
     if not self.me_marker:

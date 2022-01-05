@@ -29,3 +29,8 @@ def add_measurement(record_date, weight_in_pounds, resting_heart_rate):
                                   RestingHeartRate=resting_heart_rate,
                                   WeightInPounds=weight_in_pounds, User=user)
 
+@anvil.server.callable
+def get_curr_user():
+  user = anvil.users.get_user()
+
+  return user['email']
