@@ -4,9 +4,9 @@ container:
 components:
 - type: Label
   properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: ' YOUR HEALTH HISTORY', font_size: 28, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-    underline: false, icon: 'fa:bar-chart'}
+    visible: true, text: ' CHARCOAL PRODUCTION HISTORY', font_size: 28, font: '',
+    spacing_above: small, icon_align: left, spacing_below: small, italic: false, background: '',
+    bold: false, underline: false, icon: 'fa:bar-chart'}
   name: label_1
   layout_properties:
     col_widths: {}

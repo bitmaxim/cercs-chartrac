@@ -28,9 +28,9 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     self.load_data()
   
   def setup_graph(self):
-    self.plot_weight_history.layout.title = 'Your quantitative self'
+    self.plot_weight_history.layout.title = 'Most Recent Kiln Production Cycles'
     
-    self.plot_weight_history.layout.xaxis.title = 'Day'
+    self.plot_weight_history.layout.xaxis.title = 'Production Cycle'
     self.plot_weight_history.layout.xaxis.showgrid = True
     self.plot_weight_history.layout.xaxis.zeroline = True
     self.plot_weight_history.layout.xaxis.showline = True
@@ -42,7 +42,7 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     self.plot_weight_history.layout.xaxis.linecolor = '636363'
     self.plot_weight_history.layout.xaxis.linewidth = 6
     
-    self.plot_weight_history.layout.yaxis.title = 'Lbs and BPM'
+    self.plot_weight_history.layout.yaxis.title = 'Total and Container Average'
     self.plot_weight_history.layout.yaxis.showgrid = True
     self.plot_weight_history.layout.yaxis.zeroline = True
     self.plot_weight_history.layout.yaxis.showline = True
@@ -68,8 +68,8 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
       w.append(m['WeightInPounds'])
       
     self.plot_weight_history.data = [
-      go.Scatter(x = x, y = h, name='Heart rate'),
-      go.Bar(x = x, y = w, name="Weight (lbs)")
+      go.Scatter(x = x, y = h, name='Container Average (kg)'),
+      go.Bar(x = x, y = w, name="Total (kg)")
     ]
 
   def button_add_measurement_click(self, **event_args):
