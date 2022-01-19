@@ -10,7 +10,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import CERCS.navigat
 import CERCS.data_access
-from datetime import date
+from datetime import date, datetime, timezone
 
 class CharTracComponent(CharTracComponentTemplate):
   def __init__(self, **properties):
@@ -20,8 +20,8 @@ class CharTracComponent(CharTracComponentTemplate):
     # Any code you write here will run when the form opens.
     self.weight = 0
     self.rate = 0
-    self.date = date.today()
-    self.date_of_measurement.date = date.today()
+    self.date = datetime.now(timezone.utc)
+    self.date_of_measurement.date = datetime.now(timezone.utc)  # date.today()
     
   def button_save_click(self, **event_args):
     self.label_error_msg.visible = False

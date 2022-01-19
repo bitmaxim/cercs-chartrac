@@ -4,7 +4,7 @@ container:
 components:
 - type: Label
   properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: ' ADD MEASUREMENT', font_size: 28, font: '', spacing_above: small,
+    visible: true, text: ' WEIGH CHARCOAL FROM KILN', font_size: 28, font: '', spacing_above: small,
     icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
     underline: false, icon: 'fa:balance-scale'}
   name: label_1
@@ -16,45 +16,121 @@ components:
   components:
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Date, font_size: null, font: '', spacing_above: small,
+      visible: true, text: Kiln ID, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_title_date_copy_4
+    layout_properties:
+      col_widths: {}
+      grid_position: VCPFHC,FQQKMU YCZXKG,JDSSLL
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: Date and Time, font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
     name: label_title_date
-    layout_properties: {grid_position: 'VCPFHC,FQQKMU'}
+    layout_properties: {grid_position: 'VCPFHC,FQQKMU KNJEQH,NDWEXN'}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: Location, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_title_date_copy_2
+    layout_properties:
+      col_widths: {}
+      grid_position: VCPFHC,FQQKMU CDCJNF,TYLKNV
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: Scan Kiln Tag
+      border: ''
+      enabled: true
+      foreground: ''
+      items: []
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: false
+    name: drop_down_1_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: VCPFHC,JNTOZI SBOBFH,IXGFYR
+    data_bindings: []
   - type: DatePicker
     properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
       placeholder: '', border: '', enabled: true, foreground: '', visible: true, font_size: null,
       font: '', spacing_above: small, spacing_below: small, italic: false, date: '',
       min_date: '', background: '', bold: false, underline: false, format: ''}
     name: date_of_measurement
-    layout_properties: {grid_position: 'VCPFHC,WNKODQ'}
+    layout_properties: {grid_position: 'VCPFHC,JNTOZI AOEQJM,DFTWCP'}
+  - type: DropDown
+    properties: {}
+    name: drop_down_1
+    layout_properties: {grid_position: 'VCPFHC,JNTOZI AKDIPL,UXKYIV'}
+  - type: ColumnPanel
+    properties: {col_widths: '{}'}
+    name: column_panel_2
+    layout_properties: {grid_position: 'VCPFHC,IXWXTV DKOCML,BQWQLU'}
+    components:
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: Kiln Operator, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_title_date_copy
+      layout_properties:
+        col_widths: {}
+        grid_position: UYAUHP,XKAEHP
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Empty Container ID, font_size: null, font: '', spacing_above: small,
+      visible: true, text: Scale Operator, font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: label_title_lbs
+    name: label_title_date_copy_3
     layout_properties:
       col_widths: {}
-      grid_position: VOQKRM,BLJHDC
+      grid_position: VCPFHC,IXWXTV PFEHMO,OQVAOE
+  - type: ColumnPanel
+    properties: {col_widths: '{}'}
+    name: column_panel_1
+    layout_properties: {grid_position: 'VCPFHC,KHBGNE PSLWMQ,BTHXZH'}
+    components:
+    - type: DropDown
+      properties: {}
+      name: drop_down_2
+      layout_properties: {grid_position: 'BUCJRM,DQWHTW'}
+  - type: DropDown
+    properties: {}
+    name: drop_down_2_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: VCPFHC,KHBGNE KHONFU,EVJHNO
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
       font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
     name: text_box_weight
-    layout_properties: {grid_position: 'VOQKRM,WRWHKH'}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Filled Container, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_rate
+    layout_properties: {grid_position: 'CZOPRX,IOMFUJ'}
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Empty Weight (kg),
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_box_rate_copy_6
     layout_properties:
       col_widths: {}
-      grid_position: CZOPRX,DHWZKX
+      grid_position: CZOPRX,FNDPFR
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Scale Reading (kg),
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Full Weight (kg),
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
       font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
@@ -62,15 +138,24 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: CZOPRX,PXTVOG
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Filled Container, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_rate_copy
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Charcoal Weight (kg),
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_box_rate_copy_8
     layout_properties:
       col_widths: {}
-      grid_position: HLJPBD,BUDSZZ
+      grid_position: CZOPRX,MSDEZE
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_box_weight_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: HLJPBD,OREMBN
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Scale Reading (kg),
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
@@ -80,15 +165,15 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: HLJPBD,PSYFID
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Filled Container, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_rate_copy_2
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_box_weight_copy_2
     layout_properties:
       col_widths: {}
-      grid_position: PSRUIJ,STUDLA
+      grid_position: PSRUIJ,ZGCVQZ
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Scale Reading (kg),
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
@@ -98,15 +183,15 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: PSRUIJ,XGXAYJ
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Filled Container, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_rate_copy_3
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_box_weight_copy_3
     layout_properties:
       col_widths: {}
-      grid_position: GTUXTL,BRRDKW
+      grid_position: GTUXTL,ABDRTC
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Scale Reading (kg),
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
@@ -116,15 +201,15 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: GTUXTL,VPPUKP
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Filled Container, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_rate_copy_4
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_box_weight_copy_4
     layout_properties:
       col_widths: {}
-      grid_position: XBHUJT,VYFYAF
+      grid_position: XBHUJT,HUPQRP
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Scale Reading (kg),
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
@@ -134,6 +219,42 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: XBHUJT,CBWCCU
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_box_weight_copy_5
+    layout_properties:
+      col_widths: {}
+      grid_position: YEOVNU,EDUUZI
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Scale Reading (kg),
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_box_rate_copy_5
+    layout_properties:
+      col_widths: {}
+      grid_position: YEOVNU,MOPCOU
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_box_weight_copy_6
+    layout_properties:
+      col_widths: {}
+      grid_position: CGACMJ,MWBWPG
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Scale Reading (kg),
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_box_rate_copy_7
+    layout_properties:
+      col_widths: {}
+      grid_position: CGACMJ,TOJADJ
   - type: Image
     properties: {role: null, vertical_align: center, height: '200', tooltip: '', border: '',
       foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
