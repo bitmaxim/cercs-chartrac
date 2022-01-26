@@ -32,9 +32,9 @@ services:
 - source: /runtime/services/anvil/secrets.yml
   client_config: {}
   server_config: {}
-package_name: CERCS
+package_name: CERCS_CharTrac
 allow_embedding: true
-name: CERCS
+name: CERCS CharTrac
 runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox}
 metadata: {description: '', logo_img: 'asset:CERCS Logo ALT.png'}
 startup_form: HomeForm
@@ -65,11 +65,14 @@ db_schema:
     client: none
     server: full
     columns:
-    - name: ID
-      admin_ui: {width: 200}
+    - name: Class
+      admin_ui: {width: 85.66666599999999}
       type: string
-    - name: Type
-      admin_ui: {width: 200}
+    - name: ID
+      admin_ui: {width: 108.66666599999999}
+      type: string
+    - name: Name
+      admin_ui: {width: 259.66666599999996}
       type: string
   users:
     title: Users
@@ -122,7 +125,16 @@ db_schema:
     title: Locations
     client: none
     server: full
-    columns: []
+    columns:
+    - name: Type
+      admin_ui: {width: 200}
+      type: string
+    - name: Label
+      admin_ui: {width: 200}
+      type: string
+    - name: Name
+      admin_ui: {width: 200}
+      type: string
   biomassform:
     title: BiomassForm
     client: none
