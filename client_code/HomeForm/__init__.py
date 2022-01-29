@@ -27,9 +27,6 @@ class HomeForm(HomeFormTemplate):
   def link_home_click(self, **event_args):
     navigat.go_home()
     
-  def link_compare_click(self, **event_args):
-    navigat.go_compare()
-    
   def link_account_click(self, **event_args):
     navigat.go_account()
     
@@ -52,7 +49,6 @@ class HomeForm(HomeFormTemplate):
   def set_active_nav(self, state):
     self.link_home.role = 'selected' if state == 'home' else None
     self.link_chartrac.role = 'selected' if state == 'chartrac' else None
-    self.link_compare.role = 'selected' if state == 'compare' else None
     self.link_gps.role = 'selected' if state == 'gps' else None
 
   def load_component(self, cmpt):
