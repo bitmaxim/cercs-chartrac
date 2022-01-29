@@ -1,12 +1,11 @@
 container:
   type: HtmlTemplate
   properties: {tooltip: '', background: '', foreground: '', border: '', visible: true,
-    role: null, html: "<center style=\"font-size: 1.2em; color: #888; text-decoration:\
-      \ underline; margin: 1.5em 2em 0 2em;\">NOTE</center>\n<center style=\"font-size:\
-      \ 1.2em; color:#888; margin: 0.1em 2em 0 2em;\">CharTrac user accounts are<br>restricted\
-      \ to approved<br>woodgas project associates.<br>\n  </center><center style=\"\
-      font-size: 0.9em; color: #888; margin: 0.7em 2em 0 2em;\">\nVisit <a href=\"\
-      https://cercs.io/chartrac\" target=\"_blank\">https://cercs.io/chartrac</a><br>for\
-      \ additional information.\n</center>"}
+    role: null, html: "\n<center style=\"font-size: 1.3em; color:#888; margin: 1.5em\
+      \ 2em 0 2em;\">Access to CharTrac&trade; is<br>restricted to approved<br>woodgas\
+      \ project associates.<br>\n  </center><center style=\"font-size: 0.9em; color:\
+      \ #888; margin: 0.7em 2em 0 2em;\">\nVisit <a href=\"https://cercs.io/chartrac\"\
+      \ target=\"_blank\">https://cercs.io/chartrac</a><br>for additional information.\n\
+      </center>"}
 components: []
 custom_component: true

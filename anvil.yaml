@@ -39,6 +39,34 @@ runtime_options: {version: 2, client_version: '3', server_version: python3-sandb
 metadata: {description: Mobile app for tracking charcoal/biochar., logo_img: 'asset:CT300px.png'}
 startup_form: HomeForm
 db_schema:
+  equipmenttypes:
+    title: EquipmentTypes
+    client: none
+    server: full
+    columns:
+    - name: Type
+      admin_ui: {width: 85.66666599999999}
+      type: string
+    - name: ID
+      admin_ui: {width: 108.66666599999999}
+      type: string
+    - name: Name
+      admin_ui: {width: 259.66666599999996}
+      type: string
+  locationtypes:
+    title: LocationTypes
+    client: none
+    server: full
+    columns:
+    - name: Type
+      admin_ui: {width: 200}
+      type: string
+    - name: Label
+      admin_ui: {width: 200}
+      type: string
+    - name: Name
+      admin_ui: {width: 200}
+      type: string
   measurements:
     title: Measurements
     client: none
@@ -60,6 +88,37 @@ db_schema:
     - name: RestingHeartRate
       admin_ui: {width: 200}
       type: number
+  biomasstypes:
+    title: BiomassTypes
+    client: none
+    server: full
+    columns:
+    - name: BiomassID
+      admin_ui: {width: 200}
+      type: string
+    - name: BiomassName
+      admin_ui: {width: 200}
+      type: string
+    - name: FORM1
+      admin_ui: {width: 200}
+      type: link_single
+      target: biomassformtypes
+    - name: FORM2
+      admin_ui: {width: 200}
+      type: link_single
+      target: biomassformtypes
+    - name: FORM3
+      admin_ui: {width: 200}
+      type: link_single
+      target: biomassformtypes
+    - name: FORM4
+      admin_ui: {width: 200}
+      type: link_single
+      target: biomassformtypes
+    - name: FORM5
+      admin_ui: {width: 200}
+      type: link_single
+      target: biomassformtypes
   users:
     title: Users
     client: none
@@ -107,22 +166,16 @@ db_schema:
     - name: n_password_failures
       admin_ui: {width: 200}
       type: number
-  locations:
-    title: Locations
+  equipment:
+    title: Equipment
     client: none
     server: full
     columns:
-    - name: Type
+    - name: Column0
       admin_ui: {width: 200}
       type: string
-    - name: Label
-      admin_ui: {width: 200}
-      type: string
-    - name: Name
-      admin_ui: {width: 200}
-      type: string
-  biomassform:
-    title: BiomassForm
+  biomassformtypes:
+    title: BiomassFormTypes
     client: none
     server: full
     columns:
@@ -132,64 +185,11 @@ db_schema:
     - name: FormType
       admin_ui: {width: 200}
       type: string
-  biomass:
-    title: Biomass
-    client: none
-    server: full
-    columns:
-    - name: BiomassID
-      admin_ui: {width: 200}
-      type: string
-    - name: BiomassName
-      admin_ui: {width: 200}
-      type: string
-    - name: FORM1
-      admin_ui: {width: 200}
-      type: link_single
-      target: biomassform
-    - name: FORM2
-      admin_ui: {width: 200}
-      type: link_single
-      target: biomassform
-    - name: FORM3
-      admin_ui: {width: 200}
-      type: link_single
-      target: biomassform
-    - name: FORM4
-      admin_ui: {width: 200}
-      type: link_single
-      target: biomassform
-    - name: FORM5
-      admin_ui: {width: 200}
-      type: link_single
-      target: biomassform
-  equipment:
-    title: Equipment
-    client: none
-    server: full
-    columns:
-    - name: Column0
-      admin_ui: {width: 200}
-      type: string
   projects:
     title: Projects
     client: none
     server: full
     columns: []
-  equipmenttypeid:
-    title: EquipmentTypeID
-    client: none
-    server: full
-    columns:
-    - name: Type
-      admin_ui: {width: 85.66666599999999}
-      type: string
-    - name: ID
-      admin_ui: {width: 108.66666599999999}
-      type: string
-    - name: Name
-      admin_ui: {width: 259.66666599999996}
-      type: string
   averages:
     title: Averages
     client: none
