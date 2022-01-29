@@ -164,8 +164,8 @@ color_scheme:
       - {name: Secondary 500, color: '#9E9E9E'}
       - {name: Secondary 700, color: '#616161'}
   colors:
-  - {name: Primary 500, color: '#4A3065'}
-  - {name: Primary 700, color: '#7B1FA2'}
+  - {name: Primary 500, color: '#005AAD'}
+  - {name: Primary 700, color: '#0065D4'}
   - {name: Secondary 500, color: '#FF9800'}
   - {name: Secondary 700, color: '#F57C00'}
   - {name: White, color: '#FFFFFF'}

@@ -36,7 +36,7 @@ package_name: CERCS_CharTrac
 allow_embedding: true
 name: CERCS CharTrac
 runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox}
-metadata: {description: '', logo_img: 'asset:CERCS Logo ALT.png'}
+metadata: {description: Mobile app for tracking charcoal/biochar., logo_img: 'asset:CT300px.png'}
 startup_form: HomeForm
 db_schema:
   measurements:
@@ -60,20 +60,6 @@ db_schema:
     - name: RestingHeartRate
       admin_ui: {width: 200}
       type: number
-  equipmenttype:
-    title: EquipmentType
-    client: none
-    server: full
-    columns:
-    - name: Class
-      admin_ui: {width: 85.66666599999999}
-      type: string
-    - name: ID
-      admin_ui: {width: 108.66666599999999}
-      type: string
-    - name: Name
-      admin_ui: {width: 259.66666599999996}
-      type: string
   users:
     title: Users
     client: none
@@ -190,6 +176,20 @@ db_schema:
     client: none
     server: full
     columns: []
+  equipmenttypeid:
+    title: EquipmentTypeID
+    client: none
+    server: full
+    columns:
+    - name: Type
+      admin_ui: {width: 85.66666599999999}
+      type: string
+    - name: ID
+      admin_ui: {width: 108.66666599999999}
+      type: string
+    - name: Name
+      admin_ui: {width: 259.66666599999996}
+      type: string
   averages:
     title: Averages
     client: none

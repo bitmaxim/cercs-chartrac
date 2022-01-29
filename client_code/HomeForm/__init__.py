@@ -33,11 +33,7 @@ class HomeForm(HomeFormTemplate):
   def link_account_click(self, **event_args):
     navigat.go_account()
     
-  def link_register_click(self, **event_args):
-    user = anvil.users.signup_with_form(allow_cancel=True)
-    self.set_account_state(user)
-    navigat.go_home()
-
+ 
   def link_login_click(self, **event_args):
     user = anvil.users.login_with_form(allow_cancel=True)
     self.set_account_state(user)
@@ -67,7 +63,6 @@ class HomeForm(HomeFormTemplate):
     self.link_account.visible = user is not None
     self.link_logout.visible = user is not None
     self.link_login.visible = user is None
-    self.link_register.visible = user is None
 
 
 
