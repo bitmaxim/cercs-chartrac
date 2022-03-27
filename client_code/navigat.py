@@ -16,6 +16,9 @@ import data_access
 #
 
 from CharcoalProductionComponent import CharcoalProductionComponent
+from CharcoalStorageComponent import CharcoalStorageComponent
+from CharcoalInnoculationComponent import CharcoalInnoculationComponent
+from BiomassSitingComponent import BiomassSitingComponent
 from BiomassConfiguratorComponent import BiomassConfiguratorComponent
 from HomeAnonComponent import HomeAnonComponent
 from CompareComponent import CompareComponent
@@ -44,7 +47,79 @@ def go_charcoal_production():
     form = get_form()
     form.load_component(CharcoalProductionComponent())
 
-def go_biomassconfigurator():
+def go_charcoal_storage():
+    set_title("Charcoal Storage")
+    set_active_nav('charcoalstorage')
+    
+    user = require_account()
+    if not user:
+      go_home()
+      return
+    
+    form = get_form()
+    form.load_component(CharcoalStorageComponent())
+
+def go_charcoal_innoculation():
+    set_title("Charcoal Innoculation")
+    set_active_nav('charcoalinnoculation')
+    
+    user = require_account()
+    if not user:
+      go_home()
+      return
+    
+    form = get_form()
+    form.load_component(CharcoalInnoculationComponent())
+
+def go_biochar_siting():
+    set_title("Biochar Siting")
+    set_active_nav('biocharsiting')
+    
+    user = require_account()
+    if not user:
+      go_home()
+      return
+    
+    form = get_form()
+    form.load_component(BiocharSitingComponent())
+
+def go_register_location():
+    set_title("Register Location")
+    set_active_nav('registerlocation')
+    
+    user = require_account()
+    if not user:
+      go_home()
+      return
+    
+    form = get_form()
+    form.load_component(RegisterLocationComponent())
+
+def go_register_asset():
+    set_title("Register Asset")
+    set_active_nav('registerasset')
+    
+    user = require_account()
+    if not user:
+      go_home()
+      return
+    
+    form = get_form()
+    form.load_component(RegisterAssetComponent())
+
+def go_register_operator():
+    set_title("Register Operator")
+    set_active_nav('registeroperator')
+    
+    user = require_account()
+    if not user:
+      go_home()
+      return
+    
+    form = get_form()
+    form.load_component(RegisterOperatorComponent())
+
+def go_biomass_configurator():
     set_title("Biomass Configurator")
     set_active_nav('biomassconfigurator')
     
@@ -56,7 +131,26 @@ def go_biomassconfigurator():
     form = get_form()
     form.load_component(BiomassConfiguratorComponent())
 
+def go_gps():
+  set_title("GPS")
+  set_active_nav('gps')
+  user = require_account()
+  if not user:
+    go_home()
+    return
+  form = get_form()
+  form.load_component(GPSComponent())
 
+def go_quality_assessment():
+  set_title("Quality Assessment")
+  set_active_nav('qualityassessment')
+  user = require_account()
+  if not user:
+    go_home()
+    return
+  form = get_form()
+  form.load_component(QualityAssessmentComponent())
+  
 def go_home():
     set_title("")
     set_active_nav('home')
@@ -67,28 +161,6 @@ def go_home():
     else:
       form.load_component(HomeAnonComponent())
 
-def go_compare():
-    set_title("Compare")
-    set_active_nav('compare')
-        
-    user = require_account()
-    if not user:
-      go_home()
-      return
-    
-    form = get_form()
-    form.load_component(CompareComponent())
-
-def go_GPS():
-  set_title("GPS")
-  set_active_nav('gps')
-  user = require_account()
-  if not user:
-    go_home()
-    return
-  form = get_form()
-  form.load_component(GPSComponent())
-  
 def go_account():
     set_title("Your Account")
     set_active_nav('account')

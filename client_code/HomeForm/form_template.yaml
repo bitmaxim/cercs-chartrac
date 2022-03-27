@@ -25,7 +25,7 @@ components:
     name: link_account
     layout_properties: {slot: default}
     components: []
-    event_bindings: {click: link_account_click}
+    event_bindings: {click: click_account}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: Logout, font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
@@ -34,7 +34,7 @@ components:
     name: link_logout
     layout_properties: {grid_position: 'LHIDIM,OWAFUO', slot: default}
     components: []
-    event_bindings: {click: link_logout_click}
+    event_bindings: {click: click_logout}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: Login, font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
@@ -43,7 +43,7 @@ components:
     name: link_login
     layout_properties: {}
     components: []
-    event_bindings: {click: link_login_click}
+    event_bindings: {click: click_login}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
     text: CERCS CharTrac, font_size: 16, font: '', spacing_above: small, icon_align: left,
@@ -173,7 +173,7 @@ components:
     name: link_gps
     layout_properties: {grid_position: 'KUXXLB,IWNDXA'}
     data_bindings: []
-    event_bindings: {click: link_gps_click}
+    event_bindings: {click: click_gps}
     components: []
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',

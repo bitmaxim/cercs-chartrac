@@ -38,30 +38,40 @@ class HomeForm(HomeFormTemplate):
   
   def click_register_location(self, **event_args):
     navigat.go_register_location()
+
+  def click_register_asset(self, **event_args):
+    navigat.go_register_asset()
+
+  def click_register_operator(self, **event_args):
+    navigat.go_register_operator()
+
+  def click_biomass_configurator(self, **event_args):
+    navigat.go_biomass_configurator()
+
+  def click_gps(self, **event_args):
+    navigat.go_gps()
     
-  
-  def link_account_click(self, **event_args):
+  def click_quality_assessment(self, **event_args):
+    navigat.go_quality_assessment()
+
+  def click_account(self, **event_args):
     navigat.go_account()
  
-  def link_login_click(self, **event_args):
+  def click_login(self, **event_args):
     user = anvil.users.login_with_form(allow_cancel=True)
     self.set_account_state(user)
     navigat.go_home()
 
-  def link_logout_click(self, **event_args):
+  def click_logout(self, **event_args):
     anvil.users.logout()
     self.set_account_state(None)
     data_access.logout()
     navigat.go_home()
     
-  def link_gps_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    navigat.go_GPS()
-
   def set_active_nav(self, state):
     self.link_home.role = 'selected' if state == 'home' else None
     self.link_charcoal_production.role = 'selected' if state == 'chartrac' else None
-    self.link_biomassconfigurator.role = 'selected' if state == 'biomassconfigurator' else None
+    self.link_biomass_configurator.role = 'selected' if state == 'biomassconfigurator' else None
     self.link_gps.role = 'selected' if state == 'gps' else None
 
   def load_component(self, cmpt):
@@ -73,10 +83,7 @@ class HomeForm(HomeFormTemplate):
     self.link_logout.visible = user is not None
     self.link_login.visible = user is None
 
-  def Biomass_Configurator_click(self, **event_args):
-    navigat.go_biomassconfigurator()
-  
-  
+ 
 
  
 
