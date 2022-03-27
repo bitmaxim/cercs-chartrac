@@ -60,6 +60,12 @@ class HomeForm(HomeFormTemplate):
     self.link_logout.visible = user is not None
     self.link_login.visible = user is None
 
+  def Biomass_Configurator_click(self, **event_args):
+    navigat.go_biomassconfigurator()
+  
+  
+
+ 
 
 
 

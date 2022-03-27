@@ -39,9 +39,20 @@ def go_chartrac():
     if not user:
       go_home()
       return
-    
     form = get_form()
     form.load_component(CharTracComponent())
+
+def go_chartrac():
+    set_title("Biomass Configurator")
+    set_active_nav('biomassconfigurator')
+    
+    user = require_account()
+    if not user:
+      go_home()
+      return
+    form = get_form()
+    form.load_component(CharTracComponent())
+
 
 def go_home():
     set_title("")
