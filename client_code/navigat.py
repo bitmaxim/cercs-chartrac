@@ -16,6 +16,7 @@ import data_access
 #
 
 from CharTracComponent import CharTracComponent
+from BiomassConfiguratorComponent import BiomassConfiguratorComponent
 from HomeAnonComponent import HomeAnonComponent
 from CompareComponent import CompareComponent
 from AccountComponent import AccountComponent
@@ -39,6 +40,7 @@ def go_chartrac():
     if not user:
       go_home()
       return
+    
     form = get_form()
     form.load_component(CharTracComponent())
 
@@ -50,8 +52,9 @@ def go_chartrac():
     if not user:
       go_home()
       return
+    
     form = get_form()
-    form.load_component(CharTracComponent())
+    form.load_component(BiomassConfiguratorComponent())
 
 
 def go_home():

@@ -62,7 +62,7 @@ components:
       spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:home'}
     name: link_home
-    layout_properties: {grid_position: 'LPHUAC,HQIBPN'}
+    layout_properties: {grid_position: 'ICMDJQ,CMBHAM'}
     event_bindings: {click: link_home_click}
     components: []
   - type: Link
@@ -72,9 +72,43 @@ components:
       spacing_below: small, italic: false, background: '', bold: false, underline: false,
       icon: 'fa:plus'}
     name: link_chartrac
-    layout_properties: {grid_position: 'STCPQP,KVNOSR'}
+    layout_properties: {grid_position: 'KWBVMG,OKMCKU'}
     event_bindings: {click: link_chartrac_click}
     components: []
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: Register Locations, font_size: null, wrap_on: mobile, font: '',
+      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:bullseye'}
+    name: link_3
+    layout_properties: {grid_position: 'QQOQIK,UGLOWV'}
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: Register Assets, font_size: null, wrap_on: mobile, font: '',
+      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:barcode'}
+    name: link_2
+    layout_properties: {grid_position: 'GFJIXF,SRFUWE'}
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: Register Operators, font_size: null, wrap_on: mobile, font: '',
+      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:user'}
+    name: link_4
+    layout_properties: {grid_position: 'ULCKAI,GZNPIM'}
+    components: []
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: Biomass Configurator, font_size: null, wrap_on: mobile,
+      font: '', col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:leaf'}
+    name: Biomass_Configurator
+    layout_properties: {grid_position: 'WVOKID,WVKXDZ'}
+    event_bindings: {click: Biomass_Configurator_click}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: Charcoal Storage, font_size: null, wrap_on: mobile, font: '',
@@ -118,66 +152,12 @@ components:
     components: []
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Asset Registration, font_size: null, wrap_on: mobile, font: '',
-      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:barcode'}
-    name: link_2
-    layout_properties: {grid_position: 'MAPFRY,EUMJFP'}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Biomass Configurator, font_size: null, wrap_on: mobile,
-      font: '', col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:compress'}
-    name: Biomass_Configurator
-    layout_properties: {grid_position: 'TBZJGZ,XTGGYG'}
-    event_bindings: {click: Biomass_Configurator_click}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Operations Location, font_size: null, wrap_on: mobile,
-      font: '', col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:bullseye'}
-    name: link_3
-    layout_properties: {grid_position: 'UMGKNI,JGNLFL'}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Analytical Laboratory, font_size: null, wrap_on: mobile,
-      font: '', col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:flask'}
-    name: link_4
-    layout_properties: {grid_position: 'EGOOFD,WMCCPT'}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: Quality Assessment, font_size: null, wrap_on: mobile, font: '',
       col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
       spacing_below: small, italic: false, background: '', bold: false, underline: false,
       icon: 'fa:check'}
     name: link_6
     layout_properties: {grid_position: 'ATRBSQ,CVNXHJ', slot: default}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: IoT, font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:signal'}
-    name: link_7
-    layout_properties: {grid_position: 'NRHFMZ,BGQAUG'}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: GIS, font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:globe'}
-    name: link_8
-    layout_properties: {grid_position: 'VTTXMA,OUGOWR'}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: PAYGO, font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:money'}
-    name: link_10
-    layout_properties: {grid_position: 'UBLKXG,MWLDYH'}
   event_bindings: {}
 - type: Label
   properties: {role: headline}
