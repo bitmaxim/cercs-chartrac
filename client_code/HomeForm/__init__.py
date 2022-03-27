@@ -21,15 +21,27 @@ class HomeForm(HomeFormTemplate):
     navigat.home_form = self
     navigat.go_home()
     
-  def link_chartrac_click(self, **event_args):
-    navigat.go_chartrac()
-    
-  def link_home_click(self, **event_args):
+  def click_home(self, **event_args):
     navigat.go_home()
+  
+  def click_charcoal_production(self, **event_args):
+    navigat.go_charcoal_production()
+  
+  def click_charcoal_storage(self, **event_args):
+    navigat.go_charcoal_storage()
+  
+  def click_charcoal_innoculation(self, **event_args):
+    navigat.go_charcoal_innoculation()
+  
+  def click_biochar_siting(self, **event_args):
+    navigat.go_biochar_siting()
+  
+  def click_register_location(self, **event_args):
+    navigat.go_register_location()
     
+  
   def link_account_click(self, **event_args):
     navigat.go_account()
-    
  
   def link_login_click(self, **event_args):
     user = anvil.users.login_with_form(allow_cancel=True)
@@ -48,7 +60,8 @@ class HomeForm(HomeFormTemplate):
 
   def set_active_nav(self, state):
     self.link_home.role = 'selected' if state == 'home' else None
-    self.link_chartrac.role = 'selected' if state == 'chartrac' else None
+    self.link_charcoal_production.role = 'selected' if state == 'chartrac' else None
+    self.link_biomassconfigurator.role = 'selected' if state == 'biomassconfigurator' else None
     self.link_gps.role = 'selected' if state == 'gps' else None
 
   def load_component(self, cmpt):

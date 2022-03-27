@@ -15,7 +15,7 @@ import data_access
 #    Module1.say_hello()
 #
 
-from CharTracComponent import CharTracComponent
+from CharcoalProductionComponent import CharcoalProductionComponent
 from BiomassConfiguratorComponent import BiomassConfiguratorComponent
 from HomeAnonComponent import HomeAnonComponent
 from CompareComponent import CompareComponent
@@ -32,9 +32,9 @@ def get_form():
     
   return home_form
 
-def go_chartrac():
-    set_title("CharTrac")
-    set_active_nav('chartrac')
+def go_charcoal_production():
+    set_title("Charcoal Productiom")
+    set_active_nav('charcoalproduction')
     
     user = require_account()
     if not user:
@@ -42,9 +42,9 @@ def go_chartrac():
       return
     
     form = get_form()
-    form.load_component(CharTracComponent())
+    form.load_component(CharcoalProductionComponent())
 
-def go_chartrac():
+def go_biomassconfigurator():
     set_title("Biomass Configurator")
     set_active_nav('biomassconfigurator')
     
