@@ -9,7 +9,6 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 from .. import navigat
 from .. import data_access
-import pickle
 
 class HomeForm(HomeFormTemplate):
   def __init__(self, **properties):
