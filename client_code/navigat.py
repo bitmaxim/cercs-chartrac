@@ -18,14 +18,17 @@ import data_access
 from CharcoalProductionComponent import CharcoalProductionComponent
 from CharcoalStorageComponent import CharcoalStorageComponent
 from CharcoalInnoculationComponent import CharcoalInnoculationComponent
-from BiomassSitingComponent import BiomassSitingComponent
+from BiocharSitingComponent import BiocharSitingComponent
+from RegisterLocationComponent import RegisterLocationComponent
+from RegisterAssetComponent import RegisterAssetComponent
+from RegisterOperatorComponent import RegisterOperatorComponent
 from BiomassConfiguratorComponent import BiomassConfiguratorComponent
 from HomeAnonComponent import HomeAnonComponent
-from CompareComponent import CompareComponent
 from AccountComponent import AccountComponent
 from HomeDetailsComponent import HomeDetailsComponent
 from SetHeightComponent import SetHeightComponent
 from GPSComponent import GPSComponent
+from QualityAssessmentComponent import QualityAssessmentComponent
 
 home_form = None
 
