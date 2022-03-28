@@ -28,16 +28,26 @@ components:
     layout_properties: {grid_position: 'ENOEPT,FQTUDZ'}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'IMPORTANT:  IF APP IS OFFLINE AND THIS IS NOT YOUR ACCOUNT,
-        THEN ENTER YOUR ACCOUNT EMAIL BELOW:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+      visible: true, text: 'IMPORTANT:  IF THIS IS YOUR ACCOUNT, NO CHANGE IS NEEDED
+        BELOW.  YOU MAY PROCEED TO ANY MENU ITEM.
+
+
+        OTHERWISE, IF THIS IS NOT YOUR ACCOUNT, AND IF YOUR MOBILE DEVICE CAN NOW
+        BE CONNECTED THROUGH DATA OR WIFI, THEN LOGOUT AND LOG BACK IN USING YOUR
+        ACCOUNT.
+
+
+        FINALLY, IF YOUR ACCOUNT IS NOT SHOWN ABOVE, AND IF YOUR MOBILE DEVICE CANNOT
+        BE CONNECTED THROUGH DATA OR WIFI, THEN ENTER AND SUBMIT YOUR ACCOUNT EMAIL
+        BELOW:', font_size: null, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: ''}
     name: label_3
     layout_properties: {grid_position: 'CDMWNI,QVFIMB'}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your Email Here ONLY If Different From Above,
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+      font: '', spacing_above: small, type: email, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
     name: text_box_1
     layout_properties: {grid_position: 'HFFDCI,LWOIQH'}
