@@ -1,4 +1,4 @@
-from ._anvil_designer import SetHeightComponentTemplate
+from ._anvil_designer import delSetHeightComponentTemplate
 from anvil import *
 import anvil.server
 import anvil.facebook.auth
@@ -9,7 +9,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 
-class SetHeightComponent(SetHeightComponentTemplate):
+class delSetHeightComponent(delSetHeightComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)

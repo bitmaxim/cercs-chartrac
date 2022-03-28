@@ -39,8 +39,8 @@ class HomeForm(HomeFormTemplate):
   def click_register_location(self, **event_args):
     navigat.go_register_location()
 
-  def click_register_asset(self, **event_args):
-    navigat.go_register_asset()
+  def click_register_device(self, **event_args):
+    navigat.go_register_device()
 
   def click_register_operator(self, **event_args):
     navigat.go_register_operator()

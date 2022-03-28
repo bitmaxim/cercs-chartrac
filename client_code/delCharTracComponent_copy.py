@@ -1,4 +1,4 @@
-from ._anvil_designer import CharTracComponent_copyTemplate
+from ._anvil_designer import delCharTracComponent_copyTemplate
 from anvil import *
 import anvil.server
 import anvil.facebook.auth
@@ -12,7 +12,7 @@ import CERCS_CharTrac.navigat
 import CERCS_CharTrac.data_access
 from datetime import date, datetime, timezone
 
-class CharTracComponent_copy(CharTracComponent_copyTemplate):
+class delCharTracComponent_copy(delCharTracComponent_copyTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)

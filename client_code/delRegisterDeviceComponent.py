@@ -1,4 +1,4 @@
-from ._anvil_designer import RegisterAssetComponentTemplate
+from ._anvil_designer import delRegisterDeviceComponentTemplate
 from anvil import *
 import anvil.server
 import anvil.facebook.auth
@@ -12,7 +12,7 @@ import CERCS_CharTrac.navigat
 import CERCS_CharTrac.data_access
 from datetime import date, datetime, timezone
 
-class RegisterAssetComponent(RegisterAssetComponentTemplate):
+class delRegisterDeviceComponent(delRegisterDeviceComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)

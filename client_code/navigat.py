@@ -20,13 +20,12 @@ from CharcoalStorageComponent import CharcoalStorageComponent
 from CharcoalInnoculationComponent import CharcoalInnoculationComponent
 from BiocharSitingComponent import BiocharSitingComponent
 from RegisterLocationComponent import RegisterLocationComponent
-from RegisterAssetComponent import RegisterAssetComponent
+from RegisterDeviceComponent import RegisterDeviceComponent
 from RegisterOperatorComponent import RegisterOperatorComponent
 from BiomassConfiguratorComponent import BiomassConfiguratorComponent
 from HomeAnonComponent import HomeAnonComponent
 from AccountComponent import AccountComponent
 from HomeDetailsComponent import HomeDetailsComponent
-from SetHeightComponent import SetHeightComponent
 from GPSComponent import GPSComponent
 from QualityAssessmentComponent import QualityAssessmentComponent
 
@@ -98,9 +97,9 @@ def go_register_location():
     form = get_form()
     form.load_component(RegisterLocationComponent())
 
-def go_register_asset():
-    set_title("Register Asset")
-    set_active_nav('registerasset')
+def go_register_device():
+    set_title("Register Device")
+    set_active_nav('registerdevice')
     
     user = require_account()
     if not user:
@@ -108,7 +107,7 @@ def go_register_asset():
       return
     
     form = get_form()
-    form.load_component(RegisterAssetComponent())
+    form.load_component(RegisterDeviceComponent())
 
 def go_register_operator():
     set_title("Register Operator")
