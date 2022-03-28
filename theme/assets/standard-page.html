@@ -60,4 +60,9 @@
       $('.nav-shield').trigger('click');
     }
   });
+  function hideSidebarIfModal() {
+    if ($('.nav-shield').is(':visible')) {
+      hideSidebar();
+    }
+  }
 </script>

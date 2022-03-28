@@ -25,44 +25,57 @@ class HomeForm(HomeFormTemplate):
     navigat.go_home()
   
   def click_charcoal_production(self, **event_args):
+    self.call_js('hideSidebarIfModal')
     navigat.go_charcoal_production()
   
   def click_charcoal_storage(self, **event_args):
+    self.call_js('hideSidebarIfModal')
     navigat.go_charcoal_storage()
   
   def click_charcoal_innoculation(self, **event_args):
+    self.call_js('hideSidebarIfModal')
     navigat.go_charcoal_innoculation()
   
   def click_biochar_siting(self, **event_args):
+    self.call_js('hideSidebarIfModal')
     navigat.go_biochar_siting()
   
   def click_register_location(self, **event_args):
+    self.call_js('hideSidebarIfModal')
     navigat.go_register_location()
 
   def click_register_device(self, **event_args):
+    self.call_js('hideSidebarIfModal')
     navigat.go_register_device()
 
   def click_register_operator(self, **event_args):
+    self.call_js('hideSidebarIfModal')
     navigat.go_register_operator()
 
   def click_biomass_configurator(self, **event_args):
+    self.call_js('hideSidebarIfModal')
     navigat.go_biomass_configurator()
 
   def click_gps(self, **event_args):
+    self.call_js('hideSidebarIfModal')
     navigat.go_gps()
     
   def click_quality_assessment(self, **event_args):
+    self.call_js('hideSidebarIfModal')
     navigat.go_quality_assessment()
 
   def click_account(self, **event_args):
+    self.call_js('hideSidebarIfModal')
     navigat.go_account()
  
   def click_login(self, **event_args):
+    self.call_js('hideSidebarIfModal')
     user = anvil.users.login_with_form(allow_cancel=True)
     self.set_account_state(user)
     navigat.go_home()
 
   def click_logout(self, **event_args):
+    self.call_js('hideSidebarIfModal')
     anvil.users.logout()
     self.set_account_state(None)
     data_access.logout()
@@ -82,6 +95,11 @@ class HomeForm(HomeFormTemplate):
     self.link_account.visible = user is not None
     self.link_logout.visible = user is not None
     self.link_login.visible = user is None
+
+  def column_panel_1_show(self, **event_args):
+    """This method is called when the column panel is shown on the screen"""
+    pass
+
 
  
 
