@@ -1,8 +1,10 @@
+import anvil.users
 import anvil.server
+from anvil_extras.storage import local_storage
+from datetime import datetime, timezone
 import anvil.facebook.auth
 import anvil.google.auth, anvil.google.drive
 from anvil.google.drive import app_files
-import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
@@ -44,3 +46,20 @@ def logout():
   global __user
   
   __user = None
+  
+def GetUser():
+    """If the app is offline then use the cached user email if one exists
+      If we're online then login with form and return the user email"""
+    if not anvil.server.is_app_online():
+        # use the cache
+        email = local_storage.get('email')
+        print(f'app is offline - using cached user email {email}')
+        if email is not None:
+          return email
+    user = anvil.users.login_with_form()
+    while user is None:
+      user = anvil.users.login_with_form()
+    
+    email = user['email']
+    print(f'app is online for user - {email}')
+    return email

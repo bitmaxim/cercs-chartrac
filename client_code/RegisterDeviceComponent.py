@@ -21,7 +21,7 @@ class RegisterDeviceComponent(RegisterDeviceComponentTemplate):
     self.weight = 0
     self.rate = 0
     self.date = datetime.now(timezone.utc)
-    self.date_of_measurement.date = datetime.now(timezone.utc)  # date.today()
+    self.date_of_registration.date = datetime.now(timezone.utc)  # date.today()
     
   def button_save_click(self, **event_args):
     self.label_error_msg.visible = False
@@ -47,7 +47,7 @@ class RegisterDeviceComponent(RegisterDeviceComponentTemplate):
     try:
       self.weight = int(self.text_box_weight.text)
       self.rate = int(self.text_box_rate.text)
-      self.date = self.date_of_measurement.date
+      self.date = self.date_of_registration.date
     except TypeError as te:
         return "Invalid Format: Could Not Convert Data."
       
@@ -60,4 +60,8 @@ class RegisterDeviceComponent(RegisterDeviceComponentTemplate):
   def file_loader_1_change(self, file, **event_args):
     """This method is called when a new file is loaded into this FileLoader"""
     self.image_1.source = self.file_loader_1.file
+    
+  def file_loader_2_change(self, file, **event_args):
+    """This method is called when a new file is loaded into this FileLoader"""
+    self.image_2.source = self.file_loader_2.file
 

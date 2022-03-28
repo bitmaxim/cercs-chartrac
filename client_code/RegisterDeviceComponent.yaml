@@ -3,18 +3,18 @@ components:
   properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
     visible: true, text: REGISTER DEVICE, font_size: 28, font: '', spacing_above: small,
     icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-    underline: false, icon: 'fa:pencil'}
+    underline: false, icon: 'fa:barcode'}
   name: label_1
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"OQCHRJ":5,"IDEPFU":55,"DHUVOB":15,"NKFVNF":5,"MNJDRY":55,"ZEBCSI":5,"LTCMMO":55}'}
+  properties: {role: card, col_widths: '{"OQCHRJ":10,"IDEPFU":50,"NKFVNF":10,"MNJDRY":50,"ZEBCSI":10,"LTCMMO":50}'}
   name: card_2
-  layout_properties: {grid_position: 'DBDKAM,RYFQIN'}
+  layout_properties: {grid_position: 'TPVDXF,PUYHJA'}
   components:
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: SELECT DEVICE TYPE, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_3
     layout_properties: {grid_position: 'JFTDRH,RSXBRN'}
@@ -41,67 +41,76 @@ components:
     layout_properties: {grid_position: 'GDAFGE,TEDPBJ'}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: 'RoCC Kiln Standard
-        Length, 2-ft. Diameter', font_size: null, font: '', spacing_above: small,
-      spacing_below: small, italic: false, background: '', bold: false, group_name: radioGroup1,
-      underline: false}
-    name: radio_button_3
-    layout_properties: {grid_position: 'FYONAB,CNJTON'}
+      enabled: true, foreground: '', value: '', visible: true, text: Kon-Tiki Kiln,
+      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
+      background: '', bold: false, group_name: radioGroup1, underline: false}
+    name: radio_button_4_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: FYONAB,AUPCLI
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: 'RoCC Kiln Double
-        Length, 2-ft. Diameter', font_size: null, font: '', spacing_above: small,
-      spacing_below: small, italic: false, background: '', bold: false, group_name: radioGroup1,
-      underline: false}
+      enabled: true, foreground: '', value: '', visible: true, text: 'RoCC Kiln, 1U
+        Len., 2-ft. Dia.', font_size: null, font: '', spacing_above: small, spacing_below: small,
+      italic: false, background: '', bold: false, group_name: radioGroup1, underline: false}
+    name: radio_button_3
+    layout_properties: {grid_position: 'EFQRRE,MBKFKM'}
+  - type: RadioButton
+    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
+      enabled: true, foreground: '', value: '', visible: true, text: 'RoCC Kiln, 2U
+        Len., 2-ft. Dia.', font_size: null, font: '', spacing_above: small, spacing_below: small,
+      italic: false, background: '', bold: false, group_name: radioGroup1, underline: false}
     name: radio_button_5
     layout_properties: {grid_position: 'VSODDC,LJYIZB'}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: 'RoCC Kiln Special
-        Length, 4-ft. Diameter', font_size: null, font: '', spacing_above: small,
-      spacing_below: small, italic: false, background: '', bold: false, group_name: radioGroup1,
-      underline: false}
+      enabled: true, foreground: '', value: '', visible: true, text: 'RoCC Kiln, Special
+        Len., 4-ft. Dia.', font_size: null, font: '', spacing_above: small, spacing_below: small,
+      italic: false, background: '', bold: false, group_name: radioGroup1, underline: false}
     name: radio_button_5_copy_2
     layout_properties:
       col_widths: {}
       grid_position: BZIFTG,FZBPID
-  - type: Button
-    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
-      foreground: 'theme:White', visible: true, text: 'Scan Device Tag
-
-        (OR MANUALLY ENTER BELOW)', font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: 'theme:Primary
-        700', bold: false, underline: false, icon: ''}
-    name: button_1
-    layout_properties: {grid_position: 'GBONKV,DHUVOB'}
+  - type: Spacer
+    properties: {height: 32}
+    name: spacer_1
+    layout_properties: {grid_position: 'GICRGC,FGDNXC'}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Device ID, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      visible: true, text: DEVICE ID, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_title_date_copy_4
     layout_properties:
       col_widths: {}
       grid_position: FARJDS,OQCHRJ
   - type: TextBox
-    properties: {}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: 'Scan
+        Barcode (If Barcode Not Available, Enter Manually)', border: '', enabled: true,
+      foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
+      type: text, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false}
     name: text_box_1
     layout_properties: {grid_position: 'FARJDS,IDEPFU'}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Alias, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      visible: true, text: ALIAS, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_2
     layout_properties: {grid_position: 'ATXVZZ,ZEBCSI'}
   - type: TextBox
-    properties: {}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '(Optional:
+        Enter Unique, Memorable Alias For This Device)', border: '', enabled: true,
+      foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: small,
+      type: text, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false}
     name: text_box_2
     layout_properties: {grid_position: 'ATXVZZ,LTCMMO'}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Date and Time, font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      visible: true, text: DATE/TIME, font_size: null, font: '', spacing_above: large,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_title_date
     layout_properties: {grid_position: 'CUJZVN,NKFVNF'}
@@ -110,8 +119,72 @@ components:
       placeholder: '', border: '', enabled: true, foreground: '', visible: true, font_size: null,
       font: '', spacing_above: large, spacing_below: small, italic: false, date: '',
       min_date: '', background: '', bold: false, underline: false, format: ''}
-    name: date_of_measurement
+    name: date_of_registration
     layout_properties: {grid_position: 'CUJZVN,MNJDRY'}
+  - type: FileLoader
+    properties:
+      role: null
+      show_state: true
+      align: center
+      tooltip: ''
+      border: ''
+      file_types: null
+      enabled: true
+      files: []
+      foreground: ''
+      visible: true
+      text: UPLOAD IMAGE 1 OF 2
+      font_size: null
+      font: ''
+      spacing_above: small
+      icon_align: left
+      spacing_below: small
+      italic: false
+      file: null
+      background: ''
+      bold: false
+      underline: false
+      multiple: false
+      icon: fa:upload
+    name: file_loader_1
+    layout_properties: {grid_position: 'TSSPHM,ARVRZT'}
+    event_bindings: {change: file_loader_1_change}
+  - type: FileLoader
+    properties:
+      role: null
+      show_state: true
+      align: center
+      tooltip: ''
+      border: ''
+      file_types: null
+      enabled: true
+      files: []
+      foreground: ''
+      visible: true
+      text: UPLOAD IMAGE 2 OF 2
+      font_size: null
+      font: ''
+      spacing_above: small
+      icon_align: left
+      spacing_below: small
+      italic: false
+      file: null
+      background: ''
+      bold: false
+      underline: false
+      multiple: false
+      icon: fa:upload
+    name: file_loader_2
+    layout_properties: {grid_position: 'TSSPHM,YGRQIB'}
+    event_bindings: {change: file_loader_2_change}
+  - type: Image
+    properties: {}
+    name: image_1
+    layout_properties: {grid_position: 'AEBYZE,IYFFTR'}
+  - type: Image
+    properties: {}
+    name: image_2
+    layout_properties: {grid_position: 'AEBYZE,NMYAOS'}
   - type: Button
     properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
       foreground: '', visible: true, text: COMPLETE REGISTRATION, font_size: null,
