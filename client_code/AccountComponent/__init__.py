@@ -17,5 +17,23 @@ class AccountComponent(AccountComponentTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.def get_login_email():
+    self.user_email.text = GetUser()
     
+
+def GetUser():
+    """If the app is offline then use the cached user email if one exists
+      If we're online then login with form and return the user email"""
+    if not anvil.server.is_app_online():
+        # use the cache
+        email = local_storage.get('email')
+        print(f'app is offline - using cached user email {email}')
+        if email is not None:
+          return email
+    user = anvil.users.login_with_form()
+    while user is None:
+      user = anvil.users.login_with_form()
+    
+    email = user['email']
+    print(f'app is online for user - {email}')
+    return email
   
