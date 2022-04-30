@@ -18,10 +18,6 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
-    self.weight = 0
-    self.rate = 0
-    self.date = datetime.now(timezone.utc)
-    self.date_of_measurement.date = datetime.now(timezone.utc)  # date.today()
     self.dd_biomass_type.items = [(r['BiomassName'], r) for r in app_tables.biomasstypes.search(tables.order_by('BiomassName'))]
   
   def button_save_click(self, **event_args):
@@ -58,12 +54,13 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
     return None
     
 
-  def file_loader_1_change(self, file, **event_args):
+  def File_Loader_Biomass_Image_change(self, file, **event_args):
     """This method is called when a new file is loaded into this FileLoader"""
-    self.image_1.source = self.file_loader_1.file
+    self.Biomass_Image.source = self.File_Loader_Biomass_Image.file
 
   def dd_biomass_type_change(self, **event_args):
     """This method is called when an item is selected"""
-    pass
+    if self.dd_biomass_type.selected_value['FORM1'] is not None:
+      self.Label_Biomass_Form_1.text = self.dd_biomass_type.selected_value['FORM1']['FormType']
 
 
