@@ -54,8 +54,14 @@ db_schema:
       admin_ui: {width: 108.66666599999999}
       type: string
     - name: Name
-      admin_ui: {width: 259.66666599999996}
+      admin_ui: {width: 268.333666}
       type: string
+    - name: Empty Weight (g)
+      admin_ui: {width: 200}
+      type: number
+    - name: Volume (Liter Capacity)
+      admin_ui: {width: 200}
+      type: number
   locationtypes:
     title: LocationTypes
     client: none
