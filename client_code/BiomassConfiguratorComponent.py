@@ -22,7 +22,8 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
     self.rate = 0
     self.date = datetime.now(timezone.utc)
     self.date_of_measurement.date = datetime.now(timezone.utc)  # date.today()
-    
+    self.dd_biomass_type.items = [(r['BiomassName'], r) for r in app_tables.biomasstypes.search(tables.order_by('BiomassName'))]
+  
   def button_save_click(self, **event_args):
     self.label_error_msg.visible = False
     error = self.sync_data()
@@ -60,4 +61,9 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
   def file_loader_1_change(self, file, **event_args):
     """This method is called when a new file is loaded into this FileLoader"""
     self.image_1.source = self.file_loader_1.file
+
+  def dd_biomass_type_change(self, **event_args):
+    """This method is called when an item is selected"""
+    pass
+
 

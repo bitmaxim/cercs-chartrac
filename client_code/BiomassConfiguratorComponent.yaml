@@ -13,7 +13,7 @@ components:
   components:
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Kiln ID, font_size: null, font: '', spacing_above: small,
+      visible: true, text: Biomass Type, font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
     name: label_title_date_copy_4
@@ -40,11 +40,12 @@ components:
       bold: false
       underline: false
       include_placeholder: false
-    name: drop_down_1_copy
+    name: dd_biomass_type
     layout_properties:
       col_widths: {}
       grid_position: VCPFHC,FQQKMU YCZXKG,CGVCDX
     data_bindings: []
+    event_bindings: {change: dd_biomass_type_change}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: Date and Time, font_size: null, font: '', spacing_above: small,
