@@ -19,7 +19,18 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
 
     # Any code you write here will run when the form opens.
     self.dd_biomass_type.items = [(r['BiomassName'], r) for r in app_tables.biomasstypes.search(tables.order_by('BiomassName'))]
-
+    self.Label_Biomass_Form_1.visible = False
+    self.Percent_Biomass_Form_1.visible = False
+    self.Label_Biomass_Form_2.visible = False
+    self.Percent_Biomass_Form_2.visible = False
+    self.Label_Biomass_Form_3.visible = False
+    self.Percent_Biomass_Form_3.visible = False
+    self.Label_Biomass_Form_4.visible = False
+    self.Percent_Biomass_Form_4.visible = False
+    self.Label_Biomass_Form_5.visible = False
+    self.Percent_Biomass_Form_5.visible = False
+    self.Label_Biomass_Form_6.visible = False
+    self.Percent_Biomass_Form_6.visible = False
   
   def button_save_click(self, **event_args):
     self.label_error_msg.visible = False
@@ -68,17 +79,53 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
       self.Percent_Biomass_Form_1.visible = True
     else:
       self.Label_Biomass_Form_1.text = ""
-      self.Label_Biomass_Form_1.visible = false
+      self.Label_Biomass_Form_1.visible = False
+      self.Percent_Biomass_Form_1.visible = False
     if self.dd_biomass_type.selected_value['FORM2'] is not None:
       self.Label_Biomass_Form_2.text = self.dd_biomass_type.selected_value['FORM2']['FormType']
+      self.Label_Biomass_Form_2.visible = True
+      self.Percent_Biomass_Form_2.text = "Enter Percentage as Whole Number"
+      self.Percent_Biomass_Form_2.visible = True
+    else:
+      self.Label_Biomass_Form_2.text = ""
+      self.Label_Biomass_Form_2.visible = False
+      self.Percent_Biomass_Form_2.visible = False
     if self.dd_biomass_type.selected_value['FORM3'] is not None:
       self.Label_Biomass_Form_3.text = self.dd_biomass_type.selected_value['FORM3']['FormType']
+      self.Label_Biomass_Form_3.visible = True
+      self.Percent_Biomass_Form_3.text = "Enter Percentage as Whole Number"
+      self.Percent_Biomass_Form_3.visible = True
+    else:
+      self.Label_Biomass_Form_3.text = ""
+      self.Label_Biomass_Form_3.visible = False
+      self.Percent_Biomass_Form_3.visible = False
     if self.dd_biomass_type.selected_value['FORM4'] is not None:
       self.Label_Biomass_Form_4.text = self.dd_biomass_type.selected_value['FORM4']['FormType']
+      self.Label_Biomass_Form_4.visible = True
+      self.Percent_Biomass_Form_4.text = "Enter Percentage as Whole Number"
+      self.Percent_Biomass_Form_4.visible = True
+    else:
+      self.Label_Biomass_Form_4.text = ""
+      self.Label_Biomass_Form_4.visible = False
+      self.Percent_Biomass_Form_4.visible = False
     if self.dd_biomass_type.selected_value['FORM5'] is not None:
       self.Label_Biomass_Form_5.text = self.dd_biomass_type.selected_value['FORM5']['FormType']
+      self.Label_Biomass_Form_5.visible = True
+      self.Percent_Biomass_Form_5.text = "Enter Percentage as Whole Number"
+      self.Percent_Biomass_Form_5.visible = True
+    else:
+      self.Label_Biomass_Form_5.text = ""
+      self.Label_Biomass_Form_5.visible = False
+      self.Percent_Biomass_Form_5.visible = False
     if self.dd_biomass_type.selected_value['FORM6'] is not None:
       self.Label_Biomass_Form_6.text = self.dd_biomass_type.selected_value['FORM6']['FormType']
+      self.Label_Biomass_Form_6.visible = True
+      self.Percent_Biomass_Form_6.text = "Enter Percentage as Whole Number"
+      self.Percent_Biomass_Form_6.visible = True
+    else:
+      self.Label_Biomass_Form_6.text = ""
+      self.Label_Biomass_Form_6.visible = False
+      self.Percent_Biomass_Form_6.visible = False
       
 
   def Percent_Biomass_Form_1_show(self, **event_args):

@@ -99,7 +99,7 @@ db_schema:
       type: number
   biomasstypes:
     title: BiomassTypes
-    client: none
+    client: full
     server: full
     columns:
     - name: BiomassID
@@ -189,7 +189,7 @@ db_schema:
       type: string
   biomassformtypes:
     title: BiomassFormTypes
-    client: none
+    client: full
     server: full
     columns:
     - name: FormID
