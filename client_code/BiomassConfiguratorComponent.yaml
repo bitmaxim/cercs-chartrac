@@ -11,21 +11,12 @@ components:
   name: card_1
   layout_properties: {grid_position: 'GCTXWC,WZYAUH'}
   components:
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Biomass Type, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: Label_Biomass_Type
-    layout_properties:
-      col_widths: {}
-      grid_position: YCZXKG,JDSSLL
   - type: DropDown
     properties:
       role: null
-      align: full
+      align: left
       tooltip: ''
-      placeholder: Scan Kiln Tag
+      placeholder: Select Biomass Type
       border: ''
       enabled: true
       foreground: ''
@@ -39,7 +30,7 @@ components:
       background: ''
       bold: false
       underline: false
-      include_placeholder: false
+      include_placeholder: true
     name: dd_biomass_type
     layout_properties:
       col_widths: {}
@@ -47,88 +38,106 @@ components:
     data_bindings: []
     event_bindings: {change: dd_biomass_type_change}
   - type: Label
-    properties: {}
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: '', font_size: 16, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:long-arrow-right'}
     name: Label_Biomass_Form_1
     layout_properties: {grid_position: 'ADFHRX,PSZJVJ'}
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: 'Enter
+        Representative Percentage (e.g., 50)', border: '', enabled: true, foreground: '',
+      visible: true, text: '', font_size: null, font: '', spacing_above: small, type: number,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false}
     name: Percent_Biomass_Form_1
-    layout_properties: {grid_position: 'ADFHRX,OCCMYK'}
+    layout_properties: {grid_position: 'ADFHRX,TSIPAC'}
     event_bindings: {show: Percent_Biomass_Form_1_show}
   - type: Label
-    properties: {}
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: '', font_size: 16, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:long-arrow-right'}
     name: Label_Biomass_Form_2
     layout_properties:
       col_widths: {}
       grid_position: BKOJGM,HGDSJD
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: 'Enter
+        Representative Percentage (e.g., 50)', border: '', enabled: true, foreground: '',
+      visible: true, text: '', font_size: null, font: '', spacing_above: small, type: number,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false}
     name: Percent_Biomass_Form_2
     layout_properties:
       col_widths: {}
       grid_position: BKOJGM,RTUZRI
   - type: Label
-    properties: {}
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: '', font_size: 16, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:long-arrow-right'}
     name: Label_Biomass_Form_3
     layout_properties:
       col_widths: {}
       grid_position: ASCXQD,JTEPJE
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: 'Enter
+        Representative Percentage (e.g., 50)', border: '', enabled: true, foreground: '',
+      visible: true, text: '', font_size: null, font: '', spacing_above: small, type: number,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false}
     name: Percent_Biomass_Form_3
     layout_properties:
       col_widths: {}
       grid_position: ASCXQD,URWPMH
   - type: Label
-    properties: {}
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: '', font_size: 16, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:long-arrow-right'}
     name: Label_Biomass_Form_4
     layout_properties:
       col_widths: {}
       grid_position: VLZDED,PXHYQK
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: 'Enter
+        Representative Percentage (e.g., 50)', border: '', enabled: true, foreground: '',
+      visible: true, text: '', font_size: null, font: '', spacing_above: small, type: number,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false}
     name: Percent_Biomass_Form_4
     layout_properties:
       col_widths: {}
       grid_position: VLZDED,UVEYOV
   - type: Label
-    properties: {}
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: '', font_size: 16, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:long-arrow-right'}
     name: Label_Biomass_Form_5
     layout_properties:
       col_widths: {}
       grid_position: ZABXEO,SUKVYD
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: 'Enter
+        Representative Percentage (e.g., 50)', border: '', enabled: true, foreground: '',
+      visible: true, text: '', font_size: null, font: '', spacing_above: small, type: number,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false}
     name: Percent_Biomass_Form_5
     layout_properties:
       col_widths: {}
       grid_position: ZABXEO,AKZKZL
   - type: Label
-    properties: {}
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: '', font_size: 16, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:long-arrow-right'}
     name: Label_Biomass_Form_6
     layout_properties:
       col_widths: {}
       grid_position: BPOTTT,CTCNAC
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: 'Enter
+        Representative Percentage (e.g., 50)', border: '', enabled: true, foreground: '',
+      visible: true, text: '', font_size: null, font: '', spacing_above: small, type: number,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false}
     name: Percent_Biomass_Form_6
     layout_properties:
       col_widths: {}

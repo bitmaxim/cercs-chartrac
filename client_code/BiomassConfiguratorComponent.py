@@ -19,6 +19,7 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
 
     # Any code you write here will run when the form opens.
     self.dd_biomass_type.items = [(r['BiomassName'], r) for r in app_tables.biomasstypes.search(tables.order_by('BiomassName'))]
+
   
   def button_save_click(self, **event_args):
     self.label_error_msg.visible = False
@@ -62,19 +63,21 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
     """This method is called when an item is selected"""
     if self.dd_biomass_type.selected_value['FORM1'] is not None:
       self.Label_Biomass_Form_1.text = self.dd_biomass_type.selected_value['FORM1']['FormType']
-      self.Label_Biomass_Form_1.visible = true
+      self.Label_Biomass_Form_1.visible = True
+      self.Percent_Biomass_Form_1.text = "Enter Percentage as Whole Number"
+      self.Percent_Biomass_Form_1.visible = True
     else:
       self.Label_Biomass_Form_1.text = ""
-      
-    if self.dd_biomass_type.selected_value['FORM1'] is not None:
+      self.Label_Biomass_Form_1.visible = false
+    if self.dd_biomass_type.selected_value['FORM2'] is not None:
       self.Label_Biomass_Form_2.text = self.dd_biomass_type.selected_value['FORM2']['FormType']
-    if self.dd_biomass_type.selected_value['FORM1'] is not None:
+    if self.dd_biomass_type.selected_value['FORM3'] is not None:
       self.Label_Biomass_Form_3.text = self.dd_biomass_type.selected_value['FORM3']['FormType']
-    if self.dd_biomass_type.selected_value['FORM1'] is not None:
+    if self.dd_biomass_type.selected_value['FORM4'] is not None:
       self.Label_Biomass_Form_4.text = self.dd_biomass_type.selected_value['FORM4']['FormType']
-    if self.dd_biomass_type.selected_value['FORM1'] is not None:
+    if self.dd_biomass_type.selected_value['FORM5'] is not None:
       self.Label_Biomass_Form_5.text = self.dd_biomass_type.selected_value['FORM5']['FormType']
-    if self.dd_biomass_type.selected_value['FORM1'] is not None:
+    if self.dd_biomass_type.selected_value['FORM6'] is not None:
       self.Label_Biomass_Form_6.text = self.dd_biomass_type.selected_value['FORM6']['FormType']
       
 
