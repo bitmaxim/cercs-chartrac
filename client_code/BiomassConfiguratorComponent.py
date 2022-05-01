@@ -62,5 +62,25 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
     """This method is called when an item is selected"""
     if self.dd_biomass_type.selected_value['FORM1'] is not None:
       self.Label_Biomass_Form_1.text = self.dd_biomass_type.selected_value['FORM1']['FormType']
+      self.Label_Biomass_Form_1.visible = true
+    else:
+      self.Label_Biomass_Form_1.text = ""
+      
+    if self.dd_biomass_type.selected_value['FORM1'] is not None:
+      self.Label_Biomass_Form_2.text = self.dd_biomass_type.selected_value['FORM2']['FormType']
+    if self.dd_biomass_type.selected_value['FORM1'] is not None:
+      self.Label_Biomass_Form_3.text = self.dd_biomass_type.selected_value['FORM3']['FormType']
+    if self.dd_biomass_type.selected_value['FORM1'] is not None:
+      self.Label_Biomass_Form_4.text = self.dd_biomass_type.selected_value['FORM4']['FormType']
+    if self.dd_biomass_type.selected_value['FORM1'] is not None:
+      self.Label_Biomass_Form_5.text = self.dd_biomass_type.selected_value['FORM5']['FormType']
+    if self.dd_biomass_type.selected_value['FORM1'] is not None:
+      self.Label_Biomass_Form_6.text = self.dd_biomass_type.selected_value['FORM6']['FormType']
+      
+
+  def Percent_Biomass_Form_1_show(self, **event_args):
+    """This method is called when the TextBox is shown on the screen"""
+    pass
+
 
 

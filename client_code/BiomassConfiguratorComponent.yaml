@@ -57,6 +57,7 @@ components:
       background: '', bold: false, underline: false}
     name: Percent_Biomass_Form_1
     layout_properties: {grid_position: 'ADFHRX,OCCMYK'}
+    event_bindings: {show: Percent_Biomass_Form_1_show}
   - type: Label
     properties: {}
     name: Label_Biomass_Form_2
