@@ -20,7 +20,7 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     # Any code you write here will run when the form opens.
     measurements = CERCS_CharTrac.data_access.my_measurements()
     for m in measurements:
-      print("{} {} {}".format(m['RecordDate'], m['WeightInPounds'], m["RestingHeartRate"]))
+      print("{} {} {}".format(m['RecordDate'], m['Cumulative'], m["RunWeight"]))
     self.card_no_data.visible = len(measurements) == 0
     self.card_with_data.visible = len(measurements) > 0
     
@@ -42,7 +42,7 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     self.plot_weight_history.layout.xaxis.linecolor = '636363'
     self.plot_weight_history.layout.xaxis.linewidth = 6
     
-    self.plot_weight_history.layout.yaxis.title = 'Total and Container Average'
+    self.plot_weight_history.layout.yaxis.title = 'Single Cycle and Cumulative'
     self.plot_weight_history.layout.yaxis.showgrid = True
     self.plot_weight_history.layout.yaxis.zeroline = True
     self.plot_weight_history.layout.yaxis.showline = True
@@ -64,12 +64,12 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     w = []
     for idx, m in enumerate(measurements):
       x.append(idx + 1)
-      h.append(m['RestingHeartRate'])
-      w.append(m['WeightInPounds'])
+      h.append(m['RunWeight'])
+      w.append(m['Cumulative'])
       
     self.plot_weight_history.data = [
-      go.Scatter(x = x, y = h, name='Container Average (kg)'),
-      go.Bar(x = x, y = w, name="Total (kg)")
+      go.Scatter(x = x, y = h, name='Single Cycle (kg)'),
+      go.Bar(x = x, y = w, name="Cumulative (kg)")
     ]
 
   def button_add_measurement_click(self, **event_args):

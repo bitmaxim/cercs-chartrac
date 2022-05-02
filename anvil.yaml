@@ -91,10 +91,10 @@ db_schema:
     - name: CreatedDate
       admin_ui: {width: 200}
       type: datetime
-    - name: WeightInPounds
+    - name: Cumulative
       admin_ui: {width: 200}
       type: number
-    - name: RestingHeartRate
+    - name: RunWeight
       admin_ui: {width: 200}
       type: number
   biomasstypes:

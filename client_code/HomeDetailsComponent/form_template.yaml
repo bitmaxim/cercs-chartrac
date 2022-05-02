@@ -11,6 +11,101 @@ components:
   layout_properties:
     col_widths: {}
     grid_position: STASVR,QHDVFS
+- type: Label
+  properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'Project Name: ', font_size: 18, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
+  name: label_3
+  layout_properties: {grid_position: 'ERVHZP,SATOKG'}
+- type: DropDown
+  properties:
+    role: null
+    align: left
+    tooltip: ''
+    placeholder: Biochar Pamoja
+    border: ''
+    enabled: true
+    foreground: ''
+    items: []
+    visible: true
+    font_size: null
+    font: ''
+    spacing_above: small
+    spacing_below: small
+    italic: false
+    background: ''
+    bold: false
+    underline: false
+    include_placeholder: true
+  name: drop_down_1_copy
+  layout_properties:
+    col_widths: {}
+    grid_position: ERVHZP,GDRVRF
+- type: Label
+  properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'Project ID: ', font_size: 18, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
+  name: label_3_copy
+  layout_properties:
+    col_widths: {}
+    grid_position: MXTLEX,ZAIWIY
+- type: DropDown
+  properties:
+    role: null
+    align: left
+    tooltip: ''
+    placeholder: BPALPHA
+    border: ''
+    enabled: true
+    foreground: ''
+    items: []
+    visible: true
+    font_size: null
+    font: ''
+    spacing_above: small
+    spacing_below: small
+    italic: false
+    background: ''
+    bold: false
+    underline: false
+    include_placeholder: true
+  name: drop_down_1_copy_2
+  layout_properties:
+    col_widths: {}
+    grid_position: MXTLEX,KUQLRW
+- type: Label
+  properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'Filter: ', font_size: 18, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
+  name: label_3_copy_2
+  layout_properties:
+    col_widths: {}
+    grid_position: TYWTVI,TKIVPC
+- type: DropDown
+  properties:
+    role: null
+    align: left
+    tooltip: ''
+    placeholder: 'Filter: '
+    border: ''
+    enabled: true
+    foreground: ''
+    items: [None, User, Date Range, Highest Single, Lowest Single]
+    visible: true
+    font_size: null
+    font: ''
+    spacing_above: small
+    spacing_below: large
+    italic: false
+    background: ''
+    bold: false
+    underline: false
+    include_placeholder: false
+  name: drop_down_1
+  layout_properties: {grid_position: 'TYWTVI,FPGGIZ'}
 - type: ColumnPanel
   properties: {role: card, col_widths: '{}'}
   name: card_with_data
