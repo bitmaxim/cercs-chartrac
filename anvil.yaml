@@ -48,20 +48,11 @@ db_schema:
     server: full
     columns:
     - name: Type
-      admin_ui: {width: 85.66666599999999}
-      type: string
-    - name: ID
-      admin_ui: {width: 108.66666599999999}
+      admin_ui: {width: 200}
       type: string
     - name: Name
-      admin_ui: {width: 268.333666}
+      admin_ui: {width: 200}
       type: string
-    - name: Empty Weight (g)
-      admin_ui: {width: 200}
-      type: number
-    - name: Volume (Liter Capacity)
-      admin_ui: {width: 200}
-      type: number
   locationtypes:
     title: LocationTypes
     client: none
@@ -76,6 +67,36 @@ db_schema:
     - name: Name
       admin_ui: {width: 200}
       type: string
+  equipmentregistered:
+    title: EquipmentRegistered
+    client: none
+    server: full
+    columns:
+    - name: Type
+      admin_ui: {width: 200}
+      type: link_single
+      target: equipment
+    - name: Barcode
+      admin_ui: {width: 200}
+      type: string
+    - name: MemorableName
+      admin_ui: {width: 200}
+      type: string
+    - name: RegisteredDate
+      admin_ui: {width: 200}
+      type: date
+    - name: GPSLat
+      admin_ui: {width: 200}
+      type: string
+    - name: GPSLon
+      admin_ui: {width: 200}
+      type: string
+    - name: PHOTO1
+      admin_ui: {width: 200}
+      type: media
+    - name: PHOTO2
+      admin_ui: {width: 200}
+      type: media
   measurements:
     title: Measurements
     client: none
@@ -140,6 +161,9 @@ db_schema:
     - name: email
       admin_ui: {width: 200}
       type: string
+    - name: Name
+      admin_ui: {width: 200}
+      type: string
     - name: enabled
       admin_ui: {width: 100}
       type: bool
@@ -179,14 +203,32 @@ db_schema:
     - name: n_password_failures
       admin_ui: {width: 200}
       type: number
+  countries:
+    title: Countries
+    client: none
+    server: full
+    columns:
+    - name: CountryCode
+      admin_ui: {width: 200}
+      type: string
+    - name: CountryName
+      admin_ui: {width: 200}
+      type: string
   equipment:
     title: Equipment
     client: none
     server: full
     columns:
-    - name: Column0
-      admin_ui: {width: 200}
+    - name: EquipmentID
+      admin_ui: {width: 126.667}
       type: string
+    - name: Name
+      admin_ui: {width: 268.333666}
+      type: string
+    - name: Column5
+      admin_ui: {width: 200}
+      type: link_single
+      target: equipmenttypes
   biomassformtypes:
     title: BiomassFormTypes
     client: full
@@ -202,38 +244,43 @@ db_schema:
     title: Projects
     client: none
     server: full
-    columns: []
-  averages:
-    title: Averages
-    client: none
-    server: full
     columns:
-    - name: Gender
+    - name: ProjectID
       admin_ui: {width: 200}
       type: string
-    - name: Height
+    - name: ProjectName
       admin_ui: {width: 200}
-      type: number
-    - name: Weight
+      type: string
+    - name: DateRegistered
       admin_ui: {width: 200}
-      type: number
-    - name: Rate
+      type: date
+    - name: ProjectOwner
       admin_ui: {width: 200}
-      type: number
+      type: link_single
+      target: users
+    - name: ProjectContact
+      admin_ui: {width: 200}
+      type: link_single
+      target: users
+    - name: Country
+      admin_ui: {width: 200}
+      type: link_single
+      target: countries
   biomassconfigurations:
     title: BiomassConfigurations
     client: none
     server: full
     columns:
-    - name: BiomassCID
+    - name: ConfigurationID
       admin_ui: {width: 200}
       type: string
-    - name: BiomassCLongName
+    - name: ConfigurationName
       admin_ui: {width: 200}
       type: string
     - name: BiomassID
       admin_ui: {width: 200}
-      type: string
+      type: link_single
+      target: biomasstypes
     - name: PFORM1
       admin_ui: {width: 200}
       type: number

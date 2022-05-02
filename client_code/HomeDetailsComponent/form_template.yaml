@@ -1,6 +1,6 @@
 container:
   type: ColumnPanel
-  properties: {col_widths: '{}'}
+  properties: {col_widths: '{"TKIVPC":29,"FPGGIZ":31,"ZAIWIY":29,"KUQLRW":31,"SATOKG":29,"GDRVRF":31}'}
 components:
 - type: Label
   properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
