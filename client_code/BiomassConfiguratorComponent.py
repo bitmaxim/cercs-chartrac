@@ -19,6 +19,8 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
 
     # Any code you write here will run when the form opens.
     self.dd_biomass_type.items = [(r['BiomassName'], r) for r in app_tables.biomasstypes.search(tables.order_by('BiomassName'))]
+    self.dd_biomass_type.visible = False
+    self.dd_configured_biomass_type.visible = False
     self.Label_Biomass_Form_1.visible = False
     self.Percent_Biomass_Form_1.visible = False
     self.Label_Biomass_Form_2.visible = False
@@ -131,6 +133,19 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
   def Percent_Biomass_Form_1_show(self, **event_args):
     """This method is called when the TextBox is shown on the screen"""
     pass
+
+  def dd_configured_biomass_type_change(self, **event_args):
+    """This method is called when an item is selected"""
+    pass
+
+  def create_new_configuration_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    self.dd_biomass_type.visible = True
+    self.dd_configured_biomass_type.visible = False
+
+
+
+
 
 
 

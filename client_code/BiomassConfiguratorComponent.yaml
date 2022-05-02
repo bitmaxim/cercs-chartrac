@@ -16,8 +16,9 @@ components:
       foreground: '', visible: true, text: Create New Biomass Configuration, font_size: null,
       font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
-    name: button_1
+    name: create_new_configuration
     layout_properties: {grid_position: 'LZWUSL,XEAGUM'}
+    event_bindings: {click: create_new_configuration_click}
   - type: Button
     properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
       foreground: '', visible: true, text: Edit Or Delete Existing Biomass Configuration,
@@ -51,6 +52,32 @@ components:
       grid_position: YCZXKG,RNOOQH
     data_bindings: []
     event_bindings: {change: dd_biomass_type_change}
+  - type: DropDown
+    properties:
+      role: null
+      align: left
+      tooltip: ''
+      placeholder: Select Saved Biomass Configuration
+      border: ''
+      enabled: true
+      foreground: ''
+      items: []
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: dd_configured_biomass_type
+    layout_properties:
+      col_widths: {}
+      grid_position: IFEYTG,CWMVUC
+    data_bindings: []
+    event_bindings: {change: dd_configured_biomass_type_change}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: '', font_size: 16, font: '', spacing_above: small, icon_align: left,
