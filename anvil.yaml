@@ -251,6 +251,10 @@ db_schema:
     - name: ProjectName
       admin_ui: {width: 200}
       type: string
+    - name: Country
+      admin_ui: {width: 200}
+      type: link_single
+      target: countries
     - name: DateRegistered
       admin_ui: {width: 200}
       type: date
@@ -262,10 +266,6 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: users
-    - name: Country
-      admin_ui: {width: 200}
-      type: link_single
-      target: countries
   biomassconfigurations:
     title: BiomassConfigurations
     client: none

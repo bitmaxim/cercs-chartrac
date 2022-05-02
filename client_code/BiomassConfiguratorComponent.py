@@ -20,7 +20,7 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
     # Any code you write here will run when the form opens.
     self.dd_biomass_type.items = [(r['BiomassName'], r) for r in app_tables.biomasstypes.search(tables.order_by('BiomassName'))]
     self.dd_biomass_type.visible = False
-    self.dd_select_saved.items = [(r[''])]
+    self.dd_select_saved.items = [(r['ConfigurationName'], r) for r in app_tables.biomassconfigurations.search(tables.order_by('ConfigurationName'))]
     self.dd_select_saved.visible = True
     self.Label_Biomass_Form_1.visible = False
     self.Percent_Biomass_Form_1.visible = False
@@ -36,7 +36,8 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
     self.Percent_Biomass_Form_6.visible = False
     self.Biomass_Image.visible = False
     self.File_Loader_Biomass_Image.visible = False
-  
+    self.button_save.visible = False
+    self.button_cancel.visible = False  
  
   def sync_data(self):
     if not self.text_box_rate.text:
@@ -121,7 +122,8 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
       self.Label_Biomass_Form_6.text = ""
       self.Label_Biomass_Form_6.visible = False
       self.Percent_Biomass_Form_6.visible = False
-      
+    self.button_save.visible = True
+    self.button_cancel.visible = True
 
   def Percent_Biomass_Form_1_show(self, **event_args):
     """This method is called when the TextBox is shown on the screen"""
@@ -130,15 +132,16 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
   def button_create_click(self, **event_args):
     """This method is called when the button is clicked"""
     self.button_create.visible = False
-    self.button_edit.visible = False
+    self.label_or.visible = False
     self.dd_biomass_type.visible = True
-    self.dd_configured_biomass_type.visible = False
+    self.dd_select_saved.visible = False
     
   def button_edit_click(self, **event_args):
     """This method is called when the button is clicked"""
     self.button_create.visible = False
     self.button_edit.visible = False
-    self.dd_biomass_type.visible = True
+    self.dd_biomass_type.visible = False
+    self.dd_select_saved.visible = True
 
   def button_save_click(self, **event_args):
     self.label_error_msg.visible = False
@@ -154,8 +157,10 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
   def button_cancel_click(self, **event_args):
     """This method is called when the button is clicked"""
     self.dd_biomass_type.items = [(r['BiomassName'], r) for r in app_tables.biomasstypes.search(tables.order_by('BiomassName'))]
+    self.dd_biomass_type.placeholder
     self.dd_biomass_type.visible = False
-    self.dd_configured_biomass_type.visible = False
+    self.dd_select_saved.visible = True
+    self.label_or.visible = True
     self.Label_Biomass_Form_1.visible = False
     self.Percent_Biomass_Form_1.visible = False
     self.Label_Biomass_Form_2.visible = False
@@ -171,7 +176,8 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
     self.Biomass_Image.visible = False
     self.File_Loader_Biomass_Image.visible = False
     self.button_create.visible = True
-    self.button_edit.visible = True
+    self.button_save.visible = False
+    self.button_cancel.visible = False
 
   def dd_select_saved_change(self, **event_args):
     """This method is called when an item is selected"""
