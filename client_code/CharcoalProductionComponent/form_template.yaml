@@ -179,15 +179,6 @@ components:
       col_widths: {}
       grid_position: QRXLDD,WEHOYS YOQBLO,URJCUK
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_weight_copy_2
-    layout_properties:
-      col_widths: {}
-      grid_position: PSRUIJ,ZGCVQZ
-  - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Empty Weight (kg),
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
       font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
