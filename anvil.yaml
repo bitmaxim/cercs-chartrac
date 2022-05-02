@@ -220,4 +220,36 @@ db_schema:
     - name: Rate
       admin_ui: {width: 200}
       type: number
+  biomassconfigurations:
+    title: BiomassConfigurations
+    client: none
+    server: full
+    columns:
+    - name: BiomassCID
+      admin_ui: {width: 200}
+      type: string
+    - name: BiomassCLongName
+      admin_ui: {width: 200}
+      type: string
+    - name: BiomassID
+      admin_ui: {width: 200}
+      type: string
+    - name: PFORM1
+      admin_ui: {width: 200}
+      type: number
+    - name: PFORM2
+      admin_ui: {width: 200}
+      type: number
+    - name: PFORM3
+      admin_ui: {width: 200}
+      type: number
+    - name: PFORM4
+      admin_ui: {width: 200}
+      type: number
+    - name: PFORM5
+      admin_ui: {width: 200}
+      type: number
+    - name: PFORM6
+      admin_ui: {width: 200}
+      type: number
 renamed: true

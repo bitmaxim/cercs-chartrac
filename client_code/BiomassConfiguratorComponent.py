@@ -20,7 +20,8 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
     # Any code you write here will run when the form opens.
     self.dd_biomass_type.items = [(r['BiomassName'], r) for r in app_tables.biomasstypes.search(tables.order_by('BiomassName'))]
     self.dd_biomass_type.visible = False
-    self.dd_configured_biomass_type.visible = False
+    self.dd_select_saved.items = [(r[''])]
+    self.dd_select_saved.visible = True
     self.Label_Biomass_Form_1.visible = False
     self.Percent_Biomass_Form_1.visible = False
     self.Label_Biomass_Form_2.visible = False
@@ -33,18 +34,10 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
     self.Percent_Biomass_Form_5.visible = False
     self.Label_Biomass_Form_6.visible = False
     self.Percent_Biomass_Form_6.visible = False
+    self.Biomass_Image.visible = False
+    self.File_Loader_Biomass_Image.visible = False
   
-  def button_save_click(self, **event_args):
-    self.label_error_msg.visible = False
-    error = self.sync_data()
-    if error:
-      self.label_error_msg.text = error
-      self.label_error_msg.visible = True
-      return
-    
-    CERCS_CharTrac.data_access.add_measurement(self.date, self.weight, self.rate)
-    CERCS_CharTrac.navigat.go_home()
-  
+ 
   def sync_data(self):
     if not self.text_box_rate.text:
       return "Empty Container Weight Required."
@@ -134,14 +127,59 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
     """This method is called when the TextBox is shown on the screen"""
     pass
 
-  def dd_configured_biomass_type_change(self, **event_args):
+  def button_create_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    self.button_create.visible = False
+    self.button_edit.visible = False
+    self.dd_biomass_type.visible = True
+    self.dd_configured_biomass_type.visible = False
+    
+  def button_edit_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    self.button_create.visible = False
+    self.button_edit.visible = False
+    self.dd_biomass_type.visible = True
+
+  def button_save_click(self, **event_args):
+    self.label_error_msg.visible = False
+    error = self.sync_data()
+    if error:
+      self.label_error_msg.text = error
+      self.label_error_msg.visible = True
+      return
+    CERCS_CharTrac.data_access.add_measurement(self.date, self.weight, self.rate)
+    CERCS_CharTrac.navigat.go_home()
+  
+  
+  def button_cancel_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    self.dd_biomass_type.items = [(r['BiomassName'], r) for r in app_tables.biomasstypes.search(tables.order_by('BiomassName'))]
+    self.dd_biomass_type.visible = False
+    self.dd_configured_biomass_type.visible = False
+    self.Label_Biomass_Form_1.visible = False
+    self.Percent_Biomass_Form_1.visible = False
+    self.Label_Biomass_Form_2.visible = False
+    self.Percent_Biomass_Form_2.visible = False
+    self.Label_Biomass_Form_3.visible = False
+    self.Percent_Biomass_Form_3.visible = False
+    self.Label_Biomass_Form_4.visible = False
+    self.Percent_Biomass_Form_4.visible = False
+    self.Label_Biomass_Form_5.visible = False
+    self.Percent_Biomass_Form_5.visible = False
+    self.Label_Biomass_Form_6.visible = False
+    self.Percent_Biomass_Form_6.visible = False
+    self.Biomass_Image.visible = False
+    self.File_Loader_Biomass_Image.visible = False
+    self.button_create.visible = True
+    self.button_edit.visible = True
+
+  def dd_select_saved_change(self, **event_args):
     """This method is called when an item is selected"""
     pass
 
-  def create_new_configuration_click(self, **event_args):
-    """This method is called when the button is clicked"""
-    self.dd_biomass_type.visible = True
-    self.dd_configured_biomass_type.visible = False
+
+
+
 
 
 

@@ -11,21 +11,55 @@ components:
   name: card_1
   layout_properties: {grid_position: 'GCTXWC,WZYAUH'}
   components:
+  - type: DropDown
+    properties:
+      role: null
+      align: center
+      tooltip: ''
+      placeholder: Select Saved Biomass Configuration
+      border: ''
+      enabled: true
+      foreground: ''
+      items: []
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: dd_select_saved
+    layout_properties:
+      col_widths: {}
+      grid_position: ZNCJTY,DAVCIC
+    data_bindings: []
+    event_bindings: {change: dd_select_saved_change}
+  - type: Label
+    properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+      visible: true, text: OR, font_size: null, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: ''}
+    name: label_2
+    layout_properties: {grid_position: 'OVBMHM,SXQHZD'}
   - type: Button
-    properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
+    properties: {role: secondary-color, align: center, tooltip: '', border: '', enabled: true,
       foreground: '', visible: true, text: Create New Biomass Configuration, font_size: null,
-      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      font: '', spacing_above: large, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
-    name: create_new_configuration
-    layout_properties: {grid_position: 'LZWUSL,XEAGUM'}
-    event_bindings: {click: create_new_configuration_click}
+    name: button_create
+    layout_properties: {grid_position: 'LZWUSL,XEAGUM', full_width_row: false}
+    event_bindings: {click: button_create_click}
   - type: Button
-    properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
+    properties: {role: secondary-color, align: center, tooltip: '', border: '', enabled: true,
       foreground: '', visible: true, text: Edit Or Delete Existing Biomass Configuration,
-      font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+      font_size: null, font: '', spacing_above: large, icon_align: left, spacing_below: small,
       italic: false, background: '', bold: false, underline: false, icon: ''}
-    name: button_2
-    layout_properties: {grid_position: 'LZWUSL,VDCGBY'}
+    name: button_edit
+    layout_properties: {grid_position: 'XGXMJH,YEYITM', full_width_row: false}
+    event_bindings: {click: button_edit_click}
   - type: DropDown
     properties:
       role: null
@@ -52,32 +86,6 @@ components:
       grid_position: YCZXKG,RNOOQH
     data_bindings: []
     event_bindings: {change: dd_biomass_type_change}
-  - type: DropDown
-    properties:
-      role: null
-      align: left
-      tooltip: ''
-      placeholder: Select Saved Biomass Configuration
-      border: ''
-      enabled: true
-      foreground: ''
-      items: []
-      visible: true
-      font_size: null
-      font: ''
-      spacing_above: small
-      spacing_below: small
-      italic: false
-      background: ''
-      bold: false
-      underline: false
-      include_placeholder: true
-    name: dd_configured_biomass_type
-    layout_properties:
-      col_widths: {}
-      grid_position: IFEYTG,CWMVUC
-    data_bindings: []
-    event_bindings: {change: dd_configured_biomass_type_change}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: '', font_size: 16, font: '', spacing_above: small, icon_align: left,
@@ -225,13 +233,23 @@ components:
   name: label_error_msg
   layout_properties: {grid_position: 'CUAVBC,EAEBOP'}
 - type: Button
-  properties: {role: primary-color, align: right, tooltip: '', border: '', enabled: true,
-    foreground: '', visible: true, text: Add Measurement, font_size: null, font: '',
-    spacing_above: small, icon_align: left, spacing_below: small, italic: false, background: '',
-    bold: false, underline: false, icon: 'fa:plus'}
+  properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+    foreground: '', visible: true, text: Save, font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
   name: button_save
   layout_properties: {grid_position: 'VTBDGX,WBJMNK'}
   event_bindings: {click: button_save_click}
+- type: Button
+  properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+    foreground: '', visible: true, text: Cancel, font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
+  name: button_cancel
+  layout_properties:
+    col_widths: {}
+    grid_position: VTBDGX,ULJXAD
+  event_bindings: {click: button_cancel_click}
 container:
   type: ColumnPanel
   properties: {col_widths: '{}'}
