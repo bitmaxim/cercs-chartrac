@@ -268,7 +268,7 @@ db_schema:
       target: users
   biomassconfigurations:
     title: BiomassConfigurations
-    client: none
+    client: full
     server: full
     columns:
     - name: ConfigurationID

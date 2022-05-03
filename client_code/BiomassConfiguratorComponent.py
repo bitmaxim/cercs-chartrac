@@ -12,6 +12,7 @@ import CERCS_CharTrac.navigat
 import CERCS_CharTrac.data_access
 from datetime import date, datetime, timezone
 
+
 class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
@@ -39,25 +40,96 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
     self.button_save.visible = False
     self.button_cancel.visible = False  
  
+
+  
   def sync_data(self):
-    if not self.text_box_rate.text:
-      return "Empty Container Weight Required."
+    p1 = -1
+    p2 = -1
+    p3 = -1
+    p4 = -1
+    p5 = -1
+    p6 = -1
+    if self.Percent_Biomass_Form_1.text == None:
+      p1 = 0
+    if self.Percent_Biomass_Form_2.text == None:
+      p2 = 0
+    if self.Percent_Biomass_Form_3.text == None:
+      p3 = 0
+    if self.Percent_Biomass_Form_4.text == None:
+      p4 = 0
+    if self.Percent_Biomass_Form_5.text == None:
+      p5 = 0
+    if self.Percent_Biomass_Form_6.text == None:
+      p6 = 0
     
-    if not self.text_box_weight.text:
-      return "Weight is required."
-    
-    if not self.date_of_measurement.date:
-      return "A measurement date is required."
-    
-    try:
-      self.weight = int(self.text_box_weight.text)
-      self.rate = int(self.text_box_rate.text)
-      self.date = self.date_of_measurement.date
-    except TypeError as te:
-        return "Invalid Format: Could Not Convert Data."
+    if type(self.Percent_Biomass_Form_1.text) is int:
+      p1 = int(self.Percent_Biomass_Form_1.text)
+      if p1 < 0 or p1 > 100:
+        return "Percentage Not In Range 0 to 100: " + str(self.Percent_Biomass_Form_1.text)
+    else:
+        if p1 < 0:
+          return "Entries Must Be Whole Numbers (Integers) In Range 0 to 100"
+    if type(self.Percent_Biomass_Form_2.text) is int:
+      p2 = int(self.Percent_Biomass_Form_2.text)
+      if p2 < 0 or p2 > 100:
+        return "Percentage Not In Range 0 to 100: " + str(self.Percent_Biomass_Form_2.text)
+    else:
+      if p2 < 0:
+        return "Entries Must Be Whole Numbers (Integers) In Range 0 to 100"
+    if type(self.Percent_Biomass_Form_3.text) is int:
+      p3 = int(self.Percent_Biomass_Form_3.text)
+      if p3 < 0 or p3 > 100:
+        return "Percentage Not In Range 0 to 100: " + str(self.Percent_Biomass_Form_3.text)
+    else:
+      if p3 < 0:
+        return "Entries Must Be Whole Numbers (Integers) In Range 0 to 100"
+    if type(self.Percent_Biomass_Form_4.text) is int:
+      p4 = int(self.Percent_Biomass_Form_4.text)
+      if p4 < 0 or p4 > 100:
+        return "Percentage Not In Range 0 to 100: " + str(self.Percent_Biomass_Form_4.text)
+    else:
+      if p4 < 0:
+        return "Entries Must Be Whole Numbers (Integers) In Range 0 to 100"
+   
+    if type(self.Percent_Biomass_Form_5.text) is int:
+      p5 = int(self.Percent_Biomass_Form_5.text)
+      if p5 < 0 or p5 > 100:
+        return "Percentage Not In Range 0 to 100: " + str(self.Percent_Biomass_Form_5.text)
+    else:
+      if p5 < 0:
+        return "Entries Must Be Whole Numbers (Integers) In Range 0 to 100"
       
-    except Exception as x:
-        return "Unknown Error {}".format(x)
+    if type(self.Percent_Biomass_Form_6.text) is int:
+      p6 = int(self.Percent_Biomass_Form_6.text)
+      if p6 < 0 or p6 > 100:
+        return "Percentage Not In Range 0 to 100: " + str(self.Percent_Biomass_Form_6.text)
+    else:
+      if p6 < 0:
+        return "Entries Must Be Whole Numbers (Integers) In Range 0 to 100"
+      
+    
+    
+    ptot = p1 + p2 + p3 + p4 + p5 + p6  
+    if ptot > 100:
+      return ('Total Cannot Be Greater Than 100%')
+    if ptot > 0 and ptot < 100:
+      return "Total Must Be 100"
+    
+    # if not self.text_box_weight.text:
+    #   return "Weight is required."
+    
+    # if not self.date_of_measurement.date:
+    #   return "A measurement date is required."
+    
+    # try:
+    #   self.weight = int(self.text_box_weight.text)
+    #   self.rate = int(self.text_box_rate.text)
+    #   self.date = self.date_of_measurement.date
+    # except TypeError as te:
+    #     return "Invalid Format: Could Not Convert Data."
+      
+    # except Exception as x:
+    #     return "Unknown Error {}".format(x)
     
     return None
     
@@ -150,14 +222,15 @@ class BiomassConfiguratorComponent(BiomassConfiguratorComponentTemplate):
       self.label_error_msg.text = error
       self.label_error_msg.visible = True
       return
-    CERCS_CharTrac.data_access.add_measurement(self.date, self.weight, self.rate)
-    CERCS_CharTrac.navigat.go_home()
+    # CERCS_CharTrac.data_access.add_measurement(self.date, self.weight, self.rate)
+    # CERCS_CharTrac.navigat.go_home()
   
   
   def button_cancel_click(self, **event_args):
     """This method is called when the button is clicked"""
+    self.label_error_msg.visible = False
     self.dd_biomass_type.items = [(r['BiomassName'], r) for r in app_tables.biomasstypes.search(tables.order_by('BiomassName'))]
-    self.dd_biomass_type.placeholder
+    self.dd_biomass_type.selected_value = None
     self.dd_biomass_type.visible = False
     self.dd_select_saved.visible = True
     self.label_or.visible = True
