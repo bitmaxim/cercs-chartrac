@@ -12,40 +12,19 @@ components:
 - type: ColumnPanel
   properties: {role: card, col_widths: '{}'}
   name: card_1
-  layout_properties: {grid_position: 'GCTXWC,PWWQDG'}
+  layout_properties: {grid_position: 'GCTXWC,HAKCVM'}
   components:
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Location, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_date_copy_2
-    layout_properties:
-      col_widths: {}
-      grid_position: VCPFHC,FQQKMU HBLKXI,AKRYMO
-  - type: DropDown
-    properties: {}
-    name: drop_down_1
-    layout_properties: {grid_position: 'VCPFHC,FQQKMU HBLKXI,NGCYHY'}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Device ID, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_date_copy_4
-    layout_properties:
-      col_widths: {}
-      grid_position: VCPFHC,FQQKMU YCZXKG,JDSSLL
   - type: DropDown
     properties:
       role: null
       align: full
       tooltip: ''
-      placeholder: Scan Kiln Tag
+      placeholder: Scan or Select Location Tag
       border: ''
       enabled: true
       foreground: ''
-      items: []
+      items: [001BP21 Victoria Bwire (Sikata A), 002BP21 Joyce Wekesa (Sikata B),
+        003BP21 Fred Namazakhe (Sikata C), '']
       visible: true
       font_size: null
       font: ''
@@ -55,77 +34,122 @@ components:
       background: ''
       bold: false
       underline: false
-      include_placeholder: false
+      include_placeholder: true
+    name: drop_down_1
+    layout_properties: {grid_position: 'VCPFHC,FQQKMU HBLKXI,NGCYHY'}
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: Scan or Select Device Tag
+      border: ''
+      enabled: true
+      foreground: ''
+      items: [KENAAA001A BP001, KENAAA002A BP002, KENAAA003A BP003, KENAAA004A BP004,
+        KENAAA005A BP005]
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
     name: drop_down_1_copy
     layout_properties:
       col_widths: {}
       grid_position: VCPFHC,FQQKMU YCZXKG,CGVCDX
     data_bindings: []
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Date and Time, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_date
-    layout_properties: {grid_position: 'VCPFHC,FQQKMU KNJEQH,NDWEXN'}
   - type: DatePicker
     properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
-      placeholder: '', border: '', enabled: true, foreground: '', visible: true, font_size: null,
-      font: '', spacing_above: small, spacing_below: small, italic: false, date: '',
-      min_date: '', background: '', bold: false, underline: false, format: ''}
+      placeholder: Select Date and Time, border: '', enabled: true, foreground: '',
+      visible: true, font_size: null, font: '', spacing_above: small, spacing_below: small,
+      italic: false, date: '', min_date: '', background: '', bold: false, underline: false,
+      format: ''}
     name: date_of_measurement
     layout_properties: {grid_position: 'VCPFHC,FQQKMU KNJEQH,ZVPCME'}
-  - type: ColumnPanel
-    properties: {col_widths: '{}'}
-    name: column_panel_2
-    layout_properties: {grid_position: 'VCPFHC,IXWXTV DKOCML,BQWQLU'}
-    components:
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: Device Operator, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: label_title_date_copy
-      layout_properties:
-        col_widths: {}
-        grid_position: UYAUHP,XKAEHP
-    - type: DropDown
-      properties: {}
-      name: drop_down_2
-      layout_properties: {grid_position: 'UYAUHP,GYPVWQ'}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Weighing Scale Operator, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_date_copy_3
-    layout_properties:
-      col_widths: {}
-      grid_position: VCPFHC,IXWXTV PFEHMO,OQVAOE
   - type: DropDown
-    properties: {}
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: Device Operator
+      border: ''
+      enabled: true
+      foreground: ''
+      items: [Gilbert Mwangi, '']
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: drop_down_2
+    layout_properties: {grid_position: 'VCPFHC,EWDIYP YSLHWN,YPSYYR'}
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: Weighing Scale Operator
+      border: ''
+      enabled: true
+      foreground: ''
+      items: [Gilbert Mwangi]
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
     name: drop_down_2_copy
     layout_properties:
       col_widths: {}
-      grid_position: VCPFHC,IXWXTV PFEHMO,IUCOST
+      grid_position: VCPFHC,EWDIYP FLWDNO,ZNEORQ
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: Scan or Select Weighing Container Tag
+      border: ''
+      enabled: true
+      foreground: ''
+      items: [BC01, BC02, BC03]
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: drop_down_3
+    layout_properties: {grid_position: 'WABSDV,XOAPRH'}
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_weight
-    layout_properties: {grid_position: 'CZOPRX,IOMFUJ'}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Empty Weight (kg),
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container Weight BEFORE New Charcoal Addition (kg),
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
       font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
     name: text_box_rate_copy_6
     layout_properties:
       col_widths: {}
-      grid_position: CZOPRX,VPPYBW
+      grid_position: OOFLDY,RBTXSO
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Full Weight (kg),
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container Weight AFTER Charcoal Addition (kg),
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
       font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
@@ -133,186 +157,27 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: CZOPRX,PXTVOG
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Charcoal Weight (kg),
+  - type: Label
+    properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+      visible: true, text: Calculated Weight of New Charcoal Addition = 0 kg, font_size: 16,
+      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: ''}
+    name: label_2
+    layout_properties: {grid_position: 'UQSEMY,XQDUDH'}
+  - type: Button
+    properties: {role: secondary-color, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: ADD NEW, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
+    name: button_1
+    layout_properties: {grid_position: 'LONEIX,ZVIAYS'}
+  - type: TextArea
+    properties: {role: null, align: left, height: '', tooltip: '', placeholder: Operator Notes (Optional),
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      auto_expand: true, font: '', spacing_above: small, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
-    name: text_box_rate_copy_8
-    layout_properties:
-      col_widths: {}
-      grid_position: CZOPRX,MSDEZE
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_weight_copy
-    layout_properties:
-      col_widths: {}
-      grid_position: QRXLDD,ERSKLP YIKQOQ,STCANW
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Empty Weight (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate_copy_9
-    layout_properties:
-      col_widths: {}
-      grid_position: QRXLDD,ERSKLP YIKQOQ,PYESOR
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Full Weight (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate_copy
-    layout_properties:
-      col_widths: {}
-      grid_position: QRXLDD,WEHOYS YOQBLO,INACGU
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Charcoal Weight (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate_copy_15
-    layout_properties:
-      col_widths: {}
-      grid_position: QRXLDD,WEHOYS YOQBLO,URJCUK
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_weight_copy_2
-    layout_properties:
-      col_widths: {}
-      grid_position: PSRUIJ,ZGCVQZ
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Empty Weight (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate_copy_10
-    layout_properties:
-      col_widths: {}
-      grid_position: PSRUIJ,CORXRD
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Scale Reading (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate_copy_2
-    layout_properties:
-      col_widths: {}
-      grid_position: PSRUIJ,BZCKNI
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_weight_copy_3
-    layout_properties:
-      col_widths: {}
-      grid_position: GTUXTL,ABDRTC
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Empty Weight (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate_copy_11
-    layout_properties:
-      col_widths: {}
-      grid_position: GTUXTL,QDBOGS
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Scale Reading (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate_copy_3
-    layout_properties:
-      col_widths: {}
-      grid_position: GTUXTL,QLNEPZ
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_weight_copy_4
-    layout_properties:
-      col_widths: {}
-      grid_position: XBHUJT,HUPQRP
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Empty Weight (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate_copy_12
-    layout_properties:
-      col_widths: {}
-      grid_position: XBHUJT,YPQYPF
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Scale Reading (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate_copy_4
-    layout_properties:
-      col_widths: {}
-      grid_position: XBHUJT,LIYUGF
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_weight_copy_5
-    layout_properties:
-      col_widths: {}
-      grid_position: YEOVNU,EDUUZI
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Empty Weight (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate_copy_13
-    layout_properties:
-      col_widths: {}
-      grid_position: YEOVNU,HSKVCS
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Scale Reading (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate_copy_5
-    layout_properties:
-      col_widths: {}
-      grid_position: YEOVNU,XJCLOH
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container ID,
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_weight_copy_6
-    layout_properties:
-      col_widths: {}
-      grid_position: CGACMJ,MWBWPG
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Empty Weight (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate_copy_14
-    layout_properties:
-      col_widths: {}
-      grid_position: CGACMJ,NYMXME
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Scale Reading (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate_copy_7
-    layout_properties:
-      col_widths: {}
-      grid_position: CGACMJ,WMROUT
+    name: text_area_1
+    layout_properties: {grid_position: 'RLDSYD,IEFUTR'}
   - type: Image
     properties: {role: null, vertical_align: center, height: '200', tooltip: '', border: '',
       foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
@@ -389,16 +254,16 @@ components:
   layout_properties: {grid_position: 'CUAVBC,EAEBOP'}
 - type: Button
   properties: {role: primary-color, align: right, tooltip: '', border: '', enabled: true,
-    foreground: '', visible: true, text: Add Measurement, font_size: null, font: '',
-    spacing_above: small, icon_align: left, spacing_below: small, italic: false, background: '',
-    bold: false, underline: false, icon: ''}
+    foreground: '', visible: true, text: Record Data, font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+    underline: false, icon: ''}
   name: button_save
   layout_properties: {grid_position: 'VTBDGX,WBJMNK'}
   event_bindings: {click: button_save_click}
 - type: Button
   properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
     foreground: '', visible: true, text: Cancel, font_size: null, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
     underline: false, icon: ''}
   name: button_cancel
   layout_properties:

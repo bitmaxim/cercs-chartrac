@@ -179,10 +179,9 @@ components:
     components: []
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Quality Assessment, font_size: null, wrap_on: mobile, font: '',
-      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:check'}
+      visible: true, text: TRANSMIT, font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
+      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: 'fa:check'}
     name: link_quality_assessment
     layout_properties: {grid_position: 'ATRBSQ,EIXLFH', slot: default}
     event_bindings: {click: click_quality_assessment}

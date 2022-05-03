@@ -7,17 +7,10 @@ components:
   name: label_1
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"HORPHV":10,"BSUTBG":50,"MQNPOD":10,"HSCQNR":50,"KWFGHN":10,"LMAENH":50}'}
+  properties: {role: card, col_widths: '{"BSUTBG":50,"HSCQNR":50,"LMAENH":50}'}
   name: card_2
   layout_properties: {grid_position: 'OWSAAN,CMMHKK'}
   components:
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Date and Time, font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_date
-    layout_properties: {grid_position: 'XEUXME,HORPHV'}
   - type: DatePicker
     properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
       placeholder: '', border: '', enabled: true, foreground: '', visible: true, font_size: null,
@@ -25,35 +18,28 @@ components:
       min_date: '', background: '', bold: false, underline: false, format: ''}
     name: date_of_measurement
     layout_properties: {grid_position: 'XEUXME,BSUTBG'}
-  - type: Button
-    properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
-      foreground: 'theme:White', visible: true, text: Scan LOCATION Tag, font_size: null,
-      font: '', spacing_above: large, icon_align: left, spacing_below: small, italic: false,
-      background: 'theme:Primary 700', bold: false, underline: false, icon: ''}
-    name: button_1_copy
-    layout_properties:
-      col_widths: {}
-      grid_position: XUUTRP,SZTDYW
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Location, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_date_copy_2
-    layout_properties:
-      col_widths: {}
-      grid_position: HMYXXH,MQNPOD
   - type: DropDown
-    properties: {}
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: Select or Scan Location Tag
+      border: ''
+      enabled: true
+      foreground: ''
+      items: []
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
     name: drop_down_1
     layout_properties: {grid_position: 'HMYXXH,HSCQNR'}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Storage ID, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_2
-    layout_properties: {grid_position: 'KRBWXF,KWFGHN'}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,

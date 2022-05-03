@@ -1,49 +1,27 @@
 components:
 - type: Label
   properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: ' IDENTIFY CHARCOAL DEVICE', font_size: 28, font: '', spacing_above: small,
+    visible: true, text: REGISTER LOCATION, font_size: 28, font: '', spacing_above: small,
     icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-    underline: false, icon: 'fa:star'}
+    underline: false, icon: 'fa:bullseye'}
   name: label_1
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
   properties: {role: card, col_widths: '{}'}
-  name: card_2
-  layout_properties: {grid_position: 'ROQEWB,USNDXB'}
+  name: card_1
+  layout_properties: {grid_position: 'GCTXWC,MKFZKO'}
   components:
-  - type: Button
-    properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
-      foreground: 'theme:White', visible: true, text: Scan Device Tag, font_size: null,
-      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: 'theme:Primary 700', bold: false, underline: false, icon: ''}
-    name: button_1
-    layout_properties: {grid_position: 'IZLHMG,PBCPWA'}
-  - type: Label
-    properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-      visible: true, text: OR SELECT BELOW, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_2
-    layout_properties: {grid_position: 'XEUXME,BFKWKL'}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Device ID, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_date_copy_4
-    layout_properties:
-      col_widths: {}
-      grid_position: FARJDS,SZLUOU
   - type: DropDown
     properties:
       role: null
       align: full
       tooltip: ''
-      placeholder: Scan Kiln Tag
+      placeholder: Select Replaceable or Next Available Location ID
       border: ''
       enabled: true
       foreground: ''
-      items: []
+      items: [L101 Victoria Bwire (Sikata A), L102 Joyce Wekesa (Sikata B), L103 Fred Namazakhe (Sikata C),
+        L104, L105]
       visible: true
       font_size: null
       font: ''
@@ -53,95 +31,27 @@ components:
       background: ''
       bold: false
       underline: false
-      include_placeholder: false
-    name: drop_down_1_copy
-    layout_properties:
-      col_widths: {}
-      grid_position: FARJDS,WMRYRJ
-    data_bindings: []
-  - type: Button
-    properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
-      foreground: 'theme:White', visible: true, text: Scan LOCATION Tag, font_size: null,
-      font: '', spacing_above: large, icon_align: left, spacing_below: small, italic: false,
-      background: 'theme:Primary 700', bold: false, underline: false, icon: ''}
-    name: button_1_copy
-    layout_properties:
-      col_widths: {}
-      grid_position: XUUTRP,SZTDYW
-  - type: Label
-    properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-      visible: true, text: OR SELECT BELOW, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_2_copy
-    layout_properties:
-      col_widths: {}
-      grid_position: EWGWRZ,PWJYTX
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Location, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_date_copy_2
-    layout_properties:
-      col_widths: {}
-      grid_position: HMYXXH,MQNPOD
-  - type: DropDown
-    properties: {}
-    name: drop_down_1
-    layout_properties: {grid_position: 'HMYXXH,HSCQNR'}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Date and Time, font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_date
-    layout_properties: {grid_position: 'CUJZVN,NKFVNF'}
-  - type: DatePicker
-    properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
-      placeholder: '', border: '', enabled: true, foreground: '', visible: true, font_size: null,
-      font: '', spacing_above: large, spacing_below: small, italic: false, date: '',
-      min_date: '', background: '', bold: false, underline: false, format: ''}
-    name: date_of_measurement
-    layout_properties: {grid_position: 'CUJZVN,MNJDRY'}
-- type: ColumnPanel
-  properties: {role: card, col_widths: '{}'}
-  name: card_1
-  layout_properties: {grid_position: 'GCTXWC,MKFZKO'}
-  components:
-  - type: ColumnPanel
-    properties: {col_widths: '{}'}
-    name: column_panel_2
-    layout_properties: {grid_position: 'DKOCML,BQWQLU'}
-    components:
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: Kiln Operator, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: label_title_date_copy
-      layout_properties:
-        col_widths: {}
-        grid_position: UYAUHP,XKAEHP
-    - type: DropDown
-      properties: {}
-      name: drop_down_2
-      layout_properties: {grid_position: 'UYAUHP,GYPVWQ'}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Scale Operator, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_title_date_copy_3
-    layout_properties:
-      col_widths: {}
-      grid_position: PFEHMO,OQVAOE
-  - type: DropDown
-    properties: {}
+      include_placeholder: true
     name: drop_down_2_copy
     layout_properties:
       col_widths: {}
       grid_position: PFEHMO,IUCOST
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Memorable Name for Location,
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_box_1
+    layout_properties: {grid_position: 'VFCFIR,QVGBHP'}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: 'Instructions: Take one or two photographs of this location,
+        and then click the register button below (while at the location).  GPS coordinates
+        are automatically recorded.', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_2
+    layout_properties: {grid_position: 'SSBSBE,FSNESV'}
   - type: Image
     properties: {role: null, vertical_align: center, height: '200', tooltip: '', border: '',
       foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
@@ -166,7 +76,7 @@ components:
       files: []
       foreground: ''
       visible: true
-      text: UPLOAD (SCALE DISPLAY)
+      text: UPLOAD 1
       font_size: null
       font: ''
       spacing_above: small
@@ -194,7 +104,7 @@ components:
       files: []
       foreground: ''
       visible: true
-      text: UPLOAD (SCALE AND CONTAINER)
+      text: UPLOAD 2
       font_size: null
       font: ''
       spacing_above: small
@@ -217,10 +127,10 @@ components:
   name: label_error_msg
   layout_properties: {grid_position: 'CUAVBC,EAEBOP'}
 - type: Button
-  properties: {role: primary-color, align: right, tooltip: '', border: '', enabled: true,
-    foreground: '', visible: true, text: Add Measurement, font_size: null, font: '',
+  properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+    foreground: '', visible: true, text: REGISTER LOCATION, font_size: null, font: '',
     spacing_above: small, icon_align: left, spacing_below: small, italic: false, background: '',
-    bold: false, underline: false, icon: 'fa:plus'}
+    bold: true, underline: false, icon: ''}
   name: button_save
   layout_properties: {grid_position: 'VTBDGX,WBJMNK'}
   event_bindings: {click: button_save_click}
