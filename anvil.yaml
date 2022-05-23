@@ -15,8 +15,8 @@ services:
   server_config:
     user_table: users
     email_content:
-      confirm_address: {html: '<p>Thanks for registering your CERCS account. Please
-          click the following link to confirm that this is your account:
+      confirm_address: {html: '<p>Thanks for registering your CERCS CharTrac account.
+          Please click the following link to confirm that this is your account:
 
 
           <p>{{confirm_link}}
@@ -24,7 +24,18 @@ services:
 
           <p>Thanks,
 
-          <p>The CERCS Team', subject: Confirm your email address}
+          <p>The CERCS Team', subject: Confirm your CERCS CharTrac email address}
+      reset_password: {html: '<p>Hi there,
+
+
+          <p>You have requested a password reset for your CERCS CharTrac account email,
+          {{email}}. To reset your password, click the link below:
+
+
+          <p>{{reset_link}}
+
+
+          <p>This link will expire in ten minutes.', subject: Reset your CERCS CharTrac account password}
 - source: /runtime/services/google.yml
   client_config: {}
   server_config: {}
@@ -203,6 +214,9 @@ db_schema:
     - name: n_password_failures
       admin_ui: {width: 200}
       type: number
+    - name: dev_restricted
+      admin_ui: {width: 200}
+      type: bool
   countries:
     title: Countries
     client: none

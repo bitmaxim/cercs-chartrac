@@ -34,3 +34,5 @@ def get_curr_user():
   user = anvil.users.get_user()
 
   return user['email']
+
+

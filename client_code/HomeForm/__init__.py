@@ -27,6 +27,11 @@ class HomeForm(HomeFormTemplate):
   def click_charcoal_production(self, **event_args):
     self.call_js('hideSidebarIfModal')
     navigat.go_charcoal_production()
+    if data_access.curr_user_dev_restricted:
+      alert("Access Restricted")
+      navigat.go_home()
+      return
+    
   
   def click_charcoal_storage(self, **event_args):
     self.call_js('hideSidebarIfModal')

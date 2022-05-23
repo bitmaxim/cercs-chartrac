@@ -42,6 +42,11 @@ def the_user():
   __user = anvil.users.get_user()
   return __user
 
+def curr_user_dev_restricted():
+  user = anvil.users.get_user()
+  
+  return user['dev_restricted']
+
 def logout():
   global __user
   
