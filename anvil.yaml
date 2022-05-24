@@ -220,9 +220,6 @@ db_schema:
     - name: n_password_failures
       admin_ui: {width: 200}
       type: number
-    - name: must_set_name
-      admin_ui: {width: 200}
-      type: bool
   countries:
     title: Countries
     client: none
