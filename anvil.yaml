@@ -178,6 +178,9 @@ db_schema:
     - name: enabled
       admin_ui: {width: 100}
       type: bool
+    - name: dev_restricted
+      admin_ui: {width: 200}
+      type: bool
     - name: is_proj_manager
       admin_ui: {width: 200}
       type: bool
@@ -214,9 +217,6 @@ db_schema:
     - name: n_password_failures
       admin_ui: {width: 200}
       type: number
-    - name: dev_restricted
-      admin_ui: {width: 200}
-      type: bool
   countries:
     title: Countries
     client: none
