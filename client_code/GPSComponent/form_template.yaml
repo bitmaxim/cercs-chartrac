@@ -2,14 +2,6 @@ container:
   type: ColumnPanel
   properties: {col_widths: '{"NIUFSD":10,"CXOWWK":50,"XMOKQX":10,"UEVDPS":50,"XMNRCE":10,"PDOIVA":50,"PQWPAG":10,"LCPTRP":50,"NGBDCJ":10,"ARSMKX":50}'}
 components:
-- type: GoogleMap
-  properties: {height: 218}
-  name: map_1
-  layout_properties: {grid_position: 'HWIFFL,UZCZXH'}
-- type: Label
-  properties: {}
-  name: label_1
-  layout_properties: {grid_position: 'KUEABR,FYSNUJ'}
 - type: form:FOKWWK77MH3NQR7W:Geolocator
   properties: {}
   name: geolocator_1
