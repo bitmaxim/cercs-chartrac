@@ -1,7 +1,9 @@
 container:
   type: ColumnPanel
   data_bindings: []
-  properties: {col_widths: '{}'}
+  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: never, col_spacing: medium, spacing_above: small, col_widths: '{}', spacing_below: small,
+    background: ''}
 components:
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
@@ -11,24 +13,70 @@ components:
   name: label_1
   layout_properties: {grid_position: 'NNEVQC,UCMFQI'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"EEINPJ":15,"FQTUDZ":45,"LWOIQH":45}'}
+  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: never, col_spacing: small, spacing_above: small, col_widths: '{"LWOIQH":45,"HJAXYW":20,"TLLASI":40,"HVTFUF":20,"KCXVAO":40,"JWUMSF":20,"PGXGEB":40}',
+    spacing_below: small, background: ''}
   name: card_1
   layout_properties: {grid_position: 'LOOOTU,XVSYFW'}
   components:
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: CURRENT USER ACCOUNT, font_size: null, font: '', spacing_above: small,
+      visible: true, text: 'LOGGED IN USER ACCOUNT:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_2
-    layout_properties: {grid_position: 'ENOEPT,EEINPJ'}
-  - type: TextBox
+    layout_properties: {grid_position: 'XTGSHJ,HJAXYW'}
+  - type: Label
     properties: {}
     name: user_email
-    layout_properties: {grid_position: 'ENOEPT,FQTUDZ'}
+    layout_properties: {grid_position: 'XTGSHJ,TLLASI'}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '#f32020',
+      visible: false, text: PLEASE ENTER YOUR FIRST AND LAST NAME BELOW, font_size: null,
+      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: true, underline: false, icon: ''}
+    name: fill_in_name
+    layout_properties: {grid_position: 'HFSMMK,TZTPWZ'}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'IMPORTANT:  IF THIS IS YOUR ACCOUNT, NO CHANGE IS NEEDED
+      visible: true, text: 'FIRST NAME:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
+    name: label_2_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: DAFVCE,HVTFUF
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter First Name Here,
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: first_name
+    layout_properties: {grid_position: 'DAFVCE,KCXVAO'}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: 'LAST NAME:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
+    name: label_2_copy_2
+    layout_properties:
+      col_widths: {}
+      grid_position: EXTWJL,JWUMSF
+  - type: ColumnPanel
+    properties: {col_widths: '{"IRIEPW":50}'}
+    name: column_panel_1
+    layout_properties: {grid_position: 'EXTWJL,PGXGEB'}
+    components:
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Last Name Here,
+        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+        font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
+      name: last_name
+      layout_properties: {grid_position: 'EXYMZJ,IRIEPW'}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'IMPORTANT:  IF THIS IS YOUR ACCOUNT, NO CHANGE IS NEEDED
         BELOW.  YOU MAY PROCEED TO ANY MENU ITEM.
 
 
@@ -46,15 +94,15 @@ components:
     layout_properties: {grid_position: 'CDMWNI,QVFIMB'}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your Email Here ONLY If Different From Above,
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: small, type: email, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
     name: text_box_1
     layout_properties: {grid_position: 'HFFDCI,LWOIQH'}
   - type: Button
     properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
-      foreground: 'theme:White', visible: true, text: SUBMIT CHANGE, font_size: null,
-      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      foreground: 'theme:White', visible: true, text: UPDATE, font_size: null, font: '',
+      spacing_above: medium, icon_align: left, spacing_below: small, italic: false,
       background: 'theme:Primary 700', bold: false, underline: false, icon: ''}
     name: button_1
     layout_properties: {grid_position: 'ORSWHI,WVMEOI'}

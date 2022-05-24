@@ -1,6 +1,8 @@
 container:
   type: ColumnPanel
-  properties: {col_widths: '{"TKIVPC":29,"FPGGIZ":31,"ZAIWIY":29,"KUQLRW":31,"SATOKG":29,"GDRVRF":31}'}
+  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: never, col_spacing: medium, spacing_above: small, col_widths: '{"TKIVPC":29,"FPGGIZ":31,"ZAIWIY":29,"KUQLRW":31,"SATOKG":29,"GDRVRF":31}',
+    spacing_below: small, background: ''}
 components:
 - type: Label
   properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
