@@ -64,6 +64,26 @@ db_schema:
     - name: Name
       admin_ui: {width: 200}
       type: string
+  projectsusers:
+    title: ProjectsUsers
+    client: none
+    server: full
+    columns:
+    - name: Project
+      admin_ui: {width: 200}
+      type: link_single
+      target: projects
+    - name: User
+      admin_ui: {width: 200}
+      type: link_single
+      target: users
+    - name: User_Email
+      admin_ui: {width: 200}
+      type: string
+    - name: Role
+      admin_ui: {width: 200}
+      type: link_single
+      target: userroles
   locationtypes:
     title: LocationTypes
     client: none
@@ -231,6 +251,17 @@ db_schema:
     - name: CountryName
       admin_ui: {width: 200}
       type: string
+  userroles:
+    title: UserRoles
+    client: none
+    server: full
+    columns:
+    - name: Role
+      admin_ui: {width: 200}
+      type: string
+    - name: Hierarchy
+      admin_ui: {width: 200}
+      type: number
   equipment:
     title: Equipment
     client: none
