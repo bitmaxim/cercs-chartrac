@@ -36,3 +36,10 @@ def get_curr_user():
   return user['email']
 
 
+@anvil.server.callable
+def my_projects (my_email):
+  myprojlist = app_tables.projectsusers.search(User_Email=my_email)
+
+@anvil.server.callable
+def my_roles (my_email, project_id):
+  pass
