@@ -24,25 +24,18 @@ class GPSComponent(GPSComponentTemplate):
     # now = datetime.datetime.now()
     
     self.curr_user.text = anvil.server.call('get_curr_user')
-    self.logged_date_textbox.text = now.strftime("%Y-%m-%d")
-    self.logged_time_textbox.text = now.strftime("%H:%M:%S")
+    self.logged_date.text = now.strftime("%Y-%m-%d")
+    self.logged_time.text = now.strftime("%H:%M:%S")
     self.lat.text = lat
     self.lng.text = lng
-    if not self.me_marker:
-      self.me_marker = GoogleMap.Marker(position=GoogleMap.LatLng(lat,lng))
-      self.map_1.add_component(self.me_marker)
-    else:
-      self.me_marker.position = GoogleMap.LatLng(lat,lng)
     
-    self.map_1.center = self.me_marker.position
-    self.map_1.zoom = 8
 
   def lat_change(self, **event_args):
     self.geolocator_1_update_location(self.lat.text,self.lng.text)
-    pass
+  
 
   def lng_change(self, **event_args):
-    """This method is called when the text in this text box is edited"""
-    pass
+    self.geolocator_1_update_location(self.lat.text,self.lng.text)
+  
 
 

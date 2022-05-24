@@ -1,15 +1,7 @@
 container:
   type: ColumnPanel
-  properties: {col_widths: '{"NIUFSD":10,"CXOWWK":50,"XMOKQX":10,"UEVDPS":50,"XMNRCE":10,"PDOIVA":50,"PQWPAG":10,"LCPTRP":50,"NGBDCJ":10,"ARSMKX":50}'}
+  properties: {col_widths: '{"NIUFSD":10,"CXOWWK":50,"XMOKQX":10,"UEVDPS":50,"XMNRCE":10,"PDOIVA":50,"PQWPAG":10,"NGBDCJ":8,"WJQNJL":50,"JWJKGF":44}'}
 components:
-- type: GoogleMap
-  properties: {height: 218}
-  name: map_1
-  layout_properties: {grid_position: 'HWIFFL,UZCZXH'}
-- type: Label
-  properties: {}
-  name: label_1
-  layout_properties: {grid_position: 'KUEABR,FYSNUJ'}
 - type: form:FOKWWK77MH3NQR7W:Geolocator
   properties: {}
   name: geolocator_1
@@ -33,10 +25,10 @@ components:
     icon: ''}
   name: log_date
   layout_properties: {grid_position: 'XWRVSQ,PQWPAG'}
-- type: TextBox
+- type: Label
   properties: {}
-  name: logged_date_textbox
-  layout_properties: {grid_position: 'XWRVSQ,LCPTRP'}
+  name: logged_date
+  layout_properties: {grid_position: 'XWRVSQ,WJQNJL'}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
     text: Logged Time (UTC), font_size: null, font: '', spacing_above: small, icon_align: left,
@@ -44,10 +36,10 @@ components:
     icon: ''}
   name: log_time
   layout_properties: {grid_position: 'IBJZQO,NGBDCJ'}
-- type: TextBox
+- type: Label
   properties: {}
-  name: logged_time_textbox
-  layout_properties: {grid_position: 'IBJZQO,ARSMKX'}
+  name: logged_time
+  layout_properties: {grid_position: 'IBJZQO,JWJKGF'}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
     text: Logged Latitude, font_size: null, font: '', spacing_above: small, icon_align: left,
