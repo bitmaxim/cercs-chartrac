@@ -35,4 +35,12 @@ class AccountComponent(AccountComponentTemplate):
     if user['first_name'] is None or len(user['first_name'])<1 or user['last_name'] is None or len(user['last_name'])<1:
         self.fill_in_name.visible = True
     
+
+  def button_no_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    anvil.users.logout()
+    self.set_account_state(None)
+    data_access.logout()
+    navigat.go_home()
+
   

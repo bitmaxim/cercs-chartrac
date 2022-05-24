@@ -31,6 +31,28 @@ components:
     name: user_email
     layout_properties: {grid_position: 'XTGSHJ,TLLASI'}
   - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: 'Is this your user account and email address?', font_size: null,
+      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: ''}
+    name: label_4
+    layout_properties: {grid_position: 'KWBRGM,DYQXZF'}
+  - type: Button
+    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
+      foreground: 'theme:White', visible: true, text: 'YES', font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: 'theme:Primary 700', bold: false, underline: false, icon: ''}
+    name: button_yes
+    layout_properties: {grid_position: 'KWBRGM,EVYBWF'}
+  - type: Button
+    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
+      foreground: 'theme:White', visible: true, text: 'NO', font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: 'theme:Primary 700', bold: false, underline: false, icon: ''}
+    name: button_no
+    layout_properties: {grid_position: 'KWBRGM,LHXZTX'}
+    event_bindings: {click: button_no_click}
+  - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '#f32020',
       visible: false, text: PLEASE ENTER YOUR FIRST AND LAST NAME BELOW, font_size: null,
       font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,

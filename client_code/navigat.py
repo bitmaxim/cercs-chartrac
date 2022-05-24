@@ -190,7 +190,7 @@ def set_title(text):
 def require_account():
   user = data_access.the_user()
   if user:
-    return user
+      return user
   
   user = anvil.users.login_with_form(allow_cancel=True)
   form = get_form()
