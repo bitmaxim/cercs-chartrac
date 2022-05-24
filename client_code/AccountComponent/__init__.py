@@ -36,11 +36,6 @@ class AccountComponent(AccountComponentTemplate):
         self.fill_in_name.visible = True
     
 
-  def button_no_click(self, **event_args):
-    """This method is called when the button is clicked"""
-    anvil.users.logout()
-    self.set_account_state(None)
-    data_access.logout()
-    navigat.go_home()
+  
 
   
