@@ -149,6 +149,10 @@ db_schema:
     - name: RunWeight
       admin_ui: {width: 200}
       type: number
+    - name: Project
+      admin_ui: {width: 200}
+      type: link_single
+      target: projects
   biomasstypes:
     title: BiomassTypes
     client: full
