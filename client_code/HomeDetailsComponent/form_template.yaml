@@ -1,7 +1,7 @@
 container:
   type: ColumnPanel
   properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: never, col_spacing: medium, spacing_above: small, col_widths: '{"TKIVPC":29,"FPGGIZ":31,"ZAIWIY":29,"KUQLRW":31,"SATOKG":29,"GDRVRF":31}',
+    wrap_on: never, col_spacing: medium, spacing_above: small, col_widths: '{"TKIVPC":29,"FPGGIZ":31,"ZAIWIY":29,"KUQLRW":31,"SATOKG":29,"GDRVRF":31,"XHDVLM":29,"NCOOGG":31}',
     spacing_below: small, background: ''}
 components:
 - type: Label
@@ -25,7 +25,7 @@ components:
     role: null
     align: left
     tooltip: ''
-    placeholder: Biochar Pamoja
+    placeholder: (No Project Name)
     border: ''
     enabled: true
     foreground: ''
@@ -40,7 +40,7 @@ components:
     bold: false
     underline: false
     include_placeholder: true
-  name: drop_down_1_copy
+  name: dd_projname
   layout_properties:
     col_widths: {}
     grid_position: ERVHZP,GDRVRF
@@ -58,7 +58,7 @@ components:
     role: null
     align: left
     tooltip: ''
-    placeholder: BPALPHA
+    placeholder: (No Project ID)
     border: ''
     enabled: true
     foreground: ''
@@ -73,10 +73,26 @@ components:
     bold: false
     underline: false
     include_placeholder: true
-  name: drop_down_1_copy_2
+  name: dd_projid
   layout_properties:
     col_widths: {}
     grid_position: MXTLEX,KUQLRW
+- type: Label
+  properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'My Roles: ', font_size: 18, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
+  name: label_3_copy_3
+  layout_properties:
+    col_widths: {}
+    grid_position: SAZBGB,XHDVLM
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: (No Roles), font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: my_roles
+  layout_properties: {grid_position: 'SAZBGB,NCOOGG'}
 - type: Label
   properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
     visible: true, text: 'Filter: ', font_size: 18, font: '', spacing_above: small,
@@ -106,7 +122,7 @@ components:
     bold: false
     underline: false
     include_placeholder: false
-  name: drop_down_1
+  name: dd_filter
   layout_properties: {grid_position: 'TYWTVI,FPGGIZ'}
 - type: ColumnPanel
   properties: {role: card, col_widths: '{}'}

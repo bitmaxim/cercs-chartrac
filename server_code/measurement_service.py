@@ -38,7 +38,11 @@ def get_curr_user():
 
 @anvil.server.callable
 def my_projects (my_email):
-  myprojlist = app_tables.projectsusers.search(User_Email=my_email)
+  myprojres = app_tables.projectsusers.search(User_Email=my_email)
+  myproj = []
+  for proj in myprojres:
+    mproj.append(proj['Project']['ProjectID'])
+  return myproj.sort()
 
 @anvil.server.callable
 def my_roles (my_email, project_id):
