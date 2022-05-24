@@ -27,10 +27,10 @@ class HomeForm(HomeFormTemplate):
   def click_charcoal_production(self, **event_args):
     self.call_js('hideSidebarIfModal')
     navigat.go_charcoal_production()
-    if data_access.curr_user_dev_restricted:
-      alert("Access Restricted")
-      navigat.go_home()
-      return
+    # if data_access.curr_user_dev_restricted:
+    #  alert("Access Restricted")
+    #  navigat.go_home()
+    #  return
     
   
   def click_charcoal_storage(self, **event_args):
@@ -77,6 +77,9 @@ class HomeForm(HomeFormTemplate):
     self.call_js('hideSidebarIfModal')
     user = anvil.users.login_with_form(allow_cancel=True)
     self.set_account_state(user)
+    if user is not None:
+      if user['first_name'] is None or len(user['first_name'])<1 or user['last_name'] is None or len(user['last_name'])<1:
+        
     navigat.go_home()
 
   def click_logout(self, **event_args):
