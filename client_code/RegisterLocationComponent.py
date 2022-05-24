@@ -58,3 +58,8 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     """This method is called when a new file is loaded into this FileLoader"""
     self.image_1.source = self.file_loader_1.file
 
+  def geolocator_1_update_location(self, **event_args):
+    """This method is called when the user's location is updated"""
+    pass
+
+

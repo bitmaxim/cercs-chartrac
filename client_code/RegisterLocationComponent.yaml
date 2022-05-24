@@ -50,6 +50,11 @@ components:
       min_date: '', background: '', bold: false, underline: false, format: ''}
     name: date_of_registration
     layout_properties: {grid_position: 'RRHLDM,BMCABQ'}
+  - type: form:FOKWWK77MH3NQR7W:Geolocator
+    properties: {}
+    name: geolocator_1
+    layout_properties: {grid_position: 'SSBSBE,OEUSGA'}
+    event_bindings: {update_location: geolocator_1_update_location}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: 'Instructions: Take one or two photographs of this location,
