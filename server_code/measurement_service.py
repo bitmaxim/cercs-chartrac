@@ -41,7 +41,9 @@ def my_projects (my_email):
   myprojres = app_tables.projectsusers.search(User_Email=my_email)
   myproj = []
   for proj in myprojres:
-    mproj.append(proj['Project']['ProjectID'])
+    myproj.append(proj['Project']['ProjectName'])
+  # De-Duplicate Project Names
+  myproj = list(dict.fromkeys(myproj))
   return myproj.sort()
 
 @anvil.server.callable

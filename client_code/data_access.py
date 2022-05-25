@@ -17,6 +17,8 @@ from anvil.tables import app_tables
 #
 __measurements = []
 __user = None
+__user_projects = []
+__user_roles = []
 
 def my_measurements():
   global __measurements
@@ -26,6 +28,16 @@ def my_measurements():
   
   __measurements = list(anvil.server.call('my_measurements'))
   return __measurements
+
+def my_projects():
+  global __user_projects
+  
+  if __user_projects:
+    return __user_projects
+  
+  __user_projects = list(anvil.server.call('my_projects'))
+  return __user_projects
+
 
 def add_measurement(record_date, weight_in_pounds, resting_heart_rate):
   global __measurements
