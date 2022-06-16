@@ -17,7 +17,7 @@ components:
   - type: DropDown
     properties:
       role: null
-      align: full
+      align: left
       tooltip: ''
       placeholder: Select Account Type
       border: ''
@@ -39,7 +39,7 @@ components:
   - type: DropDown
     properties:
       role: null
-      align: full
+      align: left
       tooltip: ''
       placeholder: ''
       border: ''
