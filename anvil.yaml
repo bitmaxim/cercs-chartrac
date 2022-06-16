@@ -133,6 +133,10 @@ db_schema:
     client: none
     server: full
     columns:
+    - name: Project
+      admin_ui: {width: 200}
+      type: link_single
+      target: projects
     - name: User
       admin_ui: {width: 200}
       type: link_single
@@ -149,10 +153,6 @@ db_schema:
     - name: RunWeight
       admin_ui: {width: 200}
       type: number
-    - name: Project
-      admin_ui: {width: 200}
-      type: link_single
-      target: projects
   biomasstypes:
     title: BiomassTypes
     client: full
