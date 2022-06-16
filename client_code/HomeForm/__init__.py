@@ -75,7 +75,7 @@ class HomeForm(HomeFormTemplate):
  
   def click_login(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    user = anvil.users.login_with_form(allow_cancel=True)
+    user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
     self.set_account_state(user)
     navigat.go_home()
 
@@ -91,6 +91,7 @@ class HomeForm(HomeFormTemplate):
     self.link_charcoal_production.role = 'selected' if state == 'chartrac' else None
     self.link_biomass_configurator.role = 'selected' if state == 'biomassconfigurator' else None
     self.link_gps.role = 'selected' if state == 'gps' else None
+    self.link_register.role = 'selected' if state == 'register' else None
 
   def load_component(self, cmpt):
     self.column_panel_content.clear()
@@ -100,10 +101,16 @@ class HomeForm(HomeFormTemplate):
     self.link_account.visible = user is not None
     self.link_logout.visible = user is not None
     self.link_login.visible = user is None
+    self.link_register.visible = user is None
 
   def column_panel_1_show(self, **event_args):
     """This method is called when the column panel is shown on the screen"""
     pass
+
+  def click_register(self, **event_args):
+    self.call_js('hideSidebarIfModal')
+    navigat.go_register()
+
 
 
  

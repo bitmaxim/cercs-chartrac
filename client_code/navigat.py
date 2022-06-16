@@ -28,6 +28,7 @@ from AccountComponent import AccountComponent
 from HomeDetailsComponent import HomeDetailsComponent
 from GPSComponent import GPSComponent
 from QualityAssessmentComponent import QualityAssessmentComponent
+from .RegisterComponent import RegisterComponent
 
 home_form = None
 
@@ -175,6 +176,15 @@ def go_account():
     form = get_form()
     form.load_component(AccountComponent())
 
+def go_register():
+    set_title("Register Account")
+    set_active_nav('register')
+        
+    user = anvil.users.get_user()
+    if not user:
+        form = get_form()
+        form.load_component(RegisterComponent())
+
 def set_active_nav(state):
   form = get_form()
   form.set_active_nav(state)
@@ -192,7 +202,7 @@ def require_account():
   if user:
       return user
   
-  user = anvil.users.login_with_form(allow_cancel=True)
+  user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
   form = get_form()
   form.set_account_state(user)
   return user
