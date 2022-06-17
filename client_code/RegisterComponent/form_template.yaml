@@ -3,7 +3,7 @@ container:
   properties: {col_widths: '{}'}
 components:
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"QUTLCF":11,"VJBLBD":49,"WKTNBN":10,"FGOOIY":50,"YPRBGP":10,"QPXSCE":50,"ZZPFEV":10,"NVGUZC":50}'}
+  properties: {role: card, col_widths: '{"QUTLCF":11,"VJBLBD":49,"WKTNBN":10,"FGOOIY":50,"YPRBGP":10,"QPXSCE":50,"ZZPFEV":10,"NVGUZC":50,"IQGKYK":7,"LHKZQY":53}'}
   name: card_1
   layout_properties: {grid_position: 'FWSHRF,CJUFBC'}
   components:
@@ -92,7 +92,7 @@ components:
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'The Following Account Details Have Been Pre-Authorized
-        by Project Owner (Paul Anderson): ', font_size: null, font: '', spacing_above: small,
+        By A Project Or Program Principal:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
     name: label_authorized_eam
@@ -102,7 +102,7 @@ components:
       visible: false, text: 'First Name:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: label_authorized_eam_copy_2
+    name: label_authorized_fnl
     layout_properties:
       col_widths: {}
       grid_position: GBHYKI,YPRBGP
@@ -111,7 +111,7 @@ components:
       visible: false, text: ' Gilbert', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: label_authorized_eaa_copy
+    name: label_authorized_fn
     layout_properties:
       col_widths: {}
       grid_position: GBHYKI,QPXSCE
@@ -120,7 +120,7 @@ components:
       visible: false, text: 'Last Name:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: label_authorized_eam_copy_3
+    name: label_authorized_lnl
     layout_properties:
       col_widths: {}
       grid_position: MSPBHI,ZZPFEV
@@ -129,7 +129,7 @@ components:
       visible: false, text: ' Mwangi', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: label_authorized_eaa_copy_2
+    name: label_authorized_ln
     layout_properties:
       col_widths: {}
       grid_position: MSPBHI,NVGUZC
@@ -138,7 +138,7 @@ components:
       visible: false, text: 'Email Address:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: label_authorized_eam_copy
+    name: label_authorized_emaill
     layout_properties:
       col_widths: {}
       grid_position: LNKKSQ,WKTNBN
@@ -147,7 +147,7 @@ components:
       visible: false, text: ' trebligmn@gmail.com', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: label_authorized_eaa
+    name: label_authorized_email
     layout_properties: {grid_position: 'LNKKSQ,FGOOIY'}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
@@ -157,18 +157,19 @@ components:
     name: label_3
     layout_properties: {grid_position: 'HWIMWH,EUQHTK'}
   - type: Button
-    properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', visible: false, text: 'Yes', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: button_1
+    name: btn_yes
     layout_properties: {grid_position: 'POQYYS,IQGKYK'}
+    event_bindings: {click: button_1_click}
   - type: Button
-    properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', visible: false, text: 'No', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: button_1_copy
+    name: btn_no
     layout_properties:
       col_widths: {}
       grid_position: POQYYS,LHKZQY
