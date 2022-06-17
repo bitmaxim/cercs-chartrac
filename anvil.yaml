@@ -84,6 +84,34 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: userroles
+  preauthusers:
+    title: PreAuthUsers
+    client: none
+    server: full
+    columns:
+    - name: PreAuthDateTime
+      admin_ui: {width: 200}
+      type: datetime
+    - name: CERCSInvCode
+      admin_ui: {width: 200}
+      type: string
+    - name: Grantor
+      admin_ui: {width: 200}
+      type: link_single
+      target: users
+    - name: GranteeFN
+      admin_ui: {width: 200}
+      type: string
+    - name: GranteeLN
+      admin_ui: {width: 200}
+      type: string
+    - name: GranteeEmail
+      admin_ui: {width: 200}
+      type: string
+    - name: GranteeRole
+      admin_ui: {width: 200}
+      type: link_single
+      target: userroles
   locationtypes:
     title: LocationTypes
     client: none
