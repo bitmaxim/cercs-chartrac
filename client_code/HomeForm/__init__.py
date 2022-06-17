@@ -110,6 +110,10 @@ class HomeForm(HomeFormTemplate):
   def click_register(self, **event_args):
     self.call_js('hideSidebarIfModal')
     navigat.go_register()
+    user=data_access.the_user()
+    self.set_account_state(user)
+    navigat.home_form = self
+    navigat.go_home()
 
 
 

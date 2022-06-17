@@ -3,9 +3,9 @@ container:
   properties: {col_widths: '{}'}
 components:
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{}'}
+  properties: {role: card, col_widths: '{"QUTLCF":11,"VJBLBD":49,"WKTNBN":10,"FGOOIY":50,"YPRBGP":10,"QPXSCE":50,"ZZPFEV":10,"NVGUZC":50}'}
   name: card_1
-  layout_properties: {grid_position: 'HXTQEV,SAQSIG'}
+  layout_properties: {grid_position: 'FWSHRF,CJUFBC'}
   components:
   - type: Label
     properties: {role: headline, align: left, tooltip: '', border: '', foreground: '',
@@ -23,7 +23,7 @@ components:
     layout_properties: {grid_position: 'JOBUHH,IWKEXV'}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#F00',
-      visible: true, text: 'Reopening Friday, 17 June 2022 at 2:00 PM CDT', font_size: null,
+      visible: true, text: 'Reopening Friday, 17 June 2022 at 6:00 PM CDT', font_size: null,
       font: '', spacing_above: large, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
     name: label_2_copy
@@ -50,20 +50,142 @@ components:
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: false, text: 'No, I wish
-        to register an independent account.', font_size: null, font: '', spacing_above: small,
+        to register an independent account', font_size: null, font: '', spacing_above: small,
       spacing_below: small, italic: false, background: '', bold: false, group_name: rgcic1,
       underline: false}
     name: rb_cic_no
     layout_properties:
       col_widths: {}
       grid_position: FPSJHB,AQHSFO
+    event_bindings: {clicked: rb_cic_no_clicked}
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter CERCS Invitation Code Here,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' Enter
+        CERCS Invitation Code Here', border: solid black 2px, enabled: true, foreground: '',
+      visible: false, text: '', font_size: null, font: '', spacing_above: small, type: text,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false}
     name: tb_CERCSInvCode
     layout_properties: {grid_position: 'ZPILEJ,BOOWVV'}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: SUBMIT CODE, font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: ''}
+    name: button_submit_cic
+    layout_properties: {grid_position: 'HZZPNO,QUTLCF'}
+    event_bindings: {click: button_submit_cic_click}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: button_cancel_cic
+    layout_properties:
+      col_widths: {}
+      grid_position: HZZPNO,VJBLBD
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: ''}
+    name: label_cic_submit_msg
+    layout_properties: {grid_position: 'YQLPAU,KPWDQW'}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'The Following Account Details Have Been Pre-Authorized
+        by Project Owner (Paul Anderson): ', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_authorized_eam
+    layout_properties: {grid_position: 'OWYETW,HBAHEM'}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'First Name:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_authorized_eam_copy_2
+    layout_properties:
+      col_widths: {}
+      grid_position: GBHYKI,YPRBGP
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: solid black 2px, foreground: '',
+      visible: false, text: ' Gilbert', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_authorized_eaa_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: GBHYKI,QPXSCE
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Last Name:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_authorized_eam_copy_3
+    layout_properties:
+      col_widths: {}
+      grid_position: MSPBHI,ZZPFEV
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: solid black 2px, foreground: '',
+      visible: false, text: ' Mwangi', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_authorized_eaa_copy_2
+    layout_properties:
+      col_widths: {}
+      grid_position: MSPBHI,NVGUZC
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Email Address:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_authorized_eam_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: LNKKSQ,WKTNBN
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: solid black 2px, foreground: '',
+      visible: false, text: ' trebligmn@gmail.com', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_authorized_eaa
+    layout_properties: {grid_position: 'LNKKSQ,FGOOIY'}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Is this your name and email account?', font_size: null,
+      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: ''}
+    name: label_3
+    layout_properties: {grid_position: 'HWIMWH,EUQHTK'}
+  - type: Button
+    properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: 'Yes', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: button_1
+    layout_properties: {grid_position: 'POQYYS,IQGKYK'}
+  - type: Button
+    properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: 'No', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: button_1_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: POQYYS,LHKZQY
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: Enter a secure password below.  Passwords must have 8 characters,
+      font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: ''}
+    name: label_4
+    layout_properties: {grid_position: 'GFSENB,VHZGQI'}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: An activation link has been emailed to the account shown above.  You must click the activation link to finish your registration.,
+      font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: ''}
+    name: label_check_alink
+    layout_properties: {grid_position: 'DDTLTG,TOWLCR'}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Please select your primary role.  Note: An individual
@@ -129,14 +251,14 @@ components:
       foreground: '', allow_indeterminate: false, visible: false, text: Check here if someone other than yourself has ownership rights to the data and credits attributable to the activities and measurements recorded by your account.,
       font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
       background: '', bold: false, checked: false, underline: false}
-    name: check_box_1
+    name: cb_oodc
     layout_properties: {grid_position: 'OEDOAH,VCOHUD'}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Their First Name Here,
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
-    name: text_box_1_copy
+    name: tb_ofname
     layout_properties:
       col_widths: {}
       grid_position: IKSRQI,JIYUDX
@@ -145,7 +267,7 @@ components:
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
-    name: text_box_2_copy
+    name: tb_olname
     layout_properties:
       col_widths: {}
       grid_position: IKSRQI,ZQXBGE
@@ -154,39 +276,29 @@ components:
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: small, type: email, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
-    name: text_box_3
+    name: tb_oemail
     layout_properties: {grid_position: 'BSFVAM,BOOSJY'}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your First Name Here,
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
-    name: text_box_1
+    name: tb_fname
     layout_properties: {grid_position: 'UDMCVO,AMGTAH'}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your Last Name Here,
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
-    name: text_box_2
+    name: tb_lname
     layout_properties: {grid_position: 'UDMCVO,XXXCIR'}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your Email Address Here,
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: small, type: email, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
-    name: text_box_3_copy
+    name: tb_email
     layout_properties:
       col_widths: {}
       grid_position: ILEYRI,BLIGCU
-- type: Label
-  properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-    visible: false, text: 'If you have a CERCS Invitation Code, please copy/paste
-      or type it into the box below.', font_size: null, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-    underline: false, icon: ''}
-  name: label_3_copy_2
-  layout_properties:
-    col_widths: {}
-    grid_position: GHMEWT,SHXGXM
 is_package: true
