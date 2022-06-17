@@ -14,4 +14,19 @@ class RegisterComponent(RegisterComponentTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
-    # Any code you write here will run when the form opens.
+    self.label_cicq.visible = True
+    self.rb_cic_yes.visible = True
+    self.rb_cic_no.visible = True
+    self.tb_CERCSInvCode.visible = False
+    self.label_prole.visible = False
+    self.rb_ipb.visible = False
+    self.rb_bpp.visible = False
+    self.rb_ocepp.visible = False
+    self.rb_acepp.visible = False
+    self.rb_irpp.visible = False
+    self.rb_cic_yes.selected = False
+
+  def rb_cic_yes_clicked(self, **event_args):
+    if self.rb_cic_yes.selected == True:
+      self.tb_CERCSInvCode.visible = True
+
