@@ -112,8 +112,8 @@ class HomeForm(HomeFormTemplate):
     navigat.go_register()
     user=data_access.the_user()
     self.set_account_state(user)
-    navigat.home_form = self
-    navigat.go_home()
+    # navigat.home_form = self
+    # navigat.go_home()
 
 
 
