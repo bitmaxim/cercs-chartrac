@@ -93,6 +93,22 @@ class RegisterComponent(RegisterComponentTemplate):
         
       
 
-  def button_1_click(self, **event_args):
+  def btn_yes_click(self, **event_args):
      user = anvil.users.signup_with_email('azsunjss@hotmail.com','3dojiohgYYbjj%ebhg')
+
+  def button_cancel_cic_click(self, **event_args):
+    self.tb_CERCSInvCode.text = ""
+    self.tb_CERCSInvCode.visible = False
+    self.button_submit_cic.visible = False
+    self.button_cancel_cic.visible = False
+    self.label_cic_submit_msg.visible = False
+    self.label_cicq.visible = True
+    self.rb_cic_yes.visible = True
+    self.rb_cic_yes.selected = False
+    self.rb_cic_no.selected = False
+    self.rb_cic_no.visible = True
+
+  def btn_no_click(self, **event_args):
+    pass
+
 

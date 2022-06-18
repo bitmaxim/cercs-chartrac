@@ -16,9 +16,9 @@ components:
     layout_properties: {grid_position: 'ZDFMCH,QYSAFP'}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#F00',
-      visible: true, text: Temporarily Closed, font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: 'fa:exclamation-circle'}
+      visible: true, text: Temporarily Closed For Updating, font_size: null, font: '',
+      spacing_above: large, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: 'fa:exclamation-circle'}
     name: label_2
     layout_properties: {grid_position: 'JOBUHH,IWKEXV'}
   - type: Label
@@ -82,6 +82,7 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: HZZPNO,VJBLBD
+    event_bindings: {click: button_cancel_cic_click}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
@@ -163,7 +164,7 @@ components:
       underline: false, icon: ''}
     name: btn_yes
     layout_properties: {grid_position: 'POQYYS,IQGKYK'}
-    event_bindings: {click: button_1_click}
+    event_bindings: {click: btn_yes_click}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', visible: false, text: 'No', font_size: null, font: '', spacing_above: small,
@@ -173,6 +174,7 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: POQYYS,LHKZQY
+    event_bindings: {click: btn_no_click}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Create and enter a secure password below.  Passwords
@@ -309,38 +311,6 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: XPIEZC,PWMUPB
-  - type: CheckBox
-    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', allow_indeterminate: false, visible: false, text: Check here if someone other than yourself has ownership rights to the data and credits attributable to the activities and measurements recorded by your account.,
-      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-      background: '', bold: false, checked: false, underline: false}
-    name: cb_oodc
-    layout_properties: {grid_position: 'OEDOAH,VCOHUD'}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Their First Name Here,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: tb_ofname
-    layout_properties:
-      col_widths: {}
-      grid_position: IKSRQI,JIYUDX
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Their Last Name Here,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: tb_olname
-    layout_properties:
-      col_widths: {}
-      grid_position: IKSRQI,ZQXBGE
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Their Email Address Here,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: small, type: email, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: tb_oemail
-    layout_properties: {grid_position: 'BSFVAM,BOOSJY'}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your First Name Here,
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
@@ -364,4 +334,63 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: ILEYRI,BLIGCU
+  - type: CheckBox
+    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', allow_indeterminate: false, visible: false, text: Check here if someone other than yourself has ownership rights to the data and credits attributable to the activities and measurements recorded by your account.,
+      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
+      background: '', bold: false, checked: false, underline: false}
+    name: cb_oodc
+    layout_properties: {grid_position: 'NPASDJ,KOLILF'}
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Their First Name Here,
+      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: tb_ofname
+    layout_properties:
+      col_widths: {}
+      grid_position: WWYTBS,YEWAJN
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Their Last Name Here,
+      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: tb_olname
+    layout_properties:
+      col_widths: {}
+      grid_position: WWYTBS,TBMAWJ
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Their Email Address Here,
+      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+      font: '', spacing_above: small, type: email, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: tb_oemail
+    layout_properties: {grid_position: 'ALEMRV,SJIEBV'}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: Submit, font_size: null, font: '', spacing_above: large,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: submit_pw_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: SQXPPD,VXLKYL
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: Cancel, font_size: null, font: '', spacing_above: large,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: cancel_pw_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: SQXPPD,WGOGDP
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: Your account information has been successfully submitted for review.,
+      font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: ''}
+    name: label_check_alink_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: ILTMGY,MTUGLW
 is_package: true
