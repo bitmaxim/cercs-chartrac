@@ -60,10 +60,17 @@ class RegisterComponent(RegisterComponentTemplate):
       self.label_cic_submit_msg.text = ""
       self.label_cic_submit_msg.visible = False
       cic = self.tb_CERCSInvCode.text
+      
       cic_row = anvil.server.call('lookup_cic',cic.strip())
       if cic_row != None:
+        self.label_cicq.visible = False
+        self.rb_cic_yes.visible = False
+        self.rb_cic_no.visible = False
         self.label_cic_submit_msg.text = "Code Verified"
+        self.button_submit_cic.visible = False
+        self.button_cancel_cic.visible = False
         self.label_cic_submit_msg.visible = True
+        self.tb_CERCSInvCode.visible = False
         self.label_authorized_eam.visible = True
         self.label_authorized_fnl.visible = True
         self.label_authorized_lnl.visible = True
@@ -74,11 +81,16 @@ class RegisterComponent(RegisterComponentTemplate):
         self.label_authorized_ln.visible = True
         self.label_authorized_email.text = ' ' + cic_row['GranteeEmail']
         self.label_authorized_email.visible = True
-        
+        self.label_accountq.visible = True
+        self.btn_yes.visible = True
+        self.btn_no.visible = True
         user = anvil.users.signup_with_email('azsunjss@hotmail.com','3dojiohgYYbjj%ebhg')
+      
       else:
         self.label_cic_submit_msg.text = "Invalid Code"
         self.label_cic_submit_msg.visible = True
+        self.tb_CERCSInvCode.text = ''
+        
       
 
   def button_1_click(self, **event_args):

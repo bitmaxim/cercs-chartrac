@@ -3,9 +3,9 @@ container:
   properties: {col_widths: '{}'}
 components:
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"QUTLCF":11,"VJBLBD":49,"WKTNBN":10,"FGOOIY":50,"YPRBGP":10,"QPXSCE":50,"ZZPFEV":10,"NVGUZC":50,"IQGKYK":7,"LHKZQY":53}'}
+  properties: {role: card, col_widths: '{"QUTLCF":11,"VJBLBD":49,"WKTNBN":10,"FGOOIY":50,"YPRBGP":10,"QPXSCE":50,"ZZPFEV":10,"NVGUZC":50,"IQGKYK":7,"LHKZQY":53,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50}'}
   name: card_1
-  layout_properties: {grid_position: 'FWSHRF,CJUFBC'}
+  layout_properties: {grid_position: 'FWSHRF,STEAUH'}
   components:
   - type: Label
     properties: {role: headline, align: left, tooltip: '', border: '', foreground: '',
@@ -67,9 +67,9 @@ components:
     layout_properties: {grid_position: 'ZPILEJ,BOOWVV'}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: SUBMIT CODE, font_size: null, font: '',
-      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
+      foreground: '', visible: false, text: SUBMIT, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
     name: button_submit_cic
     layout_properties: {grid_position: 'HZZPNO,QUTLCF'}
     event_bindings: {click: button_submit_cic_click}
@@ -91,8 +91,8 @@ components:
     layout_properties: {grid_position: 'YQLPAU,KPWDQW'}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'The Following Account Details Have Been Pre-Authorized
-        By A Project Or Program Principal:', font_size: null, font: '', spacing_above: small,
+      visible: false, text: 'The following account details have been pre-authorized
+        by a project or program principal:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
     name: label_authorized_eam
@@ -108,9 +108,9 @@ components:
       grid_position: GBHYKI,YPRBGP
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: solid black 2px, foreground: '',
-      visible: false, text: ' Gilbert', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+      visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: ''}
     name: label_authorized_fn
     layout_properties:
       col_widths: {}
@@ -126,9 +126,9 @@ components:
       grid_position: MSPBHI,ZZPFEV
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: solid black 2px, foreground: '',
-      visible: false, text: ' Mwangi', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+      visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: ''}
     name: label_authorized_ln
     layout_properties:
       col_widths: {}
@@ -144,9 +144,9 @@ components:
       grid_position: LNKKSQ,WKTNBN
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: solid black 2px, foreground: '',
-      visible: false, text: ' trebligmn@gmail.com', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+      visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: ''}
     name: label_authorized_email
     layout_properties: {grid_position: 'LNKKSQ,FGOOIY'}
   - type: Label
@@ -154,7 +154,7 @@ components:
       visible: false, text: 'Is this your name and email account?', font_size: null,
       font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
-    name: label_3
+    name: label_accountq
     layout_properties: {grid_position: 'HWIMWH,EUQHTK'}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
@@ -175,18 +175,80 @@ components:
       grid_position: POQYYS,LHKZQY
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Enter a secure password below.  Passwords must have 8 characters,
-      font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: ''}
+      visible: false, text: 'Create and enter a secure password below.  Passwords
+        must be 8 or more characters in length, including 1 or more decimal digits,
+        1 or more uppercase letters, and 1 or more lowercase letters.', font_size: null,
+      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: ''}
     name: label_4
     layout_properties: {grid_position: 'GFSENB,VHZGQI'}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: An activation link has been emailed to the account shown above.  You must click the activation link to finish your registration.,
-      font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: ''}
+      visible: false, text: 'Password:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_pw
+    layout_properties:
+      col_widths: {}
+      grid_position: DDTLTG,NHOFQO
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' Enter
+        Password Here', border: '', enabled: true, foreground: '', visible: false,
+      text: '', font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
+      italic: false, background: '', bold: false, underline: false}
+    name: tb_password
+    layout_properties: {grid_position: 'DDTLTG,IVXHGX'}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Re-Enter Password:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_pw_retyped
+    layout_properties:
+      col_widths: {}
+      grid_position: LYLEJJ,AQJFKM
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Re-Enter Password Here,
+      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: tb_password_retyped
+    layout_properties:
+      col_widths: {}
+      grid_position: LYLEJJ,RSWQHN
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: Submit, font_size: null, font: '', spacing_above: large,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: submit_pw
+    layout_properties: {grid_position: 'ZXZWOK,JKIUUG'}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: Cancel, font_size: null, font: '', spacing_above: large,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: cancel_pw
+    layout_properties:
+      col_widths: {}
+      grid_position: ZXZWOK,TGGLMI
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Your account has been successfully created, and an activation
+        link has been emailed to the account shown above.', font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: ''}
     name: label_check_alink
-    layout_properties: {grid_position: 'DDTLTG,TOWLCR'}
+    layout_properties: {grid_position: 'NIIBXO,TAMNYS'}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '#f00',
+      visible: false, text: You must click the activation link that has been sent to you to verify and finalize your registration.,
+      font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+      italic: false, background: '', bold: true, underline: false, icon: ''}
+    name: label_check_alink2
+    layout_properties:
+      col_widths: {}
+      grid_position: HLWHYL,HTYZTY
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Please select your primary role.  Note: An individual
