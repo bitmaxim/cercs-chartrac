@@ -126,7 +126,11 @@ class RegisterComponent(RegisterComponentTemplate):
       self.tb_password.text = ''
       self.tb_password_retyped = ''
     elif checkValidPW(origpw):
-      user = anvil.users.signup_with_email('azsunjss@hotmail.com','3dojiohgYYbjj%ebhg')
+      if checkValidEmail(self.label_authorized_email.text):
+        try:
+          user = anvil.users.signup_with_email('azsunjss@hotmail.com','3dojiohgYYbjj%ebhg')
+        except:
+          self.label_check_alink.text = "Account Creation Error"
     else:
       self.label_check_alink.text = "Password Does Not Contain Required Characters"
       self.tb_password.text = ''
