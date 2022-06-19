@@ -8,6 +8,12 @@ from anvil.google.drive import app_files
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+# import re module
+ 
+# re module provides support
+# for regular expressions
+import re
+
 # This is a module.
 # You can define variables and functions here, and use them from any form. For example, in a top-level form:
 #
@@ -70,3 +76,43 @@ def checkInt(str):
     return True
   except ValueError:
     return False
+  
+def checkValidPW(s):
+  l, u, p, d = 0, 0, 0, 0
+  if (len(s) >= 8):
+    for i in s:
+        # counting lowercase alphabets 
+        if (i.islower()):
+            l+=1            
+        # counting uppercase alphabets
+        if (i.isupper()):
+            u+=1            
+        # counting digits
+        if (i.isdigit()):
+            d+=1            
+        # counting the mentioned special characters
+        if(i=='@'or i=='$' or i=='_'):
+            p+=1           
+  if (l>=1 and u>=1 and p>=1 and d>=1 and l+p+u+d==len(s)):
+    return True
+  else:
+    return False
+  
+def checkValidEmail(s):
+# Python program to validate an Email
+ 
+# Make a regular expression
+# for validating an Email
+  regex = r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
+ 
+# Define a function for
+# for validating an Email
+ 
+    # pass the regular expression
+    # and the string into the fullmatch() method
+    
+  if(re.fullmatch(regex, s)):
+    return True
+  else:
+    return False
+ 

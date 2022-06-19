@@ -8,6 +8,7 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+import CERCS_CharTrac.data_access
 
 class RegisterComponent(RegisterComponentTemplate):
   def __init__(self, **properties):
@@ -124,8 +125,12 @@ class RegisterComponent(RegisterComponentTemplate):
       self.label_check_alink.text = "Passwords Do Not Match; Please Try Again"
       self.tb_password.text = ''
       self.tb_password_retyped = ''
-    else:
+    elif checkValidPW(origpw):
       user = anvil.users.signup_with_email('azsunjss@hotmail.com','3dojiohgYYbjj%ebhg')
+    else:
+      self.label_check_alink.text = "Password Does Not Contain Required Characters"
+      self.tb_password.text = ''
+      self.tb_password_retyped = ''
 
 
 
