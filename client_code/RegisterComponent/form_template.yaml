@@ -3,9 +3,9 @@ container:
   properties: {col_widths: '{}'}
 components:
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"QUTLCF":11,"VJBLBD":49,"WKTNBN":10,"FGOOIY":50,"YPRBGP":10,"QPXSCE":50,"ZZPFEV":10,"NVGUZC":50,"IQGKYK":7,"LHKZQY":53,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50}'}
+  properties: {role: card, col_widths: '{"QUTLCF":11,"VJBLBD":49,"WKTNBN":10,"FGOOIY":50,"YPRBGP":10,"QPXSCE":50,"ZZPFEV":10,"NVGUZC":50,"IQGKYK":7,"LHKZQY":53,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"ZUPJRV":10,"LACXTH":50,"KTJOPM":10,"NBWLDD":50,"DRZJOU":10,"DLBAZE":50,"YDZZLR":10,"NPNYKH":50}'}
   name: card_1
-  layout_properties: {grid_position: 'FWSHRF,STEAUH'}
+  layout_properties: {grid_position: 'NISOJR,TVPRYY'}
   components:
   - type: Label
     properties: {role: headline, align: left, tooltip: '', border: '', foreground: '',
@@ -210,10 +210,10 @@ components:
       col_widths: {}
       grid_position: LYLEJJ,AQJFKM
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Re-Enter Password Here,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' Re-Enter
+        Password Here', border: '', enabled: true, foreground: '', visible: false,
+      text: '', font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
+      italic: false, background: '', bold: false, underline: false}
     name: tb_password_retyped
     layout_properties:
       col_widths: {}
@@ -252,29 +252,83 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: HLWHYL,HTYZTY
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: Please enter your account details below., font_size: null,
+      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: ''}
+    name: label_their_name_email
+    layout_properties:
+      col_widths: {}
+      grid_position: OBCXYE,FOCSKM
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'First Name:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_authorized_fnl_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: DMZOOC,ZUPJRV
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your First Name Here,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' Enter
+        Your First Name Here', border: solid black 2px, enabled: true, foreground: '',
+      visible: false, text: '', font_size: null, font: '', spacing_above: small, type: text,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false}
     name: tb_fname
-    layout_properties: {grid_position: 'CCKIDB,VJWGBB'}
+    layout_properties: {grid_position: 'DMZOOC,LACXTH'}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Last Name:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_authorized_lnl_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: GHLHSM,KTJOPM
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your Last Name Here,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' Enter
+        Your Last Name Here', border: solid black 2px, enabled: true, foreground: '',
+      visible: false, text: '', font_size: null, font: '', spacing_above: small, type: text,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false}
     name: tb_lname
-    layout_properties: {grid_position: 'CCKIDB,LHTGNV'}
+    layout_properties: {grid_position: 'GHLHSM,NBWLDD'}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Email Address:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_authorized_emaill_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: BXMHDZ,DRZJOU
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your Email Address Here,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: small, type: email, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' Enter
+        Your Email Address Here', border: solid black 2px, enabled: true, foreground: '',
+      visible: false, text: '', font_size: null, font: '', spacing_above: small, type: email,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false}
     name: tb_email
     layout_properties:
       col_widths: {}
       grid_position: BXMHDZ,DLBAZE
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Password:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_pw_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: LLXCNA,YDZZLR
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' Enter
+        Your Email Address Here', border: solid black 2px, enabled: true, foreground: '',
+      visible: false, text: '', font_size: null, font: '', spacing_above: small, type: email,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false}
+    name: tb_email_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: LLXCNA,NPNYKH
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
@@ -282,10 +336,38 @@ components:
       icon: ''}
     name: label_your_name_email
     layout_properties: {grid_position: 'QEIIHD,LAZHUJ'}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: Submit, font_size: null, font: '', spacing_above: large,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: submit_pw_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: CNNPVE,QQBOHU
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: Cancel, font_size: null, font: '', spacing_above: large,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: cancel_pw_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: CNNPVE,DQGYBV
+  - type: CheckBox
+    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', allow_indeterminate: false, visible: false, text: 'Check here
+        if you are an independent producer of biochar who ', font_size: null, font: '',
+      spacing_above: small, spacing_below: small, italic: false, background: '', bold: false,
+      checked: false, underline: false}
+    name: cb_oodc_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: NVUFMC,SXDDHN
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Please select your primary role.  Note: An individual
-        may have multiple roles, and those roles can be specified later.', font_size: null,
+        may have additional roles, and those roles can be specified later.', font_size: null,
       font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
     name: label_prole
@@ -374,31 +456,21 @@ components:
       background: '', bold: false, underline: false}
     name: tb_oemail
     layout_properties: {grid_position: 'ALEMRV,SJIEBV'}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: ''}
-    name: label_their_name_email
-    layout_properties:
-      col_widths: {}
-      grid_position: DYZYNB,BELQYG
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: Submit, font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: submit_pw_copy
-    layout_properties:
-      col_widths: {}
-      grid_position: SQXPPD,VXLKYL
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: Cancel, font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: cancel_pw_copy
-    layout_properties:
-      col_widths: {}
-      grid_position: SQXPPD,WGOGDP
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: false,
+    text: '', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+    italic: false, background: '', bold: false, underline: false, icon: ''}
+  name: label_your_name_email_copy
+  layout_properties:
+    col_widths: {}
+    grid_position: YGNRZB,SRSNOZ
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: false,
+    text: 'Re-Enter Password:', font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_pw_retyped_copy
+  layout_properties:
+    col_widths: {}
+    grid_position: GFABCX,HSREBS
 is_package: true
