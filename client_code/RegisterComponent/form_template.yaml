@@ -252,6 +252,36 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: HLWHYL,HTYZTY
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your First Name Here,
+      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: tb_fname
+    layout_properties: {grid_position: 'CCKIDB,VJWGBB'}
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your Last Name Here,
+      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: tb_lname
+    layout_properties: {grid_position: 'CCKIDB,LHTGNV'}
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your Email Address Here,
+      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+      font: '', spacing_above: small, type: email, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: tb_email
+    layout_properties:
+      col_widths: {}
+      grid_position: BXMHDZ,DLBAZE
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: ''}
+    name: label_your_name_email
+    layout_properties: {grid_position: 'QEIIHD,LAZHUJ'}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Please select your primary role.  Note: An individual
@@ -259,7 +289,7 @@ components:
       font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
     name: label_prole
-    layout_properties: {grid_position: 'CCKIDB,LLTYUI'}
+    layout_properties: {grid_position: 'NVMLEB,DDRLFM'}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: false, text: Independent Producer of Biochar,
@@ -278,7 +308,7 @@ components:
       grid_position: ONUBNB,ECCKBR
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: false, text: Associate of a Biochar Project or Program,
+      enabled: true, foreground: '', value: '', visible: false, text: Non-Owner Associate of a Biochar Project or Program,
       font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
       background: '', bold: false, group_name: rgpr1, underline: false}
     name: rb_app
@@ -296,7 +326,7 @@ components:
       grid_position: EXXUBD,ETMDEC
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: false, text: Associate of a Clean Energy Project or Program (May Optionally Include Biochar),
+      enabled: true, foreground: '', value: '', visible: false, text: Non-Owner Associate of a Clean Energy Project or Program (May Optionally Include Biochar),
       font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
       background: '', bold: false, group_name: rgpr1, underline: false}
     name: rb_acepp
@@ -305,36 +335,13 @@ components:
       grid_position: VOVINK,SICLMK
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: false, text: Independent Inspector/Reviewer of Projects and Programs,
+      enabled: true, foreground: '', value: '', visible: false, text: Independent Inspector/Reviewer of One or More Projects and Programs,
       font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
       background: '', bold: false, group_name: rgpr1, underline: false}
     name: rb_irpp
     layout_properties:
       col_widths: {}
       grid_position: XPIEZC,PWMUPB
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your First Name Here,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: tb_fname
-    layout_properties: {grid_position: 'UDMCVO,AMGTAH'}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your Last Name Here,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: tb_lname
-    layout_properties: {grid_position: 'UDMCVO,XXXCIR'}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Your Email Address Here,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: small, type: email, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: tb_email
-    layout_properties:
-      col_widths: {}
-      grid_position: ILEYRI,BLIGCU
   - type: CheckBox
     properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', allow_indeterminate: false, visible: false, text: Check here if someone other than yourself has ownership rights to the data and credits attributable to the activities and measurements recorded by your account.,
@@ -367,6 +374,15 @@ components:
       background: '', bold: false, underline: false}
     name: tb_oemail
     layout_properties: {grid_position: 'ALEMRV,SJIEBV'}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: ''}
+    name: label_their_name_email
+    layout_properties:
+      col_widths: {}
+      grid_position: DYZYNB,BELQYG
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', visible: false, text: Submit, font_size: null, font: '', spacing_above: large,
@@ -385,13 +401,4 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: SQXPPD,WGOGDP
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Your account information has been successfully submitted for review.,
-      font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: ''}
-    name: label_check_alink_copy
-    layout_properties:
-      col_widths: {}
-      grid_position: ILTMGY,MTUGLW
 is_package: true
