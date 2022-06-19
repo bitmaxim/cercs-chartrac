@@ -23,7 +23,7 @@ components:
     layout_properties: {grid_position: 'JOBUHH,IWKEXV'}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#F00',
-      visible: true, text: 'Reopening Saturday, 18 June 2022', font_size: null, font: '',
+      visible: true, text: 'Reopening Sunday, 19 June 2022', font_size: null, font: '',
       spacing_above: large, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
     name: label_2_copy
