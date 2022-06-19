@@ -84,17 +84,23 @@ class RegisterComponent(RegisterComponentTemplate):
         self.label_accountq.visible = True
         self.btn_yes.visible = True
         self.btn_no.visible = True
-        user = anvil.users.signup_with_email('azsunjss@hotmail.com','3dojiohgYYbjj%ebhg')
-      
       else:
         self.label_cic_submit_msg.text = "Invalid Code"
         self.label_cic_submit_msg.visible = True
         self.tb_CERCSInvCode.text = ''
         
       
-
   def btn_yes_click(self, **event_args):
-     user = anvil.users.signup_with_email('azsunjss@hotmail.com','3dojiohgYYbjj%ebhg')
+    self.label_accountq.visible = False
+    self.btn_yes.visible = False
+    self.btn_no.visible = False
+    self.label_crpass.visible = True
+    self.label_pw.visible = True
+    self.tb_password.visible = True
+    self.label_pw_retyped.visible = True
+    self.tb_password_retyped.visible = True
+    
+
 
   def button_cancel_cic_click(self, **event_args):
     self.tb_CERCSInvCode.text = ""
@@ -110,5 +116,16 @@ class RegisterComponent(RegisterComponentTemplate):
 
   def btn_no_click(self, **event_args):
     pass
+
+  def btn_submit_pw_click(self, **event_args):
+    origpw = self.tb_password.text
+    retypepw = self.tb_password_retyped.text
+    if origpw.strip() != retypepw.strip():
+      self.label_check_alink.text = "Passwords Do Not Match; Please Try Again"
+      self.tb_password.text = ''
+      self.tb_password_retyped = ''
+    else:
+      user = anvil.users.signup_with_email('azsunjss@hotmail.com','3dojiohgYYbjj%ebhg')
+
 
 
