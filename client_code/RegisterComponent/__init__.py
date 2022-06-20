@@ -20,8 +20,12 @@ class RegisterComponent(RegisterComponentTemplate):
     # self.rb_cic_no.visible = True
     self.tb_dev_key.text = ""
     self.tb_dev_key.visible = True
-    self.tb_CERCSInvCode.visible = False
-    self.label_cic_submit_msg.visible = False
+    self.label_coe.text = ""
+    self.label_coe.visible = False
+    self.tb_coe.text = ""
+    self.tb_coe.visible = False
+    self.label_coe_submit_msg.text = ""
+    self.label_coe_submit_msg.visible = False
     self.label_prole.visible = False
     self.rb_ipb.visible = False
     self.rb_bpp.visible = False
@@ -34,13 +38,14 @@ class RegisterComponent(RegisterComponentTemplate):
 
   def rb_cic_yes_clicked(self, **event_args):
     if self.rb_cic_yes.selected == True:
-      self.label_cic_entry.text = "Enter Your CERCS Invitation Code In The Box Below"
-      self.tb_CERCSInvCode.placeholder = "Enter Code Here, Then Press Enter Key"
-      self.tb_CERCSInvCode.text = ""
-      self.label_cic_entry.visible = True
-      self.tb_CERCSInvCode.visible = True
-      self.button_submit_cic.visible = False
-      self.button_cancel_cic.visible = False
+      self.label_coe.text = "Enter Your CERCS Invitation Code:"
+      self.label_coe.visible = True
+      self.tb_coe.text = " "
+      self.tb_coe.visible = True
+      self.button_submit_cic.visible = True
+      self.button_cancel_cic.visible = True
+      self.label_coe_submit_msg.text = ""
+      self.label_coe_submit_msg.visible = False
       self.label_prole.visible = False
       self.rb_ipb.visible = False
       self.rb_bpp.visible = False
@@ -50,35 +55,39 @@ class RegisterComponent(RegisterComponentTemplate):
 
   def rb_cic_no_clicked(self, **event_args):
     if self.rb_cic_no.selected == True:
-      self.label_cic_entry.text = "Enter Your Email Address In The Box Below"
-      self.label_cic_entry.visible = True
-      self.tb_CERCSInvCode.text = ""
-      self.tb_CERCSInvCode.visible = False
-      self.button_submit_cic.visible = False
-      self.button_cancel_cic.visible = False
-      self.label_cic_submit_msg.visible = False
-      self.label_prole.visible = True
-      self.rb_ipb.visible = True
-      self.rb_bpp.visible = True
-      self.rb_ocepp.visible = True
-      self.rb_acepp.visible = True
-      self.rb_irpp.visible = True
+      self.label_coe.text = "Enter Your Email Address:"
+      self.label_coe.visible = True
+      self.tb_coe.text = " "
+      self.tb_coe.visible = True
+      self.button_submit_cic.visible = True
+      self.button_cancel_cic.visible = True
+      self.label_coe_submit_msg.text = ""
+      self.label_coe_submit_msg.visible = False
+      self.label_prole.visible = False
+      self.rb_ipb.visible = False
+      self.rb_bpp.visible = False
+      self.rb_ocepp.visible = False
+      self.rb_acepp.visible = False
+      self.rb_irpp.visible = False
 
   def button_submit_cic_click(self, **event_args):
-      self.label_cic_submit_msg.text = ""
-      self.label_cic_submit_msg.visible = False
-      cic = self.tb_CERCSInvCode.text
-      
-      cic_row = anvil.server.call('lookup_cic',cic.strip())
+      self.label_coe_submit_msg.text = ""
+      self.label_coe_submit_msg.visible = False
+      cic = self.tb_coe.text
+      if len(cic.strip()) == 0:
+        cic_row = None
+      else:
+        cic_row = anvil.server.call('lookup_cic',cic.strip())
       if cic_row != None:
         self.label_cicq.visible = False
         self.rb_cic_yes.visible = False
         self.rb_cic_no.visible = False
-        self.label_cic_submit_msg.text = "Code Verified"
+        self.tb_coe.visible = False
         self.button_submit_cic.visible = False
         self.button_cancel_cic.visible = False
-        self.label_cic_submit_msg.visible = True
-        self.tb_CERCSInvCode.visible = False
+        self.label_coe_submit_msg.text = "Code Verified"
+        self.label_coe_submit_msg.visible = True
+        
         self.label_authorized_eam.visible = True
         self.label_authorized_fnl.visible = True
         self.label_authorized_lnl.visible = True
@@ -93,9 +102,12 @@ class RegisterComponent(RegisterComponentTemplate):
         self.btn_yes.visible = True
         self.btn_no.visible = True
       else:
-        self.label_cic_submit_msg.text = "Invalid Code"
-        self.label_cic_submit_msg.visible = True
-        self.tb_CERCSInvCode.text = ''
+        if self.rb_cic_no.selected == True:
+          self.label_coe_submit_msg.text = "Invalid Email Address"
+        else:
+          self.label_coe_submit_msg.text = "Invalid CERCS Invitation Code"
+        self.label_coe_submit_msg.visible = True
+        self.tb_coe.text = ' '
         
       
   def btn_yes_click(self, **event_args):
@@ -111,11 +123,11 @@ class RegisterComponent(RegisterComponentTemplate):
 
 
   def button_cancel_cic_click(self, **event_args):
-    self.tb_CERCSInvCode.text = ""
-    self.tb_CERCSInvCode.visible = False
+    self.tb_coe.text = ""
+    self.tb_coe.visible = False
     self.button_submit_cic.visible = False
     self.button_cancel_cic.visible = False
-    self.label_cic_submit_msg.visible = False
+    self.label_coe_submit_msg.visible = False
     self.label_cicq.visible = True
     self.rb_cic_yes.visible = True
     self.rb_cic_yes.selected = False

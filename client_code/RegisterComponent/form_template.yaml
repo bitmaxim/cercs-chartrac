@@ -1,9 +1,11 @@
 container:
   type: ColumnPanel
-  properties: {col_widths: '{}'}
+  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+    spacing_below: small, background: ''}
 components:
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"WKTNBN":10,"FGOOIY":50,"YPRBGP":10,"QPXSCE":50,"ZZPFEV":10,"NVGUZC":50,"IQGKYK":7,"LHKZQY":53,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"ZUPJRV":10,"LACXTH":50,"KTJOPM":10,"NBWLDD":50,"DRZJOU":10,"DLBAZE":50,"YDZZLR":10,"NPNYKH":50,"WPFDNP":12,"MILINZ":10,"BODLHO":50}'}
+  properties: {role: card, col_widths: '{"WKTNBN":10,"FGOOIY":50,"YPRBGP":10,"QPXSCE":50,"ZZPFEV":10,"NVGUZC":50,"IQGKYK":7,"LHKZQY":53,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"ZUPJRV":10,"LACXTH":50,"KTJOPM":10,"NBWLDD":50,"DRZJOU":10,"DLBAZE":50,"YDZZLR":10,"NPNYKH":50,"MILINZ":10,"BODLHO":50,"KFVJXX":20,"FATCKQ":40}'}
   name: card_1
   layout_properties: {grid_position: 'NISOJR,TVPRYY'}
   components:
@@ -57,9 +59,9 @@ components:
     event_bindings: {clicked: rb_cic_yes_clicked}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: false, text: 'No, I wish
-        to apply for an account', font_size: null, font: '', spacing_above: small,
-      spacing_below: small, italic: false, background: '', bold: false, group_name: rgcic1,
+      enabled: true, foreground: '', value: '', visible: false, text: 'No, I would
+        like to apply for an account', font_size: null, font: '', spacing_above: none,
+      spacing_below: medium, italic: false, background: '', bold: false, group_name: rgcic1,
       underline: false}
     name: rb_cic_no
     layout_properties:
@@ -69,18 +71,18 @@ components:
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: '', font_size: null, font: '', spacing_above: large, icon_align: left,
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      spacing_below: medium, italic: false, background: '', bold: false, underline: false,
       icon: ''}
-    name: label_cic_entry
+    name: label_coe
     layout_properties:
       col_widths: {}
-      grid_position: ZPILEJ,WPFDNP
+      grid_position: LVMBAT,KFVJXX
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: solid black 2px, enabled: true, foreground: '', visible: false, text: ' ',
-      font_size: null, font: '', spacing_above: large, type: text, spacing_below: small,
+      border: solid blue 2px, enabled: true, foreground: '', visible: false, text: ' ',
+      font_size: null, font: '', spacing_above: large, type: text, spacing_below: medium,
       italic: false, background: '', bold: false, underline: false}
-    name: tb_CERCSInvCode
+    name: tb_coe
     layout_properties: {grid_position: 'LVMBAT,FATCKQ'}
     event_bindings: {pressed_enter: tb_CERCSInvCode_pressed_enter}
   - type: Button
@@ -106,7 +108,7 @@ components:
       visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
       spacing_below: small, italic: false, background: '', bold: false, underline: false,
       icon: ''}
-    name: label_cic_submit_msg
+    name: label_coe_submit_msg
     layout_properties: {grid_position: 'YQLPAU,KPWDQW'}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
@@ -496,8 +498,8 @@ components:
     visible: false, text: 'Do you have a CERCS Invitation Code?', font_size: null,
     font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
     background: '', bold: false, underline: false, icon: ''}
-  name: label_cicq_copy_2
+  name: label_cicq_copy
   layout_properties:
     col_widths: {}
-    grid_position: UBWAKK,XCUXBZ
+    grid_position: IZPKCB,RKUIEV
 is_package: true
