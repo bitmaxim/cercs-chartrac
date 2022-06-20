@@ -42,8 +42,8 @@ class RegisterComponent(RegisterComponentTemplate):
       self.label_coe.visible = True
       self.tb_coe.text = " "
       self.tb_coe.visible = True
-      self.button_submit_cic.visible = True
-      self.button_cancel_cic.visible = True
+      self.btn_submit_coe.visible = True
+      self.btn_cancel_coe.visible = True
       self.label_coe_submit_msg.text = ""
       self.label_coe_submit_msg.visible = False
       self.label_authorized_eam.text = ""
@@ -61,8 +61,8 @@ class RegisterComponent(RegisterComponentTemplate):
       self.label_coe.visible = True
       self.tb_coe.text = " "
       self.tb_coe.visible = True
-      self.button_submit_cic.visible = True
-      self.button_cancel_cic.visible = True
+      self.btn_submit_coe.visible = True
+      self.btn_cancel_coe.visible = True
       self.label_coe_submit_msg.text = ""
       self.label_coe_submit_msg.visible = False
       self.label_prole.visible = False
@@ -72,7 +72,7 @@ class RegisterComponent(RegisterComponentTemplate):
       self.rb_acepp.visible = False
       self.rb_irpp.visible = False
 
-  def button_submit_cic_click(self, **event_args):
+  def btn_submit_coe_click(self, **event_args):
       self.label_coe_submit_msg.text = ""
       self.label_coe_submit_msg.visible = False
       coe = self.tb_coe.text.strip()
@@ -89,8 +89,8 @@ class RegisterComponent(RegisterComponentTemplate):
           self.label_coe.text = ""
           self.label_coe.visible = False
           self.tb_coe.visible = False
-          self.button_submit_cic.visible = False
-          self.button_cancel_cic.visible = False
+          self.btn_submit_coe.visible = False
+          self.btn_cancel_coe.visible = False
           self.label_coe_submit_msg.text = ""
           self.label_coe_submit_msg.visible = False
           self.label_authorized_eam.text = "Please enter your account details below:"
@@ -107,8 +107,8 @@ class RegisterComponent(RegisterComponentTemplate):
           self.label_coe.text = ""
           self.label_coe.visible = False
           self.tb_coe.visible = False
-          self.button_submit_cic.visible = False
-          self.button_cancel_cic.visible = False
+          self.btn_submit_coe.visible = False
+          self.btn_cancel_coe.visible = False
           self.label_coe_submit_msg.text = "Code Verified"
           self.label_coe_submit_msg.visible = True
           self.label_authorized_eam.text = "The following account details have been pre-authorized by a project or program principal:"
@@ -135,13 +135,13 @@ class RegisterComponent(RegisterComponentTemplate):
       self.tb_lname.visible = True
       self.tb_email.visible = True
  
-  def button_cancel_cic_click(self, **event_args):
+  def btn_cancel_coe_click(self, **event_args):
     self.label_coe.text = ""
     self.label_coe.visible = False
     self.tb_coe.text = ""
     self.tb_coe.visible = False
-    self.button_submit_cic.visible = False
-    self.button_cancel_cic.visible = False
+    self.btn_submit_coe.visible = False
+    self.btn_cancel_coe.visible = False
     self.label_coe_submit_msg.visible = False
     self.label_cicq.visible = True
     self.rb_cic_yes.visible = True
@@ -151,8 +151,8 @@ class RegisterComponent(RegisterComponentTemplate):
        
   def btn_confirm_ne_click(self, **event_args):
     self.label_accountq.visible = False
-    self.btn_yes.visible = False
-    self.btn_no.visible = False
+    self.btn_confirm_ne.visible = False
+    self.btn_cancel_ne.visible = False
     self.label_crpass.visible = True
     self.label_pw.visible = True
     self.tb_password.visible = True
@@ -224,6 +224,11 @@ class RegisterComponent(RegisterComponentTemplate):
       self.label_cicq.visible = True
       self.rb_cic_yes.visible = True
       self.rb_cic_no.visible = True
+
+  def btn_cancel_pw_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    pass
+
   
 
 
