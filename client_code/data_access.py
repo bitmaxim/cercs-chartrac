@@ -12,7 +12,7 @@ from anvil.tables import app_tables
  
 # re module provides support
 # for regular expressions
-import re
+import re as re
 
 # This is a module.
 # You can define variables and functions here, and use them from any form. For example, in a top-level form:
@@ -111,7 +111,7 @@ def checkValidEmail(s):
     # pass the regular expression
     # and the string into the fullmatch() method
     
-  if(re.fullmatch(regex, s)):
+  if(re.search(regex, s)):
     return True
   else:
     return False
