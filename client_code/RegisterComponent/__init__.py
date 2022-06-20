@@ -150,6 +150,18 @@ class RegisterComponent(RegisterComponentTemplate):
     self.rb_cic_no.visible = True
        
   def btn_confirm_ne_click(self, **event_args):
+    fntext = self.tb_fname.text
+    lntext = self.tb_lname.text
+    if len(fntext.strip()) < 1:
+      self.label_nm_err_msg.text = "First Name Is Missing"
+      self.label_nm_err_msg.visible = True
+      return
+    if len(lntext.strip()) < 1:
+      self.label_nm_err_msg.text = "Last Name Is Missing"
+      self.label_nm_err_msg.visible = True
+      return
+    self.label_nm_err_msg.text = ""
+    self.label_nm_err_msg.visible = False
     self.label_accountq.visible = False
     self.btn_confirm_ne.visible = False
     self.btn_cancel_ne.visible = False
@@ -158,12 +170,17 @@ class RegisterComponent(RegisterComponentTemplate):
     self.tb_password.visible = True
     self.label_pw_retyped.visible = True
     self.tb_password_retyped.visible = True
-
+    self.btn_submit_pw.visible = True
+    self.btn_cancel_pw.visible = True
+    
   def btn_cancel_ne_click(self, **event_args):
+    self.label_nm_err_msg.text = ""
+    self.label_nm_err_msg.visible = False
     self.label_authorized_eam.visible = False
     self.label_authorized_fnl.visible = False
     self.label_authorized_lnl.visible = False
     self.label_authorized_emaill.visible = False
+    
 
   def btn_submit_pw_click(self, **event_args):
     origpw = self.tb_password.text
@@ -183,43 +200,11 @@ class RegisterComponent(RegisterComponentTemplate):
       self.tb_password.text = ''
       self.tb_password_retyped = ''
 
-  def tb_CERCSInvCode_pressed_enter(self, **event_args):
-    self.label_cic_submit_msg.text = ""
-    self.label_cic_submit_msg.visible = False
-    cic = self.tb_CERCSInvCode.text  
-    cic_row = anvil.server.call('lookup_cic',cic.strip())
-    if cic_row != None:
-      self.label_cicq.visible = False
-      self.rb_cic_yes.visible = False
-      self.rb_cic_no.visible = False
-      self.label_cic_submit_msg.text = "Code Verified"
-      self.button_submit_cic.visible = False
-      self.button_cancel_cic.visible = False
-      self.label_cic_submit_msg.visible = True
-      self.tb_CERCSInvCode.visible = False
-      self.label_authorized_eam.visible = True
-      self.label_authorized_fnl.visible = True
-      self.label_authorized_lnl.visible = True
-      self.label_authorized_emaill.visible = True
-      self.label_authorized_fn.text = ' ' + cic_row['GranteeFN']
-      self.label_authorized_fn.visible = True
-      self.label_authorized_ln.text = ' ' + cic_row['GranteeLN']
-      self.label_authorized_ln.visible = True
-      self.label_authorized_email.text = ' ' + cic_row['GranteeEmail']
-      self.label_authorized_email.visible = True
-      self.label_accountq.visible = True
-      self.btn_yes.visible = True
-      self.btn_no.visible = True
-    else:
-      self.label_cic_submit_msg.text = "Invalid Code"
-      self.label_cic_submit_msg.visible = True
-      self.tb_CERCSInvCode.text = ''
-        
-
+  
   def tb_dev_key_pressed_enter(self, **event_args):
     devKey = self.tb_dev_key.text
     self.tb_dev_key.text = ""
-    if devKey.strip() == "jssjssjss":
+    if devKey.strip() == "uu":
       self.tb_dev_key.visible = False
       self.label_cicq.visible = True
       self.rb_cic_yes.visible = True
