@@ -236,7 +236,7 @@ components:
       grid_position: LYLEJJ,AQJFKM
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' Re-Enter
-        Password Here', border: '', enabled: true, foreground: '', visible: false,
+        Password Here', border: solid black 2px, enabled: true, foreground: '', visible: false,
       text: '', font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
       italic: false, background: '', bold: false, underline: false}
     name: tb_password_retyped
