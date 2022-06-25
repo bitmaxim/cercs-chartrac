@@ -195,10 +195,10 @@ class RegisterComponent(RegisterComponentTemplate):
   def btn_submit_pw_click(self, **event_args):
     origpw = self.tb_password.text
     retypepw = self.tb_password_retyped.text
+    user = None
     if origpw.strip() != retypepw.strip():
       self.label_check_alink.text = "Passwords Do Not Match; Please Try Again"
-      self.tb_password.text = ''
-      self.tb_password_retyped = ''
+      '
     elif data_access.checkValidPW(origpw):
       if data_access.checkValidEmail(self.label_authorized_email.text):
         try:
@@ -213,6 +213,14 @@ class RegisterComponent(RegisterComponentTemplate):
         self.label_check_alink.text = "Invalid Email Address.  Contact Project/Program Authority."
     else:
       self.label_check_alink.text = "Password Does Not Conform To Requirements"
+    self.label_check_alink.visible = True
+    if user != None:
+      self.label_check_alink2.visible = True
+      self.label_pw_retyped.visible = False
+      self.tb_password_retyped.visible = False
+      self.btn_submit_pw.visible = False
+      self.btn_cancel_pw.visible = False
+    else:
       self.tb_password.text = ''
       self.tb_password_retyped = ''
 
