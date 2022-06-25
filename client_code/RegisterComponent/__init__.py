@@ -200,7 +200,7 @@ class RegisterComponent(RegisterComponentTemplate):
       self.label_check_alink.text = "Passwords Do Not Match; Please Try Again"
       '
     elif data_access.checkValidPW(origpw):
-      if data_access.checkValidEmail(self.label_authorized_email.text):
+      if data_access.checkValidEmail(self.tb_email.text):
         try:
           user = anvil.users.signup_with_email('azsunjss@hotmail.com','3dojiohgYYbjj%ebhg')
           if user != None:
@@ -222,7 +222,7 @@ class RegisterComponent(RegisterComponentTemplate):
       self.btn_cancel_pw.visible = False
     else:
       self.tb_password.text = ''
-      self.tb_password_retyped = ''
+      self.tb_password_retyped.text = ''
 
 
   def btn_cancel_pw_click(self, **event_args):

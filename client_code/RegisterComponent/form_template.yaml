@@ -262,11 +262,11 @@ components:
       grid_position: ZXZWOK,TGGLMI
     event_bindings: {click: btn_cancel_pw_click}
   - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '#f00',
       visible: false, text: 'Your account has been successfully created, and an activation
         link has been emailed to the account shown above.', font_size: null, font: '',
       spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
+      background: '', bold: true, underline: false, icon: ''}
     name: label_check_alink
     layout_properties: {grid_position: 'NIIBXO,TAMNYS'}
   - type: Label
