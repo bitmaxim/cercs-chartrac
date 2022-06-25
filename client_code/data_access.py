@@ -91,9 +91,10 @@ def checkValidPW(s):
         if (i.isdigit()):
             d+=1            
         # counting the mentioned special characters
-        if(i=='@'or i=='$' or i=='_'):
-            p+=1           
-  if (l>=1 and u>=1 and p>=1 and d>=1 and l+p+u+d==len(s)):
+        # if(i=='@'or i=='$' or i=='_'):
+        #     p+=1           
+  # if (l>=1 and u>=1 and p>=1 and d>=1 and l+p+u+d==len(s)):
+  if (l>=1 and u>=1 and d>=1 and l+u+d==len(s)):
     return True
   else:
     return False

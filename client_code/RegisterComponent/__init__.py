@@ -36,6 +36,16 @@ class RegisterComponent(RegisterComponentTemplate):
     self.rb_cic_yes.selected = False
     self.rb_cic_no.selected = False
 
+  def tb_dev_key_pressed_enter(self, **event_args):
+    devKey = self.tb_dev_key.text
+    self.tb_dev_key.text = ""
+    if devKey.strip() == "uu":
+      self.tb_dev_key.visible = False
+      self.label_cicq.visible = True
+      self.rb_cic_yes.visible = True
+      self.rb_cic_no.visible = True
+    
+    
   def rb_cic_yes_clicked(self, **event_args):
     if self.rb_cic_yes.selected == True:
       self.label_coe.text = "Enter Your CERCS Invitation Code Below"
@@ -189,31 +199,35 @@ class RegisterComponent(RegisterComponentTemplate):
       self.label_check_alink.text = "Passwords Do Not Match; Please Try Again"
       self.tb_password.text = ''
       self.tb_password_retyped = ''
-    elif checkValidPW(origpw):
-      if checkValidEmail(self.label_authorized_email.text):
+    elif data_access.checkValidPW(origpw):
+      if data_access.checkValidEmail(self.label_authorized_email.text):
         try:
           user = anvil.users.signup_with_email('azsunjss@hotmail.com','3dojiohgYYbjj%ebhg')
+          if user != None:
+            self.label_check_alink.text = "Your account has been successfully created, and an activation link has been emailed to the account shown above."
+          else:
+            self.label_check_alink.text = "Account Creation Error"
         except:
           self.label_check_alink.text = "Account Creation Error"
+      else:
+        self.label_check_alink.text = "Invalid Email Address.  Contact Project/Program Authority."
     else:
-      self.label_check_alink.text = "Password Does Not Contain Required Characters"
+      self.label_check_alink.text = "Password Does Not Conform To Requirements"
       self.tb_password.text = ''
       self.tb_password_retyped = ''
 
-  
-  def tb_dev_key_pressed_enter(self, **event_args):
-    devKey = self.tb_dev_key.text
-    self.tb_dev_key.text = ""
-    if devKey.strip() == "uu":
-      self.tb_dev_key.visible = False
-      self.label_cicq.visible = True
-      self.rb_cic_yes.visible = True
-      self.rb_cic_no.visible = True
 
   def btn_cancel_pw_click(self, **event_args):
-    """This method is called when the button is clicked"""
-    pass
-
+    self.label_crpass.visible = False
+    self.label_pw.visible = False
+    self.tb_password.visible = False
+    self.label_pw_retyped.visible = False
+    self.tb_password_retyped.visible = False
+    self.btn_submit_pw.visible = False
+    self.btn_cancel_pw.visible = False
+    self.label_accountq.visible = True
+    self.btn_confirm_ne.visible = True
+    self.btn_cancel_ne.visible = True
   
 
 

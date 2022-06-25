@@ -203,7 +203,7 @@ components:
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Create and enter a secure password below.  Passwords
-        must be 8 or more characters in length, including 1 or more decimal digits,
+        must be 8 or more characters in length, including 1 or more numerical digits,
         1 or more uppercase letters, and 1 or more lowercase letters.', font_size: null,
       font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
