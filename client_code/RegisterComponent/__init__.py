@@ -216,6 +216,9 @@ class RegisterComponent(RegisterComponentTemplate):
     self.label_check_alink.visible = True
     if user != None:
       self.label_check_alink2.visible = True
+      self.label_crpass.visible = False
+      self.label_pw.visible = False
+      self.tb_password.visible = False
       self.label_pw_retyped.visible = False
       self.tb_password_retyped.visible = False
       self.btn_submit_pw.visible = False
