@@ -30,4 +30,13 @@ def lookup_cic(cic):
     cic_row = None
   
   return cic_row
- 
+
+@anvil.server.callable
+def lookup_accountemail(emailaddr):
+  
+  try:
+    ae_row = app_tables.users.get(email=emailaddr)
+  except:
+    ae_row = None
+  
+  return ae_row

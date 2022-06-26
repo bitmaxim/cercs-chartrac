@@ -92,6 +92,10 @@ class RegisterComponent(RegisterComponentTemplate):
           self.label_coe_submit_msg.text = "Invalid Email Address"
           self.label_coe_submit_msg.visible = True
           return
+        elif anvil.server.call('lookup_accountemail', coe) != None:
+          self.label_coe_submit_msg.text = "Email Address Already Registered To An Existing Account"
+          self.label_coe_submit_msg.visible = True
+          return
         else:
           self.label_cicq.visible = False
           self.rb_cic_yes.visible = False
@@ -190,8 +194,19 @@ class RegisterComponent(RegisterComponentTemplate):
     self.label_authorized_fnl.visible = False
     self.label_authorized_lnl.visible = False
     self.label_authorized_emaill.visible = False
-    
-
+    self.tb_fname.visible = False
+    self.tb_lname.visible = False
+    self.tb_email.visible = False
+    self.label_coe_submit_msg.visible = False
+    self.label_accountq.visible = False
+    self.label_cicq.visible = True
+    self.rb_cic_yes.visible = True
+    self.rb_cic_no.visible = True
+    self.btn_confirm_ne.visible = False
+    self.btn_cancel_ne.visible = False
+    self.rb_cic_yes.selected = False
+    self.rb_cic_no.selected = False
+  
   def btn_submit_pw_click(self, **event_args):
     origpw = self.tb_password.text
     retypepw = self.tb_password_retyped.text
@@ -201,14 +216,25 @@ class RegisterComponent(RegisterComponentTemplate):
       '
     elif data_access.checkValidPW(origpw):
       if data_access.checkValidEmail(self.tb_email.text):
-        try:
-          user = anvil.users.signup_with_email('azsunjss@hotmail.com','3dojiohgYYbjj%ebhg')
-          if user != None:
-            self.label_check_alink.text = "Your account has been successfully created, and an activation link has been emailed to the account shown above."
-          else:
+        ae_row = anvil.server.call('lookup_accountemail', self.tb_email.text)
+        if ae_row != None:
+          self.label_check_alink.text = "Email Address Already Registered To An Account"
+          self.label_crpass.visible = False
+          self.label_pw.visible = False
+          self.tb_password.visible = False
+          self.label_pw_retyped.visible = False
+          self.tb_password_retyped.visible = False
+          self.btn_submit_pw.visible = False
+          self.btn_cancel_pw.visible = False
+        else:
+          try:
+            user = anvil.users.signup_with_email('azsunjss@hotmail.com','3dojiohgYYbjj%ebhg')
+            if user != None:
+              self.label_check_alink.text = "Your account has been successfully created, and an activation link has been emailed to the account shown above."
+            else:
+              self.label_check_alink.text = "Account Creation Error"
+          except:
             self.label_check_alink.text = "Account Creation Error"
-        except:
-          self.label_check_alink.text = "Account Creation Error"
       else:
         self.label_check_alink.text = "Invalid Email Address.  Contact Project/Program Authority."
     else:
