@@ -17,6 +17,10 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
+    user = data_access.the_user()
+    uemail = user[email]
+    userprojs = app_tables.projectsusers.search(User_Email=uemail)
+    self.dd_projname.items = [(r['BiomassName'], r) for r in app_tables.projectsusers.search(tables.order_by('BiomassName'))]
     # Any code you write here will run when the form opens.
     measurements = CERCS_CharTrac.data_access.my_measurements()
     for m in measurements:

@@ -79,7 +79,7 @@ components:
     grid_position: MXTLEX,KUQLRW
 - type: Label
   properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
-    visible: true, text: 'My Roles: ', font_size: 18, font: '', spacing_above: small,
+    visible: true, text: 'My Role: ', font_size: 18, font: '', spacing_above: small,
     icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
     underline: false, icon: ''}
   name: label_3_copy_3
