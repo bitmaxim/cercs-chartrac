@@ -40,3 +40,9 @@ def lookup_accountemail(emailaddr):
     ae_row = None
   
   return ae_row
+
+@anvil.server.callable
+def lookup_user_role(user, project):
+  
+  try:
+    pu_row = app_tables.projectsusers.get()

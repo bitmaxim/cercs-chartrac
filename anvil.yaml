@@ -92,6 +92,9 @@ db_schema:
     - name: PreAuthDateTime
       admin_ui: {width: 200}
       type: datetime
+    - name: HoursPreAuthValid
+      admin_ui: {width: 200}
+      type: number
     - name: CERCSInvCode
       admin_ui: {width: 200}
       type: string
@@ -112,9 +115,6 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: userroles
-    - name: GranteeTmpPW
-      admin_ui: {width: 200}
-      type: string
   locationtypes:
     title: LocationTypes
     client: none
@@ -235,21 +235,6 @@ db_schema:
       type: string
     - name: enabled
       admin_ui: {width: 100}
-      type: bool
-    - name: dev_restricted
-      admin_ui: {width: 200}
-      type: bool
-    - name: is_proj_manager
-      admin_ui: {width: 200}
-      type: bool
-    - name: is_field_superv
-      admin_ui: {width: 200}
-      type: bool
-    - name: is_field_data_entry
-      admin_ui: {width: 200}
-      type: bool
-    - name: is_reviewer
-      admin_ui: {width: 200}
       type: bool
     - name: signed_up
       admin_ui: {width: 205.333666}
