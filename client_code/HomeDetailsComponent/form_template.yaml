@@ -148,7 +148,7 @@ components:
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: 'You haven''t recorded any measurements yet.   After you
-        begin entering data, you''ll be able to see it charted here.', font_size: null,
+        begin entering data, you''ll be able to see graphical charts here.', font_size: null,
       font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
     name: label_2
