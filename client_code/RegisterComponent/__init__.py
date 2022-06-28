@@ -68,20 +68,8 @@ class RegisterComponent(RegisterComponentTemplate):
   def rb_cic_no_clicked(self, **event_args):
     if self.rb_cic_no.selected == True:
       self.dd_country.visible = True
-      self.label_coe.text = "Enter Your Email Address Below"
-      self.label_coe.visible = True
-      self.tb_coe.text = " "
-      self.tb_coe.visible = True
-      self.btn_submit_coe.visible = True
-      self.btn_cancel_coe.visible = True
-      self.label_coe_submit_msg.text = ""
-      self.label_coe_submit_msg.visible = False
-      self.label_prole.visible = False
-      self.rb_ipb.visible = False
-      self.rb_bpp.visible = False
-      self.rb_ocepp.visible = False
-      self.rb_acepp.visible = False
-      self.rb_irpp.visible = False
+      
+      
 
   def btn_submit_coe_click(self, **event_args):
       self.label_coe_submit_msg.text = ""
@@ -268,9 +256,15 @@ class RegisterComponent(RegisterComponentTemplate):
 
   def dd_country_change(self, **event_args):
     if self.dd_country.selected_value == "USA":
+      self.lb_city.visible = False
+      self.tb_city.visible = False
       self.dd_state.visible = True
     else:
       self.dd_state.visible = False
+      self.lb_city.visible = True
+      self.tb_city.visible = True
+      self.btn_cont_loc.visible = True
+      self.btn_cancel_loc.visible = True
 
   def dd_state_change(self, **event_args):
     if self.dd_state.selected_value != self.dd_state.placeholder:
@@ -281,20 +275,45 @@ class RegisterComponent(RegisterComponentTemplate):
       self.tb_city.visible = False
 
   def btn_cont_loc_click(self, **event_args):
-    city = self.tb_city
-    city = city.strip()
+    city = self.tb_city.text.strip()
     if len(city) < 1:
-      self.tb_coe.text = "Name of City Required"
-      self.tb_coe.visible = True
+      self.label_coe.text = "Name of City Required"
+      self.label_coe.foreground ="#F00"
+      self.label_coe.bold = True
+      self.label_coe.visible = True
     else:
-      self.tb_coe.text = ""
-      self.tb_coe.visible = False
+      self.label_coe.text = ""
+      self.label_coe.visible = False
       self.btn_cancel_loc.visible = False
       self.btn_cont_loc.visible = False
       self.lb_title.visible = True
       self.tb_title.visible = True
       
       
+
+  def btn_cont_pdesc_click(self, **event_args):
+    if len(self.tb_title.text.strip) < 1:
+      self.label_coe.text = "Title Required"
+      self.label_coe.visible = True
+    elif len(self.ta_desc.text.strip) < 1:
+      self.label_coe.text = "Description Required"
+      self.label_coe.visible = True
+    else:
+      self.label_coe.text = "Enter Your Email Address Below"
+      self.label_coe.visible = True
+      self.tb_coe.text = " "
+      self.tb_coe.visible = True
+      self.btn_submit_coe.visible = True
+      self.btn_cancel_coe.visible = True
+      self.label_coe_submit_msg.text = ""
+      self.label_coe_submit_msg.visible = False
+      self.label_prole.visible = False
+      self.rb_ipb.visible = False
+      self.rb_bpp.visible = False
+      self.rb_ocepp.visible = False
+      self.rb_acepp.visible = False
+      self.rb_irpp.visible = False
+
 
 
 

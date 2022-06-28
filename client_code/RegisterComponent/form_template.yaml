@@ -5,7 +5,7 @@ container:
     spacing_below: small, background: ''}
 components:
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"WKTNBN":6,"YPRBGP":5,"ZZPFEV":5,"IQGKYK":10,"LHKZQY":50,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"SIGWRG":37,"IBBXVO":37,"YBJYUT":44,"DCLYSY":15,"HPIPXQ":45,"KDCLBM":15,"ZYBHYY":45,"YVAVDA":10,"SGDQKY":10,"EPNFDA":40,"QTWCRX":20,"YOVVTA":40,"ASVQBQ":15,"ZYQIQF":45,"KVFZRB":10,"XMMTLB":50}'}
+  properties: {role: card, col_widths: '{"WKTNBN":6,"YPRBGP":5,"ZZPFEV":5,"IQGKYK":10,"LHKZQY":50,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"SIGWRG":37,"IBBXVO":37,"YBJYUT":44,"DCLYSY":15,"HPIPXQ":45,"KDCLBM":15,"ZYBHYY":45,"YVAVDA":10,"SGDQKY":10,"EPNFDA":40,"QTWCRX":20,"YOVVTA":40,"ASVQBQ":15,"ZYQIQF":45,"KVFZRB":10,"XMMTLB":50,"RGNTSU":10,"AHJDJY":50}'}
   name: card_1
   layout_properties: {grid_position: 'NISOJR,TVPRYY'}
   components:
@@ -175,6 +175,21 @@ components:
       spacing_below: small, italic: false, background: '', bold: false, underline: false}
     name: ta_desc
     layout_properties: {grid_position: 'HTOMHK,KOYKZY'}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: CONTINUE, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: btn_cont_pdesc
+    layout_properties: {grid_position: 'AKHGEX,RGNTSU'}
+    event_bindings: {click: btn_cont_pdesc_click}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: btn_cancel_pdesc
+    layout_properties: {grid_position: 'AKHGEX,AHJDJY'}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: '', font_size: null, font: '', spacing_above: large, icon_align: left,
