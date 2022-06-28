@@ -67,6 +67,7 @@ class RegisterComponent(RegisterComponentTemplate):
 
   def rb_cic_no_clicked(self, **event_args):
     if self.rb_cic_no.selected == True:
+      self.dd_country.visible = True
       self.label_coe.text = "Enter Your Email Address Below"
       self.label_coe.visible = True
       self.tb_coe.text = " "
@@ -264,6 +265,39 @@ class RegisterComponent(RegisterComponentTemplate):
     self.label_accountq.visible = True
     self.btn_confirm_ne.visible = True
     self.btn_cancel_ne.visible = True
+
+  def dd_country_change(self, **event_args):
+    if self.dd_country.selected_value == "USA":
+      self.dd_state.visible = True
+    else:
+      self.dd_state.visible = False
+
+  def dd_state_change(self, **event_args):
+    if self.dd_state.selected_value != self.dd_state.placeholder:
+      self.lb_city.visible = True
+      self.tb_city.visible = True
+    else:
+      self.lb_city.visible = False
+      self.tb_city.visible = False
+
+  def btn_cont_loc_click(self, **event_args):
+    city = self.tb_city
+    city = city.strip()
+    if len(city) < 1:
+      self.tb_coe.text = "Name of City Required"
+      self.tb_coe.visible = True
+    else:
+      self.tb_coe.text = ""
+      self.tb_coe.visible = False
+      self.btn_cancel_loc.visible = False
+      self.btn_cont_loc.visible = False
+      self.lb_title.visible = True
+      self.tb_title.visible = True
+      
+      
+
+
+
   
 
 
