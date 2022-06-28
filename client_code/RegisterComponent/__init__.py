@@ -213,7 +213,6 @@ class RegisterComponent(RegisterComponentTemplate):
     user = None
     if origpw.strip() != retypepw.strip():
       self.label_check_alink.text = "Passwords Do Not Match; Please Try Again"
-      '
     elif data_access.checkValidPW(origpw):
       if data_access.checkValidEmail(self.tb_email.text):
         ae_row = anvil.server.call('lookup_accountemail', self.tb_email.text)
@@ -228,7 +227,7 @@ class RegisterComponent(RegisterComponentTemplate):
           self.btn_cancel_pw.visible = False
         else:
           try:
-            user = anvil.users.signup_with_email('azsunjss@hotmail.com','3dojiohgYYbjj%ebhg')
+            user = anvil.users.signup_with_email(self.tb_email.text, origpw.strip())
             if user != None:
               self.label_check_alink.text = "Your account has been successfully created, and an activation link has been emailed to the account shown above."
             else:

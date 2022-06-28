@@ -66,7 +66,7 @@ db_schema:
       type: string
   projectsusers:
     title: ProjectsUsers
-    client: none
+    client: full
     server: full
     columns:
     - name: Project
@@ -84,6 +84,10 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: userroles
+    - name: ProjectR
+      admin_ui: {width: 200}
+      type: link_single
+      target: projects
   preauthusers:
     title: PreAuthUsers
     client: none
@@ -310,12 +314,9 @@ db_schema:
       type: string
   projects:
     title: Projects
-    client: none
+    client: full
     server: full
     columns:
-    - name: ProjectID
-      admin_ui: {width: 200}
-      type: string
     - name: ProjectName
       admin_ui: {width: 200}
       type: string
