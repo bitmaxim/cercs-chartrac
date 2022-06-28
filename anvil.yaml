@@ -335,6 +335,17 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: users
+  usstates:
+    title: USStates
+    client: none
+    server: full
+    columns:
+    - name: StateName
+      admin_ui: {width: 200}
+      type: string
+    - name: Abbreviation
+      admin_ui: {width: 200}
+      type: string
   biomassconfigurations:
     title: BiomassConfigurations
     client: full

@@ -5,7 +5,7 @@ container:
     spacing_below: small, background: ''}
 components:
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"WKTNBN":6,"YPRBGP":5,"ZZPFEV":5,"IQGKYK":10,"LHKZQY":50,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"SIGWRG":37,"IBBXVO":37,"YBJYUT":44,"DCLYSY":15,"HPIPXQ":45,"KDCLBM":15,"ZYBHYY":45,"YVAVDA":10,"SGDQKY":10,"EPNFDA":40,"QTWCRX":20,"YOVVTA":40,"ASVQBQ":15,"ZYQIQF":45,"KVFZRB":10,"XMMTLB":50,"RGNTSU":10,"AHJDJY":50}'}
+  properties: {role: card, col_widths: '{"WKTNBN":6,"YPRBGP":5,"ZZPFEV":5,"IQGKYK":10,"LHKZQY":50,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"SIGWRG":37,"IBBXVO":37,"YBJYUT":44,"DCLYSY":15,"HPIPXQ":45,"KDCLBM":15,"ZYBHYY":45,"YVAVDA":10,"SGDQKY":10,"EPNFDA":40,"QTWCRX":20,"YOVVTA":40,"ASVQBQ":15,"ZYQIQF":45,"KVFZRB":10,"XMMTLB":50,"RGNTSU":10,"AHJDJY":50,"JXMGFE":10,"NUDJAV":50,"MMCCOV":10,"RDTRMH":50}'}
   name: card_1
   layout_properties: {grid_position: 'NISOJR,TVPRYY'}
   components:
@@ -68,16 +68,30 @@ components:
       col_widths: {}
       grid_position: FPSJHB,AQHSFO
     event_bindings: {clicked: rb_cic_no_clicked}
+  - type: Label
+    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: Location of Your Project or Program, font_size: null,
+      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: true, underline: false, icon: ''}
+    name: lb_loc_heading
+    layout_properties: {grid_position: 'LAFVED,YQYRIT'}
+  - type: Label
+    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Country:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: lb_country
+    layout_properties: {grid_position: 'DVHYAM,JXMGFE'}
   - type: DropDown
     properties:
       role: null
       align: full
       tooltip: ''
-      placeholder: Select Country of Project or Program
+      placeholder: ''
       border: ''
       enabled: true
       foreground: ''
-      items: [El Salvador, Kenya, USA, Venezuela]
+      items: [Argentina, Brazil, El Salvador, Kenya, USA, Venezuela]
       visible: false
       font_size: null
       font: ''
@@ -87,16 +101,23 @@ components:
       background: ''
       bold: false
       underline: false
-      include_placeholder: true
+      include_placeholder: false
     name: dd_country
     layout_properties: {grid_position: 'DVHYAM,NUDJAV'}
     event_bindings: {change: dd_country_change}
+  - type: Label
+    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'State:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_3
+    layout_properties: {grid_position: 'PIHIXY,MMCCOV'}
   - type: DropDown
     properties:
       role: null
       align: full
       tooltip: ''
-      placeholder: Select State of Project or Program
+      placeholder: ''
       border: ''
       enabled: true
       foreground: ''
@@ -113,7 +134,7 @@ components:
       background: ''
       bold: false
       underline: false
-      include_placeholder: true
+      include_placeholder: false
     name: dd_state
     layout_properties: {grid_position: 'PIHIXY,RDTRMH'}
     event_bindings: {change: dd_state_change}
