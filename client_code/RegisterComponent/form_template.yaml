@@ -5,7 +5,7 @@ container:
     spacing_below: small, background: ''}
 components:
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"WKTNBN":6,"YPRBGP":5,"ZZPFEV":5,"IQGKYK":10,"LHKZQY":50,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"SIGWRG":37,"IBBXVO":37,"YBJYUT":44,"DCLYSY":15,"HPIPXQ":45,"KDCLBM":15,"ZYBHYY":45,"YVAVDA":10,"SGDQKY":10,"EPNFDA":40,"QTWCRX":20,"YOVVTA":40,"ASVQBQ":15,"ZYQIQF":45,"KVFZRB":10,"XMMTLB":50,"RGNTSU":10,"AHJDJY":50,"JXMGFE":10,"NUDJAV":50,"MMCCOV":10,"RDTRMH":50}'}
+  properties: {role: card, col_widths: '{"WKTNBN":6,"YPRBGP":5,"ZZPFEV":5,"IQGKYK":10,"LHKZQY":50,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"SIGWRG":37,"IBBXVO":37,"YBJYUT":44,"DCLYSY":15,"HPIPXQ":45,"KDCLBM":15,"ZYBHYY":45,"YVAVDA":10,"SGDQKY":10,"EPNFDA":40,"QTWCRX":22,"YOVVTA":38,"ASVQBQ":7,"ZYQIQF":53,"KVFZRB":10,"XMMTLB":50,"RGNTSU":10,"AHJDJY":50,"JXMGFE":7,"NUDJAV":53,"MMCCOV":7,"RDTRMH":53}'}
   name: card_1
   layout_properties: {grid_position: 'NISOJR,TVPRYY'}
   components:
@@ -68,6 +68,14 @@ components:
       col_widths: {}
       grid_position: FPSJHB,AQHSFO
     event_bindings: {clicked: rb_cic_no_clicked}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: btn_cancel_cq
+    layout_properties: {grid_position: 'WBNSNO,DUGPJH'}
+    event_bindings: {click: btn_cancel_cq_click}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: Location of Your Project or Program, font_size: null,
@@ -87,11 +95,11 @@ components:
       role: null
       align: full
       tooltip: ''
-      placeholder: ''
+      placeholder: (Select Country Here)
       border: ''
       enabled: true
       foreground: ''
-      items: [Argentina, Brazil, El Salvador, Kenya, USA, Venezuela]
+      items: ['']
       visible: false
       font_size: null
       font: ''
@@ -101,30 +109,34 @@ components:
       background: ''
       bold: false
       underline: false
-      include_placeholder: false
+      include_placeholder: true
     name: dd_country
     layout_properties: {grid_position: 'DVHYAM,NUDJAV'}
     event_bindings: {change: dd_country_change}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: btn_cancel_country
+    layout_properties: {grid_position: 'ZEZGTK,FEWUEE'}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'State:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: label_3
+    name: lb_state
     layout_properties: {grid_position: 'PIHIXY,MMCCOV'}
   - type: DropDown
     properties:
       role: null
       align: full
       tooltip: ''
-      placeholder: ''
+      placeholder: (Select State Here)
       border: ''
       enabled: true
       foreground: ''
-      items: [Alabama, Alaska, Arizona, California, Colorado, Florida, Georgia, Idaho,
-        Illinois, Indiana, Kansas, Kentucky, Louisiana, Mississippi, Montana, Nevada,
-        New Mexico, New York, North Carolina, North Dakota, Oregon, Pennsylvania,
-        South Carolina, South Dakota, Texas, Washington, West Virginia, Wyoming]
+      items: ['']
       visible: false
       font_size: null
       font: ''
@@ -134,19 +146,26 @@ components:
       background: ''
       bold: false
       underline: false
-      include_placeholder: false
+      include_placeholder: true
     name: dd_state
     layout_properties: {grid_position: 'PIHIXY,RDTRMH'}
     event_bindings: {change: dd_state_change}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: btn_cancel_state
+    layout_properties: {grid_position: 'HFOIFR,EBDUBY'}
   - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Enter Name of Nearest City:', font_size: null, font: '',
-      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
+    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Nearest City:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
     name: lb_city
     layout_properties: {grid_position: 'LSZYXY,ASVQBQ'}
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Nearest City,
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: (Enter Name of Nearest City Here),
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
@@ -154,7 +173,7 @@ components:
     layout_properties: {grid_position: 'LSZYXY,ZYQIQF'}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: CONTINUE, font_size: null, font: '', spacing_above: small,
+      foreground: '', visible: false, text: CONTINUE, font_size: null, font: '', spacing_above: medium,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
     name: btn_cont_loc
@@ -162,14 +181,15 @@ components:
     event_bindings: {click: btn_cont_loc_click}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: small,
+      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: medium,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
     name: btn_cancel_loc
     layout_properties: {grid_position: 'OQYJZB,XMMTLB'}
+    event_bindings: {click: btn_cancel_loc_click}
   - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Enter a Short Title for your Project or Program:', font_size: null,
+    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Title of your Project or Program:', font_size: null,
       font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
     name: lb_title
@@ -183,7 +203,7 @@ components:
     name: tb_title
     layout_properties: {grid_position: 'LVMBAT,YOVVTA'}
   - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Enter a Brief Description of this Project or Program:',
       font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
       italic: false, background: '', bold: false, underline: false, icon: ''}
@@ -223,7 +243,7 @@ components:
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
       border: solid red 2px, enabled: true, foreground: '', visible: false, text: ' ',
-      font_size: null, font: '', spacing_above: large, type: text, spacing_below: medium,
+      font_size: null, font: '', spacing_above: none, type: text, spacing_below: medium,
       italic: false, background: '', bold: false, underline: false}
     name: tb_coe
     layout_properties: {grid_position: 'GKXCYZ,JAVVXC'}

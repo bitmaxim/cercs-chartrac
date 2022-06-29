@@ -9,6 +9,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 from .. import data_access
+from .. import navigat
 
 class RegisterComponent(RegisterComponentTemplate):
   def __init__(self, **properties):
@@ -35,8 +36,8 @@ class RegisterComponent(RegisterComponentTemplate):
     self.cb_oodc.visible = False
     self.rb_cic_yes.selected = False
     self.rb_cic_no.selected = False
-    self.dd_country.items = [(row['CountryName'], row) for row in app_tables.countries.search()]
-    self.dd_state.items = [(row['StateName'], row) for row in app_tables.usstates.search()]
+    self.dd_country.items = [(row['CountryName'], row) for row in app_tables.countries.search(tables.order_by("CountryName"))]
+    self.dd_state.items = [(row['StateName'], row) for row in app_tables.usstates.search(tables.order_by('StateName'))]
 
   def tb_dev_key_pressed_enter(self, **event_args):
     devKey = self.tb_dev_key.text
@@ -46,6 +47,7 @@ class RegisterComponent(RegisterComponentTemplate):
       self.label_cicq.visible = True
       self.rb_cic_yes.visible = True
       self.rb_cic_no.visible = True
+      self.btn_cancel_cq.visible = True
     
     
   def rb_cic_yes_clicked(self, **event_args):
@@ -66,11 +68,15 @@ class RegisterComponent(RegisterComponentTemplate):
       self.rb_ocepp.visible = False
       self.rb_acepp.visible = False
       self.rb_irpp.visible = False
+      self.btn_cancel_cq.visible = False
 
   def rb_cic_no_clicked(self, **event_args):
     if self.rb_cic_no.selected == True:
+      self.lb_loc_heading.visible = True
+      self.lb_country.visible = True
       self.dd_country.visible = True
-      
+      self.btn_cancel_cq.visible = False
+      self.btn_cancel_country.visible = True
       
 
   def btn_submit_coe_click(self, **event_args):
@@ -257,11 +263,24 @@ class RegisterComponent(RegisterComponentTemplate):
     self.btn_cancel_ne.visible = True
 
   def dd_country_change(self, **event_args):
-    if self.dd_country.selected_value == "USA":
+    if self.dd_country.selected_value == None:
       self.lb_city.visible = False
       self.tb_city.visible = False
+      self.tb_city.text = ""
+      self.lb_state.visible = False
+      self.dd_state.visible = False
+      self.btn_cont_loc.visible = False
+      self.btn_cancel_loc.visible = False
+    elif self.dd_country.selected_value['CountryCode'] == "USA":
+      self.lb_city.visible = False
+      self.tb_city.visible = False
+      self.tb_city.text = ""
+      self.lb_state.visible = True
       self.dd_state.visible = True
+      self.btn_cont_loc.visible = False
+      self.btn_cancel_loc.visible = False
     else:
+      self.lb_state.visible = False
       self.dd_state.visible = False
       self.lb_city.visible = True
       self.tb_city.visible = True
@@ -275,7 +294,10 @@ class RegisterComponent(RegisterComponentTemplate):
     else:
       self.lb_city.visible = False
       self.tb_city.visible = False
-
+      self.tb_city.text = ""
+    self.btn_cont_loc.visible = True
+    self.btn_cancel_loc.visible = True
+    
   def btn_cont_loc_click(self, **event_args):
     city = self.tb_city.text.strip()
     if len(city) < 1:
@@ -315,6 +337,32 @@ class RegisterComponent(RegisterComponentTemplate):
       self.rb_ocepp.visible = False
       self.rb_acepp.visible = False
       self.rb_irpp.visible = False
+
+  def btn_cancel_loc_click(self, **event_args):
+      self.lb_city.visible = False
+      self.tb_city.visible = False
+      self.tb_city.text = ""
+      self.lb_state.visible = False
+      self.dd_state.visible = False
+      self.dd_state.selected_value = None
+      self.btn_cont_loc.visible = False
+      self.btn_cancel_loc.visible = False
+      self.lb_country.visible = False
+      self.dd_country.visible = False
+      self.dd_country.selected_value = None
+      self.rb_cic_no.selected = False
+      self.rb_cic_yes.selected = False
+      self.lb_loc_heading.visible = False
+      self.btn_cancel_cq.visible = True
+
+  def btn_cancel_cq_click(self, **event_args):
+    self.label_cicq.visible = False
+    self.rb_cic_yes.visible = False
+    self.rb_cic_yes.selected = False
+    self.rb_cic_no.selected = False
+    self.rb_cic_no.visible = False
+    navigat.go_home()
+
 
 
 
