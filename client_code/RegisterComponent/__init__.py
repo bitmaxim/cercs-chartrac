@@ -35,6 +35,8 @@ class RegisterComponent(RegisterComponentTemplate):
     self.cb_oodc.visible = False
     self.rb_cic_yes.selected = False
     self.rb_cic_no.selected = False
+    self.dd_country.items = [(row['CountryName'], row) for row in app_tables.countries.search()]
+    self.dd_state.items = [(row['StateName'], row) for row in app_tables.usstates.search()]
 
   def tb_dev_key_pressed_enter(self, **event_args):
     devKey = self.tb_dev_key.text
