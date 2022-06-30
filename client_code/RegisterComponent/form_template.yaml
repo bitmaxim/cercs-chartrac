@@ -79,7 +79,7 @@ components:
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: Location of Your Project or Program, font_size: null,
-      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      font: '', spacing_above: large, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: true, underline: false, icon: ''}
     name: lb_loc_heading
     layout_properties: {grid_position: 'LAFVED,YQYRIT'}
@@ -120,6 +120,7 @@ components:
       underline: false, icon: ''}
     name: btn_cancel_country
     layout_properties: {grid_position: 'ZEZGTK,FEWUEE'}
+    event_bindings: {click: btn_cancel_country_click}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'State:', font_size: null, font: '', spacing_above: small,
@@ -157,6 +158,7 @@ components:
       underline: false, icon: ''}
     name: btn_cancel_state
     layout_properties: {grid_position: 'HFOIFR,EBDUBY'}
+    event_bindings: {click: btn_cancel_state_click}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Nearest City:', font_size: null, font: '', spacing_above: small,
@@ -207,7 +209,7 @@ components:
       visible: false, text: 'Enter a Brief Description of this Project or Program:',
       font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
       italic: false, background: '', bold: false, underline: false, icon: ''}
-    name: tb_desc
+    name: lb_desc
     layout_properties: {grid_position: 'BUPEVI,ZHLCSD'}
   - type: TextArea
     properties: {role: null, align: left, height: '', tooltip: '', placeholder: 'Limit:
@@ -231,10 +233,11 @@ components:
       underline: false, icon: ''}
     name: btn_cancel_pdesc
     layout_properties: {grid_position: 'AKHGEX,AHJDJY'}
+    event_bindings: {click: btn_cancel_pdesc_click}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: '', font_size: null, font: '', spacing_above: large, icon_align: left,
-      spacing_below: none, italic: false, background: '', bold: false, underline: false,
+      spacing_below: none, italic: false, background: '', bold: true, underline: false,
       icon: ''}
     name: label_coe
     layout_properties:

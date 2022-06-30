@@ -52,32 +52,52 @@ class RegisterComponent(RegisterComponentTemplate):
     
   def rb_cic_yes_clicked(self, **event_args):
     if self.rb_cic_yes.selected == True:
+      self.lb_loc_heading.visible = False
+      self.lb_country.visible = False
+      self.dd_country.visible = False
+      self.btn_cancel_cq.visible = False
+      self.btn_cancel_country.visible = False
       self.label_coe.text = "Enter Your CERCS Invitation Code Below"
       self.label_coe.visible = True
       self.tb_coe.text = " "
       self.tb_coe.visible = True
       self.btn_submit_coe.visible = True
       self.btn_cancel_coe.visible = True
-      self.label_coe_submit_msg.text = ""
-      self.label_coe_submit_msg.visible = False
-      self.label_authorized_eam.text = ""
-      self.label_authorized_eam.visible = False
-      self.label_prole.visible = False
-      self.rb_ipb.visible = False
-      self.rb_bpp.visible = False
-      self.rb_ocepp.visible = False
-      self.rb_acepp.visible = False
-      self.rb_irpp.visible = False
+      self.label_cicq.visible = False
+      self.rb_cic_yes.visible = False
+      self.rb_cic_no.visible = False
       self.btn_cancel_cq.visible = False
+      # self.label_coe_submit_msg.text = ""
+      # self.label_coe_submit_msg.visible = False
+      # self.label_authorized_eam.text = ""
+      # self.label_authorized_eam.visible = False
+      # self.label_prole.visible = False
+      # self.rb_ipb.visible = False
+      # self.rb_bpp.visible = False
+      # self.rb_ocepp.visible = False
+      # self.rb_acepp.visible = False
+      # self.rb_irpp.visible = False
+      # self.btn_cancel_cq.visible = False
 
   def rb_cic_no_clicked(self, **event_args):
     if self.rb_cic_no.selected == True:
+      self.label_coe.text = ""
+      self.label_coe.visible = False
+      self.tb_coe.text = " "
+      self.tb_coe.visible = False
+      self.btn_submit_coe.visible = False
+      self.btn_cancel_coe.visible = False
+      self.label_coe_submit_msg.text = ""
+      self.label_coe_submit_msg.visible = False
       self.lb_loc_heading.visible = True
       self.lb_country.visible = True
       self.dd_country.visible = True
       self.btn_cancel_cq.visible = False
       self.btn_cancel_country.visible = True
-      
+      self.label_cicq.visible = False
+      self.rb_cic_yes.visible = False
+      self.rb_cic_no.visible = False
+      self.btn_cancel_cq.visible = False
 
   def btn_submit_coe_click(self, **event_args):
       self.label_coe_submit_msg.text = ""
@@ -154,12 +174,20 @@ class RegisterComponent(RegisterComponentTemplate):
     self.btn_submit_coe.visible = False
     self.btn_cancel_coe.visible = False
     self.label_coe_submit_msg.visible = False
-    self.label_cicq.visible = True
-    self.rb_cic_yes.visible = True
-    self.rb_cic_yes.selected = False
-    self.rb_cic_no.selected = False
-    self.rb_cic_no.visible = True
-       
+    
+    if self.rb_cic_yes.selected:
+      self.label_cicq.visible = True
+      self.rb_cic_yes.visible = True
+      self.rb_cic_yes.selected = False
+      self.rb_cic_no.selected = False
+      self.rb_cic_no.visible = True
+      self.btn_cancel_cq.visible = True
+    else:
+      self.tb_title.text = ""
+      self.ta_desc.text = ""
+      self.btn_cont_pdesc.visible = True
+      self.btn_cancel_pdesc.visible = True
+    
   def btn_confirm_ne_click(self, **event_args):
     fntext = self.tb_fname.text
     lntext = self.tb_lname.text
@@ -226,6 +254,15 @@ class RegisterComponent(RegisterComponentTemplate):
           try:
             user = anvil.users.signup_with_email(self.tb_email.text, origpw.strip())
             if user != None:
+              email = self.tb_email.strip()
+              fname = self.tb_fname.text.strip()
+              lname = self.tb_lname.text.strip()
+              anvil.server.call('update_name', email, fname, lname)
+              cic = self.tb_coe.text.strip()
+              anvil.server.call('invalidate_cic', cic)
+              # CREATE PROJECT
+              # SET OWNER
+              # SET OWNER ROLE
               self.label_check_alink.text = "Your account has been successfully created, and an activation link has been emailed to the account shown above."
             else:
               self.label_check_alink.text = "Account Creation Error"
@@ -271,6 +308,7 @@ class RegisterComponent(RegisterComponentTemplate):
       self.dd_state.visible = False
       self.btn_cont_loc.visible = False
       self.btn_cancel_loc.visible = False
+      self.btn_cancel_state.visible = False
     elif self.dd_country.selected_value['CountryCode'] == "USA":
       self.lb_city.visible = False
       self.tb_city.visible = False
@@ -279,6 +317,9 @@ class RegisterComponent(RegisterComponentTemplate):
       self.dd_state.visible = True
       self.btn_cont_loc.visible = False
       self.btn_cancel_loc.visible = False
+      self.btn_cancel_cq.visible = False
+      self.btn_cancel_country.visible = False
+      self.btn_cancel_state.visible = True
     else:
       self.lb_state.visible = False
       self.dd_state.visible = False
@@ -286,6 +327,9 @@ class RegisterComponent(RegisterComponentTemplate):
       self.tb_city.visible = True
       self.btn_cont_loc.visible = True
       self.btn_cancel_loc.visible = True
+      self.btn_cancel_cq.visible = False
+      self.btn_cancel_country.visible = False
+      self.btn_cancel_state.visible = False
 
   def dd_state_change(self, **event_args):
     if self.dd_state.selected_value != self.dd_state.placeholder:
@@ -294,7 +338,8 @@ class RegisterComponent(RegisterComponentTemplate):
     else:
       self.lb_city.visible = False
       self.tb_city.visible = False
-      self.tb_city.text = ""
+    self.tb_city.text = ""
+    self.btn_cancel_state.visible = False
     self.btn_cont_loc.visible = True
     self.btn_cancel_loc.visible = True
     
@@ -312,14 +357,18 @@ class RegisterComponent(RegisterComponentTemplate):
       self.btn_cont_loc.visible = False
       self.lb_title.visible = True
       self.tb_title.visible = True
-      
-      
+      self.lb_desc.visible = True
+      self.ta_desc.visible = True
+      self.btn_cont_pdesc.visible = True
+      self.btn_cancel_pdesc.visible = True
 
   def btn_cont_pdesc_click(self, **event_args):
-    if len(self.tb_title.text.strip) < 1:
+    title = self.tb_title.text.strip()
+    desc = self.ta_desc.text.strip()
+    if len(title) < 1:
       self.label_coe.text = "Title Required"
       self.label_coe.visible = True
-    elif len(self.ta_desc.text.strip) < 1:
+    elif len(desc) < 1:
       self.label_coe.text = "Description Required"
       self.label_coe.visible = True
     else:
@@ -337,38 +386,80 @@ class RegisterComponent(RegisterComponentTemplate):
       self.rb_ocepp.visible = False
       self.rb_acepp.visible = False
       self.rb_irpp.visible = False
+      self.btn_cont_pdesc.visible = False
+      self.btn_cancel_pdesc.visible = False
 
   def btn_cancel_loc_click(self, **event_args):
       self.lb_city.visible = False
       self.tb_city.visible = False
       self.tb_city.text = ""
-      self.lb_state.visible = False
-      self.dd_state.visible = False
+      
       self.dd_state.selected_value = None
       self.btn_cont_loc.visible = False
       self.btn_cancel_loc.visible = False
-      self.lb_country.visible = False
-      self.dd_country.visible = False
-      self.dd_country.selected_value = None
-      self.rb_cic_no.selected = False
-      self.rb_cic_yes.selected = False
-      self.lb_loc_heading.visible = False
-      self.btn_cancel_cq.visible = True
+      
+      if self.dd_country.selected_value['CountryCode'] != "USA":
+        self.dd_country.selected_value = None
+        self.btn_cancel_country.visible = True
+      else:
+        self.dd_state.selected_value = None
+        self.btn_cancel_state.visible = True
+      # self.lb_country.visible = False
+      # self.dd_country.visible = False
+      # self.dd_country.selected_value = None
+      # self.rb_cic_no.selected = False
+      # self.rb_cic_yes.selected = False
+      # self.lb_loc_heading.visible = False
+      # self.btn_cancel_cq.visible = True
+      self.label_coe.text = ""
+      self.label_coe.visible = False
 
   def btn_cancel_cq_click(self, **event_args):
     self.label_cicq.visible = False
-    self.rb_cic_yes.visible = False
     self.rb_cic_yes.selected = False
+    self.rb_cic_yes.visible = False
     self.rb_cic_no.selected = False
     self.rb_cic_no.visible = False
     navigat.go_home()
 
+  def btn_cancel_country_click(self, **event_args):
+    self.lb_loc_heading.visible = False
+    self.lb_country.visible = False
+    self.dd_country.visible = False
+    self.dd_country.selected_value = None
+    self.btn_cancel_country.visible = False
+    self.rb_cic_yes.selected = False
+    self.rb_cic_no.selected = False
+    self.btn_cancel_cq.visible = True
+    self.label_cicq.visible = True
+    self.rb_cic_yes.visible = True
+    self.rb_cic_no.visible = True
+    self.btn_cancel_cq.visible = True
+    
 
+  def btn_cancel_state_click(self, **event_args):
+    self.lb_state.visible = False
+    self.dd_state.visible = False
+    self.dd_state.selected_value = None
+    self.btn_cancel_state.visible = False
+    self.btn_cancel_country.visible = True
+    self.dd_country.selected_value = None
 
-
-
-  
-
-
+  def btn_cancel_pdesc_click(self, **event_args):
+    self.lb_title.visible = False
+    self.tb_title.text = ""
+    self.tb_title.visible = False
+    self.lb_desc.visible = False
+    self.ta_desc.text = ""
+    self.ta_desc.visible = False
+    self.btn_cont_pdesc.visible = False
+    self.btn_cancel_pdesc.visible = False
+    # if self.dd_country.selected_value['CountryCode'] == "USA":
+    self.btn_cont_loc.visible = True
+    self.btn_cancel_loc.visible = True
+    # else:
+    #  self.btn_cancel_state.visible = True
+    self.tb_city.text = ""
+    #  self.btn_cancel_loc
 
 

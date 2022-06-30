@@ -51,3 +51,16 @@ def lookup_user_role(project, user):
     
   return pu_row
 
+@anvil.server.callable
+def update_name(email, fname, lname):
+  user = lookup_accountemail(email)
+  if user != None:
+    user[first_name] = fname
+    user[last_name] = lname
+    
+@anvil.server.callable
+def invalidate_cic(cic):
+  cic_row = lookup_cic(cic)
+  if cic_row != None:
+    cic_row['CERCSInvCode'] = ''
+  
