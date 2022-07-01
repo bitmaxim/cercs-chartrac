@@ -266,7 +266,7 @@ db_schema:
       type: number
   countries:
     title: Countries
-    client: none
+    client: search
     server: full
     columns:
     - name: CountryCode
@@ -317,13 +317,12 @@ db_schema:
     client: full
     server: full
     columns:
-    - name: ProjectName
+    - name: ProjectTitle
       admin_ui: {width: 200}
       type: string
-    - name: Country
+    - name: Description
       admin_ui: {width: 200}
-      type: link_single
-      target: countries
+      type: string
     - name: DateRegistered
       admin_ui: {width: 200}
       type: date
@@ -335,9 +334,20 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: users
+    - name: Country
+      admin_ui: {width: 200}
+      type: link_single
+      target: countries
+    - name: USState
+      admin_ui: {width: 200}
+      type: link_single
+      target: usstates
+    - name: City
+      admin_ui: {width: 200}
+      type: string
   usstates:
     title: USStates
-    client: none
+    client: search
     server: full
     columns:
     - name: StateName
