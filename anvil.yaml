@@ -84,10 +84,6 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: userroles
-    - name: ProjectR
-      admin_ui: {width: 200}
-      type: link_single
-      target: projects
   preauthusers:
     title: PreAuthUsers
     client: none
