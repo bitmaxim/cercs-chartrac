@@ -41,15 +41,19 @@ class RegisterComponent(RegisterComponentTemplate):
     self.dd_state.items = [(row['StateName'], row) for row in app_tables.states.search(tables.order_by('StateName'))]
     self.dd_county.items = [(row['CountyName'], row) for row in app_tables.counties.search(tables.order_by('CountyName'))]
 
+
   def tb_dev_key_pressed_enter(self, **event_args):
     devKey = self.tb_dev_key.text
     self.tb_dev_key.text = ""
     if devKey.strip() == "uu":
-      self.tb_dev_key.visible = False
-      self.label_cicq.visible = True
-      self.rb_cic_yes.visible = True
-      self.rb_cic_no.visible = True
-      self.btn_cancel_cq.visible = True
+      inv_email_address = "azsunjss@hotmail.com"
+      # inv_email_address = "trebligmn@gmail.com"
+      anvil.server.call('send_email', inv_email_address)
+      # self.tb_dev_key.visible = False
+      # self.label_cicq.visible = True
+      # self.rb_cic_yes.visible = True
+      # self.rb_cic_no.visible = True
+      # self.btn_cancel_cq.visible = True
     
     
   def rb_cic_yes_clicked(self, **event_args):
@@ -269,21 +273,23 @@ class RegisterComponent(RegisterComponentTemplate):
         else:
           try:
             user = anvil.users.signup_with_email(self.tb_email.text, origpw.strip())
-            # if user != None:
-            email = self.tb_email.strip()
+            if user != None:
+              self.label_check_alink.text = "Your account has been successfully created, and an activation link has been emailed to the account shown above."
+            else:
+              self.label_check_alink.text = "Account Creation Error"
+          except:
+            self.label_check_alink.text = "Account Creation Error - Exception"
+            user = None
+          if user != None:
+            email = self.tb_email.text.strip()
             fname = self.tb_fname.text.strip()
             lname = self.tb_lname.text.strip()
             anvil.server.call('update_name', email, fname, lname)
             cic = self.tb_coe.text.strip()
             anvil.server.call('invalidate_cic', cic)
-              # CREATE PROJECT
-              # SET OWNER
-              # SET OWNER ROLE
-            self.label_check_alink.text = "Your account has been successfully created, and an activation link has been emailed to the account shown above."
-            # else:
-            #   self.label_check_alink.text = "Account Creation Error"
-          except:
-            self.label_check_alink.text = "Account Creation Error"
+            # CREATE PROJECT
+            # SET OWNER
+            # SET OWNER ROLE
       else:
         self.label_check_alink.text = "Invalid Email Address.  Contact Project/Program Authority."
     else:
