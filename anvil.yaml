@@ -108,13 +108,17 @@ db_schema:
     - name: GranteeLN
       admin_ui: {width: 200}
       type: string
-    - name: GranteeEmail
-      admin_ui: {width: 200}
-      type: string
     - name: GranteeRole
       admin_ui: {width: 200}
       type: link_single
       target: userroles
+    - name: GranteeEmail
+      admin_ui: {width: 200}
+      type: string
+    - name: GranteePO
+      admin_ui: {width: 200}
+      type: link_single
+      target: projects
   locationtypes:
     title: LocationTypes
     client: none

@@ -16,11 +16,12 @@ class RegisterComponent(RegisterComponentTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
-    # self.label_cicq.visible = True
-    # self.rb_cic_yes.visible = True
-    # self.rb_cic_no.visible = True
+    self.label_cicq.visible = True
+    self.rb_cic_yes.visible = True
+    self.rb_cic_no.visible = True
+    self.btn_cancel_cq.visible = True
     self.tb_dev_key.text = ""
-    self.tb_dev_key.visible = True
+    self.tb_dev_key.visible = False
     self.label_coe.text = ""
     self.label_coe.visible = False
     self.tb_coe.text = ""
@@ -33,7 +34,7 @@ class RegisterComponent(RegisterComponentTemplate):
     # self.rb_ocepp.visible = False
     # self.rb_acepp.visible = False
     # self.rb_irpp.visible = False
-    self.cb_oodc.visible = False
+    # self.cb_oodc.visible = False
     self.rb_cic_yes.selected = False
     self.rb_cic_no.selected = False
     self.dd_country.items = [(row['CountryName'], row) for row in app_tables.countries.search(tables.order_by("CountryName"))]
@@ -53,6 +54,7 @@ class RegisterComponent(RegisterComponentTemplate):
     
   def rb_cic_yes_clicked(self, **event_args):
     if self.rb_cic_yes.selected == True:
+      self.lb_dev.visible = False
       self.lb_loc_heading.visible = False
       self.lb_country.visible = False
       self.dd_country.visible = False
@@ -82,23 +84,25 @@ class RegisterComponent(RegisterComponentTemplate):
 
   def rb_cic_no_clicked(self, **event_args):
     if self.rb_cic_no.selected == True:
-      self.label_coe.text = ""
-      self.label_coe.visible = False
-      self.tb_coe.text = " "
-      self.tb_coe.visible = False
-      self.btn_submit_coe.visible = False
-      self.btn_cancel_coe.visible = False
-      self.label_coe_submit_msg.text = ""
-      self.label_coe_submit_msg.visible = False
-      self.lb_loc_heading.visible = True
-      self.lb_country.visible = True
-      self.dd_country.visible = True
-      self.btn_cancel_cq.visible = False
-      self.btn_cancel_country.visible = True
-      self.label_cicq.visible = False
-      self.rb_cic_yes.visible = False
-      self.rb_cic_no.visible = False
-      self.btn_cancel_cq.visible = False
+      self.lb_dev.visible = True
+      # self.label_coe.text = "Invitation-Only Registrations At This Time"
+      # self.label_coe.foreground = '#F00'
+      # self.label_coe.visible = False
+      # self.tb_coe.text = ""
+      # self.tb_coe.visible = False
+      # self.btn_submit_coe.visible = False
+      # self.btn_cancel_coe.visible = False
+      # self.label_coe_submit_msg.text = ""
+      # self.label_coe_submit_msg.visible = False
+      # self.lb_loc_heading.visible = True
+      # self.lb_country.visible = True
+      # self.dd_country.visible = True
+      # self.btn_cancel_cq.visible = False
+      # self.btn_cancel_country.visible = True
+      # self.label_cicq.visible = False
+      # self.rb_cic_yes.visible = False
+      # self.rb_cic_no.visible = False
+      # self.btn_cancel_cq.visible = False
 
   def btn_submit_coe_click(self, **event_args):
       self.label_coe_submit_msg.text = ""
@@ -160,12 +164,18 @@ class RegisterComponent(RegisterComponentTemplate):
         self.tb_fname.text = cic_row['GranteeFN']
         self.tb_lname.text = cic_row['GranteeLN']
         self.tb_email.text = cic_row['GranteeEmail']
+        self.label_authorized_po.visible = True
+        self.tb_po.text = cic_row['GranteePO']['ProjectTitle']
+        self.label_authorized_role.visible = True
+        self.tb_role.text = cic_row['GranteeRole']['Role']
       self.label_accountq.visible = True
       self.btn_confirm_ne.visible = True
       self.btn_cancel_ne.visible = True
       self.tb_fname.visible = True
       self.tb_lname.visible = True
       self.tb_email.visible = True
+      self.tb_po.visible = True
+      self.tb_role.visible = True
  
   def btn_cancel_coe_click(self, **event_args):
     self.label_coe.text = ""
@@ -220,9 +230,13 @@ class RegisterComponent(RegisterComponentTemplate):
     self.label_authorized_fnl.visible = False
     self.label_authorized_lnl.visible = False
     self.label_authorized_emaill.visible = False
+    self.label_authorized_po.visible = False
+    self.label_authorized_role.visible = False
     self.tb_fname.visible = False
     self.tb_lname.visible = False
     self.tb_email.visible = False
+    self.tb_po.visible = False
+    self.tb_role.visible = False
     self.label_coe_submit_msg.visible = False
     self.label_accountq.visible = False
     self.label_cicq.visible = True
@@ -232,6 +246,7 @@ class RegisterComponent(RegisterComponentTemplate):
     self.btn_cancel_ne.visible = False
     self.rb_cic_yes.selected = False
     self.rb_cic_no.selected = False
+    self.btn_cancel_cq.visible = True
   
   def btn_submit_pw_click(self, **event_args):
     origpw = self.tb_password.text
