@@ -269,19 +269,19 @@ class RegisterComponent(RegisterComponentTemplate):
         else:
           try:
             user = anvil.users.signup_with_email(self.tb_email.text, origpw.strip())
-            if user != None:
-              email = self.tb_email.strip()
-              fname = self.tb_fname.text.strip()
-              lname = self.tb_lname.text.strip()
-              anvil.server.call('update_name', email, fname, lname)
-              cic = self.tb_coe.text.strip()
-              anvil.server.call('invalidate_cic', cic)
+            # if user != None:
+            email = self.tb_email.strip()
+            fname = self.tb_fname.text.strip()
+            lname = self.tb_lname.text.strip()
+            anvil.server.call('update_name', email, fname, lname)
+            cic = self.tb_coe.text.strip()
+            anvil.server.call('invalidate_cic', cic)
               # CREATE PROJECT
               # SET OWNER
               # SET OWNER ROLE
-              self.label_check_alink.text = "Your account has been successfully created, and an activation link has been emailed to the account shown above."
-            else:
-              self.label_check_alink.text = "Account Creation Error"
+            self.label_check_alink.text = "Your account has been successfully created, and an activation link has been emailed to the account shown above."
+            # else:
+            #   self.label_check_alink.text = "Account Creation Error"
           except:
             self.label_check_alink.text = "Account Creation Error"
       else:
