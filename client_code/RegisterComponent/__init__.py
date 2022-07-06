@@ -27,17 +27,18 @@ class RegisterComponent(RegisterComponentTemplate):
     self.tb_coe.visible = False
     self.label_coe_submit_msg.text = ""
     self.label_coe_submit_msg.visible = False
-    self.label_prole.visible = False
+    # self.label_prole.visible = False
     self.rb_ipb.visible = False
-    self.rb_bpp.visible = False
-    self.rb_ocepp.visible = False
-    self.rb_acepp.visible = False
-    self.rb_irpp.visible = False
+    # self.rb_bpp.visible = False
+    # self.rb_ocepp.visible = False
+    # self.rb_acepp.visible = False
+    # self.rb_irpp.visible = False
     self.cb_oodc.visible = False
     self.rb_cic_yes.selected = False
     self.rb_cic_no.selected = False
     self.dd_country.items = [(row['CountryName'], row) for row in app_tables.countries.search(tables.order_by("CountryName"))]
-    self.dd_state.items = [(row['StateName'], row) for row in app_tables.usstates.search(tables.order_by('StateName'))]
+    self.dd_state.items = [(row['StateName'], row) for row in app_tables.states.search(tables.order_by('StateName'))]
+    self.dd_county.items = [(row['CountyName'], row) for row in app_tables.counties.search(tables.order_by('CountyName'))]
 
   def tb_dev_key_pressed_enter(self, **event_args):
     devKey = self.tb_dev_key.text
@@ -304,23 +305,52 @@ class RegisterComponent(RegisterComponentTemplate):
       self.lb_city.visible = False
       self.tb_city.visible = False
       self.tb_city.text = ""
+      self.lb_county.visible = False
+      self.dd_county.visible = False
+      self.dd_county.selected_value = None
       self.lb_state.visible = False
       self.dd_state.visible = False
+      self.dd_state.selected_value = None
       self.btn_cont_loc.visible = False
       self.btn_cancel_loc.visible = False
+      self.btn_cancel_county.visible = False
       self.btn_cancel_state.visible = False
     elif self.dd_country.selected_value['CountryCode'] == "USA":
       self.lb_city.visible = False
       self.tb_city.visible = False
       self.tb_city.text = ""
+      self.lb_county.visible = False
+      self.dd_county.visible = False
+      self.dd_county.selected_value = None
       self.lb_state.visible = True
       self.dd_state.visible = True
+      self.dd_state.selected_value = None
       self.btn_cont_loc.visible = False
       self.btn_cancel_loc.visible = False
       self.btn_cancel_cq.visible = False
       self.btn_cancel_country.visible = False
+      self.btn_cancel_county.visible = False
       self.btn_cancel_state.visible = True
+    elif self.dd_country.selected_value['CountryCode'] == "KEN":
+      self.lb_city.visible = False
+      self.tb_city.visible = False
+      self.tb_city.text = ""
+      self.lb_county.visible = True
+      self.dd_county.visible = True
+      self.dd_county.selected_value = None
+      self.lb_state.visible = False
+      self.dd_state.visible = False
+      self.dd_state.selected_value = None
+      self.btn_cont_loc.visible = False
+      self.btn_cancel_loc.visible = False
+      self.btn_cancel_cq.visible = False
+      self.btn_cancel_country.visible = False
+      self.btn_cancel_state.visible = False
+      self.btn_cancel_county.visible = True
     else:
+      self.lb_county.visible = False
+      self.dd_county.visible = False
+      self.dd_county.selected_value = None
       self.lb_state.visible = False
       self.dd_state.visible = False
       self.lb_city.visible = True
@@ -330,6 +360,7 @@ class RegisterComponent(RegisterComponentTemplate):
       self.btn_cancel_cq.visible = False
       self.btn_cancel_country.visible = False
       self.btn_cancel_state.visible = False
+      self.btn_cancel_county.visible = False
 
   def dd_state_change(self, **event_args):
     if self.dd_state.selected_value != self.dd_state.placeholder:
@@ -461,5 +492,15 @@ class RegisterComponent(RegisterComponentTemplate):
     #  self.btn_cancel_state.visible = True
     self.tb_city.text = ""
     #  self.btn_cancel_loc
+
+  def dd_county_change(self, **event_args):
+    """This method is called when an item is selected"""
+    pass
+
+  def btn_cancel_county_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    pass
+
+
 
 

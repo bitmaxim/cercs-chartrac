@@ -219,6 +219,21 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: biomassformtypes
+  states:
+    title: States
+    client: search
+    server: full
+    columns:
+    - name: Country
+      admin_ui: {width: 200}
+      type: link_single
+      target: countries
+    - name: StateName
+      admin_ui: {width: 200}
+      type: string
+    - name: Abbreviation
+      admin_ui: {width: 200}
+      type: string
   users:
     title: Users
     client: none
@@ -271,6 +286,22 @@ db_schema:
     - name: CountryName
       admin_ui: {width: 200}
       type: string
+  counties:
+    title: Counties
+    client: search
+    server: full
+    columns:
+    - name: Country
+      admin_ui: {width: 200}
+      type: link_single
+      target: countries
+    - name: State
+      admin_ui: {width: 200}
+      type: link_single
+      target: states
+    - name: CountyName
+      admin_ui: {width: 200}
+      type: string
   userroles:
     title: UserRoles
     client: none
@@ -280,6 +311,15 @@ db_schema:
       admin_ui: {width: 200}
       type: string
     - name: Hierarchy
+      admin_ui: {width: 200}
+      type: number
+    - name: ProjectRole
+      admin_ui: {width: 200}
+      type: bool
+    - name: ProgramRole
+      admin_ui: {width: 200}
+      type: bool
+    - name: DDOrder
       admin_ui: {width: 200}
       type: number
   equipment:
@@ -334,22 +374,15 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: countries
-    - name: USState
+    - name: State
       admin_ui: {width: 200}
       type: link_single
-      target: usstates
+      target: states
+    - name: County
+      admin_ui: {width: 200}
+      type: link_single
+      target: counties
     - name: City
-      admin_ui: {width: 200}
-      type: string
-  usstates:
-    title: USStates
-    client: search
-    server: full
-    columns:
-    - name: StateName
-      admin_ui: {width: 200}
-      type: string
-    - name: Abbreviation
       admin_ui: {width: 200}
       type: string
   biomassconfigurations:

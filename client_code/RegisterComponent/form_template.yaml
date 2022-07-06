@@ -5,7 +5,7 @@ container:
     spacing_below: small, background: ''}
 components:
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"WKTNBN":6,"YPRBGP":5,"ZZPFEV":5,"IQGKYK":10,"LHKZQY":50,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"SIGWRG":37,"IBBXVO":37,"YBJYUT":44,"DCLYSY":15,"HPIPXQ":45,"KDCLBM":15,"ZYBHYY":45,"YVAVDA":10,"SGDQKY":10,"EPNFDA":40,"QTWCRX":22,"YOVVTA":38,"ASVQBQ":7,"ZYQIQF":53,"KVFZRB":10,"XMMTLB":50,"RGNTSU":10,"AHJDJY":50,"JXMGFE":7,"NUDJAV":53,"MMCCOV":7,"RDTRMH":53}'}
+  properties: {role: card, col_widths: '{"WKTNBN":6,"YPRBGP":5,"ZZPFEV":5,"IQGKYK":10,"LHKZQY":50,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"SIGWRG":37,"IBBXVO":37,"YBJYUT":44,"DCLYSY":15,"HPIPXQ":45,"KDCLBM":15,"ZYBHYY":45,"YVAVDA":4,"SGDQKY":24,"QTWCRX":22,"YOVVTA":38,"ASVQBQ":7,"ZYQIQF":53,"KVFZRB":10,"XMMTLB":50,"RGNTSU":10,"AHJDJY":50,"JXMGFE":7,"NUDJAV":53,"MMCCOV":7,"RDTRMH":53,"FDVZBY":7,"KKFMFV":53}'}
   name: card_1
   layout_properties: {grid_position: 'NISOJR,TVPRYY'}
   components:
@@ -44,7 +44,7 @@ components:
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Do you have a CERCS Invitation Code?', font_size: null,
       font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
+      background: '', bold: true, underline: false, icon: ''}
     name: label_cicq
     layout_properties:
       col_widths: {}
@@ -53,7 +53,7 @@ components:
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: false, text: 'Yes', font_size: null,
       font: '', spacing_above: small, spacing_below: small, italic: false, background: '',
-      bold: false, group_name: rgcic1, underline: false}
+      bold: true, group_name: rgcic1, underline: false}
     name: rb_cic_yes
     layout_properties: {grid_position: 'VFBPNT,QBAWGJ'}
     event_bindings: {clicked: rb_cic_yes_clicked}
@@ -61,7 +61,7 @@ components:
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: false, text: 'No, I would
         like to initiate a project or program', font_size: null, font: '', spacing_above: none,
-      spacing_below: medium, italic: false, background: '', bold: false, group_name: rgcic1,
+      spacing_below: medium, italic: false, background: '', bold: true, group_name: rgcic1,
       underline: false}
     name: rb_cic_no
     layout_properties:
@@ -86,7 +86,7 @@ components:
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Country:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: lb_country
     layout_properties: {grid_position: 'DVHYAM,JXMGFE'}
@@ -124,7 +124,7 @@ components:
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'State:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: lb_state
     layout_properties: {grid_position: 'PIHIXY,MMCCOV'}
@@ -161,8 +161,50 @@ components:
     event_bindings: {click: btn_cancel_state_click}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Nearest City:', font_size: null, font: '', spacing_above: small,
+      visible: false, text: 'County:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
+    name: lb_county
+    layout_properties:
+      col_widths: {}
+      grid_position: KGLDOM,FDVZBY
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: (Select County Here)
+      border: ''
+      enabled: true
+      foreground: ''
+      items: []
+      visible: false
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: dd_county
+    layout_properties: {grid_position: 'KGLDOM,KKFMFV'}
+    event_bindings: {change: dd_county_change}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: btn_cancel_county
+    layout_properties:
+      col_widths: {}
+      grid_position: AGUPHD,WOHIWX
+    event_bindings: {click: btn_cancel_county_click}
+  - type: Label
+    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Nearest City:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: lb_city
     layout_properties: {grid_position: 'LSZYXY,ASVQBQ'}
@@ -193,7 +235,7 @@ components:
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Title of your Project or Program:', font_size: null,
       font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
+      background: '', bold: true, underline: false, icon: ''}
     name: lb_title
     layout_properties: {grid_position: 'LVMBAT,QTWCRX'}
   - type: TextBox
@@ -208,7 +250,7 @@ components:
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Enter a Brief Description of this Project or Program:',
       font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: ''}
+      italic: false, background: '', bold: true, underline: false, icon: ''}
     name: lb_desc
     layout_properties: {grid_position: 'BUPEVI,ZHLCSD'}
   - type: TextArea
@@ -276,10 +318,6 @@ components:
       col_widths: {}
       grid_position: JWBFQP,SGDQKY
     event_bindings: {click: btn_cancel_coe_click}
-  - type: ColumnPanel
-    properties: {}
-    name: column_panel_1
-    layout_properties: {grid_position: 'JWBFQP,EPNFDA'}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
@@ -290,7 +328,7 @@ components:
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'First Name:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_authorized_fnl
     layout_properties:
@@ -306,7 +344,7 @@ components:
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Last Name:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_authorized_lnl
     layout_properties:
@@ -322,7 +360,7 @@ components:
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Email Address:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_authorized_emaill
     layout_properties:
@@ -340,7 +378,7 @@ components:
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Project/Program Name:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_authorized_pp
     layout_properties:
@@ -358,7 +396,7 @@ components:
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Role:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_authorized_role
     layout_properties:
@@ -377,7 +415,7 @@ components:
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Be sure your name is entered correctly, then confirm
         below.', font_size: null, font: '', spacing_above: small, icon_align: left,
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      spacing_below: small, italic: false, background: '', bold: true, underline: false,
       icon: 'fa:pencil'}
     name: label_accountq
     layout_properties: {grid_position: 'HWIMWH,EUQHTK'}
@@ -418,7 +456,7 @@ components:
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Password:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_pw
     layout_properties:
@@ -434,7 +472,7 @@ components:
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Re-Enter Password:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_pw_retyped
     layout_properties:
@@ -484,24 +522,6 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: HLWHYL,HTYZTY
-  - type: CheckBox
-    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', allow_indeterminate: false, visible: false, text: 'Check here
-        if you are an independent producer of biochar who ', font_size: null, font: '',
-      spacing_above: small, spacing_below: small, italic: false, background: '', bold: false,
-      checked: false, underline: false}
-    name: cb_oodc_copy
-    layout_properties:
-      col_widths: {}
-      grid_position: NVUFMC,SXDDHN
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Please select your primary role.  Note: An individual
-        may have additional roles, and those roles can be specified later.', font_size: null,
-      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
-    name: label_prole
-    layout_properties: {grid_position: 'NVMLEB,DDRLFM'}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: false, text: Independent Producer of Biochar,
@@ -509,51 +529,6 @@ components:
       background: '', bold: false, group_name: rgpr1, underline: false}
     name: rb_ipb
     layout_properties: {grid_position: 'PRVLWO,KKUUTD'}
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: false, text: Owner of a Biochar Project or Program,
-      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-      background: '', bold: false, group_name: rgpr1, underline: false}
-    name: rb_bpp
-    layout_properties:
-      col_widths: {}
-      grid_position: ONUBNB,ECCKBR
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: false, text: Non-Owner Associate of a Biochar Project or Program,
-      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-      background: '', bold: false, group_name: rgpr1, underline: false}
-    name: rb_app
-    layout_properties:
-      col_widths: {}
-      grid_position: VRXVIF,ZCSPJC
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: false, text: Owner of a Clean Energy Project or Program (May Optionally Include Biochar),
-      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-      background: '', bold: false, group_name: rgpr1, underline: false}
-    name: rb_ocepp
-    layout_properties:
-      col_widths: {}
-      grid_position: EXXUBD,ETMDEC
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: false, text: Non-Owner Associate of a Clean Energy Project or Program (May Optionally Include Biochar),
-      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-      background: '', bold: false, group_name: rgpr1, underline: false}
-    name: rb_acepp
-    layout_properties:
-      col_widths: {}
-      grid_position: VOVINK,SICLMK
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: false, text: Independent Inspector/Reviewer of One or More Projects and Programs,
-      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-      background: '', bold: false, group_name: rgpr1, underline: false}
-    name: rb_irpp
-    layout_properties:
-      col_widths: {}
-      grid_position: XPIEZC,PWMUPB
   - type: CheckBox
     properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', allow_indeterminate: false, visible: false, text: Check here if someone other than yourself has ownership rights to the data and credits attributable to the activities and measurements recorded by your account.,
