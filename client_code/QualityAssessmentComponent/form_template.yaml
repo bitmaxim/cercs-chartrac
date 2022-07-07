@@ -10,7 +10,7 @@ components:
   name: label_1
   layout_properties: {grid_position: 'BFBWRA,RTWCPR'}
 - type: RepeatingPanel
-  properties: {item_template: QualityAssessmentComponent.ItemTemplate3}
+  properties: {item_template: QualityAssessmentComponent.ItemTemplate1}
   name: repeating_panel_1
   layout_properties: {grid_position: 'MTDJCZ,VTHVEA'}
 - type: TextArea

@@ -326,7 +326,7 @@ db_schema:
     - name: ProjectRole
       admin_ui: {width: 200}
       type: bool
-    - name: ProgramRole
+    - name: EnterpriseRole
       admin_ui: {width: 200}
       type: bool
     - name: DDOrder
