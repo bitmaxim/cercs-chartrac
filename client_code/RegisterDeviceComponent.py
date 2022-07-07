@@ -18,9 +18,10 @@ class RegisterDeviceComponent(RegisterDeviceComponentTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
-    self.weight = 0
-    self.rate = 0
-    self.date = datetime.now(timezone.utc)
+    # self.weight = 0
+    # self.rate = 0
+    # self.date = datetime.now(timezone.utc)
+    self.dd_equiptypes.items = [(row['Name'], row) for row in app_tables.equipmenttypes.search(tables.order_by("Name"))]
     self.date_of_registration.date = datetime.now(timezone.utc)  # date.today()
     
   def button_save_click(self, **event_args):
@@ -64,4 +65,10 @@ class RegisterDeviceComponent(RegisterDeviceComponentTemplate):
   def file_loader_2_change(self, file, **event_args):
     """This method is called when a new file is loaded into this FileLoader"""
     self.image_2.source = self.file_loader_2.file
+
+  def dd_equiptypes_change(self, **event_args):
+    """This method is called when an item is selected"""
+    pass
+
+
 

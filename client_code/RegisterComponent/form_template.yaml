@@ -5,9 +5,9 @@ container:
     spacing_below: small, background: ''}
 components:
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"WKTNBN":6,"YPRBGP":5,"ZZPFEV":5,"IQGKYK":10,"LHKZQY":50,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"SIGWRG":37,"IBBXVO":37,"YBJYUT":44,"DCLYSY":12,"HPIPXQ":48,"KDCLBM":12,"ZYBHYY":48,"YVAVDA":4,"SGDQKY":24,"QTWCRX":22,"YOVVTA":38,"ASVQBQ":7,"ZYQIQF":53,"KVFZRB":10,"XMMTLB":50,"RGNTSU":10,"AHJDJY":50,"JXMGFE":7,"NUDJAV":53,"MMCCOV":7,"RDTRMH":53,"FDVZBY":7,"KKFMFV":53}'}
+  properties: {role: card, col_widths: '{"WKTNBN":8,"YPRBGP":7,"ZZPFEV":7,"IQGKYK":10,"LHKZQY":50,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"SIGWRG":41,"IBBXVO":41,"YBJYUT":46,"YVAVDA":4,"SGDQKY":24,"QTWCRX":24,"YOVVTA":36,"ASVQBQ":7,"ZYQIQF":53,"KVFZRB":10,"XMMTLB":50,"RGNTSU":10,"AHJDJY":50,"JXMGFE":7,"NUDJAV":53,"MMCCOV":7,"RDTRMH":53,"FDVZBY":7,"KKFMFV":53,"NJZEKB":8,"ZLVVGO":46,"IHIFNM":14,"JSHTKB":46}'}
   name: card_1
-  layout_properties: {grid_position: 'NISOJR,TVPRYY'}
+  layout_properties: {grid_position: 'NISOJR,QFLMBY'}
   components:
   - type: Label
     properties: {role: headline, align: left, tooltip: '', border: '', foreground: '',
@@ -83,14 +83,14 @@ components:
     layout_properties: {grid_position: 'WRDYGC,VDRBQC'}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '2', visible: false, text: Nonprofit Project Owner (Clean Energy and/or Biochar),
+      enabled: true, foreground: '', value: '2', visible: false, text: Project Owner (Clean Energy and/or Biochar),
       font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
       background: '', bold: false, group_name: rgrr1, underline: false}
     name: radio_button_1
     layout_properties: {grid_position: 'TUULLH,QTOWLB'}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '3', visible: false, text: Commercial Operation Owner (Clean Energy and/or Biochar),
+      enabled: true, foreground: '', value: '3', visible: false, text: Commercial Enterprise Owner (Clean Energy and/or Biochar),
       font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
       background: '', bold: false, group_name: rgrr1, underline: false}
     name: radio_button_2
@@ -111,7 +111,7 @@ components:
     layout_properties: {grid_position: 'TVCXWU,NSXKNK'}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Location of Your Project or Program, font_size: null,
+      visible: false, text: Location of Your Operation/Project/Enterprise, font_size: null,
       font: '', spacing_above: large, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: true, underline: false, icon: ''}
     name: lb_loc_heading
@@ -266,7 +266,7 @@ components:
     event_bindings: {click: btn_cancel_loc_click}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Title of your Project or Program:', font_size: null,
+      visible: false, text: 'Title of your Operation/Project/Enterprise:', font_size: null,
       font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: true, underline: false, icon: ''}
     name: lb_title
@@ -281,7 +281,7 @@ components:
     layout_properties: {grid_position: 'LVMBAT,YOVVTA'}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Enter a Brief Description of this Project or Program:',
+      visible: false, text: 'Enter a Brief Description of this Operation/Project/Enterprise:',
       font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
       italic: false, background: '', bold: true, underline: false, icon: ''}
     name: lb_desc
@@ -410,31 +410,13 @@ components:
       grid_position: LNKKSQ,YBJYUT
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Project/Operafion Name:', font_size: null, font: '',
-      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: true, underline: false, icon: ''}
-    name: label_authorized_po
-    layout_properties:
-      col_widths: {}
-      grid_position: TBLAMB,DCLYSY
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: solid black 2px, enabled: false, foreground: '', visible: false, text: '',
-      font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
-      italic: false, background: '', bold: false, underline: false}
-    name: tb_po
-    layout_properties:
-      col_widths: {}
-      grid_position: TBLAMB,HPIPXQ
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Role:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_authorized_role
     layout_properties:
       col_widths: {}
-      grid_position: PEUEWZ,KDCLBM
+      grid_position: TBLAMB,NJZEKB
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
       border: solid black 2px, enabled: false, foreground: '', visible: false, text: '',
@@ -443,7 +425,25 @@ components:
     name: tb_role
     layout_properties:
       col_widths: {}
-      grid_position: PEUEWZ,ZYBHYY
+      grid_position: TBLAMB,ZLVVGO
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Project/Operation/Enterprise:', font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: true, underline: false, icon: ''}
+    name: label_authorized_po
+    layout_properties:
+      col_widths: {}
+      grid_position: PEUEWZ,IHIFNM
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+      border: solid black 2px, enabled: false, foreground: '', visible: false, text: '',
+      font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
+      italic: false, background: '', bold: false, underline: false}
+    name: tb_po
+    layout_properties:
+      col_widths: {}
+      grid_position: PEUEWZ,JSHTKB
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Be sure your name is entered correctly, then confirm

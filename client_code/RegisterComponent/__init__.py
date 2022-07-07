@@ -47,15 +47,9 @@ class RegisterComponent(RegisterComponentTemplate):
     self.tb_dev_key.text = ""
     if devKey.strip() == "uu":
       inv_email_address = "azsunjss@hotmail.com"
-      # inv_email_address = "trebligmn@gmail.com"
       anvil.server.call('send_email', inv_email_address)
-      # self.tb_dev_key.visible = False
-      # self.label_cicq.visible = True
-      # self.rb_cic_yes.visible = True
-      # self.rb_cic_no.visible = True
-      # self.btn_cancel_cq.visible = True
-    
-    
+
+
   def rb_cic_yes_clicked(self, **event_args):
     if self.rb_cic_yes.selected == True:
       self.lb_dev.visible = False

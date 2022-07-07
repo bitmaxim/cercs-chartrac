@@ -58,7 +58,7 @@ startup_form: HomeForm
 db_schema:
   equipmenttypes:
     title: EquipmentTypes
-    client: none
+    client: search
     server: full
     columns:
     - name: Type
@@ -111,10 +111,6 @@ db_schema:
     - name: GranteeLN
       admin_ui: {width: 200}
       type: string
-    - name: GranteeRole
-      admin_ui: {width: 200}
-      type: link_single
-      target: userroles
     - name: GranteeEmail
       admin_ui: {width: 200}
       type: string
@@ -122,6 +118,10 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: projects
+    - name: GranteeRole
+      admin_ui: {width: 200}
+      type: link_single
+      target: userroles
   locationtypes:
     title: LocationTypes
     client: none
@@ -138,7 +138,7 @@ db_schema:
       type: string
   equipmentregistered:
     title: EquipmentRegistered
-    client: none
+    client: full
     server: full
     columns:
     - name: Type
@@ -258,6 +258,9 @@ db_schema:
     - name: enabled
       admin_ui: {width: 100}
       type: bool
+    - name: is_restricted
+      admin_ui: {width: 200}
+      type: bool
     - name: signed_up
       admin_ui: {width: 205.333666}
       type: datetime
@@ -331,7 +334,7 @@ db_schema:
       type: number
   equipment:
     title: Equipment
-    client: none
+    client: search
     server: full
     columns:
     - name: EquipmentID
@@ -340,7 +343,7 @@ db_schema:
     - name: Name
       admin_ui: {width: 268.333666}
       type: string
-    - name: Column5
+    - name: EquipmentType
       admin_ui: {width: 200}
       type: link_single
       target: equipmenttypes

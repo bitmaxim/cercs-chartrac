@@ -28,6 +28,7 @@ from AccountComponent import AccountComponent
 from HomeDetailsComponent import HomeDetailsComponent
 from GPSComponent import GPSComponent
 from QualityAssessmentComponent import QualityAssessmentComponent
+from .RestrictedAccessComponent import RestrictedAccessComponent
 from .RegisterComponent import RegisterComponent
 
 home_form = None
@@ -46,9 +47,12 @@ def go_charcoal_production():
     if not user:
       go_home()
       return
-    
-    form = get_form()
-    form.load_component(CharcoalProductionComponent())
+    elif user['is_restricted'] == True:
+      form = get_form()
+      form.load_component(RestrictedAccessComponent())
+    else:
+      form = get_form()
+      form.load_component(CharcoalProductionComponent())
 
 def go_charcoal_storage():
     set_title("Charcoal Storage")
