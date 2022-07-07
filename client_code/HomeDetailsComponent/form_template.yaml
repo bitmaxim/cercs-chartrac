@@ -1,7 +1,7 @@
 container:
   type: ColumnPanel
   properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: never, col_spacing: medium, spacing_above: small, col_widths: '{"TKIVPC":29,"FPGGIZ":31,"SATOKG":29,"GDRVRF":31,"XHDVLM":29,"NCOOGG":31}',
+    wrap_on: never, col_spacing: medium, spacing_above: small, col_widths: '{"TKIVPC":29,"FPGGIZ":31,"SATOKG":29,"GDRVRF":31,"XHDVLM":29,"NCOOGG":31,"XAWELY":29,"FEDFIZ":31}',
     spacing_below: small, background: ''}
 components:
 - type: Label
@@ -16,9 +16,9 @@ components:
 - type: Label
   properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
     visible: true, text: 'Project Name: ', font_size: 18, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
     underline: false, icon: ''}
-  name: label_3
+  name: lb_dd_projname
   layout_properties: {grid_position: 'ERVHZP,SATOKG'}
 - type: DropDown
   properties:
@@ -34,7 +34,7 @@ components:
     font_size: null
     font: ''
     spacing_above: small
-    spacing_below: small
+    spacing_below: none
     italic: false
     background: ''
     bold: false
@@ -47,24 +47,40 @@ components:
   event_bindings: {change: dd_projname_change}
 - type: Label
   properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
-    visible: true, text: 'My Role: ', font_size: 18, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    visible: true, text: 'Project Name: ', font_size: 18, font: '', spacing_above: none,
+    icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
     underline: false, icon: ''}
-  name: label_3_copy_3
+  name: lb_lb_projname
+  layout_properties:
+    col_widths: {}
+    grid_position: DTZUEJ,XAWELY
+- type: Label
+  properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+    visible: true, text: '', font_size: null, font: '', spacing_above: none, icon_align: left,
+    spacing_below: none, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: lb_projname
+  layout_properties: {grid_position: 'DTZUEJ,FEDFIZ'}
+- type: Label
+  properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'My Role: ', font_size: 18, font: '', spacing_above: none,
+    icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
+  name: lb_myrole
   layout_properties:
     col_widths: {}
     grid_position: SAZBGB,XHDVLM
 - type: Label
   properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-    visible: true, text: (No Role), font_size: null, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    visible: true, text: (No Role), font_size: null, font: '', spacing_above: none,
+    icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
     underline: false, icon: ''}
   name: my_role
   layout_properties: {grid_position: 'SAZBGB,NCOOGG'}
 - type: Label
   properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
-    visible: true, text: 'Filter: ', font_size: 18, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    visible: true, text: 'Filter: ', font_size: 18, font: '', spacing_above: none,
+    icon_align: left, spacing_below: large, italic: false, background: '', bold: false,
     underline: false, icon: ''}
   name: label_3_copy_2
   layout_properties:
@@ -83,7 +99,7 @@ components:
     visible: true
     font_size: null
     font: ''
-    spacing_above: small
+    spacing_above: none
     spacing_below: large
     italic: false
     background: ''

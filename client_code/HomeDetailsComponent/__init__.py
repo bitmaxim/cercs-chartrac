@@ -21,12 +21,30 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     user = data_access.the_user()
     uemail = user['email']
     self.dd_projname.items = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=uemail)]
-    self.plot_weight_history.visible = False
+    # self.plot_weight_history.visible = False
+    
     # userprojs = app_tables.projectsusers.search(User_Email=uemail)
     # uplist = [r[]]
     # self.dd_projname.items = [(r['BiomassName'], r) for r in app_tables.projectsusers.search(tables.order_by('BiomassName'))]
     # Any code you write here will run when the form opens.
-    measurements = CERCS_CharTrac.data_access.my_measurements()
+    projcount = len(self.dd_projname.items)
+    # tmessage = "Number of dd items = " + str(projcount)
+    # alert (tmessage)
+    if projcount == 1:
+      self.lb_dd_projname.visible = False
+      self.dd_projname.visible = False
+      self.lb_lb_projname.visible = True
+      self.lb_projname.text = self.dd_projname.items[0][1]['Project']['ProjectTitle']
+      self.lb_projname.visible = True
+      self.my_role.text = self.dd_projname.items[0][1]['Role']['Role']
+      measurements = CERCS_CharTrac.data_access.my_measurements()
+    else:
+      self.lb_dd_projname.visible = True
+      self.dd_projname.visible = True
+      self.lb_lb_projname.visible = False
+      self.lb_projname.visible = False
+      self.my_role.text = "(No Role)"
+      measurements = []
     for m in measurements:
       print("{} {} {}".format(m['RecordDate'], m['Cumulative'], m["RunWeight"]))
     self.card_no_data.visible = len(measurements) == 0
@@ -86,10 +104,16 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
 
   def dd_projname_change(self, **event_args):
     if self.dd_projname.selected_value == None:
+      # self.lb_dd_projname.visible = True
+      # self.dd_projname.visible = True
+      # self.lb_lb_projname.visible = False
+      # self.lb_projname.visible = False
       self.my_role.text = "(No Role)"
-      self.plot_weight_history.visible = False
+      measurements = []
+      self.card_no_data.visible = True
+      self.card_with_data.visible = False
     else:
       self.my_role.text = self.dd_projname.selected_value['Role']['Role']
-      self.plot_weight_history.visible = True
-
-
+      measurements = CERCS_CharTrac.data_access.my_measurements()
+      self.card_no_data.visible = len(measurements) == 0
+      self.card_with_data.visible = len(measurements) > 0
