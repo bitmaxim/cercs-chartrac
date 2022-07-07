@@ -11,14 +11,17 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import CERCS_CharTrac.data_access
 import CERCS_CharTrac.navigat
+from .. import data_access
 
 class HomeDetailsComponent(HomeDetailsComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
-    # user = data_access.the_user()
-    # uemail = user[email]
+    user = data_access.the_user()
+    uemail = user['email']
+    self.dd_projname.items = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=uemail)]
+    self.plot_weight_history.visible = False
     # userprojs = app_tables.projectsusers.search(User_Email=uemail)
     # uplist = [r[]]
     # self.dd_projname.items = [(r['BiomassName'], r) for r in app_tables.projectsusers.search(tables.order_by('BiomassName'))]
@@ -80,4 +83,13 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
   def button_add_measurement_click(self, **event_args):
     """This method is called when the button is clicked"""
     CERCS.navigat.go_add()
+
+  def dd_projname_change(self, **event_args):
+    if self.dd_projname.selected_value == None:
+      self.my_role.text = "(No Role)"
+      self.plot_weight_history.visible = False
+    else:
+      self.my_role.text = self.dd_projname.selected_value['Role']['Role']
+      self.plot_weight_history.visible = True
+
 

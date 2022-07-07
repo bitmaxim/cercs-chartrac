@@ -30,8 +30,9 @@ class AccountComponent(AccountComponentTemplate):
     while user is None:
       user = anvil.users.login_with_form()
     
-    self.user_email.text = user['email']
-    print(f'app is online for user - {self.user_email.text}')
+    self.lb_loggedin_email.text = user['email']
+    self.first_name.text = user['first_name']
+    self.last_name.text = user['last_name']
     if user['first_name'] is None or len(user['first_name'])<1 or user['last_name'] is None or len(user['last_name'])<1:
         self.fill_in_name.visible = True
     

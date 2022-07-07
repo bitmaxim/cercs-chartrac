@@ -1,7 +1,7 @@
 container:
   type: ColumnPanel
   properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: never, col_spacing: medium, spacing_above: small, col_widths: '{"TKIVPC":29,"FPGGIZ":31,"ZAIWIY":29,"KUQLRW":31,"SATOKG":29,"GDRVRF":31,"XHDVLM":29,"NCOOGG":31}',
+    wrap_on: never, col_spacing: medium, spacing_above: small, col_widths: '{"TKIVPC":29,"FPGGIZ":31,"SATOKG":29,"GDRVRF":31,"XHDVLM":29,"NCOOGG":31}',
     spacing_below: small, background: ''}
 components:
 - type: Label
@@ -25,7 +25,7 @@ components:
     role: null
     align: left
     tooltip: ''
-    placeholder: (No Project Name)
+    placeholder: (Select Project)
     border: ''
     enabled: true
     foreground: ''
@@ -44,39 +44,7 @@ components:
   layout_properties:
     col_widths: {}
     grid_position: ERVHZP,GDRVRF
-- type: Label
-  properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
-    visible: true, text: 'Project ID: ', font_size: 18, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-    underline: false, icon: ''}
-  name: label_3_copy
-  layout_properties:
-    col_widths: {}
-    grid_position: MXTLEX,ZAIWIY
-- type: DropDown
-  properties:
-    role: null
-    align: left
-    tooltip: ''
-    placeholder: (No Project ID)
-    border: ''
-    enabled: true
-    foreground: ''
-    items: []
-    visible: true
-    font_size: null
-    font: ''
-    spacing_above: small
-    spacing_below: small
-    italic: false
-    background: ''
-    bold: false
-    underline: false
-    include_placeholder: true
-  name: dd_projid
-  layout_properties:
-    col_widths: {}
-    grid_position: MXTLEX,KUQLRW
+  event_bindings: {change: dd_projname_change}
 - type: Label
   properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
     visible: true, text: 'My Role: ', font_size: 18, font: '', spacing_above: small,
@@ -87,11 +55,11 @@ components:
     col_widths: {}
     grid_position: SAZBGB,XHDVLM
 - type: Label
-  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
-    text: (No Roles), font_size: null, font: '', spacing_above: small, icon_align: left,
-    spacing_below: small, italic: false, background: '', bold: false, underline: false,
-    icon: ''}
-  name: my_roles
+  properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+    visible: true, text: (No Role), font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
+  name: my_role
   layout_properties: {grid_position: 'SAZBGB,NCOOGG'}
 - type: Label
   properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
@@ -109,7 +77,7 @@ components:
     tooltip: ''
     placeholder: 'Filter: '
     border: ''
-    enabled: true
+    enabled: false
     foreground: ''
     items: [None, User, Date Range, Highest Single, Lowest Single]
     visible: true

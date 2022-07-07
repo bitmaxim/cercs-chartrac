@@ -62,9 +62,12 @@ def go_charcoal_storage():
     if not user:
       go_home()
       return
-    
-    form = get_form()
-    form.load_component(CharcoalStorageComponent())
+    elif user['is_restricted'] == True:
+      form = get_form()
+      form.load_component(RestrictedAccessComponent())
+    else:
+      form = get_form()
+      form.load_component(CharcoalStorageComponent())
 
 def go_charcoal_innoculation():
     set_title("Charcoal Innoculation")
@@ -74,9 +77,12 @@ def go_charcoal_innoculation():
     if not user:
       go_home()
       return
-    
-    form = get_form()
-    form.load_component(CharcoalInnoculationComponent())
+    elif user['is_restricted'] == True:
+      form = get_form()
+      form.load_component(RestrictedAccessComponent())
+    else:
+      form = get_form()
+      form.load_component(CharcoalInnoculationComponent())
 
 def go_biochar_siting():
     set_title("Biochar Siting")
@@ -86,9 +92,12 @@ def go_biochar_siting():
     if not user:
       go_home()
       return
-    
-    form = get_form()
-    form.load_component(BiocharSitingComponent())
+    elif user['is_restricted'] == True:
+      form = get_form()
+      form.load_component(RestrictedAccessComponent())
+    else:
+      form = get_form()
+      form.load_component(BiocharSitingComponent())
 
 def go_register_location():
     set_title("Register Location")
@@ -98,9 +107,12 @@ def go_register_location():
     if not user:
       go_home()
       return
-    
-    form = get_form()
-    form.load_component(RegisterLocationComponent())
+    elif user['is_restricted'] == True:
+      form = get_form()
+      form.load_component(RestrictedAccessComponent())
+    else:
+      form = get_form()
+      form.load_component(RegisterLocationComponent())
 
 def go_register_device():
     set_title("Register Device")
@@ -110,9 +122,12 @@ def go_register_device():
     if not user:
       go_home()
       return
-    
-    form = get_form()
-    form.load_component(RegisterDeviceComponent())
+    elif user['is_restricted'] == True:
+      form = get_form()
+      form.load_component(RestrictedAccessComponent())
+    else:
+      form = get_form()
+      form.load_component(RegisterDeviceComponent())
 
 def go_register_operator():
     set_title("Register Operator")
@@ -122,9 +137,12 @@ def go_register_operator():
     if not user:
       go_home()
       return
-    
-    form = get_form()
-    form.load_component(RegisterOperatorComponent())
+    elif user['is_restricted'] == True:
+      form = get_form()
+      form.load_component(RestrictedAccessComponent())
+    else:
+      form = get_form()
+      form.load_component(RegisterOperatorComponent())
 
 def go_biomass_configurator():
     set_title("Biomass Configurator")
@@ -134,9 +152,12 @@ def go_biomass_configurator():
     if not user:
       go_home()
       return
-    
-    form = get_form()
-    form.load_component(BiomassConfiguratorComponent())
+    elif user['is_restricted'] == True:
+      form = get_form()
+      form.load_component(RestrictedAccessComponent())
+    else:
+      form = get_form()
+      form.load_component(BiomassConfiguratorComponent())
 
 def go_gps():
   set_title("GPS")
@@ -145,8 +166,12 @@ def go_gps():
   if not user:
     go_home()
     return
-  form = get_form()
-  form.load_component(GPSComponent())
+  elif user['is_restricted'] == True:
+      form = get_form()
+      form.load_component(RestrictedAccessComponent())
+  else:
+    form = get_form()
+    form.load_component(GPSComponent())
 
 def go_quality_assessment():
   set_title("Quality Assessment")
@@ -155,8 +180,12 @@ def go_quality_assessment():
   if not user:
     go_home()
     return
-  form = get_form()
-  form.load_component(QualityAssessmentComponent())
+  elif user['is_restricted'] == True:
+      form = get_form()
+      form.load_component(RestrictedAccessComponent())
+  else:
+    form = get_form()
+    form.load_component(QualityAssessmentComponent())
   
 def go_home():
     set_title("")

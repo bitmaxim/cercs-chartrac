@@ -14,7 +14,7 @@ components:
   layout_properties: {grid_position: 'NNEVQC,UCMFQI'}
 - type: ColumnPanel
   properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: never, col_spacing: small, spacing_above: small, col_widths: '{"HJAXYW":15,"PGXGEB":40,"MNESMA":10,"CNKWAH":50,"XXBBHQ":10,"CECMHZ":50,"UQSOTF":10,"AJLFZB":50,"ZOFGPO":10,"GMNKGD":50,"SBIRUT":10,"WZVAYI":50,"DWJXZQ":10,"KHMNHI":50,"DCENAE":10,"VOTDKW":50}',
+    wrap_on: never, col_spacing: small, spacing_above: small, col_widths: '{"HJAXYW":11,"PGXGEB":40,"MNESMA":10,"CNKWAH":50,"XXBBHQ":10,"CECMHZ":50,"UQSOTF":10,"AJLFZB":50,"ZOFGPO":10,"GMNKGD":50,"SBIRUT":10,"WZVAYI":50,"DWJXZQ":10,"KHMNHI":50,"DCENAE":10,"VOTDKW":50,"CNSWIH":36}',
     spacing_below: small, background: ''}
   name: card_1
   layout_properties: {grid_position: 'LOOOTU,XVSYFW'}
@@ -27,8 +27,15 @@ components:
     name: label_2
     layout_properties: {grid_position: 'XTGSHJ,HJAXYW'}
   - type: Label
+    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: ''}
+    name: lb_loggedin_email
+    layout_properties: {grid_position: 'XTGSHJ,CNSWIH'}
+  - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'PRE-AUTHORIZE NEW USER ACCOUNT:', font_size: null, font: '',
+      visible: false, text: 'PRE-AUTHORIZE NEW USER ACCOUNT:', font_size: null, font: '',
       spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: true, underline: false, icon: ''}
     name: label_2_copy_7
@@ -69,7 +76,7 @@ components:
     layout_properties: {grid_position: 'HQEPVC,CECMHZ'}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'EMAIL ADDRESS:', font_size: null, font: '', spacing_above: small,
+      visible: false, text: 'EMAIL ADDRESS:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_2_copy_5
@@ -77,12 +84,15 @@ components:
       col_widths: {}
       grid_position: IDVQDD,UQSOTF
   - type: Label
-    properties: {}
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: ''}
     name: user_email
     layout_properties: {grid_position: 'IDVQDD,AJLFZB'}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'PROJECT:', font_size: null, font: '', spacing_above: small,
+      visible: false, text: 'PROJECT:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_2_copy_3
@@ -90,12 +100,30 @@ components:
       col_widths: {}
       grid_position: DWYZGX,ZOFGPO
   - type: DropDown
-    properties: {}
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: ''
+      border: ''
+      enabled: true
+      foreground: ''
+      items: []
+      visible: false
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: false
     name: drop_down_1
     layout_properties: {grid_position: 'DWYZGX,GMNKGD'}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'PROGRAM:', font_size: null, font: '', spacing_above: small,
+      visible: false, text: 'PROGRAM:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_2_copy_4
@@ -103,14 +131,32 @@ components:
       col_widths: {}
       grid_position: STXCUH,SBIRUT
   - type: DropDown
-    properties: {}
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: ''
+      border: ''
+      enabled: true
+      foreground: ''
+      items: []
+      visible: false
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: false
     name: drop_down_1_copy
     layout_properties:
       col_widths: {}
       grid_position: STXCUH,WZVAYI
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'ROLE:', font_size: null, font: '', spacing_above: small,
+      visible: false, text: 'ROLE:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_2_copy_6
@@ -118,14 +164,32 @@ components:
       col_widths: {}
       grid_position: LCDGXX,DWJXZQ
   - type: DropDown
-    properties: {}
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: ''
+      border: ''
+      enabled: true
+      foreground: ''
+      items: []
+      visible: false
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: false
     name: drop_down_1_copy_2
     layout_properties:
       col_widths: {}
       grid_position: LCDGXX,KHMNHI
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'I WANT TO:', font_size: null, font: '', spacing_above: small,
+      visible: false, text: 'I WANT TO:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_4
@@ -140,7 +204,7 @@ components:
       enabled: true
       foreground: ''
       items: [Invite/Pre-Authorize A New User, Manage User Accounts, Manage Projects and/or Programs]
-      visible: true
+      visible: false
       font_size: null
       font: ''
       spacing_above: small
@@ -154,7 +218,7 @@ components:
     layout_properties: {grid_position: 'RPLDES,VOTDKW'}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'CERCS Invitation Code:', font_size: null, font: '', spacing_above: small,
+      visible: false, text: 'CERCS Invitation Code:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: label_2_copy_8
@@ -184,7 +248,7 @@ components:
     components:
     - type: Button
       properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
-        foreground: 'theme:White', visible: true, text: 'YES', font_size: null, font: '',
+        foreground: 'theme:White', visible: false, text: 'YES', font_size: null, font: '',
         spacing_above: small, icon_align: left, spacing_below: small, italic: false,
         background: 'theme:Primary 700', bold: false, underline: false, icon: ''}
       name: button_no_copy
@@ -193,7 +257,7 @@ components:
         grid_position: FAOPTP,AVZEIL
     - type: Button
       properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
-        foreground: 'theme:White', visible: true, text: 'NO', font_size: null, font: '',
+        foreground: 'theme:White', visible: false, text: 'NO', font_size: null, font: '',
         spacing_above: small, icon_align: left, spacing_below: small, italic: false,
         background: 'theme:Primary 700', bold: false, underline: false, icon: ''}
       name: button_no
@@ -201,8 +265,8 @@ components:
       event_bindings: {}
     - type: Button
       properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
-        foreground: 'theme:White', visible: true, text: UPDATE, font_size: null, font: '',
-        spacing_above: medium, icon_align: left, spacing_below: small, italic: false,
+        foreground: 'theme:White', visible: false, text: UPDATE, font_size: null,
+        font: '', spacing_above: medium, icon_align: left, spacing_below: small, italic: false,
         background: 'theme:Primary 700', bold: false, underline: false, icon: ''}
       name: button_1
       layout_properties: {grid_position: 'FAOPTP,TDUQQA ONIRUY,AQXJCI'}
