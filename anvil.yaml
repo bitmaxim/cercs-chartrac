@@ -234,6 +234,20 @@ db_schema:
     - name: Abbreviation
       admin_ui: {width: 200}
       type: string
+  offlineusers:
+    title: OfflineUsers
+    client: none
+    server: full
+    columns:
+    - name: FirstName
+      admin_ui: {width: 200}
+      type: string
+    - name: LastName
+      admin_ui: {width: 200}
+      type: string
+    - name: Disambiguator
+      admin_ui: {width: 200}
+      type: string
   assetcategories:
     title: AssetCategories
     client: search
