@@ -111,20 +111,6 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: userroles
-  locationtypes:
-    title: LocationTypes
-    client: none
-    server: full
-    columns:
-    - name: Type
-      admin_ui: {width: 200}
-      type: string
-    - name: Label
-      admin_ui: {width: 200}
-      type: string
-    - name: Name
-      admin_ui: {width: 200}
-      type: string
   measurements:
     title: Measurements
     client: none
@@ -180,6 +166,10 @@ db_schema:
     - name: PHOTO2
       admin_ui: {width: 200}
       type: media
+    - name: Project
+      admin_ui: {width: 200}
+      type: link_single
+      target: projects
   biomasstypes:
     title: BiomassTypes
     client: full
@@ -215,6 +205,20 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: biomassformtypes
+  locationsregistered:
+    title: LocationsRegistered
+    client: none
+    server: full
+    columns:
+    - name: Type
+      admin_ui: {width: 200}
+      type: string
+    - name: Label
+      admin_ui: {width: 200}
+      type: string
+    - name: Name
+      admin_ui: {width: 200}
+      type: string
   states:
     title: States
     client: search
@@ -239,6 +243,14 @@ db_schema:
       admin_ui: {width: 200}
       type: string
     - name: AssetCatName
+      admin_ui: {width: 200}
+      type: string
+  operatortypes:
+    title: OperatorTypes
+    client: none
+    server: full
+    columns:
+    - name: OperatorTypeName
       admin_ui: {width: 200}
       type: string
   users:
@@ -347,6 +359,11 @@ db_schema:
     - name: DDOrder
       admin_ui: {width: 200}
       type: number
+  operatorsregistered:
+    title: OperatorsRegistered
+    client: none
+    server: full
+    columns: []
   biomassformtypes:
     title: BiomassFormTypes
     client: full
