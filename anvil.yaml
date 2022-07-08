@@ -56,17 +56,6 @@ runtime_options: {version: 2, client_version: '3', server_version: python3-sandb
 metadata: {description: Mobile app for tracking charcoal/biochar., logo_img: 'asset:CT300px.png'}
 startup_form: HomeForm
 db_schema:
-  equipmenttypes:
-    title: EquipmentTypes
-    client: search
-    server: full
-    columns:
-    - name: Type
-      admin_ui: {width: 200}
-      type: string
-    - name: Name
-      admin_ui: {width: 200}
-      type: string
   projectsusers:
     title: ProjectsUsers
     client: full
@@ -136,36 +125,6 @@ db_schema:
     - name: Name
       admin_ui: {width: 200}
       type: string
-  equipmentregistered:
-    title: EquipmentRegistered
-    client: full
-    server: full
-    columns:
-    - name: Type
-      admin_ui: {width: 200}
-      type: link_single
-      target: equipment
-    - name: Barcode
-      admin_ui: {width: 200}
-      type: string
-    - name: MemorableName
-      admin_ui: {width: 200}
-      type: string
-    - name: RegisteredDate
-      admin_ui: {width: 200}
-      type: date
-    - name: GPSLat
-      admin_ui: {width: 200}
-      type: string
-    - name: GPSLon
-      admin_ui: {width: 200}
-      type: string
-    - name: PHOTO1
-      admin_ui: {width: 200}
-      type: media
-    - name: PHOTO2
-      admin_ui: {width: 200}
-      type: media
   measurements:
     title: Measurements
     client: none
@@ -191,6 +150,36 @@ db_schema:
     - name: RunWeight
       admin_ui: {width: 200}
       type: number
+  assetsregistered:
+    title: AssetsRegistered
+    client: full
+    server: full
+    columns:
+    - name: AssetType
+      admin_ui: {width: 200}
+      type: link_single
+      target: assettypes
+    - name: CERCSAssetID
+      admin_ui: {width: 200}
+      type: string
+    - name: MemorableName
+      admin_ui: {width: 200}
+      type: string
+    - name: RegisteredDate
+      admin_ui: {width: 200}
+      type: date
+    - name: GPSLat
+      admin_ui: {width: 200}
+      type: string
+    - name: GPSLon
+      admin_ui: {width: 200}
+      type: string
+    - name: PHOTO1
+      admin_ui: {width: 200}
+      type: media
+    - name: PHOTO2
+      admin_ui: {width: 200}
+      type: media
   biomasstypes:
     title: BiomassTypes
     client: full
@@ -239,6 +228,17 @@ db_schema:
       admin_ui: {width: 200}
       type: string
     - name: Abbreviation
+      admin_ui: {width: 200}
+      type: string
+  assetcategories:
+    title: AssetCategories
+    client: search
+    server: full
+    columns:
+    - name: AssetCatID
+      admin_ui: {width: 200}
+      type: string
+    - name: AssetCatName
       admin_ui: {width: 200}
       type: string
   users:
@@ -312,6 +312,21 @@ db_schema:
     - name: CountyName
       admin_ui: {width: 200}
       type: string
+  assettypes:
+    title: AssetTypes
+    client: search
+    server: full
+    columns:
+    - name: AssetTypeID
+      admin_ui: {width: 126.667}
+      type: string
+    - name: Name
+      admin_ui: {width: 268.333666}
+      type: string
+    - name: AssetCategory
+      admin_ui: {width: 200}
+      type: link_single
+      target: assetcategories
   userroles:
     title: UserRoles
     client: none
@@ -332,21 +347,6 @@ db_schema:
     - name: DDOrder
       admin_ui: {width: 200}
       type: number
-  equipment:
-    title: Equipment
-    client: search
-    server: full
-    columns:
-    - name: EquipmentID
-      admin_ui: {width: 126.667}
-      type: string
-    - name: Name
-      admin_ui: {width: 268.333666}
-      type: string
-    - name: EquipmentType
-      admin_ui: {width: 200}
-      type: link_single
-      target: equipmenttypes
   biomassformtypes:
     title: BiomassFormTypes
     client: full

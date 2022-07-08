@@ -49,9 +49,9 @@ class HomeForm(HomeFormTemplate):
     self.call_js('hideSidebarIfModal')
     navigat.go_register_location()
 
-  def click_register_device(self, **event_args):
+  def click_register_asset(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    navigat.go_register_device()
+    navigat.go_register_asset()
 
   def click_register_operator(self, **event_args):
     self.call_js('hideSidebarIfModal')
