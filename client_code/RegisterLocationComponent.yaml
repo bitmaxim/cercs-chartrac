@@ -32,11 +32,20 @@ components:
     layout_properties: {grid_position: 'JYASNN,JFRWMG'}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: View/Edit/Delete Registered Location,
+      enabled: true, foreground: '', value: '', visible: true, text: View/Edit Registered Location,
       font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
       background: '', bold: true, group_name: radioGroup1, underline: false}
     name: rb_view_edit_delete_loc
     layout_properties: {grid_position: 'KCOSPF,IQTZEL'}
+  - type: RadioButton
+    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
+      enabled: true, foreground: '', value: '', visible: true, text: Delete Registered Location,
+      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
+      background: '', bold: true, group_name: radioGroup1, underline: false}
+    name: rb_view_edit_delete_loc_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: SPWINI,GRNQAO
   - type: DropDown
     properties:
       role: null
@@ -50,7 +59,7 @@ components:
       visible: false
       font_size: null
       font: ''
-      spacing_above: small
+      spacing_above: large
       spacing_below: small
       italic: false
       background: ''
