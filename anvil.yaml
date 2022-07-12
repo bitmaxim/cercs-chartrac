@@ -210,15 +210,34 @@ db_schema:
     client: none
     server: full
     columns:
-    - name: Type
+    - name: LocationType
       admin_ui: {width: 200}
       type: string
-    - name: Label
+    - name: MemorableName
       admin_ui: {width: 200}
       type: string
-    - name: Name
+    - name: Latitude
       admin_ui: {width: 200}
       type: string
+    - name: Longitude
+      admin_ui: {width: 200}
+      type: string
+    - name: DateRegistered
+      admin_ui: {width: 200}
+      type: string
+    - name: RegisteringUser
+      admin_ui: {width: 200}
+      type: link_single
+      target: users
+    - name: Photo1
+      admin_ui: {width: 200}
+      type: media
+    - name: Notes
+      admin_ui: {width: 200}
+      type: string
+    - name: Photo2
+      admin_ui: {width: 200}
+      type: media
   states:
     title: States
     client: search
