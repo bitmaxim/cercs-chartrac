@@ -213,7 +213,10 @@ db_schema:
     - name: LocationType
       admin_ui: {width: 200}
       type: string
-    - name: MemorableName
+    - name: ShortName
+      admin_ui: {width: 200}
+      type: string
+    - name: LongName
       admin_ui: {width: 200}
       type: string
     - name: Latitude
@@ -232,9 +235,6 @@ db_schema:
     - name: Photo1
       admin_ui: {width: 200}
       type: media
-    - name: Notes
-      admin_ui: {width: 200}
-      type: string
     - name: Photo2
       admin_ui: {width: 200}
       type: media
