@@ -207,7 +207,7 @@ db_schema:
       target: biomassformtypes
   locationsregistered:
     title: LocationsRegistered
-    client: none
+    client: full
     server: full
     columns:
     - name: LocationType

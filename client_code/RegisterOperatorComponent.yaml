@@ -7,12 +7,12 @@ components:
   name: label_1
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"NKFVNF":15,"MNJDRY":45,"ESCVZG":10,"XNDDJW":50,"KXOYVT":10,"EVTRJS":50,"HYVWAY":15,"XQCZJQ":45,"HDBKBG":10,"DQPMPG":45,"LTROAN":15,"FDAMHT":20}'}
+  properties: {role: card, col_widths: '{"ESCVZG":10,"XNDDJW":50,"KXOYVT":10,"EVTRJS":50,"HYVWAY":15,"XQCZJQ":45,"HDBKBG":10,"DQPMPG":45,"LTROAN":15,"FDAMHT":20,"QJZKKO":15,"TWEWZY":45}'}
   name: card_2
   layout_properties: {grid_position: 'OOJMKC,HEEXNN'}
   components:
   - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: 'Select Action:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
@@ -41,6 +41,13 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: RXZMUJ,KZGHDF
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: CANCEL, font_size: null, font: '', spacing_above: large,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: btn_select_action_cancel
+    layout_properties: {grid_position: 'AABIZT,ZWIYAW'}
   - type: DropDown
     properties:
       role: null
@@ -61,8 +68,17 @@ components:
       bold: false
       underline: false
       include_placeholder: true
-    name: dd_registered_users
+    name: dd_select_operator
     layout_properties: {grid_position: 'AGLVFF,ZSVBQB'}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: large,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: btn_select_operator_cancel
+    layout_properties:
+      col_widths: {}
+      grid_position: WYAXXW,WUIUNK
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'First Name:', font_size: null, font: '', spacing_above: small,
@@ -109,8 +125,29 @@ components:
     layout_properties: {grid_position: 'MMKWXZ,XQCZJQ'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Approved Operator Duties:', font_size: null, font: '',
-      spacing_above: medium, icon_align: left, spacing_below: none, italic: false,
+      visible: false, text: 'Registration Date/Time:', font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: true, underline: false, icon: ''}
+    name: lb_reg_date_time
+    layout_properties: {grid_position: 'QEEHQW,QJZKKO'}
+  - type: DatePicker
+    properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
+      placeholder: '', border: '', enabled: true, foreground: '', visible: false,
+      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
+      date: '', min_date: '', background: '', bold: false, underline: false, format: ''}
+    name: dp_reg_date_time
+    layout_properties: {grid_position: 'QEEHQW,TWEWZY'}
+  - type: Label
+    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#F00',
+      visible: false, text: '', font_size: null, font: '', spacing_above: large, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:exclamation-circle'}
+    name: lb_error_msg
+    layout_properties: {grid_position: 'EKGLVE,PWSGLM'}
+  - type: Label
+    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Approved Operator Duties (Select All That Apply):', font_size: null,
+      font: '', spacing_above: medium, icon_align: left, spacing_below: none, italic: false,
       background: '', bold: true, underline: false, icon: ''}
     name: label_operator_type
     layout_properties: {grid_position: 'PNBMCW,YPLHWY'}
@@ -162,23 +199,9 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: UWJAZV,EHCHLS
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Registration Date/Time:', font_size: null, font: '',
-      spacing_above: large, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: true, underline: false, icon: ''}
-    name: label_title_date
-    layout_properties: {grid_position: 'CUJZVN,NKFVNF'}
-  - type: DatePicker
-    properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
-      placeholder: '', border: '', enabled: true, foreground: '', visible: false,
-      font_size: null, font: '', spacing_above: large, spacing_below: small, italic: false,
-      date: '', min_date: '', background: '', bold: false, underline: false, format: ''}
-    name: date_of_measurement
-    layout_properties: {grid_position: 'CUJZVN,MNJDRY'}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: SUBMIT, font_size: null, font: '', spacing_above: large,
+      foreground: '', visible: false, text: SUBMIT, font_size: null, font: '', spacing_above: large,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
     name: button_save
@@ -186,7 +209,7 @@ components:
     event_bindings: {click: button_save_click}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: SAVE UPDATES, font_size: null, font: '',
+      foreground: '', visible: false, text: SAVE UPDATES, font_size: null, font: '',
       spacing_above: large, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
     name: button_save_copy
@@ -195,7 +218,7 @@ components:
       grid_position: UFBDPW,LTROAN
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: DELETE OPERATOR, font_size: null, font: '',
+      foreground: '', visible: false, text: DELETE OPERATOR, font_size: null, font: '',
       spacing_above: large, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
     name: button_save_copy_2
@@ -204,18 +227,11 @@ components:
       grid_position: UFBDPW,FDAMHT
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: CANCEL, font_size: null, font: '', spacing_above: large,
+      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: large,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
     name: button_1
     layout_properties: {grid_position: 'UFBDPW,DQPMPG'}
-- type: Label
-  properties: {role: null, align: center, tooltip: '', border: '', foreground: '#FF0000',
-    visible: false, text: ERROR MESSAGE, font_size: null, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-    underline: false, icon: ''}
-  name: label_error_msg
-  layout_properties: {grid_position: 'CUAVBC,EAEBOP'}
 container:
   type: ColumnPanel
   properties: {col_widths: '{}'}
