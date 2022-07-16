@@ -91,7 +91,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.rb_gps_yes.visible = True
     self.rb_gps_no.selected = False
     self.rb_gps_no.visible = True
-    self.btn_select_action_cancel.visible = False
+    self.btn_select_action_cancel.visible = True
 
   def btn_select_action_cancel_click(self, **event_args):
     CERCS_CharTrac.navigat.go_home()
@@ -121,7 +121,11 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
   
   def rb_view_edit_loc_clicked(self, **event_args):
     self.dd_locations.visible = True
-    self.btn_edit.visible = True
+    self.lb_q_physically_there.visible = False
+    self.rb_gps_yes.selected = False
+    self.rb_gps_yes.visible = False
+    self.rb_gps_no.selected = False
+    self.rb_gps_no.visible = False
     self.btn_select_action_cancel.visible = True
 
   def btn_submit_new_loc_click(self, **event_args):
@@ -133,6 +137,39 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
       self.lb_error_msg.visible = True
     else:
       self.lb_error_msg.visible = False
+
+  def rb_gps_no_clicked(self, **event_args):
+    self.cb_freezegps.checked = True
+    self.tb_latitude.text = ""
+    self.tb_latitude.visible = True
+    self.tb_longitude.text = ""
+    self.tb_longitude.visible = True
+    self.lb_reg_date_time.visible = True
+    self.dp_reg_date_time.visible = True
+    self.btn_continue.visible = True
+    self.btn_cancel_gps.visible = True
+
+  def rb_delete_loc_clicked(self, **event_args):
+    self.dd_locations.visible = True
+    self.lb_q_physically_there.visible = False
+    self.rb_gps_yes.selected = False
+    self.rb_gps_yes.visible = False
+    self.rb_gps_no.selected = False
+    self.rb_gps_no.visible = False
+    self.btn_select_action_cancel.visible = True
+
+  def dd_locations_change(self, **event_args):
+    if self.rb_view_edit_loc.selected == True:
+      if self.dd_locations.selected_value == None:
+        pass
+        # placeholder selected
+      else:
+        self.lb_latitude.visible = True
+        aelf.tb_latitude.text = self.dd_locations.selected_value['Latitude']
+        self.tb_longitude.text = self.dd_locations.selected_value['Longitude']
+
+
+
 
 
 

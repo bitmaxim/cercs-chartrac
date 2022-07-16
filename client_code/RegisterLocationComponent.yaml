@@ -7,9 +7,9 @@ components:
   name: lb_banner_title
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"BFMTGW":10,"FHPZAM":50,"FYTKYF":10,"UCSQEE":50,"RSKRNV":10,"XNRTVC":10,"QSXKQS":15,"NCTGVE":25,"YXRJLE":15,"BMCABQ":45,"ETMZTN":15,"DWGCVW":45,"UGDNQR":15,"HUITOI":45,"NEMVBQ":10,"FWYCUJ":50,"HBLBWU":10,"NDVZWD":50,"KYJGUJ":25,"AKBOWD":35,"PIKHSX":40}'}
+  properties: {role: card, col_widths: '{"BFMTGW":10,"FHPZAM":50,"FYTKYF":10,"UCSQEE":50,"RSKRNV":10,"XNRTVC":10,"QSXKQS":15,"NCTGVE":25,"YXRJLE":15,"BMCABQ":45,"ETMZTN":15,"DWGCVW":45,"UGDNQR":15,"HUITOI":45,"NEMVBQ":10,"FWYCUJ":50,"HBLBWU":10,"NDVZWD":50,"KYJGUJ":30,"AKBOWD":30,"PIKHSX":40,"BEEERW":20}'}
   name: card_1
-  layout_properties: {grid_position: 'ASNFZE,ZCNQWD'}
+  layout_properties: {grid_position: 'ASNFZE,DEVALG'}
   components:
   - type: form:FOKWWK77MH3NQR7W:Geolocator
     properties: {}
@@ -48,6 +48,7 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: SPWINI,GRNQAO
+    event_bindings: {clicked: rb_delete_loc_clicked}
   - type: DropDown
     properties:
       role: null
@@ -70,6 +71,7 @@ components:
       include_placeholder: true
     name: dd_locations
     layout_properties: {grid_position: 'INJYWU,DXBITC'}
+    event_bindings: {change: dd_locations_change}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Are you physically present at the location now?', font_size: null,
@@ -94,6 +96,7 @@ components:
       group_name: rg_gps, underline: false}
     name: rb_gps_no
     layout_properties: {grid_position: 'VJFJQH,RFRCKV'}
+    event_bindings: {clicked: rb_gps_no_clicked}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: large,
@@ -198,6 +201,13 @@ components:
     name: btn_capture_gps
     layout_properties: {grid_position: 'YDEQDZ,KYJGUJ'}
     event_bindings: {click: btn_capture_gps_click}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: CONTINUE, font_size: null, font: '', spacing_above: large,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: btn_continue
+    layout_properties: {grid_position: 'YDEQDZ,BEEERW'}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: large,
