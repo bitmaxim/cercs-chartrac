@@ -27,7 +27,7 @@ from HomeAnonComponent import HomeAnonComponent
 from AccountComponent import AccountComponent
 from HomeDetailsComponent import HomeDetailsComponent
 from GPSComponent import GPSComponent
-from QualityAssessmentComponent import QualityAssessmentComponent
+from TransmitComponent import TransmitComponent
 from .RestrictedAccessComponent import RestrictedAccessComponent
 from .RegisterComponent import RegisterComponent
 
@@ -173,9 +173,9 @@ def go_gps():
     form = get_form()
     form.load_component(GPSComponent())
 
-def go_quality_assessment():
-  set_title("Quality Assessment")
-  set_active_nav('qualityassessment')
+def go_transmit():
+  set_title("Transmit")
+  set_active_nav('transmit')
   user = require_account()
   if not user:
     go_home()
@@ -185,7 +185,7 @@ def go_quality_assessment():
       form.load_component(RestrictedAccessComponent())
   else:
     form = get_form()
-    form.load_component(QualityAssessmentComponent())
+    form.load_component(TransmitComponent())
   
 def go_home():
     set_title("")

@@ -65,9 +65,9 @@ class HomeForm(HomeFormTemplate):
     self.call_js('hideSidebarIfModal')
     navigat.go_gps()
     
-  def click_quality_assessment(self, **event_args):
+  def click_transmit(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    navigat.go_quality_assessment()
+    navigat.go_transmit()
 
   def click_account(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -88,10 +88,18 @@ class HomeForm(HomeFormTemplate):
     
   def set_active_nav(self, state):
     self.link_home.role = 'selected' if state == 'home' else None
-    self.link_charcoal_production.role = 'selected' if state == 'chartrac' else None
+    self.link_charcoal_production.role = 'selected' if state == 'charcoalproduction' else None
+    self.link_charcoal_storage.role = 'selected' if state == 'charcoalstorage' else None
+    self.link_charcoal_innoculation.role = 'selected' if state == 'charcoalinnoculation' else None
+    self.link_biochar_siting.role = 'selected' if state == 'biocharsiting' else None
+    self.link_register_location.role = 'selected' if state == 'registerlocation' else None
+    self.link_register_asset.role = 'selected' if state == 'registerasset' else None
+    self.link_register_operator.role = 'selected' if state == 'registeroperator' else None
     self.link_biomass_configurator.role = 'selected' if state == 'biomassconfigurator' else None
     self.link_gps.role = 'selected' if state == 'gps' else None
     self.link_register.role = 'selected' if state == 'register' else None
+    self.link_transmit.role = 'selected' if state == 'transmit' else None
+    self.link_account.role = 'selected' if state == 'account' else None
 
   def load_component(self, cmpt):
     self.column_panel_content.clear()

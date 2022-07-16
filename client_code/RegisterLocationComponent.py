@@ -18,7 +18,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
-    self.date_of_registration.date = datetime.now(timezone.utc)  # date.today()
+    self.dp_reg_date_time.date = datetime.now(timezone.utc)  # date.today()
     
   def button_save_click(self, **event_args):
     self.label_error_msg.visible = False
@@ -61,5 +61,17 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
   def geolocator_1_update_location(self, **event_args):
     """This method is called when the user's location is updated"""
     pass
+
+  def rb_register_new_loc_clicked(self, **event_args):
+    self.dd_locations.visible = False
+    self.btn_select_location_cancel.visible = False
+    self.lb_q_physically_there.visible = True
+    self.rb_gps_yes.selected = False
+    self.rb_gps_yes.visible = True
+    self.rb_gps_no.selected = False
+    self.rb_gps_no.visible = True
+    self.btn_select_action_cancel.visible = False
+    self.btn_gps_q_cancel.visible = True
+
 
 

@@ -27,21 +27,22 @@ components:
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: true, text: Register New Location,
       font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-      background: '', bold: true, group_name: radioGroup1, underline: false}
+      background: '', bold: true, group_name: rg_select_action, underline: false}
     name: rb_register_new_loc
     layout_properties: {grid_position: 'JYASNN,JFRWMG'}
+    event_bindings: {clicked: rb_register_new_loc_clicked}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: true, text: View/Edit Registered Location,
       font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-      background: '', bold: true, group_name: radioGroup1, underline: false}
+      background: '', bold: true, group_name: rg_select_action, underline: false}
     name: rb_view_edit_delete_loc
     layout_properties: {grid_position: 'KCOSPF,IQTZEL'}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: true, text: Delete Registered Location,
       font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-      background: '', bold: true, group_name: radioGroup1, underline: false}
+      background: '', bold: true, group_name: rg_select_action, underline: false}
     name: rb_view_edit_delete_loc_copy
     layout_properties:
       col_widths: {}
@@ -89,24 +90,33 @@ components:
       visible: false, text: 'Are you physically present at the location now?', font_size: null,
       font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: true, underline: false, icon: ''}
-    name: label_3
+    name: lb_q_physically_there
     layout_properties: {grid_position: 'ZNJBXF,FBOTQD'}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: false, text: 'Yes, allow
         this device to determine the location''s GPS coordinates', font_size: null,
       font: '', spacing_above: small, spacing_below: small, italic: false, background: '',
-      bold: true, group_name: radioGroup1, underline: false}
-    name: radio_button_4
+      bold: true, group_name: rg_gps, underline: false}
+    name: rb_gps_yes
     layout_properties: {grid_position: 'EMRIZY,DMTACD'}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: false, text: 'No, I wish
         to manually enter the location''s GPS coordinates', font_size: null, font: '',
       spacing_above: small, spacing_below: small, italic: false, background: '', bold: true,
-      group_name: radioGroup1, underline: false}
-    name: radio_button_5
+      group_name: rg_gps, underline: false}
+    name: rb_gps_no
     layout_properties: {grid_position: 'VJFJQH,RFRCKV'}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: large,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: btn_gps_q_cancel
+    layout_properties:
+      col_widths: {}
+      grid_position: GIXCCN,SHIIXE
   - type: ColumnPanel
     properties: {role: null, tooltip: '', border: '', foreground: '', visible: false,
       wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '',

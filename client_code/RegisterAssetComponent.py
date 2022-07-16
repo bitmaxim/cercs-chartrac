@@ -10,6 +10,8 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import CERCS_CharTrac.navigat
 import CERCS_CharTrac.data_access
+# from .. import data_access
+# from .. import navigat
 from datetime import date, datetime, timezone
 
 class RegisterAssetComponent(RegisterAssetComponentTemplate):
@@ -23,7 +25,7 @@ class RegisterAssetComponent(RegisterAssetComponentTemplate):
     # self.date = datetime.now(timezone.utc)
     self.dd_asset_category.items = [(row['AssetCatName'], row) for row in app_tables.assetcategories.search(tables.order_by('AssetCatName'))]
     self.dd_asset_type.items = [(row['Name'], row) for row in app_tables.assettypes.search(tables.order_by('Name'))]
-    self.date_of_registration.date = datetime.now(timezone.utc)  # date.today()
+    self.dp_reg_date_time.date = datetime.now(timezone.utc)  # date.today()
     self.tb_cercs_asset_id.text = ""
     
   def btn_complete_click(self, **event_args):
@@ -128,6 +130,10 @@ class RegisterAssetComponent(RegisterAssetComponentTemplate):
     if len(self.tb_memorable_name.text) > 0:
       self.lb_error_msg.text = ""
       self.lb_error_msg.visible = False
+
+  def btn_select_action_cancel_click(self, **event_args):
+    CERCS_CharTrac.navigat.go_home()
+
 
 
 

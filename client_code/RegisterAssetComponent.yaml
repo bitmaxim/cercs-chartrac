@@ -48,6 +48,7 @@ components:
       underline: false, icon: ''}
     name: btn_select_action_cancel
     layout_properties: {grid_position: 'EEWWEJ,XYFXAX'}
+    event_bindings: {click: btn_select_action_cancel_click}
   - type: DropDown
     properties:
       role: null
