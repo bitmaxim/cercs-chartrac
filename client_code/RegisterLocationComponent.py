@@ -118,7 +118,13 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.btn_cancel_gps.visible = False
     self.btn_submit.visible = True
 
-  def btn_submit_click(self, **event_args):
+  
+  def rb_view_edit_loc_clicked(self, **event_args):
+    self.dd_locations.visible = True
+    self.btn_edit.visible = True
+    self.btn_select_action_cancel.visible = True
+
+  def btn_submit_new_loc_click(self, **event_args):
     if len(self.tb_loc_shortname.text) < 1:
       self.lb_error_msg.text = "Short Name Required"
       self.lb_error_msg.visible = True
@@ -127,6 +133,8 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
       self.lb_error_msg.visible = True
     else:
       self.lb_error_msg.visible = False
+
+
 
 
 

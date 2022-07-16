@@ -7,7 +7,7 @@ components:
   name: lb_banner_title
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"BFMTGW":10,"FHPZAM":50,"FYTKYF":10,"UCSQEE":50,"RSKRNV":10,"XNRTVC":10,"QSXKQS":15,"NCTGVE":25,"YXRJLE":15,"BMCABQ":45,"ETMZTN":15,"DWGCVW":45,"UGDNQR":15,"HUITOI":45,"NEMVBQ":10,"FWYCUJ":50,"HBLBWU":10,"NDVZWD":50,"KYJGUJ":25,"AKBOWD":35}'}
+  properties: {role: card, col_widths: '{"BFMTGW":10,"FHPZAM":50,"FYTKYF":10,"UCSQEE":50,"RSKRNV":10,"XNRTVC":10,"QSXKQS":15,"NCTGVE":25,"YXRJLE":15,"BMCABQ":45,"ETMZTN":15,"DWGCVW":45,"UGDNQR":15,"HUITOI":45,"NEMVBQ":10,"FWYCUJ":50,"HBLBWU":10,"NDVZWD":50,"KYJGUJ":25,"AKBOWD":35,"PIKHSX":40}'}
   name: card_1
   layout_properties: {grid_position: 'ASNFZE,ZCNQWD'}
   components:
@@ -36,14 +36,15 @@ components:
       enabled: true, foreground: '', value: '', visible: true, text: View/Edit Registered Location,
       font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
       background: '', bold: true, group_name: rg_select_action, underline: false}
-    name: rb_view_edit_delete_loc
+    name: rb_view_edit_loc
     layout_properties: {grid_position: 'KCOSPF,IQTZEL'}
+    event_bindings: {clicked: rb_view_edit_loc_clicked}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: true, text: Delete Registered Location,
       font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
       background: '', bold: true, group_name: rg_select_action, underline: false}
-    name: rb_view_edit_delete_loc_copy
+    name: rb_delete_loc
     layout_properties:
       col_widths: {}
       grid_position: SPWINI,GRNQAO
@@ -95,7 +96,7 @@ components:
     layout_properties: {grid_position: 'VJFJQH,RFRCKV'}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: CANCEL, font_size: null, font: '', spacing_above: large,
+      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: large,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
     name: btn_select_action_cancel
@@ -321,22 +322,22 @@ components:
       foreground: '', visible: false, text: SUBMIT, font_size: null, font: '', spacing_above: large,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: btn_submit
+    name: btn_submit_new_loc
     layout_properties: {grid_position: 'EYHNFA,RSKRNV'}
-    event_bindings: {click: btn_submit_click}
+    event_bindings: {click: btn_submit_new_loc_click}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', visible: false, text: SAVE UPDATES, font_size: null, font: '',
       spacing_above: large, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
-    name: button_2
+    name: btn_save_updates
     layout_properties: {grid_position: 'EYHNFA,XNRTVC'}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', visible: false, text: DELETE LOCATION, font_size: null, font: '',
       spacing_above: large, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
-    name: button_2_copy
+    name: btn_delete_loc
     layout_properties:
       col_widths: {}
       grid_position: EYHNFA,QSXKQS
