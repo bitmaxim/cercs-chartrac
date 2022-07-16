@@ -73,5 +73,9 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.btn_select_action_cancel.visible = False
     self.btn_gps_q_cancel.visible = True
 
+  def btn_select_action_cancel_click(self, **event_args):
+    CERCS_CharTrac.navigat.go_home()
+
+
 
 
