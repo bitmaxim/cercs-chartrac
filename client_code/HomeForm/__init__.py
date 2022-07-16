@@ -9,6 +9,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 from .. import navigat
 from .. import data_access
+from ..RegisterLocationComponent import RegisterLocationComponent
 
 class HomeForm(HomeFormTemplate):
   def __init__(self, **properties):
@@ -104,6 +105,8 @@ class HomeForm(HomeFormTemplate):
   def load_component(self, cmpt):
     self.column_panel_content.clear()
     self.column_panel_content.add_component(cmpt)
+    if cmpt == RegisterLocationComponent:
+      self.column_panel_content.cp_gps.add_component(GPSComponent)
 
   def set_account_state(self, user):
     self.link_account.visible = user is not None

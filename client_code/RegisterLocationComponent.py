@@ -19,6 +19,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
 
     # Any code you write here will run when the form opens.
     self.dp_reg_date_time.date = datetime.now(timezone.utc)  # date.today()
+    self.cb_freezegps.checked = False
     
   def button_save_click(self, **event_args):
     self.label_error_msg.visible = False
@@ -58,23 +59,77 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     """This method is called when a new file is loaded into this FileLoader"""
     self.image_1.source = self.file_loader_1.file
 
-  def geolocator_1_update_location(self, **event_args):
-    """This method is called when the user's location is updated"""
-    pass
+  def geolocator_1_update_location (self, lat, lng, **event_args):
+    if self.cb_freezegps.checked:
+      return
+    # This method is called when the user's location is updated
+    now = datetime.now(timezone.utc)
+    # now = datetime.datetime.now()
+    
+    # self.curr_user.text = anvil.server.call('get_curr_user')
+    self.lb_logged_date.text = now.strftime("%Y-%m-%d")
+    self.lb_logged_time.text = now.strftime("%H:%M:%S")
+    self.tb_latitude.text = lat
+    self.tb_longitude.text = lng
+    
+
+  def lat_change(self, **event_args):
+    self.geolocator_1_update_location(self.lat.text,self.lng.text)
+  
+
+  def lng_change(self, **event_args):
+    self.geolocator_1_update_location(self.lat.text,self.lng.text)
+    
+  # def geolocator_1_update_location(self, **event_args):
+    # """This method is called when the user's location is updated"""
+    # pass
 
   def rb_register_new_loc_clicked(self, **event_args):
     self.dd_locations.visible = False
-    self.btn_select_location_cancel.visible = False
     self.lb_q_physically_there.visible = True
     self.rb_gps_yes.selected = False
     self.rb_gps_yes.visible = True
     self.rb_gps_no.selected = False
     self.rb_gps_no.visible = True
     self.btn_select_action_cancel.visible = False
-    self.btn_gps_q_cancel.visible = True
 
   def btn_select_action_cancel_click(self, **event_args):
     CERCS_CharTrac.navigat.go_home()
+
+  def rb_gps_yes_clicked(self, **event_args):
+    self.lb_latitude.visible = True
+    self.tb_latitude.visible = True
+    self.lb_longitude.visible = True
+    self.tb_longitude.visible = True
+    self.lb_ld.visible = True
+    self.lb_logged_date.visible = True
+    self.lb_lt.visible = True
+    self.lb_logged_time.visible = True
+    self.btn_capture_gps.visible = True
+    self.cb_freezegps.checked = False
+
+  def btn_capture_gps_click(self, **event_args):
+    self.cb_freezegps.checked = True
+    self.lb_loc_short_name.visible = True
+    self.tb_loc_shortname.visible = True
+    self.lb_loc_description.visible = True
+    self.tb_loc_desc.visible = True
+    self.btn_capture_gps.visible = False
+    self.btn_cancel_gps.visible = False
+    self.btn_submit.visible = True
+
+  def btn_submit_click(self, **event_args):
+    if len(self.tb_loc_shortname.text) < 1:
+      self.lb_error_msg.text = "Short Name Required"
+      self.lb_error_msg.visible = True
+    elif len(self.tb_loc_desc.text) < 1:
+      self.lb_error_msg.text = "Description Required"
+      self.lb_error_msg.visible = True
+    else:
+      self.lb_error_msg.visible = False
+
+
+
 
 
 
