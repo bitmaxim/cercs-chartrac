@@ -60,10 +60,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     return None
     
 
-  def file_loader_1_change(self, file, **event_args):
-    """This method is called when a new file is loaded into this FileLoader"""
-    self.image_1.source = self.file_loader_1.file
-
+  
   def geolocator_1_update_location (self, lat, lng, **event_args):
     # This method is called when the user's location is updated
     if self.cb_freezegps.checked:
@@ -101,6 +98,9 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     CERCS_CharTrac.navigat.go_home()
 
   def rb_gps_yes_clicked(self, **event_args):
+    self.rb_register_new_loc.enabled = self.rb_register_new_loc.selected
+    self.rb_view_edit_loc.enabled = self.rb_view_edit_loc.selected
+    self.rb_delete_loc.enabled = self.rb_delete_loc.selected
     self.btn_select_action_cancel.visible = False
     self.cb_freezegps.checked = False
     self.cb_freezegps.visible = True
@@ -116,6 +116,18 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.lb_logged_date.visible = True
     self.lb_lt.visible = True
     self.lb_logged_time.visible = True
+    self.lb_reg_date_time.visible = True
+    self.dp_reg_date_time.visible = True
+    self.lb_loc_short_name.visible = True
+    self.tb_loc_shortname.visible = True
+    self.lb_loc_description.visible = True
+    self.tb_loc_desc.visible = True
+    self.file_loader_1.visible = True
+    self.file_loader_2.visible = True
+    self.image_1.visible = True
+    self.image_2.visible = True
+    self.btn_submit_new_loc.visible = True
+    self.btn_cancel_submit.visible = True
 
   
   def rb_view_edit_loc_clicked(self, **event_args):
@@ -130,7 +142,13 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.btn_select_action_cancel.visible = True
 
   def btn_submit_new_loc_click(self, **event_args):
-    if len(self.tb_loc_shortname.text) < 1:
+    if len(self.tb_latitude.text) < 1:
+      self.lb_error_msg.text = "Latitude Required (Enter 0 If Unknown or Not Currently Determinable)"
+      self.lb_error_msg.visible = True
+    elif len (self.tb_longitude.text) < 1:
+      self.lb_error_msg.text = "Longitude Required (Enter 0 If Unknown or Not Currently Determinable)"
+      self.lb_error_msg.visible = True
+    elif len(self.tb_loc_shortname.text) < 1:
       self.lb_error_msg.text = "Short Name Required"
       self.lb_error_msg.visible = True
     elif len(self.tb_loc_desc.text) < 1:
@@ -140,6 +158,9 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
       self.lb_error_msg.visible = False
 
   def rb_gps_no_clicked(self, **event_args):
+    self.rb_register_new_loc.enabled = self.rb_register_new_loc.selected
+    self.rb_view_edit_loc.enabled = self.rb_view_edit_loc.selected
+    self.rb_delete_loc.enabled = self.rb_delete_loc.selected
     self.btn_select_action_cancel.visible = False
     self.cb_freezegps.checked = True
     self.cb_freezegps.visible = False
@@ -153,8 +174,21 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.tb_longitude.visible = True
     self.lb_reg_date_time.visible = True
     self.dp_reg_date_time.visible = True
+    self.lb_ld.visible = False
+    self.lb_logged_date.visible = False
+    self.lb_lt.visible = False
+    self.lb_logged_time.visible = False
+    self.lb_loc_short_name.visible = True
+    self.tb_loc_shortname.visible = True
+    self.lb_loc_description.visible = True
+    self.tb_loc_desc.visible = True
+    self.file_loader_1.visible = True
+    self.file_loader_2.visible = True
+    self.image_1.visible = True
+    self.image_2.visible = True
+    self.btn_submit_new_loc.visible = True
+    self.btn_cancel_submit.visible = True
     
-
   def rb_delete_loc_clicked(self, **event_args):
     self.lb_no_reg_loc.visible = len(self.dd_locations.items) == 0
     if self.lb_no_reg_loc.visible == False:
@@ -169,29 +203,73 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
   def dd_locations_change(self, **event_args):
     if self.rb_view_edit_loc.selected == True:
       if self.dd_locations.selected_value == None:
-        pass
-        # placeholder selected
+        # Placeholder Selected
+        self.lb_latitude.visible = False
+        self.tb_latitude.visible = False
+        self.lb_longitude.visible = False
+        self.tb_longitude.visible = False
       else:
         self.lb_latitude.visible = True
-        aelf.tb_latitude.text = self.dd_locations.selected_value['Latitude']
+        self.tb_latitude.text = self.dd_locations.selected_value['Latitude']
+        self.tb_latitude.visible = True
+        self.lb_longitude.visible = True
         self.tb_longitude.text = self.dd_locations.selected_value['Longitude']
+        self.tb_longitude.visible = True
 
-  def btn_continue_click(self, **event_args):
-    self.lb_loc_short_name.visible = True
-    self.tb_loc_shortname.visible = True
-    self.lb_loc_description.visible = True
-    self.tb_loc_desc.visible = True
-    self.btn_submit_new_loc.visible = True
-    self.btn_cancel_submit.visible = True
+  def file_loader_1_change(self, file, **event_args):
+    """This method is called when a new file is loaded into this FileLoader"""
+    self.image_1.source = self.file_loader_1.file
 
+  def file_loader_2_change(self, file, **event_args):
+    """This method is called when a new file is loaded into this FileLoader"""
+    self.image_2.source = self.file_loader_2.file
 
-
-
-
-
-
-
-
+  def btn_cancel_submit_click(self, **event_args):
+    self.rb_register_new_loc.enabled = True
+    self.rb_view_edit_loc.enabled = True
+    self.rb_delete_loc.enabled = True
+    self.tb_loc_shortname.text = ""
+    self.tb_loc_desc.text = ""
+    self.lb_error_msg.visible = False
+    self.rb_register_new_loc.selected = False
+    self.rb_view_edit_loc.selected = False
+    self.rb_delete_loc.selected = False
+    self.btn_select_action_cancel.visible = True
+    self.cb_freezegps.checked = False
+    self.cb_freezegps.visible = False
+    self.lb_latitude.visible = False
+    if len(self.latsave) > 0:
+      self.tb_latitude.text = self.latsave
+    self.tb_latitude.visible = False
+    self.lb_longitude.visible = False
+    if len(self.lonsave) > 0:
+      self.tb_longitude.text = self.lonsave
+    self.tb_longitude.visible = False
+    self.lb_ld.visible = False
+    self.lb_logged_date.visible = False
+    self.lb_lt.visible = False
+    self.lb_logged_time.visible = False
+    self.lb_reg_date_time.visible = False
+    self.dp_reg_date_time.visible = False
+    self.lb_loc_short_name.visible = False
+    self.tb_loc_shortname.visible = False
+    self.lb_loc_description.visible = False
+    self.tb_loc_desc.visible = False
+    self.file_loader_1.clear()
+    self.file_loader_1.visible = False
+    self.file_loader_2.clear()
+    self.file_loader_2.visible = False
+    self.image_1.source = None
+    self.image_1.visible = False
+    self.image_2.source = None
+    self.image_2.visible = False
+    self.btn_submit_new_loc.visible = False
+    self.btn_cancel_submit.visible = False
+    self.lb_q_physically_there.visible = False
+    self.rb_gps_yes.selected = False
+    self.rb_gps_yes.visible = False
+    self.rb_gps_no.selected = False
+    self.rb_gps_no.visible = False
 
 
 

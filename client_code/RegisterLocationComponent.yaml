@@ -297,6 +297,7 @@ components:
       icon: fa:upload
     name: file_loader_2
     layout_properties: {grid_position: 'EYNFGY,BIYQKF DZFWFH,YOMZME'}
+    event_bindings: {change: file_loader_2_change}
   - type: Image
     properties: {role: null, vertical_align: center, height: '200', tooltip: '', border: '',
       foreground: '', visible: false, display_mode: shrink_to_fit, spacing_above: small,
@@ -320,6 +321,7 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: EYHNFA,NCTGVE
+    event_bindings: {click: btn_cancel_submit_click}
   - type: form:FOKWWK77MH3NQR7W:Geolocator
     properties: {}
     name: geolocator_1
