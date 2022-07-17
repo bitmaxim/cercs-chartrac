@@ -38,9 +38,9 @@ class HomeForm(HomeFormTemplate):
     self.call_js('hideSidebarIfModal')
     navigat.go_charcoal_storage()
   
-  def click_charcoal_innoculation(self, **event_args):
+  def click_biochar_activation(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    navigat.go_charcoal_innoculation()
+    navigat.go_biochar_activation()
   
   def click_biochar_siting(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -91,7 +91,7 @@ class HomeForm(HomeFormTemplate):
     self.link_home.role = 'selected' if state == 'home' else None
     self.link_charcoal_production.role = 'selected' if state == 'charcoalproduction' else None
     self.link_charcoal_storage.role = 'selected' if state == 'charcoalstorage' else None
-    self.link_charcoal_innoculation.role = 'selected' if state == 'charcoalinnoculation' else None
+    self.link_biochar_activation.role = 'selected' if state == 'biocharactivation' else None
     self.link_biochar_siting.role = 'selected' if state == 'biocharsiting' else None
     self.link_register_location.role = 'selected' if state == 'registerlocation' else None
     self.link_register_asset.role = 'selected' if state == 'registerasset' else None
@@ -105,8 +105,8 @@ class HomeForm(HomeFormTemplate):
   def load_component(self, cmpt):
     self.column_panel_content.clear()
     self.column_panel_content.add_component(cmpt)
-    if cmpt == RegisterLocationComponent:
-      self.column_panel_content.cp_gps.add_component(GPSComponent)
+    # if cmpt == RegisterLocationComponent:
+     # self.column_panel_content.cp_gps.add_component(GPSComponent)
 
   def set_account_state(self, user):
     self.link_account.visible = user is not None

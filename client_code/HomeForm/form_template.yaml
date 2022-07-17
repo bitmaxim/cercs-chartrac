@@ -103,16 +103,16 @@ components:
     event_bindings: {click: click_charcoal_storage}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Charcoal Innoculation, font_size: null, wrap_on: mobile,
-      font: '', col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
+      visible: true, text: Biochar Activation, font_size: null, wrap_on: mobile, font: '',
+      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
       spacing_below: small, italic: false, background: '', bold: false, underline: false,
       icon: 'fa:tint'}
-    name: link_charcoal_innoculation
+    name: link_biochar_activation
     layout_properties:
       col_widths: {}
       grid_position: VUTRII,RLFLNG
     components: []
-    event_bindings: {click: click_charcoal_innoculation}
+    event_bindings: {click: click_biochar_activation}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: Biochar Siting, font_size: null, wrap_on: mobile, font: '',

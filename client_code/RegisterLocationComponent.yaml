@@ -7,15 +7,10 @@ components:
   name: lb_banner_title
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"BFMTGW":10,"FHPZAM":50,"FYTKYF":10,"UCSQEE":50,"RSKRNV":10,"XNRTVC":10,"QSXKQS":15,"NCTGVE":25,"YXRJLE":15,"BMCABQ":45,"ETMZTN":15,"DWGCVW":45,"UGDNQR":15,"HUITOI":45,"NEMVBQ":10,"FWYCUJ":50,"HBLBWU":10,"NDVZWD":50,"KYJGUJ":30,"AKBOWD":30,"PIKHSX":40,"BEEERW":20}'}
+  properties: {role: card, col_widths: '{"BFMTGW":10,"FHPZAM":50,"FYTKYF":10,"UCSQEE":50,"RSKRNV":5,"NCTGVE":32,"YXRJLE":15,"BMCABQ":45,"ETMZTN":15,"DWGCVW":45,"UGDNQR":15,"HUITOI":45,"NEMVBQ":10,"FWYCUJ":50,"HBLBWU":10,"NDVZWD":50,"PIKHSX":40}'}
   name: card_1
   layout_properties: {grid_position: 'ASNFZE,DEVALG'}
   components:
-  - type: form:FOKWWK77MH3NQR7W:Geolocator
-    properties: {}
-    name: geolocator_1
-    layout_properties: {grid_position: 'OHOEVO,VHTSFK'}
-    event_bindings: {update_location: geolocator_1_update_location}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: true, text: 'Select Action:', font_size: null, font: '', spacing_above: none,
@@ -49,6 +44,15 @@ components:
       col_widths: {}
       grid_position: SPWINI,GRNQAO
     event_bindings: {clicked: rb_delete_loc_clicked}
+  - type: Label
+    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#FF0000',
+      visible: false, text: This project currently has no registered locations., font_size: null,
+      font: '', spacing_above: large, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: true, underline: false, icon: 'fa:exclamation-circle'}
+    name: lb_no_reg_loc
+    layout_properties:
+      col_widths: {}
+      grid_position: MMAXKQ,FJKYBK
   - type: DropDown
     properties:
       role: null
@@ -99,25 +103,12 @@ components:
     event_bindings: {clicked: rb_gps_no_clicked}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: large,
+      foreground: '', visible: true, text: CANCEL, font_size: null, font: '', spacing_above: large,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
     name: btn_select_action_cancel
     layout_properties: {grid_position: 'ZBYTIG,PIKHSX'}
     event_bindings: {click: btn_select_action_cancel_click}
-  - type: ColumnPanel
-    properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
-      wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '',
-      spacing_below: small, background: ''}
-    name: cp_gps
-    layout_properties: {grid_position: 'BBPAQZ,HRUOCS'}
-  - type: CheckBox
-    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', allow_indeterminate: false, visible: false, text: Freeze GPS,
-      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-      background: '', bold: false, checked: false, underline: false}
-    name: cb_freezegps
-    layout_properties: {grid_position: 'XZBYXF,CGQZFT'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Latitude: ', font_size: null, font: '', spacing_above: small,
@@ -148,6 +139,13 @@ components:
       background: '', bold: false, underline: false}
     name: tb_longitude
     layout_properties: {grid_position: 'BODUGX,UCSQEE'}
+  - type: CheckBox
+    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '#00F', allow_indeterminate: false, visible: false, text: Freeze GPS (Save Current Location),
+      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
+      background: '', bold: true, checked: false, underline: false}
+    name: cb_freezegps
+    layout_properties: {grid_position: 'QRBOBG,YNDITD'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Logged Date (UTC):', font_size: null, font: '', spacing_above: none,
@@ -193,28 +191,6 @@ components:
       format: ''}
     name: dp_reg_date_time
     layout_properties: {grid_position: 'RRHLDM,BMCABQ'}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: CAPTURE CURRENT GPS COORDINATES, font_size: null,
-      font: '', spacing_above: large, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
-    name: btn_capture_gps
-    layout_properties: {grid_position: 'YDEQDZ,KYJGUJ'}
-    event_bindings: {click: btn_capture_gps_click}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: CONTINUE, font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_continue
-    layout_properties: {grid_position: 'YDEQDZ,BEEERW'}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_cancel_gps
-    layout_properties: {grid_position: 'YDEQDZ,AKBOWD'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Short Name:', font_size: null, font: '', spacing_above: small,
@@ -337,29 +313,18 @@ components:
     event_bindings: {click: btn_submit_new_loc_click}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: SAVE UPDATES, font_size: null, font: '',
-      spacing_above: large, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
-    name: btn_save_updates
-    layout_properties: {grid_position: 'EYHNFA,XNRTVC'}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: DELETE LOCATION, font_size: null, font: '',
-      spacing_above: large, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
-    name: btn_delete_loc
-    layout_properties:
-      col_widths: {}
-      grid_position: EYHNFA,QSXKQS
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: large,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: button_1_copy
+    name: btn_cancel_submit
     layout_properties:
       col_widths: {}
       grid_position: EYHNFA,NCTGVE
+  - type: form:FOKWWK77MH3NQR7W:Geolocator
+    properties: {}
+    name: geolocator_1
+    layout_properties: {grid_position: 'VHYNFP,ASKKPS'}
+    event_bindings: {update_location: geolocator_1_update_location}
 container:
   type: ColumnPanel
   properties: {col_widths: '{}'}

@@ -21,7 +21,7 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
     self.weight = 0
     self.rate = 0
     self.date = datetime.now(timezone.utc)
-    self.date_of_measurement.date = datetime.now(timezone.utc)  # date.today()
+    self.dp_reg_date_time.date = datetime.now(timezone.utc)  # date.today()
     
   def button_save_click(self, **event_args):
     self.label_error_msg.visible = False

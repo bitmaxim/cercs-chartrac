@@ -17,7 +17,7 @@ import data_access
 
 from CharcoalProductionComponent import CharcoalProductionComponent
 from CharcoalStorageComponent import CharcoalStorageComponent
-from CharcoalInnoculationComponent import CharcoalInnoculationComponent
+from BiocharActivationComponent import BiocharActivationComponent
 from BiocharSitingComponent import BiocharSitingComponent
 from RegisterLocationComponent import RegisterLocationComponent
 from RegisterAssetComponent import RegisterAssetComponent
@@ -69,9 +69,9 @@ def go_charcoal_storage():
       form = get_form()
       form.load_component(CharcoalStorageComponent())
 
-def go_charcoal_innoculation():
-    set_title("Charcoal Innoculation")
-    set_active_nav('charcoalinnoculation')
+def go_biochar_activation():
+    set_title("Biochar Activation")
+    set_active_nav('biocharactivation')
     
     user = require_account()
     if not user:
@@ -82,7 +82,7 @@ def go_charcoal_innoculation():
       form.load_component(RestrictedAccessComponent())
     else:
       form = get_form()
-      form.load_component(CharcoalInnoculationComponent())
+      form.load_component(BiocharActivationComponent())
 
 def go_biochar_siting():
     set_title("Biochar Siting")

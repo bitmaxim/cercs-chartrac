@@ -18,8 +18,13 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
+    # self.curr_user.text = anvil.server.call('get_curr_user')
+    self.dd_locations.items = [(row['ShortName'], row) for row in app_tables.locationsregistered.search(tables.order_by('ShortName'))]
     self.dp_reg_date_time.date = datetime.now(timezone.utc)  # date.today()
     self.cb_freezegps.checked = False
+    self.latsave = ""
+    self.lonsave = ""
+    
     
   def button_save_click(self, **event_args):
     self.label_error_msg.visible = False
@@ -29,8 +34,8 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
       self.label_error_msg.visible = True
       return
     
-    CERCS_CharTrac.data_access.add_measurement(self.date, self.weight, self.rate)
-    CERCS_CharTrac.navigat.go_home()
+    # CERCS_CharTrac.data_access.add_measurement(self.date, self.weight, self.rate)
+    # CERCS_CharTrac.navigat.go_home()
   
   def sync_data(self):
     if not self.text_box_rate.text:
@@ -60,31 +65,30 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.image_1.source = self.file_loader_1.file
 
   def geolocator_1_update_location (self, lat, lng, **event_args):
+    # This method is called when the user's location is updated
     if self.cb_freezegps.checked:
       return
-    # This method is called when the user's location is updated
     now = datetime.now(timezone.utc)
-    # now = datetime.datetime.now()
     
-    # self.curr_user.text = anvil.server.call('get_curr_user')
     self.lb_logged_date.text = now.strftime("%Y-%m-%d")
     self.lb_logged_time.text = now.strftime("%H:%M:%S")
     self.tb_latitude.text = lat
     self.tb_longitude.text = lng
     
 
-  def lat_change(self, **event_args):
-    self.geolocator_1_update_location(self.lat.text,self.lng.text)
+  # def lat_change(self, **event_args):
+  #  self.geolocator_1_update_location(self.lat.text,self.lng.text)
   
 
-  def lng_change(self, **event_args):
-    self.geolocator_1_update_location(self.lat.text,self.lng.text)
+  # def lng_change(self, **event_args):
+  #  self.geolocator_1_update_location(self.lat.text,self.lng.text)
     
   # def geolocator_1_update_location(self, **event_args):
     # """This method is called when the user's location is updated"""
     # pass
 
   def rb_register_new_loc_clicked(self, **event_args):
+    self.lb_no_reg_loc.visible = False
     self.dd_locations.visible = False
     self.lb_q_physically_there.visible = True
     self.rb_gps_yes.selected = False
@@ -97,30 +101,27 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     CERCS_CharTrac.navigat.go_home()
 
   def rb_gps_yes_clicked(self, **event_args):
+    self.btn_select_action_cancel.visible = False
+    self.cb_freezegps.checked = False
+    self.cb_freezegps.visible = True
     self.lb_latitude.visible = True
+    if len(self.latsave) > 0:
+      self.tb_latitude.text = self.latsave
     self.tb_latitude.visible = True
     self.lb_longitude.visible = True
+    if len(self.lonsave) > 0:
+      self.tb_longitude.text = self.lonsave
     self.tb_longitude.visible = True
     self.lb_ld.visible = True
     self.lb_logged_date.visible = True
     self.lb_lt.visible = True
     self.lb_logged_time.visible = True
-    self.btn_capture_gps.visible = True
-    self.cb_freezegps.checked = False
-
-  def btn_capture_gps_click(self, **event_args):
-    self.cb_freezegps.checked = True
-    self.lb_loc_short_name.visible = True
-    self.tb_loc_shortname.visible = True
-    self.lb_loc_description.visible = True
-    self.tb_loc_desc.visible = True
-    self.btn_capture_gps.visible = False
-    self.btn_cancel_gps.visible = False
-    self.btn_submit.visible = True
 
   
   def rb_view_edit_loc_clicked(self, **event_args):
-    self.dd_locations.visible = True
+    self.lb_no_reg_loc.visible = len(self.dd_locations.items) == 0
+    if self.lb_no_reg_loc.visible == False:
+      self.dd_locations.visible = True
     self.lb_q_physically_there.visible = False
     self.rb_gps_yes.selected = False
     self.rb_gps_yes.visible = False
@@ -139,18 +140,25 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
       self.lb_error_msg.visible = False
 
   def rb_gps_no_clicked(self, **event_args):
+    self.btn_select_action_cancel.visible = False
     self.cb_freezegps.checked = True
+    self.cb_freezegps.visible = False
+    self.lb_latitude.visible = True
+    self.latsave = self.tb_latitude.text
     self.tb_latitude.text = ""
     self.tb_latitude.visible = True
+    self.lb_longitude.visible = True
+    self.lonsave = self.tb_longitude.text
     self.tb_longitude.text = ""
     self.tb_longitude.visible = True
     self.lb_reg_date_time.visible = True
     self.dp_reg_date_time.visible = True
-    self.btn_continue.visible = True
-    self.btn_cancel_gps.visible = True
+    
 
   def rb_delete_loc_clicked(self, **event_args):
-    self.dd_locations.visible = True
+    self.lb_no_reg_loc.visible = len(self.dd_locations.items) == 0
+    if self.lb_no_reg_loc.visible == False:
+      self.dd_locations.visible = True
     self.lb_q_physically_there.visible = False
     self.rb_gps_yes.selected = False
     self.rb_gps_yes.visible = False
@@ -167,6 +175,15 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
         self.lb_latitude.visible = True
         aelf.tb_latitude.text = self.dd_locations.selected_value['Latitude']
         self.tb_longitude.text = self.dd_locations.selected_value['Longitude']
+
+  def btn_continue_click(self, **event_args):
+    self.lb_loc_short_name.visible = True
+    self.tb_loc_shortname.visible = True
+    self.lb_loc_description.visible = True
+    self.tb_loc_desc.visible = True
+    self.btn_submit_new_loc.visible = True
+    self.btn_cancel_submit.visible = True
+
 
 
 

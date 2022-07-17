@@ -1,4 +1,4 @@
-from ._anvil_designer import CharcoalInnoculationComponentTemplate
+from ._anvil_designer import BiocharActivationComponentTemplate
 from anvil import *
 import anvil.server
 import anvil.facebook.auth
@@ -12,7 +12,7 @@ import CERCS_CharTrac.navigat
 import CERCS_CharTrac.data_access
 from datetime import date, datetime, timezone
 
-class CharcoalInnoculationComponent(CharcoalInnoculationComponentTemplate):
+class BiocharActivationComponent(BiocharActivationComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
