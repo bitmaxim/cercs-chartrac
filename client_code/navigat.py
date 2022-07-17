@@ -107,9 +107,9 @@ def go_register_location():
     if not user:
       go_home()
       return
-    elif user['is_restricted'] == True:
-      form = get_form()
-      form.load_component(RestrictedAccessComponent())
+    # elif user['is_restricted'] == True:
+    #   form = get_form()
+    #   form.load_component(RestrictedAccessComponent())
     else:
       form = get_form()
       form.load_component(RegisterLocationComponent())
