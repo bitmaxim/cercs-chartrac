@@ -31,7 +31,7 @@ def add_measurement(record_date, weight_in_pounds, run_weight):
                                   Cumulative=weight_in_pounds, User=user)
 
 @anvil.server.callable
-def add_location(loctype, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2):
+def add_location(loctype, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2, namephoto1, namephoto2):
   # created_date = datetime.datetime.now()
   user = anvil.users.get_user()
   if not user:
@@ -44,7 +44,7 @@ def add_location(loctype, locshortname, locdesc, loclat, loclon, regdate, photo1
                                   Longitude=loclon,
                                   DateRegistered=regdate,
                                   RegisteringUser=user,
-                                  Photo1=photo1,Photo2=photo2)
+                                  Photo1=photo1,Photo2=photo2, NamePhoto1=namephoto1, NamePhoto2=namephoto2)
 
 @anvil.server.callable
 def get_curr_user():

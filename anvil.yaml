@@ -116,10 +116,10 @@ db_schema:
     client: none
     server: full
     columns:
-    - name: LocationType
+    - name: LocationTypeID
       admin_ui: {width: 200}
       type: string
-    - name: LocationTypeID
+    - name: LocationType
       admin_ui: {width: 200}
       type: string
   measurements:
@@ -249,6 +249,12 @@ db_schema:
     - name: Photo2
       admin_ui: {width: 200}
       type: media
+    - name: NamePhoto1
+      admin_ui: {width: 200}
+      type: string
+    - name: NamePhoto2
+      admin_ui: {width: 200}
+      type: string
   states:
     title: States
     client: search

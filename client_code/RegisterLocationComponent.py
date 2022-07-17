@@ -11,6 +11,7 @@ from anvil.tables import app_tables
 import CERCS_CharTrac.navigat
 import CERCS_CharTrac.data_access
 from datetime import date, datetime, timezone
+import anvil.image
 
 class RegisterLocationComponent(RegisterLocationComponentTemplate):
   def __init__(self, **properties):
@@ -24,6 +25,8 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.cb_freezegps.checked = False
     self.latsave = ""
     self.lonsave = ""
+    self.namephoto1 = ""
+    self.namephoto2 = ""
 
   
   def geolocator_1_update_location (self, lat, lng, **event_args):
@@ -128,7 +131,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
       #  return "Invalid Format: Could Not Convert Data."
       # except Exception as x:
       # return "Unknown Error {}".format(x)self.lb_error_msg.visible = False
-      error = CERCS_CharTrac.data_access.add_location("KO", self.tb_loc_shortname.text, self.tb_loc_desc.text, self.tb_latitude.text, self.tb_longitude.text, self.lb_logged_date.text, self.file_loader_1.file, self.file_loader_2.file)
+      error = CERCS_CharTrac.data_access.add_location("KO", self.tb_loc_shortname.text, self.tb_loc_desc.text, self.tb_latitude.text, self.tb_longitude.text, self.lb_logged_date.text, self.image_1.source, self.image_2.source, self.namephoto1, self.namephoto2)
       if error:
         self.lb_error_msg.text = error
         self.lb_error_msg.visible = True
@@ -198,11 +201,15 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
 
   def file_loader_1_change(self, file, **event_args):
     """This method is called when a new file is loaded into this FileLoader"""
-    self.image_1.source = self.file_loader_1.file
+    small_img = anvil.image.generate_thumbnail(self.file_loader_1.file, 800)
+    self.image_1.source = small_img
+    self.namephoto1 = self.file_loader_1.file.name
 
   def file_loader_2_change(self, file, **event_args):
     """This method is called when a new file is loaded into this FileLoader"""
-    self.image_2.source = self.file_loader_2.file
+    small_img = anvil.image.generate_thumbnail(self.file_loader_2.file, 800)
+    self.image_2.source = small_img
+    self.namephoto2 = self.file_loader_2.file.name
 
   def btn_cancel_submit_click(self, **event_args):
     self.rb_register_new_loc.enabled = True
