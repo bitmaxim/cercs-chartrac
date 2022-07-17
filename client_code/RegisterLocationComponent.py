@@ -24,41 +24,6 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.cb_freezegps.checked = False
     self.latsave = ""
     self.lonsave = ""
-    
-    
-  def button_save_click(self, **event_args):
-    self.label_error_msg.visible = False
-    error = self.sync_data()
-    if error:
-      self.label_error_msg.text = error
-      self.label_error_msg.visible = True
-      return
-    
-    # CERCS_CharTrac.data_access.add_measurement(self.date, self.weight, self.rate)
-    # CERCS_CharTrac.navigat.go_home()
-  
-  def sync_data(self):
-    if not self.text_box_rate.text:
-      return "Empty Container Weight Required."
-    
-    if not self.text_box_weight.text:
-      return "Weight is required."
-    
-    if not self.date_of_measurement.date:
-      return "A measurement date is required."
-    
-    try:
-      self.weight = int(self.text_box_weight.text)
-      self.rate = int(self.text_box_rate.text)
-      self.date = self.date_of_measurement.date
-    except TypeError as te:
-        return "Invalid Format: Could Not Convert Data."
-      
-    except Exception as x:
-        return "Unknown Error {}".format(x)
-    
-    return None
-    
 
   
   def geolocator_1_update_location (self, lat, lng, **event_args):
@@ -126,7 +91,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.file_loader_2.visible = True
     self.image_1.visible = True
     self.image_2.visible = True
-    self.btn_submit_new_loc.visible = True
+    self.btn_submit.visible = True
     self.btn_cancel_submit.visible = True
 
   
@@ -141,7 +106,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.rb_gps_no.visible = False
     self.btn_select_action_cancel.visible = True
 
-  def btn_submit_new_loc_click(self, **event_args):
+  def btn_submit_click(self, **event_args):
     if len(self.tb_latitude.text) < 1:
       self.lb_error_msg.text = "Latitude Required (Enter 0 If Unknown or Not Currently Determinable)"
       self.lb_error_msg.visible = True
@@ -155,8 +120,23 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
       self.lb_error_msg.text = "Description Required"
       self.lb_error_msg.visible = True
     else:
-      self.lb_error_msg.visible = False
+      # try:
+      #   self.weight = int(self.text_box_weight.text)
+      #   self.rate = int(self.text_box_rate.text)
+      #   self.date = self.date_of_measurement.date
+      # except TypeError as te:
+      #  return "Invalid Format: Could Not Convert Data."
+      # except Exception as x:
+      # return "Unknown Error {}".format(x)self.lb_error_msg.visible = False
+      error = CERCS_CharTrac.data_access.add_location("KO", self.tb_loc_shortname.text, self.tb_loc_desc.text, self.tb_latitude.text, self.tb_longitude.text, self.lb_logged_date.text, self.file_loader_1.file, self.file_loader_2.file)
+      if error:
+        self.lb_error_msg.text = error
+        self.lb_error_msg.visible = True
 
+      
+    
+    # 
+    # CERCS_CharTrac.navigat.go_home()
   def rb_gps_no_clicked(self, **event_args):
     self.rb_register_new_loc.enabled = self.rb_register_new_loc.selected
     self.rb_view_edit_loc.enabled = self.rb_view_edit_loc.selected
@@ -186,7 +166,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.file_loader_2.visible = True
     self.image_1.visible = True
     self.image_2.visible = True
-    self.btn_submit_new_loc.visible = True
+    self.btn_submit.visible = True
     self.btn_cancel_submit.visible = True
     
   def rb_delete_loc_clicked(self, **event_args):
@@ -263,7 +243,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.image_1.visible = False
     self.image_2.source = None
     self.image_2.visible = False
-    self.btn_submit_new_loc.visible = False
+    self.btn_submit.visible = False
     self.btn_cancel_submit.visible = False
     self.lb_q_physically_there.visible = False
     self.rb_gps_yes.selected = False
