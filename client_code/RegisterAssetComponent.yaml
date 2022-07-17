@@ -1,7 +1,7 @@
 components:
 - type: Label
   properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: REGISTER ASSET, font_size: 28, font: '', spacing_above: small,
+    visible: true, text: ' REGISTER ASSET', font_size: 28, font: '', spacing_above: small,
     icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
     underline: false, icon: 'fa:barcode'}
   name: label_1

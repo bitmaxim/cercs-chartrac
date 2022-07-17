@@ -16,9 +16,18 @@ components:
     layout_properties: {grid_position: 'VEIVVP,CCTZXG'}
   - type: Label
     properties: {role: subheading, align: center, tooltip: '', border: '', foreground: '#F00',
-      visible: true, text: This feature requires support data., font_size: 20, font: '',
-      spacing_above: small, icon_align: left, spacing_below: large, italic: false,
+      visible: true, text: Access To This Feature Has Been, font_size: 20, font: '',
+      spacing_above: small, icon_align: left, spacing_below: none, italic: false,
       background: '', bold: true, underline: false, icon: ''}
     name: label_1
     layout_properties: {grid_position: 'EMFELD,RIRMJC'}
+  - type: Label
+    properties: {role: subheading, align: center, tooltip: '', border: '', foreground: '#F00',
+      visible: true, text: Temporarily Restricted, font_size: 20, font: '', spacing_above: none,
+      icon_align: left, spacing_below: large, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
+    name: label_1_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: SJBJVA,OGWIWJ
 is_package: true

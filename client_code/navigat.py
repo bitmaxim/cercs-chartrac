@@ -167,8 +167,8 @@ def go_gps():
     go_home()
     return
   elif user['is_restricted'] == True:
-      form = get_form()
-      form.load_component(RestrictedAccessComponent())
+    form = get_form()
+    form.load_component(RestrictedAccessComponent())
   else:
     form = get_form()
     form.load_component(GPSComponent())
@@ -181,42 +181,42 @@ def go_transmit():
     go_home()
     return
   elif user['is_restricted'] == True:
-      form = get_form()
-      form.load_component(RestrictedAccessComponent())
+    form = get_form()
+    form.load_component(RestrictedAccessComponent())
   else:
     form = get_form()
     form.load_component(TransmitComponent())
   
 def go_home():
-    set_title("")
-    set_active_nav('home')
-    form = get_form()
-    user = anvil.users.get_user()
-    if user:
-      form.load_component(HomeDetailsComponent())
-    else:
-      form.load_component(HomeAnonComponent())
+  set_title("")
+  set_active_nav('home')
+  form = get_form()
+  user = anvil.users.get_user()
+  if user:
+    form.load_component(HomeDetailsComponent())
+  else:
+    form.load_component(HomeAnonComponent())
 
 def go_account():
-    set_title("Your Account")
-    set_active_nav('account')
+  set_title("Your Account")
+  set_active_nav('account')
         
-    user = require_account()
-    if not user:
-      go_home()
-      return
+  user = require_account()
+  if not user:
+    go_home()
+    return
     
-    form = get_form()
-    form.load_component(AccountComponent())
+  form = get_form()
+  form.load_component(AccountComponent())
 
 def go_register():
-    set_title("Register Account")
-    set_active_nav('register')
+  set_title("Register Account")
+  set_active_nav('register')
         
-    user = anvil.users.get_user()
-    if not user:
-        form = get_form()
-        form.load_component(RegisterComponent())
+  user = anvil.users.get_user()
+  if not user:
+    form = get_form()
+    form.load_component(RegisterComponent())
 
 def set_active_nav(state):
   form = get_form()
@@ -233,7 +233,7 @@ def set_title(text):
 def require_account():
   user = data_access.the_user()
   if user:
-      return user
+    return user
   
   user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
   form = get_form()

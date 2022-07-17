@@ -97,16 +97,16 @@ class HomeForm(HomeFormTemplate):
     self.link_register_asset.role = 'selected' if state == 'registerasset' else None
     self.link_register_operator.role = 'selected' if state == 'registeroperator' else None
     self.link_biomass_configurator.role = 'selected' if state == 'biomassconfigurator' else None
+    self.link_transmit.role = 'selected' if state == 'transmit' else None
     self.link_gps.role = 'selected' if state == 'gps' else None
     self.link_register.role = 'selected' if state == 'register' else None
-    self.link_transmit.role = 'selected' if state == 'transmit' else None
     self.link_account.role = 'selected' if state == 'account' else None
 
   def load_component(self, cmpt):
     self.column_panel_content.clear()
     self.column_panel_content.add_component(cmpt)
     # if cmpt == RegisterLocationComponent:
-     # self.column_panel_content.cp_gps.add_component(GPSComponent)
+    #   self.column_panel_content.cp_gps.add_component(GPSComponent)
 
   def set_account_state(self, user):
     self.link_account.visible = user is not None

@@ -53,6 +53,7 @@ def add_measurement(record_date, weight_in_pounds, resting_heart_rate):
 
 def add_location(loctype, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2, namephoto1, namephoto2):
   anvil.server.call('add_location', loctype, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2, namephoto1, namephoto2)
+  return False
 
 def the_user():
   global __user

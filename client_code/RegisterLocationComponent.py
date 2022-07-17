@@ -53,15 +53,19 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     # pass
 
   def rb_register_new_loc_clicked(self, **event_args):
+    self.rb_register_new_loc.enabled = self.rb_register_new_loc.selected
+    self.rb_view_edit_loc.enabled = self.rb_view_edit_loc.selected
+    self.rb_delete_loc.enabled = self.rb_delete_loc.selected
     self.lb_no_reg_loc.visible = False
     self.dd_locations.visible = False
-    self.lb_q_physically_there.visible = True
-    self.rb_gps_yes.selected = False
-    self.rb_gps_yes.visible = True
-    self.rb_gps_no.selected = False
-    self.rb_gps_no.visible = True
-    self.btn_select_action_cancel.visible = True
-
+    self.lb_loc_short_name.visible = True
+    self.tb_loc_shortname.visible = True
+    self.lb_loc_description.visible = True
+    self.tb_loc_desc.visible = True
+    self.btn_continue.visible = True
+    self.btn_continue_cancel.visible = True
+    
+    
   def btn_select_action_cancel_click(self, **event_args):
     CERCS_CharTrac.navigat.go_home()
 
@@ -135,11 +139,9 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
       if error:
         self.lb_error_msg.text = error
         self.lb_error_msg.visible = True
+      else:
+        CERCS_CharTrac.navigat.go_home()
 
-      
-    
-    # 
-    # CERCS_CharTrac.navigat.go_home()
   def rb_gps_no_clicked(self, **event_args):
     self.rb_register_new_loc.enabled = self.rb_register_new_loc.selected
     self.rb_view_edit_loc.enabled = self.rb_view_edit_loc.selected
@@ -257,6 +259,32 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.rb_gps_yes.visible = False
     self.rb_gps_no.selected = False
     self.rb_gps_no.visible = False
+
+  def btn_continue_click(self, **event_args):
+    if len(self.tb_loc_shortname.text) < 1:
+      self.lb_rnl.text = "Location Name Required"
+      self.lb_rnl.visible = True
+      return
+    elif len(self.tb_loc_desc.text) < 1:
+      self.lb_rnl.text = "Description Required"
+      self.lb_rnl.visible = True
+    else:
+      # CHECK EXISTENCE OF SHORT NAME IN DB
+      lnpr = False
+      if lnpr:
+        self.lb_rnl.text = "Location Name Previously Registered"
+        self.lb_rnl.visible = True
+      else:
+        self.lb_rnl.visible = False
+        self.btn_continue.visible = False
+        self.btn_continue_cancel.visible = False
+        self.lb_q_physically_there.visible = True
+        self.rb_gps_yes.selected = False
+        self.rb_gps_yes.visible = True
+        self.rb_gps_no.selected = False
+        self.rb_gps_no.visible = True
+        self.btn_select_action_cancel.visible = True
+
 
 
 
