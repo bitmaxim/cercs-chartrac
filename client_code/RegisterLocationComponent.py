@@ -62,12 +62,51 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.tb_loc_shortname.visible = True
     self.lb_loc_description.visible = True
     self.tb_loc_desc.visible = True
+    self.btn_select_action_cancel.visible = False
     self.btn_continue.visible = True
     self.btn_continue_cancel.visible = True
     
     
   def btn_select_action_cancel_click(self, **event_args):
-    CERCS_CharTrac.navigat.go_home()
+    if self.dd_locations.visible == True:
+      self.dd_locations.visible = False
+      self.lb_no_reg_loc.visible = False
+      self.rb_register_new_loc.selected = False
+      self.rb_register_new_loc.enabled = True
+      self.rb_view_edit_loc.selected = False
+      self.rb_view_edit_loc.enabled = True
+      self.rb_delete_loc.selected = False
+      self.rb_delete_loc.enabled = True
+      self.lb_q_physically_there.visible = False
+      self.rb_gps_yes.selected = False
+      self.rb_gps_yes.visible = False
+      self.rb_gps_no.selected = False
+      self.rb_gps_no.visible = False
+    elif self.lb_loc_short_name.visible == True:
+      self.lb_no_reg_loc.visible = False
+      self.dd_locations.visible = False
+      self.rb_register_new_loc.selected = False
+      self.rb_register_new_loc.enabled = True
+      self.rb_view_edit_loc.selected = False
+      self.rb_view_edit_loc.enabled = True
+      self.rb_delete_loc.selected = False
+      self.rb_delete_loc.enabled = True
+      self.lb_q_physically_there.visible = False
+      self.rb_gps_yes.selected = False
+      self.rb_gps_yes.visible = False
+      self.rb_gps_no.selected = False
+      self.rb_gps_no.visible = False
+      self.lb_loc_short_name.visible = False
+      self.tb_loc_shortname.text = ""
+      self.tb_loc_shortname.visible = False
+      self.lb_loc_description.visible = False
+      self.tb_loc_desc.text = ""
+      self.tb_loc_desc.visible = False
+      self.btn_select_action_cancel.visible = True
+      self.btn_continue.visible = False
+      self.btn_continue_cancel.visible = False
+    else:
+      CERCS_CharTrac.navigat.go_home()
 
   def rb_gps_yes_clicked(self, **event_args):
     self.rb_register_new_loc.enabled = self.rb_register_new_loc.selected
@@ -103,14 +142,24 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
 
   
   def rb_view_edit_loc_clicked(self, **event_args):
-    self.lb_no_reg_loc.visible = len(self.dd_locations.items) == 0
-    if self.lb_no_reg_loc.visible == False:
+    if len(self.dd_locations.items) == 0:
+      self.lb_no_reg_loc.visible = True
+      self.dd_locations.visible = False
+      
+    else:
+      self.rb_register_new_loc.enabled = self.rb_register_new_loc.selected
+      self.rb_view_edit_loc.enabled = self.rb_view_edit_loc.selected
+      self.rb_delete_loc.enabled = self.rb_delete_loc.selected
+      self.lb_no_reg_loc.visible = False
       self.dd_locations.visible = True
+      self.btn_select_action_cancel.visible = True
     self.lb_q_physically_there.visible = False
     self.rb_gps_yes.selected = False
     self.rb_gps_yes.visible = False
     self.rb_gps_no.selected = False
     self.rb_gps_no.visible = False
+    self.btn_continue.visible = False
+    self.btn_continue_cancel.visible = False
     self.btn_select_action_cancel.visible = True
 
   def btn_submit_click(self, **event_args):
@@ -143,6 +192,12 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
         CERCS_CharTrac.navigat.go_home()
 
   def rb_gps_no_clicked(self, **event_args):
+    self.lb_latitude.visible = True
+    # self.tb_latitude.text = self.dd_locations.selected_value['Latitude']
+    self.tb_latitude.visible = True
+    self.lb_longitude.visible = True
+    # self.tb_longitude.text = self.dd_locations.selected_value['Longitude']
+    self.tb_longitude.visible = True
     self.rb_register_new_loc.enabled = self.rb_register_new_loc.selected
     self.rb_view_edit_loc.enabled = self.rb_view_edit_loc.selected
     self.rb_delete_loc.enabled = self.rb_delete_loc.selected
@@ -175,9 +230,16 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.btn_cancel_submit.visible = True
     
   def rb_delete_loc_clicked(self, **event_args):
-    self.lb_no_reg_loc.visible = len(self.dd_locations.items) == 0
-    if self.lb_no_reg_loc.visible == False:
+    if len(self.dd_locations.items) == 0:
+      self.lb_no_reg_loc.visible = True
+      self.dd_locations.visible = False
+    else:
+      self.rb_register_new_loc.enabled = self.rb_register_new_loc.selected
+      self.rb_view_edit_loc.enabled = self.rb_view_edit_loc.selected
+      self.rb_delete_loc.enabled = self.rb_delete_loc.selected
+      self.lb_no_reg_loc.visible = False
       self.dd_locations.visible = True
+      
     self.lb_q_physically_there.visible = False
     self.rb_gps_yes.selected = False
     self.rb_gps_yes.visible = False
@@ -189,17 +251,26 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     if self.rb_view_edit_loc.selected == True:
       if self.dd_locations.selected_value == None:
         # Placeholder Selected
+        self.lb_q_physically_there.visible = False
+        self.rb_gps_yes.selected = False
+        self.rb_gps_yes.visible = False
+        self.rb_gps_no.selected = False
+        self.rb_gps_no.visible = False
+        self.btn_continue.visible = False
+        self.btn_continue_cancel.visible = False
         self.lb_latitude.visible = False
         self.tb_latitude.visible = False
         self.lb_longitude.visible = False
         self.tb_longitude.visible = False
       else:
-        self.lb_latitude.visible = True
-        self.tb_latitude.text = self.dd_locations.selected_value['Latitude']
-        self.tb_latitude.visible = True
-        self.lb_longitude.visible = True
-        self.tb_longitude.text = self.dd_locations.selected_value['Longitude']
-        self.tb_longitude.visible = True
+        self.lb_q_physically_there.visible = True
+        self.rb_gps_yes.selected = False
+        self.rb_gps_yes.visible = True
+        self.rb_gps_no.selected = False
+        self.rb_gps_no.visible = True
+        self.btn_continue.visible = False
+        self.btn_continue_cancel.visible = False
+        
 
   def file_loader_1_change(self, file, **event_args):
     """This method is called when a new file is loaded into this FileLoader"""
@@ -270,8 +341,8 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
       self.lb_rnl.visible = True
     else:
       # CHECK EXISTENCE OF SHORT NAME IN DB
-      lnpr = False
-      if lnpr:
+      lnpr = app_tables.locationsregistered.get(ShortName=self.tb_loc_shortname.text)
+      if lnpr != None:
         self.lb_rnl.text = "Location Name Previously Registered"
         self.lb_rnl.visible = True
       else:
@@ -284,6 +355,23 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
         self.rb_gps_no.selected = False
         self.rb_gps_no.visible = True
         self.btn_select_action_cancel.visible = True
+
+  def btn_continue_cancel_click(self, **event_args):
+    self.rb_register_new_loc.selected = False
+    self.rb_register_new_loc.enabled = True
+    self.rb_view_edit_loc.selected = False
+    self.rb_view_edit_loc.enabled = True
+    self.rb_delete_loc.selected = False
+    self.rb_delete_loc.enabled = True
+    self.btn_select_action_cancel.visible = True
+    self.lb_loc_short_name.visible = False
+    self.tb_loc_shortname.text = ""
+    self.tb_loc_shortname.visible = False
+    self.tb_loc_desc.text = ""
+    self.lb_loc_description.visible = False
+    self.tb_loc_desc.visible = False
+    self.btn_continue.visible = False
+    self.btn_continue_cancel.visible = False
 
 
 

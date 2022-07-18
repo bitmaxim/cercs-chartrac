@@ -250,10 +250,10 @@ db_schema:
       admin_ui: {width: 200}
       type: media
     - name: NamePhoto1
-      admin_ui: {width: 200}
+      admin_ui: {width: 427}
       type: string
     - name: NamePhoto2
-      admin_ui: {width: 200}
+      admin_ui: {width: 414}
       type: string
   states:
     title: States
