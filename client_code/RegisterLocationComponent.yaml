@@ -37,7 +37,7 @@ components:
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: true, text: Delete Registered Location,
-      font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
+      font_size: null, font: '', spacing_above: none, spacing_below: small, italic: false,
       background: '', bold: true, group_name: rg_select_action, underline: false}
     name: rb_delete_loc
     layout_properties:
