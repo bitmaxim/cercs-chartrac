@@ -39,11 +39,16 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
       self.my_role.text = self.dd_projname.items[0][1]['Role']['Role']
       measurements = CERCS_CharTrac.data_access.my_measurements()
     else:
+      if CERCS_CharTrac.data_access.get_cur_user_project() != None:
+        self.dd_projname.selected_value = CERCS_CharTrac.data_access.get_cur_user_project()
+        self.my_role.text = self.dd_projname.selected_value['Role']['Role']
+      else:
+        self.my_role.text = "(No Role)"
       self.lb_dd_projname.visible = True
       self.dd_projname.visible = True
       self.lb_lb_projname.visible = False
       self.lb_projname.visible = False
-      self.my_role.text = "(No Role)"
+      
       measurements = []
     for m in measurements:
       print("{} {} {}".format(m['RecordDate'], m['Cumulative'], m["RunWeight"]))
@@ -98,11 +103,12 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
       go.Bar(x = x, y = w, name="Cumulative (kg)")
     ]
 
-  def button_add_measurement_click(self, **event_args):
-    """This method is called when the button is clicked"""
-    CERCS.navigat.go_add()
+  # def button_add_measurement_click(self, **event_args):
+  #   """This method is called when the button is clicked"""
+  #   CERCS_CharTrac.navigat.go_add()
 
   def dd_projname_change(self, **event_args):
+    CERCS_CharTrac.data_access.set_cur_user_project(self.dd_projname.selected_value)
     if self.dd_projname.selected_value == None:
       # self.lb_dd_projname.visible = True
       # self.dd_projname.visible = True

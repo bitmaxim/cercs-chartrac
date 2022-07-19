@@ -25,6 +25,14 @@ __measurements = []
 __user = None
 __user_projects = []
 __user_roles = []
+__cur_user_project = None
+
+def set_cur_user_project(p):
+  global __cur_user_project
+  __cur_user_project = p
+  
+def get_cur_user_project():
+  return __cur_user_project
 
 def my_measurements():
   global __measurements

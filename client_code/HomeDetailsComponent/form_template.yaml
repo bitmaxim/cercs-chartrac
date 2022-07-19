@@ -130,19 +130,11 @@ components:
     name: image_1
     layout_properties: {grid_position: 'RJMNIQ,ZQZOBV'}
   - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+    properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
       visible: true, text: 'You haven''t recorded any measurements yet.   After you
         begin entering data, you''ll be able to see graphical charts here.', font_size: null,
       font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
     name: label_2
     layout_properties: {grid_position: 'VSSFHN,DOGXNC'}
-  - type: Button
-    properties: {role: secondary-color, align: center, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: Add your first measurement, font_size: null,
-      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: 'fa:plus'}
-    name: button_add_measurement
-    layout_properties: {grid_position: 'VPFBTM,LWAKXR'}
-    event_bindings: {click: button_add_measurement_click}
 is_package: true
