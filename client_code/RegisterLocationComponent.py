@@ -20,15 +20,19 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     
     # Any code you write here will run when the form opens.
     # self.curr_user.text = anvil.server.call('get_curr_user')
-    self.dd_locations.items = [(row['ShortName'], row) for row in app_tables.locationsregistered.search(tables.order_by('ShortName'), Project=CERCS_CharTrac.data_access.get_cur_user_project()['Project'])]
-    self.dp_reg_date_time.date = datetime.now(timezone.utc)  # date.today()
-    self.cb_freezegps.checked = False
-    self.latsave = ""
-    self.lonsave = ""
-    self.namephoto1 = ""
-    self.namephoto2 = ""
-    self.image_1.source = None
-    self.image_2.source = None
+    if CERCS_CharTrac.data_access.get_cur_user_project() == None:
+      self.card_1.visible = False
+    else:
+      self.card_no_project.visible = False
+      self.dd_locations.items = [(row['ShortName'], row) for row in app_tables.locationsregistered.search(tables.order_by('ShortName'), Project=CERCS_CharTrac.data_access.get_cur_user_project()['Project'])]
+      self.dp_reg_date_time.date = datetime.now(timezone.utc)  # date.today()
+      self.cb_freezegps.checked = False
+      self.latsave = ""
+      self.lonsave = ""
+      self.namephoto1 = ""
+      self.namephoto2 = ""
+      self.image_1.source = None
+      self.image_2.source = None
 
   
   def geolocator_1_update_location (self, lat, lng, **event_args):
@@ -563,6 +567,10 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.tb_loc_desc.visible = False
     self.btn_continue.visible = False
     self.btn_continue_cancel.visible = False
+
+  def btn_return_to_home_click(self, **event_args):
+    CERCS_CharTrac.navigat.go_home()
+
 
 
 

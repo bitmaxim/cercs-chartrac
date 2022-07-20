@@ -37,6 +37,7 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
       self.lb_projname.text = self.dd_projname.items[0][1]['Project']['ProjectTitle']
       self.lb_projname.visible = True
       self.my_role.text = self.dd_projname.items[0][1]['Role']['Role']
+      CERCS_CharTrac.data_access.set_cur_user_project(self.dd_projname.items[0][1])
       measurements = CERCS_CharTrac.data_access.my_measurements()
     else:
       if CERCS_CharTrac.data_access.get_cur_user_project() != None:

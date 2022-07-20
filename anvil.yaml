@@ -224,6 +224,14 @@ db_schema:
     - name: LocationType
       admin_ui: {width: 200}
       type: string
+    - name: Project
+      admin_ui: {width: 200}
+      type: link_single
+      target: projects
+    - name: RegisteringUser
+      admin_ui: {width: 200}
+      type: link_single
+      target: users
     - name: ShortName
       admin_ui: {width: 232}
       type: string
@@ -239,10 +247,6 @@ db_schema:
     - name: DateRegistered
       admin_ui: {width: 200}
       type: string
-    - name: RegisteringUser
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
     - name: Photo1
       admin_ui: {width: 200}
       type: media
@@ -255,10 +259,6 @@ db_schema:
     - name: NamePhoto2
       admin_ui: {width: 414}
       type: string
-    - name: Project
-      admin_ui: {width: 200}
-      type: link_single
-      target: projects
   states:
     title: States
     client: search
@@ -438,7 +438,7 @@ db_schema:
       admin_ui: {width: 200}
       type: string
     - name: Description
-      admin_ui: {width: 200}
+      admin_ui: {width: 155}
       type: string
     - name: DateRegistered
       admin_ui: {width: 200}

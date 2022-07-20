@@ -366,6 +366,44 @@ components:
     name: geolocator_1
     layout_properties: {grid_position: 'VHYNFP,ASKKPS'}
     event_bindings: {update_location: geolocator_1_update_location}
+- type: ColumnPanel
+  properties: {role: card, col_widths: '{}'}
+  name: card_no_project
+  layout_properties: {grid_position: 'CPXBEM,SRLAJM'}
+  components:
+  - type: Label
+    properties: {role: input-prompt, align: center, tooltip: '', border: '', foreground: '#F00',
+      visible: true, text: '', font_size: 41, font: '', spacing_above: large, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: true, underline: false,
+      icon: 'fa:exclamation-triangle'}
+    name: label_1_copy_2
+    layout_properties:
+      col_widths: {}
+      grid_position: IMSHCS,BZAEEA
+  - type: Label
+    properties: {role: input-prompt, align: center, tooltip: '', border: '', foreground: '#F00',
+      visible: true, text: You Have Not Selected A Project Or Enterprise, font_size: null,
+      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: true, underline: false, icon: ''}
+    name: label_1_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: OHMFYE,BEXKZH
+  - type: Label
+    properties: {role: input-prompt, align: center, tooltip: '', border: '', foreground: '#F00',
+      visible: true, text: Make Selection On Home Screen, font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: large, italic: false,
+      background: '', bold: true, underline: false, icon: ''}
+    name: label_1
+    layout_properties: {grid_position: 'IUYSKU,OKECOC'}
+  - type: Button
+    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: RETURN TO HOME SCREEN, font_size: null,
+      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: ''}
+    name: btn_return_to_home
+    layout_properties: {grid_position: 'JKJIOH,KZJUSR'}
+    event_bindings: {click: btn_return_to_home_click}
 container:
   type: ColumnPanel
   properties: {col_widths: '{}'}
