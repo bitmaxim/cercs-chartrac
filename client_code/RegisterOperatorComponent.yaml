@@ -7,7 +7,7 @@ components:
   name: label_1
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"ESCVZG":10,"XNDDJW":50,"KXOYVT":10,"EVTRJS":50,"HDBKBG":10,"DQPMPG":47,"QJZKKO":15,"TWEWZY":45,"ANRGWZ":15,"WGSRXD":45}'}
+  properties: {role: card, col_widths: '{"ESCVZG":10,"XNDDJW":50,"KXOYVT":10,"EVTRJS":50,"HDBKBG":10,"DQPMPG":47,"QJZKKO":15,"TWEWZY":45,"ULNYBY":25,"NNAOLX":35}'}
   name: card_2
   layout_properties: {grid_position: 'OOJMKC,HEEXNN'}
   components:
@@ -25,6 +25,7 @@ components:
       background: '', bold: true, group_name: radioGroup1, underline: false}
     name: rb_sa1
     layout_properties: {grid_position: 'FFCKTF,WDXRUF'}
+    event_bindings: {clicked: rb_sa1_clicked}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: true, text: View/Edit Registered Operator,
@@ -48,6 +49,7 @@ components:
       underline: false, icon: ''}
     name: btn_sa_cancel
     layout_properties: {grid_position: 'AABIZT,ZWIYAW'}
+    event_bindings: {click: btn_sa_cancel_click}
   - type: DropDown
     properties:
       role: null
@@ -88,12 +90,13 @@ components:
     layout_properties: {grid_position: 'BCCVVD,MNZMKY'}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'The CERCS CharTrac app logs data that includes the identity
+      visible: false, text: 'The CERCS CharTrac app logs data that include the identity
         of operations personnel (operators) who physically participate in the operation
         of cookstoves, kilns, weighing scales, storage tasks, data recording, and
         more. To do this efficiently, each operator must be readily and uniquely identifiable.  Email
-        addresses are the easiest and most common way to distinguish between two individuals
-        who may or may not have the same first and last name.  And for those individuals
+        addresses are the most common way apps identify individuals, and the inherent
+        uniqueness of email addresses conveniently separates the registrations of
+        users who happen to have the same first and last name.  And for those individuals
         who do not have an email address, the project manager or supervisor may simply
         use a memorable, unique identifier for each.  These identifiers could be nicknames,
         numbers, letters, or any combination.', font_size: null, font: '', spacing_above: small,
@@ -103,50 +106,28 @@ components:
     layout_properties: {grid_position: 'SSFVAH,RYXXUC'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'A registered user of CERCS CharTrac may or may not be
-        physically involved in the operations of a project.  Operators for a project
-        must either be selected from a drop-down list of currently registered users,
-        or they must be manually specified below.', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+      visible: false, text: 'A registered user of CERCS CharTrac is not necessarily
+        an operator, which is someone physically involved in the operations of a project.  Operators
+        for a project must either be selected from a drop-down list of currently registered
+        users, or they must be manually specified below.', font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: ''}
     name: lb_explanation2
     layout_properties: {grid_position: 'VBSMTE,CQSJCB'}
-  - type: DropDown
-    properties:
-      role: null
-      align: full
-      tooltip: ''
-      placeholder: (No Selection Made)
-      border: ''
-      enabled: true
-      foreground: ''
-      items: ['']
-      visible: false
-      font_size: null
-      font: ''
-      spacing_above: small
-      spacing_below: small
-      italic: false
-      background: ''
-      bold: false
-      underline: false
-      include_placeholder: true
-    name: dd_registered_users
-    layout_properties: {grid_position: 'FKNOFS,WDKKLZ'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Email Address or Unique ID:', font_size: null, font: '',
-      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      visible: false, text: 'Email Address or Unique ID of New Operator:', font_size: null,
+      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: true, underline: false, icon: ''}
     name: lb_email_unique_id
-    layout_properties: {grid_position: 'SRNOWD,ANRGWZ'}
+    layout_properties: {grid_position: 'NHODFP,ULNYBY'}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Email Address or Unique ID of New Operator,
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
     name: tb_email_unique_id
-    layout_properties: {grid_position: 'SRNOWD,WGSRXD'}
+    layout_properties: {grid_position: 'NHODFP,NNAOLX'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'First Name:', font_size: null, font: '', spacing_above: small,

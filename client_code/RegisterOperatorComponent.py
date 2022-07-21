@@ -18,9 +18,9 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
-    self.weight = 0
-    self.rate = 0
-    self.date = datetime.now(timezone.utc)
+    # self.weight = 0
+    # self.rate = 0
+    # self.date = datetime.now(timezone.utc)
     self.dp_reg_date_time.date = datetime.now(timezone.utc)  # date.today()
     
   def button_save_click(self, **event_args):
@@ -60,4 +60,23 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
   def file_loader_1_change(self, file, **event_args):
     """This method is called when a new file is loaded into this FileLoader"""
     self.image_1.source = self.file_loader_1.file
+
+  def rb_sa1_clicked(self, **event_args):
+    # Register New Operator
+    self.rb_sa1.enabled = self.rb_sa1.selected
+    self.rb_sa2.enabled = self.rb_sa2.selected
+    self.rb_sa3.enabled = self.rb_sa3.selected
+    self.btn_sa_cancel.visible = False
+    self.dd_select_operator.visible = False
+    self.btn_so_cancel.visible = False
+    self.lb_rno_title.visible = True
+    self.lb_explanation1.visible = True
+    self.lb_explanation2.visible = True
+    self.lb_email_unique_id.visible = True
+    self.tb_email_unique_id.visible = True
+
+  def btn_sa_cancel_click(self, **event_args):
+    CERCS_CharTrac.navigat.go_home()
+
+
 
