@@ -7,7 +7,7 @@ components:
   name: label_1
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"ESCVZG":10,"XNDDJW":50,"KXOYVT":10,"EVTRJS":50,"HYVWAY":15,"XQCZJQ":45,"HDBKBG":10,"DQPMPG":45,"LTROAN":15,"FDAMHT":20,"QJZKKO":15,"TWEWZY":45}'}
+  properties: {role: card, col_widths: '{"ESCVZG":10,"XNDDJW":50,"KXOYVT":10,"EVTRJS":50,"HDBKBG":10,"DQPMPG":47,"QJZKKO":15,"TWEWZY":45,"TCSFBP":15,"MGLAIS":45}'}
   name: card_2
   layout_properties: {grid_position: 'OOJMKC,HEEXNN'}
   components:
@@ -23,21 +23,21 @@ components:
       enabled: true, foreground: '', value: '', visible: true, text: Register New Operator,
       font_size: null, font: '', spacing_above: small, spacing_below: none, italic: false,
       background: '', bold: true, group_name: radioGroup1, underline: false}
-    name: radio_button_1
+    name: rb_sa1
     layout_properties: {grid_position: 'FFCKTF,WDXRUF'}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: true, text: View/Edit Registered Operator,
       font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
       background: '', bold: true, group_name: radioGroup1, underline: false}
-    name: radio_button_2
+    name: rb_sa2
     layout_properties: {grid_position: 'DDJCGO,OAGIBD'}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: true, text: Delete Registered Operator,
       font_size: null, font: '', spacing_above: none, spacing_below: small, italic: false,
       background: '', bold: true, group_name: radioGroup1, underline: false}
-    name: radio_button_2_copy
+    name: rb_sa3
     layout_properties:
       col_widths: {}
       grid_position: RXZMUJ,KZGHDF
@@ -46,7 +46,7 @@ components:
       foreground: '', visible: true, text: CANCEL, font_size: null, font: '', spacing_above: large,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: btn_select_action_cancel
+    name: btn_sa_cancel
     layout_properties: {grid_position: 'AABIZT,ZWIYAW'}
   - type: DropDown
     properties:
@@ -75,30 +75,74 @@ components:
       foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: large,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: btn_select_operator_cancel
+    name: btn_so_cancel
     layout_properties:
       col_widths: {}
-      grid_position: WYAXXW,WUIUNK
+      grid_position: WYAXXW,RLQTQV
+  - type: Label
+    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: Register New Operator, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
+    name: lb_rno_title
+    layout_properties: {grid_position: 'BCCVVD,MNZMKY'}
+  - type: Label
+    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'The CERCS CharTrac app logs data that includes the identity
+        of operations personnel (operators) who physically participate in the operation
+        of cookstoves, kilns, weighing scales, storage tasks, and more. To do this
+        efficiently, each operator must be readily and uniquely identifiable.  Email
+        addresses are the easiest and most common way to distinguish between two individuals
+        who may or may not have the same first and last name.  And for those individuals
+        who do not have an email address, the project manager or supervisor may simply
+        use a memorable, unique identifier for each.  These identifiers could be nicknames,
+        numbers, letters, or any combination.', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: lb_explanation
+    layout_properties: {grid_position: 'SSFVAH,RYXXUC'}
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: Select Registered User
+      border: ''
+      enabled: true
+      foreground: ''
+      items: ['']
+      visible: false
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: drop_down_1
+    layout_properties: {grid_position: 'XSCCHH,UGDEBE'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'First Name:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
-    name: label_3
+    name: lb_fn
     layout_properties: {grid_position: 'SDSHWK,ESCVZG'}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter First Name of New Operator,
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: none, type: text, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
-    name: first_name
+    name: tb_fn
     layout_properties: {grid_position: 'SDSHWK,XNDDJW'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Last Name:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
-    name: label_3_copy
+    name: lb_ln
     layout_properties:
       col_widths: {}
       grid_position: PFBYVW,KXOYVT
@@ -107,22 +151,22 @@ components:
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: none, type: text, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
-    name: last_name
+    name: tb_ln
     layout_properties: {grid_position: 'PFBYVW,EVTRJS'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Email Address or Unique ID:', font_size: null, font: '',
       spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: true, underline: false, icon: ''}
-    name: label_4
-    layout_properties: {grid_position: 'MMKWXZ,HYVWAY'}
+    name: lb_email_unique_id
+    layout_properties: {grid_position: 'MOZBCS,TCSFBP'}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Email Address or Unique ID of New Operator,
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
-    name: text_box_1
-    layout_properties: {grid_position: 'MMKWXZ,XQCZJQ'}
+    name: tb_email_unique_id
+    layout_properties: {grid_position: 'MOZBCS,MGLAIS'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Registration Date/Time:', font_size: null, font: '',
@@ -149,14 +193,14 @@ components:
       visible: false, text: 'Approved Operator Duties (Select All That Apply):', font_size: null,
       font: '', spacing_above: medium, icon_align: left, spacing_below: none, italic: false,
       background: '', bold: true, underline: false, icon: ''}
-    name: label_operator_type
+    name: lb_operator_type
     layout_properties: {grid_position: 'PNBMCW,YPLHWY'}
   - type: CheckBox
     properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', allow_indeterminate: false, visible: false, text: Cookstove Operator,
       font_size: null, font: '', spacing_above: small, spacing_below: none, italic: false,
       background: '', bold: false, checked: false, underline: false}
-    name: check_box_1_copy
+    name: cb_co
     layout_properties:
       col_widths: {}
       grid_position: FJREIA,JJFMYI
@@ -165,21 +209,21 @@ components:
       foreground: '', allow_indeterminate: false, visible: false, text: Kiln Operator,
       font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
       background: '', bold: false, checked: false, underline: false}
-    name: check_box_1
+    name: cb_ko
     layout_properties: {grid_position: 'LXHBTV,QUSDTO'}
   - type: CheckBox
     properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', allow_indeterminate: false, visible: false, text: Weighing Scale Operator,
       font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
       background: '', bold: false, checked: false, underline: false}
-    name: check_box_2
+    name: cb_wso
     layout_properties: {grid_position: 'YQDUFN,VBHEGF'}
   - type: CheckBox
     properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', allow_indeterminate: false, visible: false, text: Storage Operator (Provides Volume Measurements),
       font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
       background: '', bold: false, checked: false, underline: false}
-    name: check_box_2_copy
+    name: cb_so
     layout_properties:
       col_widths: {}
       grid_position: OYQOTS,RCRXRZ
@@ -188,14 +232,14 @@ components:
       foreground: '', allow_indeterminate: false, visible: false, text: Data Recorder (Using Paper or Other Non-App Medium),
       font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
       background: '', bold: false, checked: false, underline: false}
-    name: check_box_3
+    name: cb_drp
     layout_properties: {grid_position: 'KRPLAR,GCSUWB'}
   - type: CheckBox
     properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', allow_indeterminate: false, visible: false, text: Data Recorder (Using CharTrac App),
       font_size: null, font: '', spacing_above: none, spacing_below: small, italic: false,
       background: '', bold: false, checked: false, underline: false}
-    name: check_box_3_copy
+    name: cb_drctapp
     layout_properties:
       col_widths: {}
       grid_position: UWJAZV,EHCHLS
@@ -204,33 +248,15 @@ components:
       foreground: '', visible: false, text: SUBMIT, font_size: null, font: '', spacing_above: large,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: button_save
+    name: btn_submit
     layout_properties: {grid_position: 'UFBDPW,HDBKBG'}
     event_bindings: {click: button_save_click}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: SAVE UPDATES, font_size: null, font: '',
-      spacing_above: large, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
-    name: button_save_copy
-    layout_properties:
-      col_widths: {}
-      grid_position: UFBDPW,LTROAN
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: DELETE OPERATOR, font_size: null, font: '',
-      spacing_above: large, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
-    name: button_save_copy_2
-    layout_properties:
-      col_widths: {}
-      grid_position: UFBDPW,FDAMHT
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: large,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: button_1
+    name: btn_cancel
     layout_properties: {grid_position: 'UFBDPW,DQPMPG'}
 container:
   type: ColumnPanel

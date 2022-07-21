@@ -279,15 +279,18 @@ db_schema:
     client: none
     server: full
     columns:
+    - name: UniqueID
+      admin_ui: {width: 200}
+      type: string
     - name: FirstName
       admin_ui: {width: 200}
       type: string
     - name: LastName
       admin_ui: {width: 200}
       type: string
-    - name: Disambiguator
+    - name: DateRegistered
       admin_ui: {width: 200}
-      type: string
+      type: date
   assetcategories:
     title: AssetCategories
     client: search
@@ -417,7 +420,15 @@ db_schema:
     title: OperatorsRegistered
     client: none
     server: full
-    columns: []
+    columns:
+    - name: RegisteredUser
+      admin_ui: {width: 200}
+      type: link_single
+      target: users
+    - name: UnregisteredUser
+      admin_ui: {width: 200}
+      type: link_single
+      target: offlineusers
   biomassformtypes:
     title: BiomassFormTypes
     client: full
