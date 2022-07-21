@@ -99,8 +99,19 @@ components:
         numbers, letters, or any combination.', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
       underline: false, icon: ''}
-    name: lb_explanation
+    name: lb_explanation1
     layout_properties: {grid_position: 'SSFVAH,RYXXUC'}
+  - type: Label
+    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'A registered user of CERCS CharTrac may or may not be
+        physically involved in the operations of a project.  Operators for a project
+        must either be selected from a drop-down list of currently registered users,
+        or they must be manually specified below.  Please check the list of registered
+        users before manually specifying a new operator.', font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: ''}
+    name: lb_explanation2
+    layout_properties: {grid_position: 'VBSMTE,CQSJCB'}
   - type: DropDown
     properties:
       role: null
@@ -121,7 +132,7 @@ components:
       bold: false
       underline: false
       include_placeholder: true
-    name: drop_down_1
+    name: dd_registered_users
     layout_properties: {grid_position: 'XSCCHH,UGDEBE'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
