@@ -7,7 +7,9 @@ components:
   name: label_1
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"ESCVZG":10,"XNDDJW":50,"KXOYVT":10,"EVTRJS":50,"HDBKBG":10,"DQPMPG":47,"QJZKKO":20,"TWEWZY":40,"GHGZRY":20,"YBYYBL":40}'}
+  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"ESCVZG":10,"XNDDJW":50,"KXOYVT":10,"EVTRJS":50,"HDBKBG":10,"DQPMPG":47,"QJZKKO":20,"TWEWZY":40,"GHGZRY":20,"YBYYBL":40}',
+    spacing_below: small, background: ''}
   name: card_2
   layout_properties: {grid_position: 'OOJMKC,HEEXNN'}
   components:
@@ -94,9 +96,8 @@ components:
         of operations personnel (operators) who physically participate in the operation
         of cookstoves, kilns, weighing scales, storage tasks, data recording, and
         more. To do this efficiently, each operator must be readily and uniquely identifiable.  Email
-        addresses are the most common way apps identify individuals, and the inherent
-        uniqueness of email addresses conveniently separates the registrations of
-        users who happen to have the same first and last name.  And for those individuals
+        addresses are the most common way apps uniquely identify individuals, including
+        those who happen to have the same first and last name.  And for those individuals
         who do not have an email address, the project manager or supervisor may simply
         identify each using a memorable, unique identifier.  These identifiers may
         be nicknames, numbers, letters, or any combination.', font_size: null, font: '',
@@ -142,7 +143,7 @@ components:
     name: lb_email_unique_id
     layout_properties: {grid_position: 'JSOBTI,GHGZRY'}
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Email Address or Unique ID of New Operator,
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Email Address or Other Unique ID of New Operator,
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
@@ -165,65 +166,10 @@ components:
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#F00',
       visible: false, text: '', font_size: null, font: '', spacing_above: large, icon_align: left,
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      spacing_below: medium, italic: false, background: '', bold: false, underline: false,
       icon: 'fa:exclamation-circle'}
     name: lb_error_msg
     layout_properties: {grid_position: 'EKGLVE,PWSGLM'}
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Approved Operator Duties (Select All That Apply):', font_size: null,
-      font: '', spacing_above: medium, icon_align: left, spacing_below: none, italic: false,
-      background: '', bold: true, underline: false, icon: ''}
-    name: lb_operator_type
-    layout_properties: {grid_position: 'PNBMCW,YPLHWY'}
-  - type: CheckBox
-    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', allow_indeterminate: false, visible: false, text: Cookstove Operator,
-      font_size: null, font: '', spacing_above: small, spacing_below: none, italic: false,
-      background: '', bold: false, checked: false, underline: false}
-    name: cb_co
-    layout_properties:
-      col_widths: {}
-      grid_position: FJREIA,JJFMYI
-  - type: CheckBox
-    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', allow_indeterminate: false, visible: false, text: Kiln Operator,
-      font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
-      background: '', bold: false, checked: false, underline: false}
-    name: cb_ko
-    layout_properties: {grid_position: 'LXHBTV,QUSDTO'}
-  - type: CheckBox
-    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', allow_indeterminate: false, visible: false, text: Weighing Scale Operator,
-      font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
-      background: '', bold: false, checked: false, underline: false}
-    name: cb_wso
-    layout_properties: {grid_position: 'YQDUFN,VBHEGF'}
-  - type: CheckBox
-    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', allow_indeterminate: false, visible: false, text: Storage Operator (Provides Volume Measurements),
-      font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
-      background: '', bold: false, checked: false, underline: false}
-    name: cb_so
-    layout_properties:
-      col_widths: {}
-      grid_position: OYQOTS,RCRXRZ
-  - type: CheckBox
-    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', allow_indeterminate: false, visible: false, text: Data Recorder (Using Paper or Other Non-App Medium),
-      font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
-      background: '', bold: false, checked: false, underline: false}
-    name: cb_drp
-    layout_properties: {grid_position: 'KRPLAR,GCSUWB'}
-  - type: CheckBox
-    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', allow_indeterminate: false, visible: false, text: Data Recorder (Using CharTrac App),
-      font_size: null, font: '', spacing_above: none, spacing_below: small, italic: false,
-      background: '', bold: false, checked: false, underline: false}
-    name: cb_drctapp
-    layout_properties:
-      col_widths: {}
-      grid_position: UWJAZV,EHCHLS
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', visible: false, text: SUBMIT, font_size: null, font: '', spacing_above: large,

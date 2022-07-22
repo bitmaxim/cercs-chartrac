@@ -7,7 +7,7 @@ components:
   name: label_1
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"OQCHRJ":13,"IDEPFU":47,"NKFVNF":13,"MNJDRY":47,"ZEBCSI":13,"LTCMMO":47,"HQEKZJ":13,"ZZFUZY":47,"IWGKJL":10,"QGOOQL":15,"LWUPGM":35,"DNXBIG":15}'}
+  properties: {role: card, col_widths: '{"OQCHRJ":13,"IDEPFU":47,"NKFVNF":13,"MNJDRY":47,"ZEBCSI":13,"LTCMMO":47,"HQEKZJ":13,"ZZFUZY":47,"IWGKJL":10,"QGOOQL":15,"LWUPGM":35,"DNXBIG":15,"RWVQFC":13,"EUDBSR":47}'}
   name: card_1
   layout_properties: {grid_position: 'TPVDXF,PUYHJA'}
   components:
@@ -150,14 +150,32 @@ components:
       col_widths: {}
       grid_position: MQBJZW,HQEKZJ
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: 'Enter
-        Unique, Memorable Name For This Asset', border: '', enabled: true, foreground: '',
-      visible: false, text: '', font_size: null, font: '', spacing_above: small, type: text,
-      spacing_below: small, italic: false, background: '', bold: false, underline: false}
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Description Of This Asset,
+      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
     name: tb_description
     layout_properties:
       col_widths: {}
       grid_position: MQBJZW,ZZFUZY
+  - type: Label
+    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Container Diameter (cm):', font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: true, underline: false, icon: ''}
+    name: lb_container_diameter
+    layout_properties:
+      col_widths: {}
+      grid_position: TXODJF,RWVQFC
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Description Of This Asset,
+      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: tb_container_diameter
+    layout_properties:
+      col_widths: {}
+      grid_position: TXODJF,EUDBSR
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Registration Date/Time:', font_size: null, font: '',

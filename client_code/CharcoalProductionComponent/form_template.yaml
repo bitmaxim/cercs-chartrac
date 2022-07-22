@@ -14,55 +14,13 @@ components:
   name: card_1
   layout_properties: {grid_position: 'GCTXWC,HAKCVM'}
   components:
-  - type: DropDown
-    properties:
-      role: null
-      align: full
-      tooltip: ''
-      placeholder: Scan or Select Location Tag
-      border: ''
-      enabled: true
-      foreground: ''
-      items: [001BP21 Victoria Bwire (Sikata A), 002BP21 Joyce Wekesa (Sikata B),
-        003BP21 Fred Namazakhe (Sikata C), '']
-      visible: true
-      font_size: null
-      font: ''
-      spacing_above: small
-      spacing_below: small
-      italic: false
-      background: ''
-      bold: false
-      underline: false
-      include_placeholder: true
-    name: drop_down_1
-    layout_properties: {grid_position: 'VCPFHC,FQQKMU HBLKXI,NGCYHY'}
-  - type: DropDown
-    properties:
-      role: null
-      align: full
-      tooltip: ''
-      placeholder: Scan or Select Device Tag
-      border: ''
-      enabled: true
-      foreground: ''
-      items: [KENAAA001A BP001, KENAAA002A BP002, KENAAA003A BP003, KENAAA004A BP004,
-        KENAAA005A BP005]
-      visible: true
-      font_size: null
-      font: ''
-      spacing_above: small
-      spacing_below: small
-      italic: false
-      background: ''
-      bold: false
-      underline: false
-      include_placeholder: true
-    name: drop_down_1_copy
-    layout_properties:
-      col_widths: {}
-      grid_position: VCPFHC,FQQKMU YCZXKG,CGVCDX
-    data_bindings: []
+  - type: CheckBox
+    properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', allow_indeterminate: false, visible: true, text: Check Here If Data Is From Paper Record Or Other Medium,
+      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
+      background: '', bold: false, checked: false, underline: false}
+    name: cb_paper_data
+    layout_properties: {grid_position: 'ENHMTF,HHTPUU'}
   - type: DatePicker
     properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
       placeholder: Select Date and Time, border: '', enabled: true, foreground: '',
@@ -70,17 +28,17 @@ components:
       italic: false, date: '', min_date: '', background: '', bold: false, underline: false,
       format: ''}
     name: date_of_measurement
-    layout_properties: {grid_position: 'VCPFHC,FQQKMU KNJEQH,ZVPCME'}
+    layout_properties: {grid_position: 'KIZHMU,TSWCWT'}
   - type: DropDown
     properties:
       role: null
       align: full
       tooltip: ''
-      placeholder: Device Operator
+      placeholder: Specify Onsite Data Recorder
       border: ''
       enabled: true
       foreground: ''
-      items: [Gilbert Mwangi, '']
+      items: []
       visible: true
       font_size: null
       font: ''
@@ -91,18 +49,18 @@ components:
       bold: false
       underline: false
       include_placeholder: true
-    name: drop_down_2
-    layout_properties: {grid_position: 'VCPFHC,EWDIYP YSLHWN,YPSYYR'}
+    name: dd_onsite_data_recorded
+    layout_properties: {grid_position: 'QYCLBJ,QCCKAE'}
   - type: DropDown
     properties:
       role: null
       align: full
       tooltip: ''
-      placeholder: Weighing Scale Operator
+      placeholder: Specify Location
       border: ''
       enabled: true
       foreground: ''
-      items: [Gilbert Mwangi]
+      items: ['']
       visible: true
       font_size: null
       font: ''
@@ -113,20 +71,18 @@ components:
       bold: false
       underline: false
       include_placeholder: true
-    name: drop_down_2_copy
-    layout_properties:
-      col_widths: {}
-      grid_position: VCPFHC,EWDIYP FLWDNO,ZNEORQ
+    name: dd_location
+    layout_properties: {grid_position: 'BWVCBC,LRQVDY'}
   - type: DropDown
     properties:
       role: null
       align: full
       tooltip: ''
-      placeholder: Scan or Select Weighing Container Tag
+      placeholder: Specify Kiln Operator
       border: ''
       enabled: true
       foreground: ''
-      items: [BC01, BC02, BC03]
+      items: ['', '']
       visible: true
       font_size: null
       font: ''
@@ -137,58 +93,268 @@ components:
       bold: false
       underline: false
       include_placeholder: true
-    name: drop_down_3
-    layout_properties: {grid_position: 'WABSDV,XOAPRH'}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container Weight BEFORE New Charcoal Addition (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate_copy_6
+    name: dd_device_operator
+    layout_properties: {grid_position: 'OKFPCJ,PFBOEN'}
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: Specify Kiln Device ID
+      border: ''
+      enabled: true
+      foreground: ''
+      items: ['']
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: dd_device_id
     layout_properties:
       col_widths: {}
-      grid_position: OOFLDY,RBTXSO
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Container Weight AFTER Charcoal Addition (kg),
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: text_box_rate
+      grid_position: KSGDHZ,SVSLKB
+    data_bindings: []
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: Specify Weighing Scale Operator
+      border: ''
+      enabled: true
+      foreground: ''
+      items: ['']
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: dd_wscale_operator
     layout_properties:
       col_widths: {}
-      grid_position: CZOPRX,PXTVOG
+      grid_position: VAJQNS,CMCQDF
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: Specify Weighing Scale Device ID
+      border: ''
+      enabled: true
+      foreground: ''
+      items: ['']
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: dd_wscale_id
+    layout_properties:
+      col_widths: {}
+      grid_position: RBLACG,KUMBFT
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: Specify Weighing Container ID
+      border: ''
+      enabled: true
+      foreground: ''
+      items: ['']
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: dd_storage_container_id
+    layout_properties: {grid_position: 'HKBJET,BYKTJT'}
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: Specify Storage Operator
+      border: ''
+      enabled: true
+      foreground: ''
+      items: []
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: dd_storage_operator
+    layout_properties:
+      col_widths: {}
+      grid_position: CWHADQ,ULXUZH
+  - type: ColumnPanel
+    properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+      wrap_on: mobile, col_spacing: medium, spacing_above: large, col_widths: '{}',
+      spacing_below: medium, background: 'theme:Gray 300'}
+    name: card_2
+    layout_properties: {grid_position: 'WVSGEX,NXRRPJ'}
+    components:
+    - type: Label
+      properties: {role: subheading, align: center, tooltip: '', border: '', foreground: '',
+        visible: true, text: Measurements BEFORE New Charcoal Addition, font_size: null,
+        font: '', spacing_above: none, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: true, underline: false, icon: ''}
+      name: lb_meas_title_before
+      layout_properties: {grid_position: 'HHZZVJ,QNSJGJ'}
+    - type: Label
+      properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'Container Headspace Level Depth (cm):', font_size: null,
+        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: ''}
+      name: lb_headspace_before
+      layout_properties: {grid_position: 'QYQTUS,FOYBFC'}
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+        font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
+      name: tb_headspace_before
+      layout_properties:
+        col_widths: {}
+        grid_position: QYQTUS,KMOHLJ
+    - type: Label
+      properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'Container Weight (kg):', font_size: null, font: '',
+        spacing_above: small, icon_align: left, spacing_below: none, italic: false,
+        background: '', bold: false, underline: false, icon: ''}
+      name: lb_cont_weight_before
+      layout_properties:
+        col_widths: {}
+        grid_position: NQQUBA,DZMHGR
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+        font: '', spacing_above: small, type: number, spacing_below: none, italic: false,
+        background: '', bold: false, underline: false}
+      name: tb_cont_weight_before
+      layout_properties:
+        col_widths: {}
+        grid_position: NQQUBA,XKHTCD
+  - type: ColumnPanel
+    properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+      wrap_on: mobile, col_spacing: medium, spacing_above: medium, col_widths: '{}',
+      spacing_below: small, background: 'theme:Secondary 500'}
+    name: card_3
+    layout_properties: {grid_position: 'ITEZCD,JXSKYS'}
+    components:
+    - type: Label
+      properties: {role: subheading, align: center, tooltip: '', border: '', foreground: '',
+        visible: true, text: Measurements AFTER New Charcoal Addition, font_size: null,
+        font: '', spacing_above: none, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: true, underline: false, icon: ''}
+      name: lb_meas_title_after
+      layout_properties: {grid_position: 'YNRYGB,RBMOEO'}
+    - type: Label
+      properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'Container Headspace Level Depth (cm):', font_size: null,
+        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: ''}
+      name: lb_headpace_after
+      layout_properties:
+        col_widths: {}
+        grid_position: DJGCZV,IAISWG
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+        font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
+      name: tb_heaadspace_after
+      layout_properties:
+        col_widths: {}
+        grid_position: DJGCZV,HMGLLG
+    - type: Label
+      properties: {role: null, align: right, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'Container Weight (kg):', font_size: null, font: '',
+        spacing_above: small, icon_align: left, spacing_below: none, italic: false,
+        background: '', bold: false, underline: false, icon: ''}
+      name: lb_cont_weight_after
+      layout_properties:
+        col_widths: {}
+        grid_position: PGHKLL,IDYAGJ
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+        font: '', spacing_above: small, type: number, spacing_below: none, italic: false,
+        background: '', bold: false, underline: false}
+      name: tb_cont_weight_after
+      layout_properties:
+        col_widths: {}
+        grid_position: PGHKLL,SGWZOO
+  - type: Label
+    properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+      visible: true, text: Calculated Volume of New Charcoal Addition = 0 cm^3, font_size: 16,
+      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: ''}
+    name: lb_calc_volume
+    layout_properties:
+      col_widths: {}
+      grid_position: HWDFWI,HCNZEJ
   - type: Label
     properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
       visible: true, text: Calculated Weight of New Charcoal Addition = 0 kg, font_size: 16,
       font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
-    name: label_2
+    name: lb_calc_weight
     layout_properties: {grid_position: 'UQSEMY,XQDUDH'}
-  - type: Button
-    properties: {role: secondary-color, align: center, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: ADD NEW, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
-    name: button_1
-    layout_properties: {grid_position: 'LONEIX,ZVIAYS'}
   - type: TextArea
-    properties: {role: null, align: left, height: '', tooltip: '', placeholder: Operator Notes (Optional),
+    properties: {role: null, align: left, height: '', tooltip: '', placeholder: Private Operator Notes (Optional),
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
       auto_expand: true, font: '', spacing_above: small, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
-    name: text_area_1
+    name: ta_notes_private
     layout_properties: {grid_position: 'RLDSYD,IEFUTR'}
+  - type: TextArea
+    properties: {role: null, align: left, height: '', tooltip: '', placeholder: Public Operator Notes (Optional),
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      auto_expand: true, font: '', spacing_above: small, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: ta_notes_public
+    layout_properties:
+      col_widths: {}
+      grid_position: KUDJYQ,DXHJZF
   - type: Image
     properties: {role: null, vertical_align: center, height: '200', tooltip: '', border: '',
       foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
       source: '', spacing_below: small, background: 'theme:Gray 100', horizontal_align: center}
-    name: image_1
+    name: img_scale_display
     layout_properties: {grid_position: 'EYNFGY,NEHFET'}
   - type: Image
     properties: {role: null, vertical_align: center, height: '200', tooltip: '', border: '',
       foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
       source: '', spacing_below: small, background: 'theme:Gray 100', horizontal_align: center}
-    name: image_2
+    name: img_scale_and_container
     layout_properties: {grid_position: 'EYNFGY,BIYQKF'}
   - type: FileLoader
     properties:
@@ -202,7 +368,7 @@ components:
       files: []
       foreground: ''
       visible: true
-      text: UPLOAD (SCALE DISPLAY)
+      text: UPLOAD IMAGE (SCALE DISPLAY)
       font_size: null
       font: ''
       spacing_above: small
@@ -230,7 +396,7 @@ components:
       files: []
       foreground: ''
       visible: true
-      text: UPLOAD (SCALE AND CONTAINER)
+      text: UPLOAD IMAGE (SCALE AND CONTAINER)
       font_size: null
       font: ''
       spacing_above: small
@@ -245,28 +411,28 @@ components:
       icon: fa:upload
     name: file_loader_2
     layout_properties: {grid_position: 'FVTYKO,OWMPDY'}
-- type: Label
-  properties: {role: null, align: center, tooltip: '', border: '', foreground: '#FF0000',
-    visible: false, text: ERROR MESSAGE, font_size: null, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-    underline: false, icon: ''}
-  name: label_error_msg
-  layout_properties: {grid_position: 'CUAVBC,EAEBOP'}
-- type: Button
-  properties: {role: primary-color, align: right, tooltip: '', border: '', enabled: true,
-    foreground: '', visible: true, text: Record Data, font_size: null, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-    underline: false, icon: ''}
-  name: button_save
-  layout_properties: {grid_position: 'VTBDGX,WBJMNK'}
-  event_bindings: {click: button_save_click}
-- type: Button
-  properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-    foreground: '', visible: true, text: Cancel, font_size: null, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-    underline: false, icon: ''}
-  name: button_cancel
-  layout_properties:
-    col_widths: {}
-    grid_position: VTBDGX,FJIODE
+  - type: Label
+    properties: {role: null, align: center, tooltip: '', border: '', foreground: '#FF0000',
+      visible: false, text: ERROR MESSAGE, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
+    name: lb_error_msg
+    layout_properties: {grid_position: 'YEAOZS,MFRVUE'}
+  - type: Button
+    properties: {role: primary-color, align: right, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: SUBMIT, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
+    name: btn_submit
+    layout_properties: {grid_position: 'SETWXG,QTYRYT'}
+    event_bindings: {click: button_save_click}
+  - type: Button
+    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: Cancel, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
+    name: btn_cancel
+    layout_properties:
+      col_widths: {}
+      grid_position: SETWXG,VOTNVH
 is_package: true
