@@ -70,8 +70,8 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
     self.dd_select_operator.visible = False
     self.btn_so_cancel.visible = False
     self.lb_rno_title.visible = True
-    self.lb_explanation1.visible = True
-    self.lb_explanation2.visible = True
+    self.lb_explanation.visible = True
+    
     self.lb_email_unique_id.visible = True
     self.tb_email_unique_id.visible = True
 

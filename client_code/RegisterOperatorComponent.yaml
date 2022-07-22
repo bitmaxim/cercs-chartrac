@@ -7,7 +7,7 @@ components:
   name: label_1
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"ESCVZG":10,"XNDDJW":50,"KXOYVT":10,"EVTRJS":50,"HDBKBG":10,"DQPMPG":47,"QJZKKO":15,"TWEWZY":45,"ULNYBY":25,"NNAOLX":35}'}
+  properties: {role: card, col_widths: '{"ESCVZG":10,"XNDDJW":50,"KXOYVT":10,"EVTRJS":50,"HDBKBG":10,"DQPMPG":47,"QJZKKO":20,"TWEWZY":40,"GHGZRY":20,"YBYYBL":40}'}
   name: card_2
   layout_properties: {grid_position: 'OOJMKC,HEEXNN'}
   components:
@@ -98,36 +98,12 @@ components:
         uniqueness of email addresses conveniently separates the registrations of
         users who happen to have the same first and last name.  And for those individuals
         who do not have an email address, the project manager or supervisor may simply
-        use a memorable, unique identifier for each.  These identifiers could be nicknames,
-        numbers, letters, or any combination.', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: lb_explanation1
-    layout_properties: {grid_position: 'SSFVAH,RYXXUC'}
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'A registered user of CERCS CharTrac is not necessarily
-        an operator, which is someone physically involved in the operations of a project.  Operators
-        for a project must either be selected from a drop-down list of currently registered
-        users, or they must be manually specified below.', font_size: null, font: '',
+        identify each using a memorable, unique identifier.  These identifiers may
+        be nicknames, numbers, letters, or any combination.', font_size: null, font: '',
       spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
-    name: lb_explanation2
-    layout_properties: {grid_position: 'VBSMTE,CQSJCB'}
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Email Address or Unique ID of New Operator:', font_size: null,
-      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: true, underline: false, icon: ''}
-    name: lb_email_unique_id
-    layout_properties: {grid_position: 'NHODFP,ULNYBY'}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Email Address or Unique ID of New Operator,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: tb_email_unique_id
-    layout_properties: {grid_position: 'NHODFP,NNAOLX'}
+    name: lb_explanation
+    layout_properties: {grid_position: 'SSFVAH,RYXXUC'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'First Name:', font_size: null, font: '', spacing_above: small,
@@ -158,6 +134,20 @@ components:
       background: '', bold: false, underline: false}
     name: tb_ln
     layout_properties: {grid_position: 'PFBYVW,EVTRJS'}
+  - type: Label
+    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Email Address or Other Unique ID:', font_size: null,
+      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: true, underline: false, icon: ''}
+    name: lb_email_unique_id
+    layout_properties: {grid_position: 'JSOBTI,GHGZRY'}
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Email Address or Unique ID of New Operator,
+      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: tb_email_unique_id
+    layout_properties: {grid_position: 'JSOBTI,YBYYBL'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Registration Date/Time:', font_size: null, font: '',
