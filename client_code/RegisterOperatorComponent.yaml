@@ -90,7 +90,7 @@ components:
     layout_properties: {grid_position: 'BCCVVD,MNZMKY'}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'The CERCS CharTrac app logs data that include the identity
+      visible: false, text: 'The CERCS CharTrac app logs data that include the identities
         of operations personnel (operators) who physically participate in the operation
         of cookstoves, kilns, weighing scales, storage tasks, data recording, and
         more. To do this efficiently, each operator must be readily and uniquely identifiable.  Email
