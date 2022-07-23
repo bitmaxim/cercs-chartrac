@@ -78,6 +78,28 @@ components:
       role: null
       align: full
       tooltip: ''
+      placeholder: Specify Biomass Type
+      border: ''
+      enabled: true
+      foreground: ''
+      items: []
+      visible: true
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: drop_down_1
+    layout_properties: {grid_position: 'ZNIOFU,CWFWSJ'}
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
       placeholder: Specify Kiln Operator
       border: ''
       enabled: true
