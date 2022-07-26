@@ -107,6 +107,7 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: RNVYCX,PDLLWP
+    event_bindings: {click: btn_select_asset_type_cancel_click}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'CERCS Asset ID:', font_size: null, font: '', spacing_above: small,

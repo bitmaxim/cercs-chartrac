@@ -171,6 +171,16 @@ class RegisterAssetComponent(RegisterAssetComponentTemplate):
       self.lb_error_msg.text = ""
       self.lb_error_msg.visible = False
 
+  def btn_select_asset_type_cancel_click(self, **event_args):
+    self.rb_reg_new.enabled = True 
+    self.rb_reg_new.selected = False
+    self.rb_view_edit.enabled = True 
+    self.rb_view_edit.selected = False
+    self.rb_del.enabled = True 
+    self.rb_del.selected = False
+    
+
+
 
 
 
