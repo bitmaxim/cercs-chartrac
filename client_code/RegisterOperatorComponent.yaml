@@ -25,25 +25,27 @@ components:
       enabled: true, foreground: '', value: '', visible: true, text: Register New Operator,
       font_size: null, font: '', spacing_above: small, spacing_below: none, italic: false,
       background: '', bold: true, group_name: radioGroup1, underline: false}
-    name: rb_sa1
+    name: rb_register_new
     layout_properties: {grid_position: 'FFCKTF,WDXRUF'}
-    event_bindings: {clicked: rb_sa1_clicked}
+    event_bindings: {clicked: rb_register_new_clicked}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: true, text: View/Edit Registered Operator,
       font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
       background: '', bold: true, group_name: radioGroup1, underline: false}
-    name: rb_sa2
+    name: rb_view_edit
     layout_properties: {grid_position: 'DDJCGO,OAGIBD'}
+    event_bindings: {clicked: rb_view_edit_clicked}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
       enabled: true, foreground: '', value: '', visible: true, text: Delete Registered Operator,
       font_size: null, font: '', spacing_above: none, spacing_below: small, italic: false,
       background: '', bold: true, group_name: radioGroup1, underline: false}
-    name: rb_sa3
+    name: rb_delete
     layout_properties:
       col_widths: {}
       grid_position: RXZMUJ,KZGHDF
+    event_bindings: {clicked: rb_delete_clicked}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', visible: true, text: CANCEL, font_size: null, font: '', spacing_above: large,
@@ -83,6 +85,7 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: WYAXXW,RLQTQV
+    event_bindings: {click: btn_so_cancel_click}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: Register New Operator, font_size: null, font: '', spacing_above: small,
@@ -96,13 +99,13 @@ components:
         of operations personnel (operators) who physically participate in the operation
         of cookstoves, kilns, weighing scales, storage tasks, data recording, and
         more. To do this efficiently, each operator must be readily and uniquely identifiable.  Email
-        addresses are the most common way apps uniquely identify individuals, including
+        addresses are commonly used by apps to uniquely identify individuals, including
         those who happen to have the same first and last name.  And for those individuals
         who do not have an email address, the project manager or supervisor may simply
-        identify each using a memorable, unique identifier.  These identifiers may
-        be nicknames, numbers, letters, or any combination.', font_size: null, font: '',
-      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
+        assign to each a memorable, unique identifier.  These identifiers may be nicknames,
+        numbers, letters, or any combination.', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
     name: lb_explanation
     layout_properties: {grid_position: 'SSFVAH,RYXXUC'}
   - type: Label

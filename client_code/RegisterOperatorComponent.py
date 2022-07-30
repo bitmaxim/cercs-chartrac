@@ -61,11 +61,11 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
     """This method is called when a new file is loaded into this FileLoader"""
     self.image_1.source = self.file_loader_1.file
 
-  def rb_sa1_clicked(self, **event_args):
+  def rb_register_new_clicked(self, **event_args):
     # Register New Operator
-    self.rb_sa1.enabled = self.rb_sa1.selected
-    self.rb_sa2.enabled = self.rb_sa2.selected
-    self.rb_sa3.enabled = self.rb_sa3.selected
+    self.rb_register_new.enabled = self.rb_register_new.selected
+    self.rb_view_edit.enabled = self.rb_view_edit.selected
+    self.rb_delete.enabled = self.rb_delete.selected
     self.btn_sa_cancel.visible = False
     self.dd_select_operator.visible = False
     self.btn_so_cancel.visible = False
@@ -77,6 +77,21 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
 
   def btn_sa_cancel_click(self, **event_args):
     CERCS_CharTrac.navigat.go_home()
+
+  def rb_view_edit_clicked(self, **event_args):
+    """This method is called when this radio button is selected"""
+    pass
+
+  def rb_delete_clicked(self, **event_args):
+    """This method is called when this radio button is selected"""
+    pass
+
+  def btn_so_cancel_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    pass
+
+
+
 
 
 

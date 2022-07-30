@@ -429,6 +429,10 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: offlineusers
+    - name: OperatorType
+      admin_ui: {width: 200}
+      type: link_single
+      target: operatortypes
   biomassformtypes:
     title: BiomassFormTypes
     client: full
