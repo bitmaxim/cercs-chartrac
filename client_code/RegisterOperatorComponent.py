@@ -71,17 +71,31 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
     self.btn_so_cancel.visible = False
     self.lb_rno_title.visible = True
     self.lb_explanation.visible = True
-    
+    self.lb_fn.visible = True
+    self.tb_fn.visible = True
+    self.lb_ln.visible = True
+    self.tb_ln.visible = True
     self.lb_email_unique_id.visible = True
     self.tb_email_unique_id.visible = True
+    self.lb_reg_date_time.visible = True
+    self.dp_reg_date_time.visible = True
+    self.dp_reg_date_time.date = datetime.now(timezone.utc)  # date.today()
+    self.lb_error_msg.visible = False
+    self.lb_error_msg.text = ""
+    self.btn_submit.visible = True
+    self.btn_cancel.visible = True
 
   def btn_sa_cancel_click(self, **event_args):
     CERCS_CharTrac.navigat.go_home()
 
   def rb_view_edit_clicked(self, **event_args):
-    """This method is called when this radio button is selected"""
-    pass
-
+    self.rb_register_new.enabled = self.rb_register_new.selected
+    self.rb_view_edit.enabled = self.rb_view_edit.selected
+    self.rb_delete.enabled = self.rb_delete.selected
+    self.btn_sa_cancel.visible = False
+    self.dd_select_operator.visible = True
+    self.btn_so_cancel.visible = True
+    
   def rb_delete_clicked(self, **event_args):
     """This method is called when this radio button is selected"""
     pass
@@ -89,6 +103,48 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
   def btn_so_cancel_click(self, **event_args):
     """This method is called when the button is clicked"""
     pass
+
+  def btn_cancel_click(self, **event_args):
+    self.rb_register_new.enabled = True
+    self.rb_register_new.selected = False
+    self.rb_view_edit.enabled = True
+    self.rb_view_edit.selected = False
+    self.rb_delete.enabled = True
+    self.rb_delete.selected = False
+    self.btn_sa_cancel.visible = True
+    self.dd_select_operator.visible = False
+    self.btn_so_cancel.visible = False
+    self.lb_rno_title.visible = False
+    self.lb_explanation.visible = False
+    self.lb_fn.visible = False
+    self.tb_fn.visible = False
+    self.tb_fn.text = ""
+    self.lb_ln.visible = False
+    self.tb_ln.visible = False
+    self.tb_ln.text = ""
+    self.lb_email_unique_id.visible = False
+    self.tb_email_unique_id.visible = False
+    self.tb_email_unique_id.text = ""
+    self.lb_reg_date_time.visible = False
+    self.dp_reg_date_time.visible = False
+    # self.dp_reg_date_time.date = datetime.now(timezone.utc)  # date.today()
+    self.lb_error_msg.visible = False
+    self.lb_error_msg.text = ""
+    self.btn_submit.visible = False
+    self.btn_cancel.visible = False
+
+  def dd_select_operator_change(self, **event_args):
+    if self.rb_view_edit.selected == True:
+      if self.dd_select_operator.selected_value is not None:
+        self.dd_select_operator.selected_value.delete()
+        self.dd_select_operator.items = [(row['ShortName'], row) for row in app_tables.offlineusers.search(tables.order_by('FirstName'))]
+      else:
+        pass
+    else:
+      # self.rb_delete.selected == True
+      
+
+
 
 
 
