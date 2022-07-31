@@ -63,6 +63,10 @@ def add_location(loctype, locshortname, locdesc, loclat, loclon, regdate, photo1
   anvil.server.call('add_location', loctype, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2, namephoto1, namephoto2)
   return False
 
+def add_operator(fn, ln, uid, adddate):
+  anvil.server.call('add_operator', fn, ln, uid, adddate)
+  return False
+
 def the_user():
   global __user
   

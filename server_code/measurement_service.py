@@ -47,6 +47,14 @@ def add_location(loctype, locshortname, locdesc, loclat, loclon, regdate, photo1
                                   Photo1=photo1,Photo2=photo2, NamePhoto1=namephoto1, NamePhoto2=namephoto2)
 
 @anvil.server.callable
+def add_operator(fn, ln, uid, adddate):
+  user = anvil.users.get_user()
+  if not user:
+    raise Exception("You must log in to call this method.")
+  app_tables.offlineusers.add_row(UniqueID=uid, FirstName=fn, LastName=ln, DateRegistered=adddate, RegisteringUser=user)
+
+
+@anvil.server.callable
 def get_curr_user():
   user = anvil.users.get_user()
 

@@ -274,23 +274,6 @@ db_schema:
     - name: Abbreviation
       admin_ui: {width: 200}
       type: string
-  offlineusers:
-    title: OfflineUsers
-    client: none
-    server: full
-    columns:
-    - name: UniqueID
-      admin_ui: {width: 200}
-      type: string
-    - name: FirstName
-      admin_ui: {width: 200}
-      type: string
-    - name: LastName
-      admin_ui: {width: 200}
-      type: string
-    - name: DateRegistered
-      admin_ui: {width: 200}
-      type: date
   assetcategories:
     title: AssetCategories
     client: search
@@ -421,18 +404,26 @@ db_schema:
     client: none
     server: full
     columns:
-    - name: RegisteredUser
+    - name: UniqueID
+      admin_ui: {width: 200}
+      type: string
+    - name: FirstName
+      admin_ui: {width: 200}
+      type: string
+    - name: LastName
+      admin_ui: {width: 200}
+      type: string
+    - name: DateRegistered
+      admin_ui: {width: 200}
+      type: date
+    - name: RegisteringUser
       admin_ui: {width: 200}
       type: link_single
       target: users
-    - name: UnregisteredUser
+    - name: Project
       admin_ui: {width: 200}
       type: link_single
-      target: offlineusers
-    - name: OperatorType
-      admin_ui: {width: 200}
-      type: link_single
-      target: operatortypes
+      target: projects
   biomassformtypes:
     title: BiomassFormTypes
     client: full

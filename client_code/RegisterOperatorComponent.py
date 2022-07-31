@@ -23,16 +23,34 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
     # self.date = datetime.now(timezone.utc)
     self.dp_reg_date_time.date = datetime.now(timezone.utc)  # date.today()
     
-  def button_save_click(self, **event_args):
-    self.label_error_msg.visible = False
-    error = self.sync_data()
-    if error:
-      self.label_error_msg.text = error
-      self.label_error_msg.visible = True
-      return
+  def btn_submit_click(self, **event_args):
+    self.lb_error_msg.visible = False
+    self.lb_error_msg.text = ""
+    # error = self.sync_data()
+    # if error:
+    #   self.label_error_msg.text = error
+    #   self.label_error_msg.visible = True
+    #   return
     
-    CERCS_CharTrac.data_access.add_measurement(self.date, self.weight, self.rate)
-    CERCS_CharTrac.navigat.go_home()
+    # CERCS_CharTrac.data_access.add_measurement(self.date, self.weight, self.rate)
+    # CERCS_CharTrac.navigat.go_home()
+    if self.rb_register_new.selected == True:
+      if len(self.tb_fn.text) < 1:
+        self.lb_error_msg.text = "Must Enter First Name"
+        self.lb_error_msg.visible = True
+      elif len(self.tb_ln.text) < 1:
+        self.lb_error_msg.text = "Must Enter Last Name"
+        self.lb_error_msg.visible = True
+      elif len(self.tb_email_unique_id.text) < 1:
+        self.lb_error_msg.text = "Must Enter Email Address or Unique ID"
+        self.lb_error_msg.visible = True
+      else:
+        
+    elif self.rb_view_edit.selected == True:
+      pass
+    else:
+      # must be delete
+      pass
   
   def sync_data(self):
     if not self.text_box_rate.text:
@@ -142,12 +160,6 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
         pass
     else:
       # self.rb_delete.selected == True
-      
-
-
-
-
-
-
+      pass
 
 
