@@ -236,7 +236,7 @@ db_schema:
       admin_ui: {width: 232}
       type: string
     - name: Description
-      admin_ui: {width: 180}
+      admin_ui: {width: 315}
       type: string
     - name: Latitude
       admin_ui: {width: 200}
@@ -404,6 +404,10 @@ db_schema:
     client: none
     server: full
     columns:
+    - name: Project
+      admin_ui: {width: 200}
+      type: link_single
+      target: projects
     - name: UniqueID
       admin_ui: {width: 200}
       type: string
@@ -413,17 +417,13 @@ db_schema:
     - name: LastName
       admin_ui: {width: 200}
       type: string
-    - name: DateRegistered
-      admin_ui: {width: 200}
-      type: date
     - name: RegisteringUser
       admin_ui: {width: 200}
       type: link_single
       target: users
-    - name: Project
+    - name: DateRegistered
       admin_ui: {width: 200}
-      type: link_single
-      target: projects
+      type: string
   biomassformtypes:
     title: BiomassFormTypes
     client: full

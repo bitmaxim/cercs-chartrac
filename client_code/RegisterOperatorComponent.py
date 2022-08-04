@@ -45,7 +45,14 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
         self.lb_error_msg.text = "Must Enter Email Address or Unique ID"
         self.lb_error_msg.visible = True
       else:
-        
+        now = datetime.now(timezone.utc)
+        nowtext = now.strftime("%Y-%m-%d")
+        error = CERCS_CharTrac.data_access.add_operator(self.tb_fn.text, self.tb_ln.text, self.tb_email_unique_id.text, nowtext)
+        if error:
+          self.lb_error_msg.text = error
+          self.lb_error_msg.visible = True
+        else:
+          CERCS_CharTrac.navigat.go_home()
     elif self.rb_view_edit.selected == True:
       pass
     else:
