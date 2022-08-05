@@ -33,7 +33,32 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
   def btn_submit_click(self, **event_args):
     self.lb_error_msg.visible = False
     self.lb_error_msg.text = ""
-    # error = self.sync_data()
+    if self.dd_select_operator.items == None:
+      return
+    else:
+      if self.rb_view_edit.selected == True:
+        if len(self.tb_fn.text) < 1:
+          self.lb_error_msg.text = "First Name Required"
+          self.lb_error_msg.visible = True
+        elif len(self.tb_ln.text) < 1:
+          self.lb_error_msg.text = "Last Name Required"
+          self.lb_error_msg.visible = True
+        elif len(self.tb_email_unique_id.text) < 1:
+          self.lb_error_msg.text = "Email Address or Unique ID Required"
+          self.lb_error_msg.visible = True
+        else:
+          self.lb_fn.visible = False
+          self.tb_fn.text = self.dd_select_operator.selected_value['FirstName']
+          self.tb_fn.visible = True
+          self.lb_ln.visible = True
+          self.tb_ln.text = self.dd_select_operator.selected_value['LastName']
+          self.tb_ln.visible = True
+          self.lb_email_unique_id.visible = True
+          self.tb_email_unique_id.text = self.dd_select_operator.selected_value['UniqueID']
+          self.tb_email_unique_id.visible = True
+          self.lb_reg_date_time.visible = True
+          self.dp_reg_date_time.date = datetime.now(timezone.utc)
+          self.dp_reg_date_time.visible = True# error = self.sync_data()
     # if error:
     #   self.label_error_msg.text = error
     #   self.label_error_msg.visible = True
@@ -166,6 +191,10 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
     self.btn_cancel.visible = False
 
   def dd_select_operator_change(self, **event_args):
+    self.dd_select_operator.visible = False
+    self.btn_so_cancel.visible = False
+    self.btn_submit.visible = True
+    self.btn_cancel.visible = True
     if self.dd_select_operator.items == None:
       self.tb_fn.text = ""
       self.tb_ln.text = ""
@@ -175,11 +204,15 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
       self.lb_fn.visible = True
       self.tb_fn.text = self.dd_select_operator.selected_value['FirstName']
       self.tb_fn.visible = True
+      self.lb_ln.visible = True
       self.tb_ln.text = self.dd_select_operator.selected_value['LastName']
       self.tb_ln.visible = True
+      self.lb_email_unique_id.visible = True
       self.tb_email_unique_id.text = self.dd_select_operator.selected_value['UniqueID']
       self.tb_email_unique_id.visible = True
+      self.lb_reg_date_time.visible = True
       self.dp_reg_date_time.date = datetime.now(timezone.utc)
+      self.dp_reg_date_time.visible = True
     
     
   def btn_return_to_home_click(self, **event_args):
