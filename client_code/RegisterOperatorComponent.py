@@ -18,10 +18,17 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
+    if CERCS_CharTrac.data_access.get_cur_user_project() == None:
+      self.card_1.visible = False
+    else:
+      self.card_no_project.visible = False
+      self.dd_select_operator.items = [(row['FirstName'] + " " + row['LastName'] + " [" + row['UniqueID'] + "]", row) for row in app_tables.operatorsregistered.search(tables.order_by('LastName'), Project=CERCS_CharTrac.data_access.get_cur_user_project()['Project'])]
+      self.dp_reg_date_time.date = datetime.now(timezone.utc)
+    # date.today()
     # self.weight = 0
     # self.rate = 0
     # self.date = datetime.now(timezone.utc)
-    self.dp_reg_date_time.date = datetime.now(timezone.utc)  # date.today()
+    # date.today()
     
   def btn_submit_click(self, **event_args):
     self.lb_error_msg.visible = False
@@ -159,14 +166,24 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
     self.btn_cancel.visible = False
 
   def dd_select_operator_change(self, **event_args):
-    if self.rb_view_edit.selected == True:
-      if self.dd_select_operator.selected_value is not None:
-        self.dd_select_operator.selected_value.delete()
-        self.dd_select_operator.items = [(row['ShortName'], row) for row in app_tables.offlineusers.search(tables.order_by('FirstName'))]
-      else:
-        pass
+    if self.dd_select_operator.items == None:
+      self.tb_fn.text = ""
+      self.tb_ln.text = ""
+      self.tb_email_unique_id.text = ""
+      self.dp_reg_date_time.date = datetime.now(timezone.utc)
     else:
-      # self.rb_delete.selected == True
-      pass
+      self.lb_fn.visible = True
+      self.tb_fn.text = self.dd_select_operator.selected_value['FirstName']
+      self.tb_fn.visible = True
+      self.tb_ln.text = self.dd_select_operator.selected_value['LastName']
+      self.tb_ln.visible = True
+      self.tb_email_unique_id.text = self.dd_select_operator.selected_value['UniqueID']
+      self.tb_email_unique_id.visible = True
+      self.dp_reg_date_time.date = datetime.now(timezone.utc)
+    
+    
+  def btn_return_to_home_click(self, **event_args):
+    CERCS_CharTrac.navigat.go_home()
+
 
 

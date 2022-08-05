@@ -417,13 +417,13 @@ db_schema:
     - name: LastName
       admin_ui: {width: 200}
       type: string
+    - name: DateRegistered
+      admin_ui: {width: 200}
+      type: string
     - name: RegisteringUser
       admin_ui: {width: 200}
       type: link_single
       target: users
-    - name: DateRegistered
-      admin_ui: {width: 200}
-      type: string
   biomassformtypes:
     title: BiomassFormTypes
     client: full
