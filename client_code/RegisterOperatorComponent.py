@@ -48,16 +48,16 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
           self.lb_error_msg.visible = True
         else:
           self.lb_fn.visible = False
-          self.tb_fn.text = self.dd_select_operator.selected_value['FirstName']
-          self.tb_fn.visible = True
-          self.lb_ln.visible = True
-          self.tb_ln.text = self.dd_select_operator.selected_value['LastName']
-          self.tb_ln.visible = True
-          self.lb_email_unique_id.visible = True
-          self.tb_email_unique_id.text = self.dd_select_operator.selected_value['UniqueID']
-          self.tb_email_unique_id.visible = True
-          self.lb_reg_date_time.visible = True
-          self.dp_reg_date_time.date = datetime.now(timezone.utc)
+          self.dd_select_operator.selected_value['FirstName'] = self.tb_fn.text 
+          self.tb_fn.visible = False
+          self.lb_ln.visible = False
+          self.dd_select_operator.selected_value['LastName'] = self.tb_ln.text
+          self.tb_ln.visible = False
+          self.lb_email_unique_id.visible = False
+          self.dd_select_operator.selected_value['UniqueID'] = self.tb_email_unique_id.text
+          self.tb_email_unique_id.visible = False
+          self.lb_reg_date_time.visible = False
+          self.dd_select_operator.selected_value['DateRegistered'] = self.dp_reg_date_time.date
           self.dp_reg_date_time.visible = True# error = self.sync_data()
     # if error:
     #   self.label_error_msg.text = error

@@ -401,7 +401,7 @@ db_schema:
       type: number
   operatorsregistered:
     title: OperatorsRegistered
-    client: none
+    client: full
     server: full
     columns:
     - name: Project
@@ -417,9 +417,9 @@ db_schema:
     - name: LastName
       admin_ui: {width: 200}
       type: string
-    - name: DateRegistered
+    - name: DateTimeRegistered
       admin_ui: {width: 200}
-      type: string
+      type: datetime
     - name: RegisteringUser
       admin_ui: {width: 200}
       type: link_single
