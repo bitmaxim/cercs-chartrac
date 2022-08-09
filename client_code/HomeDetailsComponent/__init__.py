@@ -74,7 +74,7 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     self.plot_weight_history.layout.xaxis.linecolor = '636363'
     self.plot_weight_history.layout.xaxis.linewidth = 6
     
-    self.plot_weight_history.layout.yaxis.title = 'Single Cycle and Cumulative'
+    self.plot_weight_history.layout.yaxis.title = 'Single Cycle (kg) and Volume (L)'
     self.plot_weight_history.layout.yaxis.showgrid = True
     self.plot_weight_history.layout.yaxis.zeroline = True
     self.plot_weight_history.layout.yaxis.showline = True
@@ -101,7 +101,7 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
       
     self.plot_weight_history.data = [
       go.Scatter(x = x, y = h, name='Single Cycle (kg)'),
-      go.Bar(x = x, y = w, name="Cumulative (kg)")
+      go.Bar(x = x, y = w, name="Volume (L)")
     ]
 
   # def button_add_measurement_click(self, **event_args):
