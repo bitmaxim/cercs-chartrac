@@ -7,7 +7,7 @@ components:
   name: lb_banner_title
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"BFMTGW":10,"FHPZAM":50,"FYTKYF":10,"UCSQEE":50,"RSKRNV":5,"NCTGVE":32,"YXRJLE":15,"BMCABQ":45,"ETMZTN":15,"DWGCVW":45,"UGDNQR":15,"HUITOI":45,"PIKHSX":40,"PVYQUR":10,"BPDKPV":50,"DUNVZY":10,"KVEHUE":50,"LDUTGB":12,"FDXMJH":21,"INWXVD":27,"VVQDSC":12,"IWCVOL":21,"VXQXOC":27}'}
+  properties: {role: card, col_widths: '{"BFMTGW":10,"FHPZAM":50,"FYTKYF":10,"UCSQEE":50,"RSKRNV":5,"NCTGVE":32,"YXRJLE":15,"BMCABQ":45,"ETMZTN":15,"DWGCVW":45,"UGDNQR":15,"HUITOI":45,"PIKHSX":40,"DUNVZY":10,"KVEHUE":50}'}
   name: card_1
   layout_properties: {grid_position: 'ASNFZE,PNPDHM'}
   components:
@@ -53,54 +53,71 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: MMAXKQ,FJKYBK
-  - type: FlowPanel
-    properties: {role: null, spacing: medium, align: left, tooltip: '', border: '',
-      foreground: '', visible: true, spacing_above: small, spacing_below: small, background: ''}
-    name: flow_panel_3
-    layout_properties: {grid_position: 'POMZOC,WQOKHS', full_width_row: false}
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Location Name:', font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
-    name: lb_loc_short_name
-    layout_properties: {grid_position: 'YSYHSE,LDUTGB', full_width_row: false}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: 'Enter
-        Short, Memorable Name for Location', border: '', enabled: true, foreground: '',
-      visible: false, text: '', font_size: null, font: '', spacing_above: large, type: text,
-      spacing_below: small, italic: false, background: '', bold: false, underline: false}
-    name: tb_loc_shortname
-    layout_properties: {grid_position: 'YSYHSE,FDXMJH', full_width_row: false}
-  - type: FlowPanel
-    properties: {}
-    name: flow_panel_1
-    layout_properties: {grid_position: 'YSYHSE,INWXVD'}
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Description:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
-    name: lb_loc_description
-    layout_properties: {grid_position: 'JQHKXM,VVQDSC', full_width_row: false}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Description for Location,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: tb_loc_desc
-    layout_properties:
-      col_widths: {}
-      grid_position: JQHKXM,IWCVOL
-      full_width_row: false
-  - type: FlowPanel
-    properties: {}
-    name: flow_panel_2
-    layout_properties: {grid_position: 'JQHKXM,VXQXOC'}
   - type: GridPanel
     properties: {}
     name: grid_panel_1
     layout_properties: {grid_position: 'HEAXXA,ZIPTOB'}
+    components:
+    - type: Label
+      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+        visible: false, text: 'Location Name:', font_size: null, font: '', spacing_above: large,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+        underline: false, icon: ''}
+      name: lb_loc_short_name
+      layout_properties: {grid_position: 'YSYHSE,LDUTGB', full_width_row: false, row: AVKEDT,
+        width_xs: 5, col_xs: 0}
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Memorable Name,
+        border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+        font: '', spacing_above: large, type: text, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
+      name: tb_loc_shortname
+      layout_properties: {grid_position: 'YSYHSE,FDXMJH', full_width_row: false, row: AVKEDT,
+        width_xs: 7, col_xs: 5, width: 539.333}
+    - type: Label
+      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+        visible: false, text: 'Description:', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+        underline: false, icon: ''}
+      name: lb_loc_description
+      layout_properties: {grid_position: 'JQHKXM,VVQDSC', full_width_row: false, row: XQDPZI,
+        width_xs: 3, col_xs: 0}
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Location Description,
+        border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+        font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
+      name: tb_loc_desc
+      layout_properties:
+        col_widths: {}
+        grid_position: JQHKXM,IWCVOL
+        full_width_row: false
+        row: XQDPZI
+        width_xs: 7
+        col_xs: 5
+        width: 539.333
+    - type: Spacer
+      properties: {height: 32}
+      name: spacer_1
+      layout_properties: {row: CERDQI, width_xs: 12, col_xs: 0}
+    - type: Button
+      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: false, text: CONTINUE, font_size: null, font: '',
+        spacing_above: medium, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: ''}
+      name: btn_continue
+      layout_properties: {grid_position: 'MSJVWI,PVYQUR', row: QSMDHB, width_xs: 4,
+        col_xs: 0, width: 214}
+      event_bindings: {click: btn_continue_click}
+    - type: Button
+      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: medium,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: btn_continue_cancel
+      layout_properties: {grid_position: 'MSJVWI,BPDKPV', row: QSMDHB, width_xs: 4,
+        col_xs: 4}
+      event_bindings: {click: btn_continue_cancel_click}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#FF0000',
       visible: false, text: '', font_size: null, font: '', spacing_above: large, icon_align: left,
@@ -110,22 +127,6 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: VITKPQ,TQKPKY
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: CONTINUE, font_size: null, font: '', spacing_above: medium,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_continue
-    layout_properties: {grid_position: 'MSJVWI,PVYQUR'}
-    event_bindings: {click: btn_continue_click}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: medium,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_continue_cancel
-    layout_properties: {grid_position: 'MSJVWI,BPDKPV'}
-    event_bindings: {click: btn_continue_cancel_click}
   - type: DropDown
     properties:
       role: null
