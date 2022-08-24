@@ -23,6 +23,9 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     if CERCS_CharTrac.data_access.get_cur_user_project() == None:
       self.card_1.visible = False
     else:
+      self.tb_loc_shortname.width = "350"
+      self.tb_loc_desc.width = "350"
+      self.flow_panel_1.width = "750"
       self.card_no_project.visible = False
       self.dd_locations.items = [(row['ShortName'], row) for row in app_tables.locationsregistered.search(tables.order_by('ShortName'), Project=CERCS_CharTrac.data_access.get_cur_user_project()['Project'])]
       self.dp_reg_date_time.date = datetime.now(timezone.utc)  # date.today()

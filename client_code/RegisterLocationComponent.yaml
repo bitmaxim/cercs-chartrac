@@ -7,9 +7,9 @@ components:
   name: lb_banner_title
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"BFMTGW":10,"FHPZAM":50,"FYTKYF":10,"UCSQEE":50,"RSKRNV":5,"NCTGVE":32,"YXRJLE":15,"BMCABQ":45,"ETMZTN":15,"DWGCVW":45,"UGDNQR":15,"HUITOI":45,"PIKHSX":40,"ZYULDT":10,"YVJRZH":50,"WXPAPX":10,"SROASG":50,"PVYQUR":10,"BPDKPV":50,"DUNVZY":10,"KVEHUE":50}'}
+  properties: {role: card, col_widths: '{"BFMTGW":10,"FHPZAM":50,"FYTKYF":10,"UCSQEE":50,"RSKRNV":5,"NCTGVE":32,"YXRJLE":15,"BMCABQ":45,"ETMZTN":15,"DWGCVW":45,"UGDNQR":15,"HUITOI":45,"PIKHSX":40,"PVYQUR":10,"BPDKPV":50,"DUNVZY":10,"KVEHUE":50,"LDUTGB":12,"FDXMJH":21,"INWXVD":27,"VVQDSC":12,"IWCVOL":21,"VXQXOC":27}'}
   name: card_1
-  layout_properties: {grid_position: 'ASNFZE,DEVALG'}
+  layout_properties: {grid_position: 'ASNFZE,PNPDHM'}
   components:
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
@@ -53,27 +53,36 @@ components:
     layout_properties:
       col_widths: {}
       grid_position: MMAXKQ,FJKYBK
+  - type: FlowPanel
+    properties: {role: null, spacing: medium, align: left, tooltip: '', border: '',
+      foreground: '', visible: true, spacing_above: small, spacing_below: small, background: ''}
+    name: flow_panel_3
+    layout_properties: {grid_position: 'POMZOC,WQOKHS', full_width_row: false}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Location Name:', font_size: null, font: '', spacing_above: large,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: lb_loc_short_name
-    layout_properties: {grid_position: 'INJYWU,ZYULDT'}
+    layout_properties: {grid_position: 'YSYHSE,LDUTGB', full_width_row: false}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: 'Enter
         Short, Memorable Name for Location', border: '', enabled: true, foreground: '',
       visible: false, text: '', font_size: null, font: '', spacing_above: large, type: text,
       spacing_below: small, italic: false, background: '', bold: false, underline: false}
     name: tb_loc_shortname
-    layout_properties: {grid_position: 'INJYWU,YVJRZH'}
+    layout_properties: {grid_position: 'YSYHSE,FDXMJH', full_width_row: false}
+  - type: FlowPanel
+    properties: {}
+    name: flow_panel_1
+    layout_properties: {grid_position: 'YSYHSE,INWXVD'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'Description:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
     name: lb_loc_description
-    layout_properties: {grid_position: 'AWHLYO,WXPAPX'}
+    layout_properties: {grid_position: 'JQHKXM,VVQDSC', full_width_row: false}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Description for Location,
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
@@ -82,7 +91,12 @@ components:
     name: tb_loc_desc
     layout_properties:
       col_widths: {}
-      grid_position: AWHLYO,SROASG
+      grid_position: JQHKXM,IWCVOL
+      full_width_row: false
+  - type: FlowPanel
+    properties: {}
+    name: flow_panel_2
+    layout_properties: {grid_position: 'JQHKXM,VXQXOC'}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#FF0000',
       visible: false, text: '', font_size: null, font: '', spacing_above: large, icon_align: left,
