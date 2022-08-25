@@ -74,6 +74,17 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.btn_continue.visible = True
     self.btn_continue_cancel.visible = True
     
+  def user_at_target_location(self, **event_args):
+    result = alert(content="Are you physically present at this location now?",
+               title="GPS Coordinates Available From Device",
+               large=True,
+               buttons=[
+                 ("Yes", "YES"),
+                 ("No", "NO"),
+                 ("Neither", None)
+               ])
+    # print(f"The user chose {result}")
+    return(result)
     
   def btn_select_action_cancel_click(self, **event_args):
     if self.dd_locations.visible == True:
