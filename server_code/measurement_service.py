@@ -31,13 +31,14 @@ def add_measurement(record_date, weight_in_pounds, run_weight):
                                   Cumulative=weight_in_pounds, User=user)
 
 @anvil.server.callable
-def add_location(loctype, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2, namephoto1, namephoto2):
+def add_location(loctype, project, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2, namephoto1, namephoto2):
   # created_date = datetime.datetime.now()
   user = anvil.users.get_user()
   if not user:
     raise Exception("You must log in to call this method.")
   app_tables.locationsregistered.add_row(# CreatedDate=created_date,
                                   LocationType=loctype,
+                                  Project=project,
                                   ShortName=locshortname,
                                   Description=locdesc,
                                   Latitude=loclat,
