@@ -106,7 +106,7 @@ components:
         spacing_above: medium, icon_align: left, spacing_below: small, italic: false,
         background: '', bold: false, underline: false, icon: ''}
       name: btn_continue
-      layout_properties: {grid_position: 'MSJVWI,PVYQUR', row: QSMDHB, width_xs: 4,
+      layout_properties: {grid_position: 'MSJVWI,PVYQUR', row: QSMDHB, width_xs: 5,
         col_xs: 0, width: 214}
       event_bindings: {click: btn_continue_click}
     - type: Button
@@ -116,7 +116,7 @@ components:
         underline: false, icon: ''}
       name: btn_continue_cancel
       layout_properties: {grid_position: 'MSJVWI,BPDKPV', row: QSMDHB, width_xs: 4,
-        col_xs: 4}
+        col_xs: 5}
       event_bindings: {click: btn_continue_cancel_click}
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#FF0000',
