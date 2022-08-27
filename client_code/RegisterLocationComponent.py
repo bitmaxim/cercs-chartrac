@@ -76,14 +76,18 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.tb_loc_desc.enabled = desc_editable
     self.gp_loc_name_desc.visible = show_gp
 
-  def user_at_target_location(self):
-    result = alert(content="Are you physically present at this location now, and are you using a gps-enabled mobile device?",
+  def use_device_gps(self):
+    result = alert(content = "Are you physically present at this location now?", title="", large=True, buttons=[("Yes",True), ("No",False)])
+    if result:
+       result = alert(content="Is this app currently running on a gps-enabled mobile device such as a smartphone?",
                title="Users of GPS-Enabled Mobile Devices",
                large=True,
                buttons=[
-                 ("Yes", "YES"),
-                 ("No", "NO")
+                 ("Yes", True),
+                 ("No", False)
                ])
+    else:
+      result = False
     print(f"The user chose {result}")
     return(result)
     
@@ -397,14 +401,14 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
         # self.tb_longitude.visible = False
         self.btn_select_action_cancel.visible = True
       else:
-        self.toggle_gps_question(True)
-        self.btn_continue.visible = False
-        self.btn_continue_cancel.visible = False
+        result = self.use_device_gps()
+        self.gp_buttons.visible = False
         self.btn_select_action_cancel.visible = True
     else: # must be delete location option
       if self.dd_locations.selected_value == None:
         # Placeholder Selected
-        self.toggle_gps_question(False)
+        pass
+        # self.toggle_gps_question(False)
         # self.btn_continue.visible = False
         # self.btn_continue_cancel.visible = False
         # self.btn_select_action_cancel.visible = True
@@ -506,10 +510,13 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
         self.lb_rnl.text = "Location Name Previously Registered"
         self.lb_rnl.visible = True
       else:
+        # Lock the location name (prevent it from being edited)
+        self.tb_loc_shortname.enabled = False
+        
         self.lb_rnl.text = ""
         self.lb_rnl.visible = False
         self.gp_buttons.visible = False
-        manual_gps = self.user_at_target_location()
+        manual_gps = not self.user_at_target_location()
         if manual_gps == "YES":
           # self.toggle_gps_question(False)
           if self.rb_view_edit_loc.selected == True:
