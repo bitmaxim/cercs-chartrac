@@ -120,15 +120,18 @@ components:
       layout_properties: {grid_position: 'MSJVWI,BPDKPV', row: QSMDHB, width_xs: 5,
         col_xs: 5, width: 376.667}
       event_bindings: {click: btn_continue_cancel_click}
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#FF0000',
-      visible: false, text: '', font_size: null, font: '', spacing_above: large, icon_align: left,
-      spacing_below: small, italic: false, background: '', bold: true, underline: false,
-      icon: 'fa:exclamation-circle'}
-    name: lb_rnl
-    layout_properties:
-      col_widths: {}
-      grid_position: VITKPQ,TQKPKY
+    - type: Label
+      properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#FF0000',
+        visible: false, text: '', font_size: null, font: '', spacing_above: large,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+        underline: false, icon: 'fa:exclamation-circle'}
+      name: lb_rnl
+      layout_properties:
+        col_widths: {}
+        grid_position: IWRQMY,AOLVIK
+        row: KARCPV
+        width_xs: 12
+        col_xs: 0
   - type: DropDown
     properties:
       role: null
