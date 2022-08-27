@@ -189,8 +189,9 @@ components:
     layout_properties: {grid_position: 'ZBYTIG,PIKHSX'}
     event_bindings: {click: btn_select_action_cancel_click}
   - type: GridPanel
-    properties: {}
-    name: grid_panel_2
+    properties: {spacing_above: small, spacing_below: small, background: '', foreground: '',
+      border: '', visible: false, role: null, tooltip: ''}
+    name: gp_more_reg_new_loc
     layout_properties: {grid_position: 'ROKRHV,IPESFB'}
     components:
     - type: Label
