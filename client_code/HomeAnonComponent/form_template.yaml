@@ -13,7 +13,7 @@ components:
   layout_properties: {grid_position: 'VVEDEN,KGNQLF'}
 - type: RichText
   properties: {role: null, align: center, tooltip: '', enable_slots: false, border: '',
-    foreground: '#888', visible: true, font_size: null, content: 'Beta Release 2022.08.07
+    foreground: '#888', visible: true, font_size: null, content: 'Beta Release 2022.09.07
 
 
 
