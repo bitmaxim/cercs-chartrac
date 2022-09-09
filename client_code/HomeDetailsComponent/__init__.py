@@ -110,13 +110,14 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
 
   def dd_projname_change(self, **event_args):
     CERCS_CharTrac.data_access.set_cur_user_project(self.dd_projname.selected_value)
+    CERCS_CharTrac.data_access.reset_measurements()
     if self.dd_projname.selected_value == None:
       # self.lb_dd_projname.visible = True
       # self.dd_projname.visible = True
       # self.lb_lb_projname.visible = False
       # self.lb_projname.visible = False
       self.my_role.text = "(No Role)"
-      measurements = []
+      
       self.card_no_data.visible = True
       self.card_with_data.visible = False
     else:
