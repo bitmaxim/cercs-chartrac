@@ -109,16 +109,21 @@ components:
   name: dd_filter
   layout_properties: {grid_position: 'TYWTVI,FPGGIZ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{}'}
+  properties: {role: card, tooltip: '', border: '', foreground: '', visible: false,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+    spacing_below: small, background: ''}
   name: card_with_data
   layout_properties: {grid_position: 'VEYBVM,OTUDBQ'}
   components:
   - type: Plot
-    properties: {}
+    properties: {spacing_above: small, spacing_below: small, height: 450, visible: true,
+      tooltip: '', interactive: true}
     name: plot_weight_history
     layout_properties: {grid_position: 'ZDMNEK,ALUWOD'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{}'}
+  properties: {role: card, tooltip: '', border: '', foreground: '', visible: false,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+    spacing_below: small, background: ''}
   name: card_no_data
   layout_properties: {grid_position: 'HYVDPT,BOKVBA'}
   components:
@@ -131,9 +136,9 @@ components:
     layout_properties: {grid_position: 'RJMNIQ,ZQZOBV'}
   - type: Label
     properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'You haven''t recorded any measurements yet.   After you
-        begin entering data, you''ll be able to see graphical charts here.', font_size: null,
-      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      visible: true, text: 'After a project that has recorded measurements is selected,
+        one or more graphical charts will be displayed here.', font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
       background: '', bold: false, underline: false, icon: ''}
     name: label_2
     layout_properties: {grid_position: 'VSSFHN,DOGXNC'}

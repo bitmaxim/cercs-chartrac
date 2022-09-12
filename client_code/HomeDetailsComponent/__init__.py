@@ -47,21 +47,24 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
       if CERCS_CharTrac.data_access.get_cur_user_project() != None:
         self.dd_projname.selected_value = CERCS_CharTrac.data_access.get_cur_user_project()
         self.my_role.text = self.dd_projname.selected_value['Role']['Role']
+        measurements = CERCS_CharTrac.data_access.my_measurements()
       else:
         self.my_role.text = "(No Role)"
+        measurements = []
       self.lb_dd_projname.visible = True
       self.dd_projname.visible = True
       self.lb_lb_projname.visible = False
       self.lb_projname.visible = False
       
-      measurements = []
     for m in measurements:
       print("{} {} {}".format(m['RecordDate'], m['Cumulative'], m["RunWeight"]))
-    self.card_no_data.visible = len(measurements) == 0
-    self.card_with_data.visible = len(measurements) > 0
+    if len(measurements) > 0:
+      self.card_with_data.visible = True
+      self.setup_graph()
+      self.load_data()
+    else:
+      self.card_no_data.visible = True
     
-    self.setup_graph()
-    self.load_data()
   
   def setup_graph(self):
     self.plot_weight_history.layout.title = 'Most Recent Kiln Production Cycles'
