@@ -76,6 +76,11 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.tb_loc_desc.enabled = desc_editable
     self.gp_loc_name_desc.visible = show_gp
 
+  def toggle_gp_more_reg_new_loc(self, show_gp, at_location):
+    
+    self.gp_more_reg_new_loc.visible = show_gp
+  
+  
   def use_device_gps(self):
     result = alert(content = "Are you physically present at this location now?", title="", large=True, buttons=[("Yes",True), ("No",False)])
     if result:
