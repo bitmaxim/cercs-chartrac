@@ -56,9 +56,9 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
       self.lb_lb_projname.visible = False
       self.lb_projname.visible = False
       
-    for m in measurements:
-      print("{} {} {}".format(m['RecordDate'], m['Cumulative'], m["RunWeight"]))
     if len(measurements) > 0:
+      for m in measurements:
+        print("{} {} {}".format(m['RecordDate'], m['Cumulative'], m["RunWeight"]))
       self.card_with_data.visible = True
       self.setup_graph()
       self.load_data()
