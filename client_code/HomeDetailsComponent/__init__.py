@@ -42,12 +42,12 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
       self.lb_projname.visible = True
       self.my_role.text = self.dd_projname.items[0][1]['Role']['Role']
       CERCS_CharTrac.data_access.set_cur_user_project(self.dd_projname.items[0][1])
-      measurements = CERCS_CharTrac.data_access.my_measurements()
+      measurements = CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
     else:
       if CERCS_CharTrac.data_access.get_cur_user_project() != None:
         self.dd_projname.selected_value = CERCS_CharTrac.data_access.get_cur_user_project()
         self.my_role.text = self.dd_projname.selected_value['Role']['Role']
-        measurements = CERCS_CharTrac.data_access.my_measurements()
+        measurements = CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
       else:
         self.my_role.text = "(No Role)"
         measurements = []
@@ -59,11 +59,13 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     if len(measurements) > 0:
       for m in measurements:
         print("{} {} {}".format(m['RecordDate'], m['Cumulative'], m["RunWeight"]))
+      self.card_no_data.visible = False
       self.card_with_data.visible = True
       self.setup_graph()
       self.load_data()
     else:
       self.card_no_data.visible = True
+      self.card_with_data.visible = False
     
   
   def setup_graph(self):
@@ -94,7 +96,7 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     self.plot_weight_history.layout.yaxis.linewidth = 6
     
   def load_data(self):
-    measurements = CERCS_CharTrac.data_access.my_measurements()
+    measurements = CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
     if not measurements:
       return
     
@@ -129,6 +131,14 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
       self.card_with_data.visible = False
     else:
       self.my_role.text = self.dd_projname.selected_value['Role']['Role']
-      measurements = CERCS_CharTrac.data_access.my_measurements()
-      self.card_no_data.visible = len(measurements) == 0
-      self.card_with_data.visible = len(measurements) > 0
+      measurements = CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
+      if len(measurements) > 0:
+        for m in measurements:
+          print("{} {} {}".format(m['RecordDate'], m['Cumulative'], m["RunWeight"]))
+        self.card_no_data.visible = False
+        self.card_with_data.visible = True
+        self.setup_graph()
+        self.load_data()
+      else:
+        self.card_no_data.visible = True
+        self.card_with_data.visible = False

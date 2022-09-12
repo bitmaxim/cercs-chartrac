@@ -41,13 +41,13 @@ def get_cur_user_project():
   
   return __cur_user_project
 
-def my_measurements():
+def my_measurements(project):
   global __measurements
   
   if __measurements:
     return __measurements
   
-  __measurements = list(anvil.server.call('my_measurements'))
+  __measurements = list(anvil.server.call('my_measurements', project))
   return __measurements
 
 def my_projects():
