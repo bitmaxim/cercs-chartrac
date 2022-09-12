@@ -20,7 +20,10 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
 
     user = data_access.the_user()
     uemail = user['email']
-    self.dd_projname.items = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=uemail)]
+    y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=uemail)]
+    # SORT DD ITEMS BY PROJNAME
+    y.sort()
+    self.dd_projname.items = y
     # self.plot_weight_history.visible = False
     
     # userprojs = app_tables.projectsusers.search(User_Email=uemail)
@@ -30,6 +33,7 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     projcount = len(self.dd_projname.items)
     # tmessage = "Number of dd items = " + str(projcount)
     # alert (tmessage)
+    
     if projcount == 1:
       self.lb_dd_projname.visible = False
       self.dd_projname.visible = False
