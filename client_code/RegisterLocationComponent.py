@@ -79,7 +79,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
   def use_device_gps(self):
     result = alert(content = "Are you physically present at this location now?", title="", large=True, buttons=[("Yes",True), ("No",False)])
     if result:
-       result = alert(content="Is this app currently running on a gps-enabled mobile device such as a smartphone?",
+       result = alert(content="Is this app currently running on a gps-enabled mobile device such as a smartphone or tablet?",
                title="Users of GPS-Enabled Mobile Devices",
                large=True,
                buttons=[
@@ -516,7 +516,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
         self.lb_rnl.text = ""
         self.lb_rnl.visible = False
         self.gp_buttons.visible = False
-        manual_gps = not self.user_at_target_location()
+        manual_gps = not self.use_device_gps()
         if manual_gps == "YES":
           # self.toggle_gps_question(False)
           if self.rb_view_edit_loc.selected == True:
