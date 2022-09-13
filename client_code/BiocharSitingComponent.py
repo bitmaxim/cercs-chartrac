@@ -12,6 +12,7 @@ import CERCS_CharTrac.navigat
 import CERCS_CharTrac.data_access
 from datetime import date, datetime, timezone
 from anvil_extras.storage import local_storage
+from anvil_extras.storage import indexed_db
 
 class BiocharSitingComponent(BiocharSitingComponentTemplate):
   def __init__(self, **properties):
@@ -68,6 +69,6 @@ class BiocharSitingComponent(BiocharSitingComponentTemplate):
     indexed_db['pic'] = file.get_bytes()
     print(f"The number of bytes in the file is: {file.length}")
     print(f"The file's content type is: {file.content_type}")
-    # print(f"The file's contents are: '{file.get_bytes()}'")
+    print(f"The file's contents are: '{file.get_bytes()}'")
     self.image_1.source = self.file_loader_1.file
 
