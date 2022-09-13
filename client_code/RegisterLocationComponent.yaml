@@ -11,48 +11,53 @@ components:
   name: card_1
   layout_properties: {grid_position: 'ASNFZE,PNPDHM'}
   components:
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'Select Action:', font_size: null, font: '', spacing_above: none,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
-    name: lb_select_action
-    layout_properties: {grid_position: 'IXWYAY,HQSGXK'}
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: Register New Location,
-      font_size: null, font: '', spacing_above: small, spacing_below: none, italic: false,
-      background: '', bold: true, group_name: rg_select_action, underline: false}
-    name: rb_register_new_loc
-    layout_properties: {grid_position: 'JYASNN,JFRWMG'}
-    event_bindings: {clicked: rb_register_new_loc_clicked}
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: View/Edit Registered Location,
-      font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
-      background: '', bold: true, group_name: rg_select_action, underline: false}
-    name: rb_view_edit_loc
-    layout_properties: {grid_position: 'KCOSPF,IQTZEL'}
-    event_bindings: {clicked: rb_view_edit_loc_clicked}
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: Delete Registered Location,
-      font_size: null, font: '', spacing_above: none, spacing_below: small, italic: false,
-      background: '', bold: true, group_name: rg_select_action, underline: false}
-    name: rb_delete_loc
-    layout_properties:
-      col_widths: {}
-      grid_position: SPWINI,GRNQAO
-    event_bindings: {clicked: rb_delete_loc_clicked}
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#FF0000',
-      visible: false, text: This project currently has no registered locations., font_size: null,
-      font: '', spacing_above: large, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: true, underline: false, icon: 'fa:exclamation-circle'}
-    name: lb_no_reg_loc
-    layout_properties:
-      col_widths: {}
-      grid_position: MMAXKQ,FJKYBK
+  - type: ColumnPanel
+    properties: {col_widths: '{}'}
+    name: cp_select_action
+    layout_properties: {grid_position: 'IXWYAY,EQBOHX'}
+    components:
+    - type: Label
+      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'Select Action:', font_size: null, font: '', spacing_above: none,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+        underline: false, icon: ''}
+      name: lb_select_action
+      layout_properties: {grid_position: 'OHZRFK,GLLWPK'}
+    - type: RadioButton
+      properties: {role: null, selected: false, align: left, tooltip: '', border: '',
+        enabled: true, foreground: '', value: '', visible: true, text: Register New Location,
+        font_size: null, font: '', spacing_above: small, spacing_below: none, italic: false,
+        background: '', bold: true, group_name: rg_select_action, underline: false}
+      name: rb_register_new_loc
+      layout_properties: {grid_position: 'NRDCJA,XJVOBH'}
+      event_bindings: {clicked: rb_register_new_loc_clicked}
+    - type: RadioButton
+      properties: {role: null, selected: false, align: left, tooltip: '', border: '',
+        enabled: true, foreground: '', value: '', visible: true, text: View/Edit Registered Location,
+        font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
+        background: '', bold: true, group_name: rg_select_action, underline: false}
+      name: rb_view_edit_loc
+      layout_properties: {grid_position: 'XCJTLG,ETBKAF'}
+      event_bindings: {clicked: rb_view_edit_loc_clicked}
+    - type: RadioButton
+      properties: {role: null, selected: false, align: left, tooltip: '', border: '',
+        enabled: true, foreground: '', value: '', visible: true, text: Delete Registered Location,
+        font_size: null, font: '', spacing_above: none, spacing_below: small, italic: false,
+        background: '', bold: true, group_name: rg_select_action, underline: false}
+      name: rb_delete_loc
+      layout_properties:
+        col_widths: {}
+        grid_position: VCXSAQ,KRZXJW
+      event_bindings: {clicked: rb_delete_loc_clicked}
+    - type: Label
+      properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#FF0000',
+        visible: false, text: This project currently has no registered locations.,
+        font_size: null, font: '', spacing_above: large, icon_align: left, spacing_below: small,
+        italic: false, background: '', bold: true, underline: false, icon: 'fa:exclamation-circle'}
+      name: lb_no_reg_loc
+      layout_properties:
+        col_widths: {}
+        grid_position: YWSVFY,OIHOJW
   - type: GridPanel
     properties: {spacing_above: small, spacing_below: small, background: '', foreground: '',
       border: '', visible: false, role: null, tooltip: ''}
