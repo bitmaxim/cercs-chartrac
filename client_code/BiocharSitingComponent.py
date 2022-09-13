@@ -11,6 +11,7 @@ from anvil.tables import app_tables
 import CERCS_CharTrac.navigat
 import CERCS_CharTrac.data_access
 from datetime import date, datetime, timezone
+from anvil_extras.storage import local_storage
 
 class BiocharSitingComponent(BiocharSitingComponentTemplate):
   def __init__(self, **properties):
@@ -60,9 +61,13 @@ class BiocharSitingComponent(BiocharSitingComponentTemplate):
   def file_loader_1_change(self, file, **event_args):
     """This method is called when a new file is loaded into this FileLoader"""
     """This method is called when a new file is loaded into this FileLoader"""
-    print(f"The file's name is: {file.name}")
+    s = f"The file's name is: {file.name}"
+    local_storage['jss'] = s
+    alert(s)
+    print(f"{local_storage['jss']}")
+    indexed_db['pic'] = file.get_bytes()
     print(f"The number of bytes in the file is: {file.length}")
     print(f"The file's content type is: {file.content_type}")
-    print(f"The file's contents are: '{file.get_bytes()}'")
+    # print(f"The file's contents are: '{file.get_bytes()}'")
     self.image_1.source = self.file_loader_1.file
 
