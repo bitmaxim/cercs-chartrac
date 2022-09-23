@@ -39,7 +39,7 @@ components:
       enabled: true
       foreground: ''
       items: []
-      visible: true
+      visible: false
       font_size: null
       font: ''
       spacing_above: small
@@ -61,7 +61,7 @@ components:
       enabled: true
       foreground: ''
       items: ['']
-      visible: true
+      visible: false
       font_size: null
       font: ''
       spacing_above: small
@@ -105,7 +105,7 @@ components:
       enabled: true
       foreground: ''
       items: ['', '']
-      visible: true
+      visible: false
       font_size: null
       font: ''
       spacing_above: small
@@ -127,7 +127,7 @@ components:
       enabled: true
       foreground: ''
       items: ['']
-      visible: true
+      visible: false
       font_size: null
       font: ''
       spacing_above: small
@@ -152,7 +152,7 @@ components:
       enabled: true
       foreground: ''
       items: ['']
-      visible: true
+      visible: false
       font_size: null
       font: ''
       spacing_above: small
@@ -176,7 +176,7 @@ components:
       enabled: true
       foreground: ''
       items: ['']
-      visible: true
+      visible: false
       font_size: null
       font: ''
       spacing_above: small
@@ -200,7 +200,7 @@ components:
       enabled: true
       foreground: ''
       items: ['']
-      visible: true
+      visible: false
       font_size: null
       font: ''
       spacing_above: small
@@ -222,7 +222,7 @@ components:
       enabled: true
       foreground: ''
       items: []
-      visible: true
+      visible: false
       font_size: null
       font: ''
       spacing_above: small

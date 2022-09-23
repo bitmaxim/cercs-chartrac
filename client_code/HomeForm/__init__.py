@@ -7,6 +7,7 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+from anvil_extras.storage import local_storage
 from .. import navigat
 from .. import data_access
 from ..RegisterLocationComponent import RegisterLocationComponent
@@ -17,10 +18,14 @@ class HomeForm(HomeFormTemplate):
     self.init_components(**properties)
     # Any code you write here will run when the form opens.
     self.base_title = self.label_title.text
-    user = data_access.the_user()
-    self.set_account_state(user)
-    navigat.home_form = self
-    navigat.go_home()
+    if anvil.server.is_app_online():
+      # anvil.server.call('save_data', data)
+      self.set_account_state(user)
+      navigat.home_form = self
+      navigat.go_home()
+    else:
+       # local_storage['unsaved_data'] = datauser = data_access.the_user()
+    
     
   def click_home(self, **event_args):
     navigat.go_home()

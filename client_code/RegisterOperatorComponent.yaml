@@ -1,14 +1,14 @@
 components:
 - type: Label
   properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: ' REGISTER OPERATOR', font_size: 28, font: '', spacing_above: small,
+    visible: true, text: ' REGISTER ASSOCIATE', font_size: 28, font: '', spacing_above: small,
     icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
     underline: false, icon: 'fa:user'}
   name: label_1
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
   properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"ESCVZG":10,"XNDDJW":50,"KXOYVT":10,"EVTRJS":50,"HDBKBG":10,"DQPMPG":47,"QJZKKO":20,"TWEWZY":40,"GHGZRY":20,"YBYYBL":40}',
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"ESCVZG":10,"XNDDJW":50,"KXOYVT":10,"EVTRJS":50,"HDBKBG":10,"DQPMPG":47,"QJZKKO":10,"TWEWZY":50,"GHGZRY":10,"YBYYBL":50}',
     spacing_below: small, background: ''}
   name: card_1
   layout_properties: {grid_position: 'OOJMKC,HEEXNN'}
@@ -22,7 +22,7 @@ components:
     layout_properties: {grid_position: 'MBBICF,XJIFEX'}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: Register New Operator,
+      enabled: true, foreground: '', value: '', visible: true, text: Register New Associate,
       font_size: null, font: '', spacing_above: small, spacing_below: none, italic: false,
       background: '', bold: true, group_name: radioGroup1, underline: false}
     name: rb_register_new
@@ -30,7 +30,7 @@ components:
     event_bindings: {clicked: rb_register_new_clicked}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: View/Edit Registered Operator,
+      enabled: true, foreground: '', value: '', visible: true, text: View/Edit Registered Associate,
       font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
       background: '', bold: true, group_name: radioGroup1, underline: false}
     name: rb_view_edit
@@ -38,7 +38,7 @@ components:
     event_bindings: {clicked: rb_view_edit_clicked}
   - type: RadioButton
     properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: Delete Registered Operator,
+      enabled: true, foreground: '', value: '', visible: true, text: Delete Registered Associate,
       font_size: null, font: '', spacing_above: none, spacing_below: small, italic: false,
       background: '', bold: true, group_name: radioGroup1, underline: false}
     name: rb_delete
@@ -97,16 +97,13 @@ components:
   - type: Label
     properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'The CERCS CharTrac app logs data that include the identities
-        of operations personnel (operators) who physically participate in the operation
+        of operations personnel (associates) who physically participate in the operation
         of cookstoves, kilns, weighing scales, storage tasks, data recording, and
-        more. To do this efficiently, each operator must be readily and uniquely identifiable.  Email
-        addresses are commonly used by apps to uniquely identify individuals, including
-        those who happen to have the same first and last name.  And for those individuals
-        who do not have an email address, the project manager or supervisor may simply
-        assign to each a memorable, unique identifier.  These identifiers may be nicknames,
-        numbers, letters, or any combination.', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+        more. To do this efficiently, the project manager or supervisor assigns to
+        each associate a unique alpha-numeric identifier.  A wallet card that displays
+        a first name, last name and associate ID is printed and carried by each associate.',
+      font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: ''}
     name: lb_explanation
     layout_properties: {grid_position: 'SSFVAH,RYXXUC'}
   - type: Label
@@ -117,7 +114,7 @@ components:
     name: lb_fn
     layout_properties: {grid_position: 'SDSHWK,ESCVZG'}
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter First Name of New Operator,
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter First Name of New Associate,
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: none, type: text, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
@@ -133,7 +130,7 @@ components:
       col_widths: {}
       grid_position: PFBYVW,KXOYVT
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Last Name of New Operator,
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Last Name of New Associate,
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: none, type: text, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
@@ -141,13 +138,13 @@ components:
     layout_properties: {grid_position: 'PFBYVW,EVTRJS'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Email Address or Other Unique ID:', font_size: null,
-      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: true, underline: false, icon: ''}
+      visible: false, text: 'Associate ID:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
     name: lb_email_unique_id
     layout_properties: {grid_position: 'JSOBTI,GHGZRY'}
   - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Email Address or Other Unique ID of New Operator,
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Unique ID of New Associate,
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
@@ -155,9 +152,9 @@ components:
     layout_properties: {grid_position: 'JSOBTI,YBYYBL'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Registration Date/Time:', font_size: null, font: '',
-      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: true, underline: false, icon: ''}
+      visible: false, text: 'Registration Date:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
     name: lb_reg_date_time
     layout_properties: {grid_position: 'QEEHQW,QJZKKO'}
   - type: DatePicker
