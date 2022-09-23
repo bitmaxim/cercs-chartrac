@@ -10,6 +10,7 @@ from anvil.tables import app_tables
 from anvil_extras.storage import local_storage
 from .. import navigat
 from .. import data_access
+from ..HomeAnonComponent import HomeAnonComponent
 from ..RegisterLocationComponent import RegisterLocationComponent
 
 class HomeForm(HomeFormTemplate):
@@ -20,12 +21,14 @@ class HomeForm(HomeFormTemplate):
     self.base_title = self.label_title.text
     if anvil.server.is_app_online():
       # anvil.server.call('save_data', data)
+      user = data_access.the_user()
       self.set_account_state(user)
       navigat.home_form = self
       navigat.go_home()
     else:
-       # local_storage['unsaved_data'] = datauser = data_access.the_user()
-    
+       # local_storage['unsaved_data'] = data
+      alert("Offline")
+      self.load_component(HomeAnonComponent())
     
   def click_home(self, **event_args):
     navigat.go_home()
