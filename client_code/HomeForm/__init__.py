@@ -20,18 +20,19 @@ class HomeForm(HomeFormTemplate):
     # Any code you write here will run when the form opens.
     self.base_title = self.label_title.text
     navigat.home_form = self
-    if anvil.server.is_app_online():
+    try:
       # anvil.server.call('save_data', data)
       user = data_access.the_user()
       self.set_account_state(user)
       navigat.go_home()
-    else:
+    except anvil.server.AppOfflineError:
        # local_storage['unsaved_data'] = data
       alert("Offline (Data Collection Only)")
       self.load_component(HomeAnonComponent())
     
   def click_home(self, **event_args):
     navigat.go_home()
+
   
   def click_charcoal_production(self, **event_args):
     self.call_js('hideSidebarIfModal')
