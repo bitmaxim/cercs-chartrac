@@ -117,10 +117,10 @@ class HomeForm(HomeFormTemplate):
     # if cmpt == RegisterLocationComponent:
     #   self.column_panel_content.cp_gps.add_component(GPSComponent)
 
-  def set_account_state(self, user):
+  def set_account_state(self, user, online):
     self.link_account.visible = user is not None
     self.link_logout.visible = user is not None
-    if anvil.server.is_app_online():
+    if online:
       self.link_login.visible = user is None
       self.link_register.visible = user is None
     else:

@@ -192,7 +192,7 @@ def go_home():
   set_active_nav('home')
   form = get_form()
   try:
-    user = anvil.users.get_user()
+    user = data_access.the_user()
   except anvil.server.AppOfflineError:
     user = None
   if user:

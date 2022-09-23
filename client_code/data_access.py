@@ -21,6 +21,7 @@ import re as re
 #
 #    Module1.say_hello()
 #
+__app_online = False
 __measurements = []
 __user = None
 __user_projects = []
@@ -42,29 +43,39 @@ def get_cur_user_project():
   return __cur_user_project
 
 def my_measurements(project):
+  global __app_online
   global __measurements
   
   if __measurements:
     return __measurements
-  
-  __measurements = list(anvil.server.call('my_measurements', project))
+  if __app_online:
+    __measurements = list(anvil.server.call('my_measurements', project))
+  else:
+    __measurements = []
   return __measurements
 
 def my_projects():
+  global __app_online
   global __user_projects
   
   if __user_projects:
     return __user_projects
-  
-  __user_projects = list(anvil.server.call('my_projects'))
+  if __app_online:
+    __user_projects = list(anvil.server.call('my_projects'))
+  else:
+    __user_projects = []
   return __user_projects
 
 
 def add_measurement(record_date, weight_in_pounds, resting_heart_rate):
+  global __app_online
   global __measurements
   
   __measurements = []
-  anvil.server.call('add_measurement', record_date, weight_in_pounds, resting_heart_rate)
+  if __app_online:
+    anvil.server.call('add_measurement', record_date, weight_in_pounds, resting_heart_rate)
+  else:
+    pass
 
 def add_location(loctype, project, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2, namephoto1, namephoto2):
   anvil.server.call('add_location', loctype, project, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2, namephoto1, namephoto2)
@@ -79,8 +90,10 @@ def the_user():
   
   if __user:
     return __user
-  
-  __user = anvil.users.get_user()
+  try:
+    __user = anvil.users.get_user()
+  except:
+    __user = None
   return __user
 
 def curr_user_dev_restricted():
