@@ -191,7 +191,10 @@ def go_home():
   set_title("")
   set_active_nav('home')
   form = get_form()
-  user = anvil.users.get_user()
+  if anvil.server.is_app_online():
+    user = anvil.users.get_user()
+  else:
+    user = None
   if user:
     form.load_component(HomeDetailsComponent())
   else:

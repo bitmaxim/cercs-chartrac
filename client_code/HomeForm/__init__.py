@@ -19,15 +19,15 @@ class HomeForm(HomeFormTemplate):
     self.init_components(**properties)
     # Any code you write here will run when the form opens.
     self.base_title = self.label_title.text
+    navigat.home_form = self
     if anvil.server.is_app_online():
       # anvil.server.call('save_data', data)
       user = data_access.the_user()
       self.set_account_state(user)
-      navigat.home_form = self
       navigat.go_home()
     else:
        # local_storage['unsaved_data'] = data
-      alert("Offline")
+      alert("Offline (Data Collection Only)")
       self.load_component(HomeAnonComponent())
     
   def click_home(self, **event_args):
@@ -119,8 +119,14 @@ class HomeForm(HomeFormTemplate):
   def set_account_state(self, user):
     self.link_account.visible = user is not None
     self.link_logout.visible = user is not None
-    self.link_login.visible = user is None
-    self.link_register.visible = user is None
+    if anvil.server.is_app_online():
+      self.link_login.visible = user is None
+      self.link_register.visible = user is None
+    else:
+      self.link_login.visible = False
+      self.link_register.visible = False
+      
+    
 
   def column_panel_1_show(self, **event_args):
     """This method is called when the column panel is shown on the screen"""
