@@ -30,6 +30,7 @@ __cur_user_project = None
 
 def set_cur_user_project(p):
   global __cur_user_project
+  
   __cur_user_project = p
   
 def reset_measurements():
@@ -73,12 +74,15 @@ def add_measurement(record_date, weight_in_pounds, resting_heart_rate):
   
   __measurements = []
   if __app_online:
-    anvil.server.call('add_measurement', record_date, weight_in_pounds, resting_heart_rate)
+    return anvil.server.call('add_measurement', record_date, weight_in_pounds, resting_heart_rate)
   else:
     pass
 
 def add_location(loctype, project, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2, namephoto1, namephoto2):
-  anvil.server.call('add_location', loctype, project, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2, namephoto1, namephoto2)
+  global __app_online
+  
+  if __app_online:
+    anvil.server.call('add_location', loctype, project, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2, namephoto1, namephoto2)
   return False
 
 def add_operator(fn, ln, uid, adddate):
@@ -91,8 +95,8 @@ def the_user():
   if __user:
     return __user
   try:
-    __user = anvil.users.get_user()
-  except:
+    __user = anvil.server.call('get_user')
+  except anvil.server.AppOfflineError:
     __user = None
   return __user
 
