@@ -15,14 +15,13 @@ def my_measurements(project):
   # user = anvil.users.get_user()
   if not project:
     return []
-  
   measurements = app_tables.measurements.search(tables.order_by("RecordDate", ascending=True), Project=project)
   return measurements
 
 @anvil.server.callable
 def add_measurement(record_date, weight_in_pounds, run_weight):
   created_date = datetime.datetime.now()
-  user = anvil.users.get_user()
+  user = get_user()
   if not user:
     raise Exception("You must log in to call this method.")
   app_tables.measurements.add_row(CreatedDate=created_date,
