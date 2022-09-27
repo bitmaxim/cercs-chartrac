@@ -191,10 +191,7 @@ def go_home():
   set_title("")
   set_active_nav('home')
   form = get_form()
-  try:
-    user = data_access.the_user()
-  except anvil.server.AppOfflineError:
-    user = None
+  user = data_access.the_user()
   if user:
     form.load_component(HomeDetailsComponent())
   else:

@@ -18,18 +18,20 @@ class HomeForm(HomeFormTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     # Any code you write here will run when the form opens.
+    if not anvil.server.is_app_online():
+      data_access.set_app_online_status(False)
     self.base_title = self.label_title.text
     navigat.home_form = self
     # anvil.server.call('save_data', data)
     user = data_access.the_user()
-    self.set_account_state(user)
+    self.set_account_state(user, data_access.is_app_online())
     navigat.go_home()
     if not data_access.is_app_online():
        # local_storage['unsaved_data'] = data
       alert("Offline (Data Collection Only)")
-      self.load_component(HomeAnonComponent())
-    else:
-      self.load_component(HomeDetailsComponent())
+    #  self.load_component(HomeAnonComponent())
+    # else:
+    #  self.load_component(HomeDetailsComponent())
     
   def click_home(self, **event_args):
     navigat.go_home()
@@ -87,7 +89,7 @@ class HomeForm(HomeFormTemplate):
   def click_login(self, **event_args):
     self.call_js('hideSidebarIfModal')
     user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-    self.set_account_state(user)
+    self.set_account_state(user, True)
     navigat.go_home()
 
   def click_logout(self, **event_args):

@@ -29,9 +29,14 @@ __user_roles = []
 __cur_user_project = None
 
 def is_app_online():
-  global app_online
+  global __app_online
   
   return __app_online
+
+def set_app_online_status(status):
+  global __app_online
+  
+  __app_online = status
 
 def set_cur_user_project(p):
   global __cur_user_project
@@ -96,20 +101,24 @@ def add_operator(fn, ln, uid, adddate):
 
 def the_user():
   global __user
+  global __app_online
   
   if __user:
     return __user
-  try:
+  if __app_online:
     __user = anvil.server.call('get_user')
-  except anvil.server.AppOfflineError:
-    __app_online = False
+  else:
     __user = None
   return __user
 
 def curr_user_dev_restricted():
-  user = anvil.users.get_user()
+  global __app_online
   
-  return user['dev_restricted']
+  if __app_online:
+    user = the_user()
+    if user:
+      return user['is_restricted']
+  return True
 
 def logout():
   global __user
