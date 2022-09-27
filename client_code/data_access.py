@@ -21,12 +21,17 @@ import re as re
 #
 #    Module1.say_hello()
 #
-__app_online = False
+__app_online = True
 __measurements = []
 __user = None
 __user_projects = []
 __user_roles = []
 __cur_user_project = None
+
+def is_app_online():
+  global app_online
+  
+  return __app_online
 
 def set_cur_user_project(p):
   global __cur_user_project
@@ -97,6 +102,7 @@ def the_user():
   try:
     __user = anvil.server.call('get_user')
   except anvil.server.AppOfflineError:
+    __app_online = False
     __user = None
   return __user
 
