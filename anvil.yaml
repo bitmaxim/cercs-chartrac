@@ -48,9 +48,9 @@ services:
 - source: /runtime/services/anvil/email.yml
   client_config: {}
   server_config: {}
-package_name: CERCS_CharTrac
+package_name: Old_CERCS_CharTrac
 allow_embedding: true
-name: CERCS CharTrac
+name: Old CERCS CharTrac
 runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox,
   server_spec: null}
 metadata: {description: Mobile app for tracking charcoal/biochar., logo_img: 'asset:CT300px.png'}
@@ -441,10 +441,10 @@ db_schema:
     server: full
     columns:
     - name: ProjectTitle
-      admin_ui: {width: 200}
+      admin_ui: {width: 233}
       type: string
     - name: Description
-      admin_ui: {width: 155}
+      admin_ui: {width: 317}
       type: string
     - name: DateRegistered
       admin_ui: {width: 200}
