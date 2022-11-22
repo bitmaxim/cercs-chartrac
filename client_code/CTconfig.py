@@ -1,0 +1,110 @@
+import anvil.server
+import anvil.google.auth, anvil.google.drive
+from anvil.google.drive import app_files
+import anvil.users
+import anvil.tables as tables
+import anvil.tables.query as q
+from anvil.tables import app_tables
+from anvil import alert
+
+__allow_excep = False
+__online_now = False
+__def_list = []
+__current_card = -1
+__home_form = None
+
+def setHomeForm(x):
+  global __home_form
+  
+  __home_form = x
+
+def getHomeForm():
+  global __home_form
+  
+  return(__home_form)
+
+def setLauncherLinkLabel(ksn, ko):
+  i = 0
+  while i < 10 and not __def_list[i].visible:
+    i += 1
+  if i == 10:
+    alert("Cannot set Launcher Link Label")
+    return
+  x = getHomeForm()
+  if ksn == None:
+    tksn = ""
+  else:
+    tksn = ksn
+  if ko == None:
+    tko = ""
+  else:
+    tko = ko
+  labl = f"Kiln {tksn} - {tko}"
+  if i == 0:
+    x.link_d0.text = labl
+  elif i == 1:
+    x.link_d1.text = labl
+  elif i == 2:
+    x.link_d2.text = labl
+  elif i == 3:
+    x.link_d3.text = labl
+  elif i == 4:
+    x.link_d4.text = labl
+  elif i == 5:
+    x.link_d5.text = labl
+  elif i == 6:
+    x.link_d6.text = labl
+  elif i == 7:
+    x.link_d7.text = labl
+  elif i == 8:
+    x.link_d8.text = labl
+  elif i == 9:
+    x.link_d9.text = labl
+
+  
+
+def set_def(def_list):
+  global __def_list, __current_card
+
+  __def_list = def_list
+  __current_card = 0
+
+def get_def():
+  global __def_list
+
+  return(__def_list)
+
+def get_current_def_index():
+  global __current_card
+  
+  return(__current_card)
+
+def set_current_def_index(current_def_index):
+  global __current_card
+  
+  __current_card = current_def_index
+  
+# This code displays a friendly alert overlay rather than
+# the default red box when an error occurs.
+def error_handler(err):
+  global __allow_excep
+  if not __allow_excep:
+    alert(str(err), title="CTrac Error Handler Called")
+  
+def ct_is_app_online():
+  global __allow_excep
+  global __online_now
+  
+  try:
+    __allow_excep = True
+    anvil.server.call('test_online')
+  except anvil.server.AppOfflineError:
+    __online_now = False
+    # alert("No Internet Connection (Offline Data Collection Now Enabled)")
+  else:
+    __online_now = True
+    # alert("App is Online (All App Features Now Enabled)")
+  finally:
+    __allow_excep = False
+  return(__online_now)
+  
