@@ -7,7 +7,6 @@
 # import anvil.tables.query as q
 # from anvil.tables import app_tables
 
-
 from anvil import open_form, alert, set_default_error_handling
 import anvil.server
 import anvil.users
@@ -35,5 +34,6 @@ if __name__ == "__main__":
     # check_user()
     # open_form('App')
     # open_form('Launcher')
-    open_form('Offline')
+    # open_form('Offline')
     # open_form('DataEntryForm')
+    open_form('GPSComponent')

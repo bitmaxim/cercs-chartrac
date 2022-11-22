@@ -54,7 +54,8 @@ allow_embedding: true
 name: CERCS CharTrac
 runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox,
   server_spec: null}
-metadata: {description: Mobile app for tracking charcoal/biochar., logo_img: 'asset:CT300px.png'}
+metadata: {description: CERCS Charcoal Operations and Data Collection App, logo_img: 'asset:CT300px.png',
+  title: CERCS CharTrac}
 db_schema:
   projectsusers:
     title: ProjectsUsers
