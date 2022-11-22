@@ -23,7 +23,7 @@ class GPSComponent(GPSComponentTemplate):
     now = datetime.now(timezone.utc)
     # now = datetime.datetime.now()
     
-    self.curr_user.text = anvil.server.call('get_curr_user')
+    # self.curr_user.text = anvil.server.call('get_curr_user')
     self.logged_date.text = now.strftime("%Y-%m-%d")
     self.logged_time.text = now.strftime("%H:%M:%S")
     self.lat.text = lat
