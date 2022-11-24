@@ -18,5 +18,8 @@ class OfflineForm(OfflineFormTemplate):
 
   def link_connect_click(self, **event_args):
     if confirm("Does This Device Currently Have An Active Internet Connection?"):
-      open_form("HomeForm")
+      user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+      if not user is None:
+        if not user['is_restricted']:
+          open_form("HomeForm")
 

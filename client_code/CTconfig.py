@@ -10,9 +10,20 @@ from anvil import alert
 dac_code = "jssjfl"
 __allow_excep = False
 __online_now = False
+__dev_mode = False
 __def_list = []
 __current_card = -1
 __home_form = None
+
+def set_dev_mode(dev_mode):
+  global __dev_mode
+
+  __dev_mode = dev_mode
+
+def is_dev_mode():
+  global __dev_mode
+
+  return(__dev_mode)
 
 def checkdac(x):
   return(x == dac_code)
@@ -93,7 +104,7 @@ def set_current_def_index(current_def_index):
 def error_handler(err):
   global __allow_excep
   if not __allow_excep:
-    alert(str(err), title="CTrac Error Handler Called")
+    alert(str(err), title="Error Notification")
   
 def ct_is_app_online():
   global __allow_excep

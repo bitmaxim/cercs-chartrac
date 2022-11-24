@@ -15,8 +15,18 @@ class HomeAnonComponent(HomeAnonComponentTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
-    # Any code you write here will run when the form opens.
+  def btn_collect_click(self, **event_args):
+    if CTconfig.is_dev_mode():
+      t = TextBox(placeholder="")
+      alert(content=t, title="Unauthorized Access")
+      if not CTconfig.checkdac(t.text):
+        return
+    open_form("OfflineForm")
 
-  def tb_dac_pressed_enter(self, **event_args):
-    if CTconfig.checkdac(self.tb_dac.text):
-      open_form("OfflineForm")
+  def btn_connect_click(self, **event_args):
+    user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+    if not user is None:
+      if not user['is_restricted']:
+        open_form("HomeForm")
+
+

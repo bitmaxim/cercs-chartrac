@@ -28,13 +28,10 @@ def mimic_offline_behaviour(mimic_offline):
     anvil.users.login_with_form = offline_call
 
 if __name__ == "__main__":
+    CTconfig.set_dev_mode(True)
     mimic_offline_behaviour(False) # set to True to mimic offline behaviour
     set_default_error_handling(CTconfig.error_handler)
-    # launched_offline = not CTconfig.ct_is_app_online()
     # check_user()
     # open_form('App')
-    # open_form('Launcher')
-    # open_form('Offline')
-    # open_form('DataEntryForm')
     # open_form('GPSComponent')
     open_form('HomeAnonComponent')
