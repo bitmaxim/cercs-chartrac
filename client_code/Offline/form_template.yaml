@@ -3,15 +3,30 @@ container:
   properties: {col_widths: '{}'}
 components:
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{}'}
+  properties: {role: card, col_widths: '{"IQEWXV":45}'}
   name: card_1
   layout_properties: {grid_position: 'VDGIDA,FPTHBJ'}
   components:
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: CERCS CharTrac OFFLINE, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_1
-    layout_properties: {grid_position: 'SGIJOL,FDMDII'}
+  - type: GridPanel
+    properties: {}
+    name: grid_panel_1
+    layout_properties: {grid_position: 'KPMJIF,IQEWXV'}
+    components:
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: CERCS CharTrac OFFLINE, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_1
+      layout_properties: {grid_position: 'SGIJOL,FDMDII', row: TWCQGD, width_xs: 8,
+        col_xs: 0}
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+        font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
+      name: tb_dac
+      layout_properties: {grid_position: 'KPMJIF,NFVCBN', row: TWCQGD, width_xs: 4,
+        col_xs: 8}
+      event_bindings: {pressed_enter: tb_dac_pressed_enter}
 is_package: true

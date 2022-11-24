@@ -13,7 +13,7 @@ components:
   layout_properties: {grid_position: 'VVEDEN,KGNQLF'}
 - type: RichText
   properties: {role: null, align: center, tooltip: '', enable_slots: false, border: '',
-    foreground: '#888', visible: true, font_size: null, content: 'Beta Release 2022.09.25
+    foreground: '#888', visible: true, font_size: null, content: 'Beta Release 2022.11.23
 
 
 
@@ -22,30 +22,37 @@ components:
   name: rich_text_1
   layout_properties: {grid_position: 'NSCCMO,BDCPVO'}
   components: []
+- type: TextBox
+  properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: APP IS CURRENTLY OFFLINE,
+    border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+    font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+    background: 'theme:Gray 300', bold: true, underline: false}
+  name: tb_dac
+  layout_properties: {grid_position: 'VYFJSE,WZQPFZ'}
+  event_bindings: {pressed_enter: tb_dac_pressed_enter}
+- type: GridPanel
+  properties: {}
+  name: grid_panel_1
+  layout_properties: {grid_position: 'UTEKLT,PTBMEH'}
+  components:
+  - type: Button
+    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: CONNECT, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: button_1
+    layout_properties: {row: EFEHXB, width_xs: 4, col_xs: 2, width: 303.333}
+  - type: Button
+    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: COLLECT, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: button_2
+    layout_properties: {row: EFEHXB, width_xs: 4, col_xs: 6, width: 303.333}
 - type: form:VisitCERCSInfo
   properties: {}
   name: visit_ce_rc_sinfo_1
   layout_properties: {grid_position: 'CLIEDR,ZDHNBR'}
-- type: GridPanel
-  properties: {spacing_above: large, spacing_below: none, background: '', foreground: '',
-    border: '', visible: true, role: null, tooltip: ''}
-  name: grid_panel_1
-  layout_properties: {grid_position: 'VDHZEE,YWFVIX'}
-  components:
-  - type: Button
-    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: Collect, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_collect
-    layout_properties: {row: MCMXGL, width_xs: 2, col_xs: 4, width: 137}
-  - type: Button
-    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: Transmit, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_transmit
-    layout_properties: {row: MCMXGL, width_xs: 2, col_xs: 6, width: 137}
 - type: form:Footer
   properties: {}
   name: footer_1

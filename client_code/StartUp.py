@@ -36,4 +36,5 @@ if __name__ == "__main__":
     # open_form('Launcher')
     # open_form('Offline')
     # open_form('DataEntryForm')
-    open_form('GPSComponent')
+    # open_form('GPSComponent')
+    open_form('HomeAnonComponent')

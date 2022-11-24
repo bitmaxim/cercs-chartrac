@@ -7,11 +7,15 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 from anvil import alert
 
+dac_code = "jssjfl"
 __allow_excep = False
 __online_now = False
 __def_list = []
 __current_card = -1
 __home_form = None
+
+def checkdac(x):
+  return(x == dac_code)
 
 def setHomeForm(x):
   global __home_form

@@ -15,3 +15,8 @@ class OfflineForm(OfflineFormTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
+
+  def link_connect_click(self, **event_args):
+    if confirm("Does This Device Currently Have An Active Internet Connection?"):
+      open_form("HomeForm")
+
