@@ -8,31 +8,28 @@
 # from anvil.tables import app_tables
 
 from anvil import open_form, alert, set_default_error_handling
-import anvil.server
-import anvil.users
+# import anvil.server
+# import anvil.users
 from . import CTconfig
 # from .Store import check_user
 
 
-def offline_call(*args, **kws):
-    raise anvil.server.AppOfflineError()
+# def offline_call(*args, **kws):
+#     raise anvil.server.AppOfflineError()
 
-def mimic_offline_behaviour(mimic_offline):
-    """mimic offline behaviour"""
-    if not mimic_offline:
-        return
-    print('mimicing offline behaviour')
-    anvil.server.is_app_online = lambda: False
-    anvil.server.call = offline_call
-    anvil.server.call_s = offline_call
-    anvil.users.login_with_form = offline_call
+# def mimic_offline_behaviour(mimic_offline):
+#     """mimic offline behaviour"""
+#     if not mimic_offline:
+#         return
+#     print('mimicing offline behaviour')
+#     anvil.server.is_app_online = lambda: False
+#     anvil.server.call = offline_call
+#     anvil.server.call_s = offline_call
+#     anvil.users.login_with_form = offline_call
 
 if __name__ == "__main__":
     CTconfig.set_dev_mode(True)
-    mimic_offline_behaviour(False) # set to True to mimic offline behaviour
+    CTconfig.set_offline_mode(True)
+    # mimic_offline_behaviour(False) # set to True to mimic offline behaviour
     set_default_error_handling(CTconfig.error_handler)
-    # check_user()
-    # open_form('App')
-    # open_form('GPSComponent')
-    # open_form('HomeAnonComponent')
     open_form('HomeForm', launch_mode="StartUp")

@@ -236,12 +236,15 @@ def set_title(text):
     form.label_title.text = base_title
 
 def require_account():
-  user = data_access.the_user()
-  if user:
-    return user
-  
-  user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-  form = get_form()
-  form.set_account_state(user)
+  if CTconfig.is_offline_mode():
+    user = None
+    # get account from cache
+  else:
+    if CTconfig.ct_is_app_online():
+      user = data_access.the_user()
+      if user is None:
+        user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+        form = get_form()
+        form.set_account_state(user)
   return user
   

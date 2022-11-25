@@ -10,10 +10,21 @@ from anvil import alert
 dac_code = "jssjfl"
 __allow_excep = False
 __online_now = False
+__offline_mode = True
 __dev_mode = False
 __def_list = []
 __current_card = -1
 __home_form = None
+
+def set_offline_mode(offline_mode):
+  global __offline_mode
+
+  __offline_mode = offline_mode
+
+def is_offline_mode():
+  global __offline_mode
+
+  return(__offline_mode)
 
 def set_dev_mode(dev_mode):
   global __dev_mode
