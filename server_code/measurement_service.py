@@ -49,11 +49,11 @@ def add_location(loctype, project, locshortname, locdesc, loclat, loclon, regdat
   return True
 
 @anvil.server.callable
-def add_operator(fn, ln, uid, adddate):
+def add_associate(fn, ln, uid, adddate):
   user = anvil.users.get_user()
   if not user:
     raise Exception("You must log in to call this method.")
-  app_tables.offlineusers.add_row(UniqueID=uid, FirstName=fn, LastName=ln, DateRegistered=adddate, RegisteringUser=user)
+  app_tables.associatesregistered.add_row(AssociateID=uid, FirstName=fn, LastName=ln, DateRegistered=adddate, RegisteringUser=user)
   return True
 
 @anvil.server.callable

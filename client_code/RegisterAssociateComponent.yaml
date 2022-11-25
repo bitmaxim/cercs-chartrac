@@ -59,7 +59,7 @@ components:
       role: null
       align: full
       tooltip: ''
-      placeholder: (Select Operator)
+      placeholder: (Select Associate)
       border: ''
       enabled: true
       foreground: ''
@@ -74,9 +74,9 @@ components:
       bold: false
       underline: false
       include_placeholder: true
-    name: dd_select_operator
+    name: dd_select_associate
     layout_properties: {grid_position: 'AGLVFF,ZSVBQB'}
-    event_bindings: {change: dd_select_operator_change}
+    event_bindings: {change: dd_select_associate_change}
   - type: Button
     properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
       foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: large,
@@ -141,14 +141,14 @@ components:
       visible: false, text: 'Associate ID:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
-    name: lb_email_unique_id
+    name: lb_associate_id
     layout_properties: {grid_position: 'JSOBTI,GHGZRY'}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Unique ID of New Associate,
       border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
       font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
       background: '', bold: false, underline: false}
-    name: tb_email_unique_id
+    name: tb_associate_id
     layout_properties: {grid_position: 'JSOBTI,YBYYBL'}
   - type: Label
     properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',

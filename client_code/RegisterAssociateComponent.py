@@ -1,4 +1,4 @@
-from ._anvil_designer import RegisterOperatorComponentTemplate
+from ._anvil_designer import RegisterAssociateComponentTemplate
 from anvil import *
 import anvil.server
 import anvil.facebook.auth
@@ -12,7 +12,7 @@ import CERCS_CharTrac.navigat
 import CERCS_CharTrac.data_access
 from datetime import date, datetime, timezone
 
-class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
+class RegisterAssociateComponent(RegisterAssociateComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
@@ -22,7 +22,7 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
       self.card_1.visible = False
     else:
       self.card_no_project.visible = False
-      self.dd_select_operator.items = [(row['FirstName'] + " " + row['LastName'] + " [" + row['UniqueID'] + "]", row) for row in app_tables.operatorsregistered.search(tables.order_by('LastName'), Project=CERCS_CharTrac.data_access.get_cur_user_project()['Project'])]
+      self.dd_select_operator.items = [(row['FirstName'] + " " + row['LastName'] + " [" + row['AssociateID'] + "]", row) for row in app_tables.associatesregistered.search(tables.order_by('LastName'), Project=CERCS_CharTrac.data_access.get_cur_user_project()['Project'])]
       self.dp_reg_date_time.date = datetime.now(timezone.utc)
     # date.today()
     # self.weight = 0
@@ -43,21 +43,21 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
         elif len(self.tb_ln.text) < 1:
           self.lb_error_msg.text = "Last Name Required"
           self.lb_error_msg.visible = True
-        elif len(self.tb_email_unique_id.text) < 1:
+        elif len(self.tb_associate_id.text) < 1:
           self.lb_error_msg.text = "Email Address or Unique ID Required"
           self.lb_error_msg.visible = True
         else:
           self.lb_fn.visible = False
-          self.dd_select_operator.selected_value['FirstName'] = self.tb_fn.text 
+          self.dd_select_associate.selected_value['FirstName'] = self.tb_fn.text 
           self.tb_fn.visible = False
           self.lb_ln.visible = False
-          self.dd_select_operator.selected_value['LastName'] = self.tb_ln.text
+          self.dd_select_associate.selected_value['LastName'] = self.tb_ln.text
           self.tb_ln.visible = False
-          self.lb_email_unique_id.visible = False
-          self.dd_select_operator.selected_value['UniqueID'] = self.tb_email_unique_id.text
-          self.tb_email_unique_id.visible = False
+          self.lb_associate_id.visible = False
+          self.dd_select_associate.selected_value['AssociateID'] = self.tb_associate_id.text
+          self.tb_associate_id.visible = False
           self.lb_reg_date_time.visible = False
-          self.dd_select_operator.selected_value['DateRegistered'] = self.dp_reg_date_time.date
+          self.dd_select_associate.selected_value['DateRegistered'] = self.dp_reg_date_time.date
           self.dp_reg_date_time.visible = True# error = self.sync_data()
     # if error:
     #   self.label_error_msg.text = error
@@ -79,7 +79,7 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
       else:
         now = datetime.now(timezone.utc)
         nowtext = now.strftime("%Y-%m-%d")
-        error = CERCS_CharTrac.data_access.add_operator(self.tb_fn.text, self.tb_ln.text, self.tb_email_unique_id.text, nowtext)
+        error = CERCS_CharTrac.data_access.add_associate(self.tb_fn.text, self.tb_ln.text, self.tb_associate_id.text, nowtext)
         if error:
           self.lb_error_msg.text = error
           self.lb_error_msg.visible = True
@@ -124,7 +124,7 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
     self.rb_view_edit.enabled = self.rb_view_edit.selected
     self.rb_delete.enabled = self.rb_delete.selected
     self.btn_sa_cancel.visible = False
-    self.dd_select_operator.visible = False
+    self.dd_select_associate.visible = False
     self.btn_so_cancel.visible = False
     self.lb_rno_title.visible = True
     self.lb_explanation.visible = True
@@ -132,8 +132,8 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
     self.tb_fn.visible = True
     self.lb_ln.visible = True
     self.tb_ln.visible = True
-    self.lb_email_unique_id.visible = True
-    self.tb_email_unique_id.visible = True
+    self.lb_associate_id.visible = True
+    self.tb_associate_id.visible = True
     self.lb_reg_date_time.visible = True
     self.dp_reg_date_time.visible = True
     self.dp_reg_date_time.date = datetime.now(timezone.utc)  # date.today()
@@ -150,7 +150,7 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
     self.rb_view_edit.enabled = self.rb_view_edit.selected
     self.rb_delete.enabled = self.rb_delete.selected
     self.btn_sa_cancel.visible = False
-    self.dd_select_operator.visible = True
+    self.dd_select_associate.visible = True
     self.btn_so_cancel.visible = True
     
   def rb_delete_clicked(self, **event_args):
@@ -169,7 +169,7 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
     self.rb_delete.enabled = True
     self.rb_delete.selected = False
     self.btn_sa_cancel.visible = True
-    self.dd_select_operator.visible = False
+    self.dd_select_associate.visible = False
     self.btn_so_cancel.visible = False
     self.lb_rno_title.visible = False
     self.lb_explanation.visible = False
@@ -190,25 +190,25 @@ class RegisterOperatorComponent(RegisterOperatorComponentTemplate):
     self.btn_submit.visible = False
     self.btn_cancel.visible = False
 
-  def dd_select_operator_change(self, **event_args):
-    self.dd_select_operator.visible = False
+  def dd_select_associate_change(self, **event_args):
+    self.dd_select_associate.visible = False
     self.btn_so_cancel.visible = False
     self.btn_submit.visible = True
     self.btn_cancel.visible = True
-    if self.dd_select_operator.items == None:
+    if self.dd_select_associate.items == None:
       self.tb_fn.text = ""
       self.tb_ln.text = ""
-      self.tb_email_unique_id.text = ""
+      self.tb_associate_id.text = ""
       self.dp_reg_date_time.date = datetime.now(timezone.utc)
     else:
       self.lb_fn.visible = True
-      self.tb_fn.text = self.dd_select_operator.selected_value['FirstName']
+      self.tb_fn.text = self.dd_select_associate.selected_value['FirstName']
       self.tb_fn.visible = True
       self.lb_ln.visible = True
-      self.tb_ln.text = self.dd_select_operator.selected_value['LastName']
+      self.tb_ln.text = self.dd_select_associate.selected_value['LastName']
       self.tb_ln.visible = True
       self.lb_email_unique_id.visible = True
-      self.tb_email_unique_id.text = self.dd_select_operator.selected_value['UniqueID']
+      self.tb_email_unique_id.text = self.dd_select_associate.selected_value['UniqueID']
       self.tb_email_unique_id.visible = True
       self.lb_reg_date_time.visible = True
       self.dp_reg_date_time.date = datetime.now(timezone.utc)

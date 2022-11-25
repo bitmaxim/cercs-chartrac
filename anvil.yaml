@@ -182,6 +182,34 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: projects
+  associatesregistered:
+    title: AssociatesRegistered
+    client: full
+    server: full
+    columns:
+    - name: Project
+      admin_ui: {width: 200}
+      type: link_single
+      target: projects
+    - name: AssociateID
+      admin_ui: {width: 200}
+      type: string
+    - name: UserEmail
+      admin_ui: {width: 200}
+      type: string
+    - name: FirstName
+      admin_ui: {width: 200}
+      type: string
+    - name: LastName
+      admin_ui: {width: 200}
+      type: string
+    - name: DateTimeRegistered
+      admin_ui: {width: 200}
+      type: datetime
+    - name: RegisteringUser
+      admin_ui: {width: 200}
+      type: link_single
+      target: users
   biomasstypes:
     title: BiomassTypes
     client: full
@@ -260,6 +288,17 @@ db_schema:
     - name: NamePhoto2
       admin_ui: {width: 414}
       type: string
+  operationsduties:
+    title: OperationsDuties
+    client: none
+    server: full
+    columns:
+    - name: DutyID
+      admin_ui: {width: 200}
+      type: string
+    - name: DutyTitle
+      admin_ui: {width: 200}
+      type: string
   states:
     title: States
     client: search
@@ -284,14 +323,6 @@ db_schema:
       admin_ui: {width: 200}
       type: string
     - name: AssetCatName
-      admin_ui: {width: 200}
-      type: string
-  operatortypes:
-    title: OperatorTypes
-    client: none
-    server: full
-    columns:
-    - name: OperatorTypeName
       admin_ui: {width: 200}
       type: string
   users:
@@ -371,7 +402,7 @@ db_schema:
     server: full
     columns:
     - name: AssetTypeID
-      admin_ui: {width: 126.667}
+      admin_ui: {width: 143.667}
       type: string
     - name: Name
       admin_ui: {width: 268.333666}
@@ -400,31 +431,6 @@ db_schema:
     - name: DDOrder
       admin_ui: {width: 200}
       type: number
-  operatorsregistered:
-    title: OperatorsRegistered
-    client: full
-    server: full
-    columns:
-    - name: Project
-      admin_ui: {width: 200}
-      type: link_single
-      target: projects
-    - name: UniqueID
-      admin_ui: {width: 200}
-      type: string
-    - name: FirstName
-      admin_ui: {width: 200}
-      type: string
-    - name: LastName
-      admin_ui: {width: 200}
-      type: string
-    - name: DateTimeRegistered
-      admin_ui: {width: 200}
-      type: datetime
-    - name: RegisteringUser
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
   biomassformtypes:
     title: BiomassFormTypes
     client: full

@@ -22,7 +22,7 @@ from BiocharActivationComponent import BiocharActivationComponent
 from BiocharSitingComponent import BiocharSitingComponent
 from RegisterLocationComponent import RegisterLocationComponent
 from RegisterAssetComponent import RegisterAssetComponent
-from RegisterOperatorComponent import RegisterOperatorComponent
+from RegisterAssociateComponent import RegisterAssociateComponent
 from BiomassConfiguratorComponent import BiomassConfiguratorComponent
 from HomeAnonComponent import HomeAnonComponent
 from AccountComponent import AccountComponent
@@ -134,9 +134,9 @@ def go_register_asset():
       form = get_form()
       form.load_component(RegisterAssetComponent())
 
-def go_register_operator():
-    set_title("Register Operator")
-    set_active_nav('registeroperator')
+def go_register_associate():
+    set_title("Register Associate")
+    set_active_nav('registerassociate')
     
     user = require_account()
     if not user:
@@ -147,7 +147,7 @@ def go_register_operator():
       form.load_component(RestrictedAccessComponent())
     else:
       form = get_form()
-      form.load_component(RegisterOperatorComponent())
+      form.load_component(RegisterAssociateComponent())
 
 def go_biomass_configurator():
     set_title("Biomass Configurator")

@@ -29,9 +29,9 @@ class HomeForm(HomeFormTemplate):
     # anvil.server.call('save_data', data)
     user = data_access.the_user()
     if launch_mode == "StartUp":
-      self.set_account_state(user, False)
+      self.set_account_state(user)
     else:
-      self.set_account_state(user, data_access.is_app_online())
+      self.set_account_state(user)
     navigat.go_home()
     # if not data_access.is_app_online():
        # local_storage['unsaved_data'] = data
@@ -100,14 +100,29 @@ class HomeForm(HomeFormTemplate):
 
   def click_register_asset(self, **event_args):
     self.call_js('hideSidebarIfModal')
+    if CTconfig.is_dev_mode():
+      t = TextBox(placeholder="")
+      alert(content=t, title="Unauthorized Access")
+      if not CTconfig.checkdac(t.text):
+        return
     navigat.go_register_asset()
 
-  def click_register_operator(self, **event_args):
+  def click_register_associate(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    navigat.go_register_operator()
+    if CTconfig.is_dev_mode():
+      t = TextBox(placeholder="")
+      alert(content=t, title="Unauthorized Access")
+      if not CTconfig.checkdac(t.text):
+        return
+    navigat.go_register_associate()
 
   def click_biomass_configurator(self, **event_args):
     self.call_js('hideSidebarIfModal')
+    if CTconfig.is_dev_mode():
+      t = TextBox(placeholder="")
+      alert(content=t, title="Unauthorized Access")
+      if not CTconfig.checkdac(t.text):
+        return
     navigat.go_biomass_configurator()
 
   def click_gps(self, **event_args):
@@ -143,7 +158,7 @@ class HomeForm(HomeFormTemplate):
     self.link_biochar_siting.role = 'selected' if state == 'biocharsiting' else None
     self.link_register_location.role = 'selected' if state == 'registerlocation' else None
     self.link_register_asset.role = 'selected' if state == 'registerasset' else None
-    self.link_register_operator.role = 'selected' if state == 'registeroperator' else None
+    self.link_register_associate.role = 'selected' if state == 'registerassociate' else None
     self.link_biomass_configurator.role = 'selected' if state == 'biomassconfigurator' else None
     self.link_transmit.role = 'selected' if state == 'transmit' else None
     self.link_gps.role = 'selected' if state == 'gps' else None
@@ -156,23 +171,19 @@ class HomeForm(HomeFormTemplate):
     # if cmpt == RegisterLocationComponent:
     #   self.column_panel_content.cp_gps.add_component(GPSComponent)
 
-  def set_account_state(self, user, online):
-    if not online:
+  def set_account_state(self, user):
+    if CTconfig.is_offline_mode():
       self.link_connect.visible = True
       self.link_account.visible = False
       self.link_logout.visible = False
+      self.link_login.visible = False
+      self.link_register.visible = False
     else:
       self.link_connect.visible = False
       self.link_account.visible = user is not None
       self.link_logout.visible = user is not None
-    if online:
       self.link_login.visible = user is None
       self.link_register.visible = user is None
-    else:
-      self.link_login.visible = False
-      self.link_register.visible = False
-      
-    
 
   def column_panel_1_show(self, **event_args):
     """This method is called when the column panel is shown on the screen"""
@@ -187,12 +198,22 @@ class HomeForm(HomeFormTemplate):
     # navigat.go_home()
 
   def link_connect_click(self, **event_args):
+    self.call_js('hideSidebarIfModal')
     if confirm("Does This Device Currently Have An Active Internet Connection?"):
       if CTconfig.test_online_now():
+        CTconfig.set_offline_mode(False)
         user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
         if not (user is None):
+          self.set_account_state(user) 
           if not user['is_restricted']:
-            pass    # SHOW OTHER MENU OPTIONS   CHANGE HOME LINK TO COLLECT
+            # SHOW OTHER MENU OPTIONS   CHANGE HOME LINK TO COLLECT
+            self.spacer_1.visible = True
+            self.link_register_location.visible = True
+            self.link_register_asset.visible = True
+            self.link_register_associate.visible = True
+            self.link_biomass_configurator.visible = True
+            self.link_gps.visible = True
+            
       else:
         alert("Internet Connection Not Detected")
 
