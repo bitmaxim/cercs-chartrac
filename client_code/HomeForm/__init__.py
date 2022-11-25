@@ -31,9 +31,9 @@ class HomeForm(HomeFormTemplate):
     else:
       self.set_account_state(user, data_access.is_app_online())
     navigat.go_home()
-    if not data_access.is_app_online():
+    # if not data_access.is_app_online():
        # local_storage['unsaved_data'] = data
-      alert("Offline (Data Collection Only)")
+    #   alert("Offline (Data Collection Only)")
     #  self.load_component(HomeAnonComponent())
     # else:
     #  self.load_component(HomeDetailsComponent())
@@ -186,10 +186,13 @@ class HomeForm(HomeFormTemplate):
 
   def link_connect_click(self, **event_args):
     if confirm("Does This Device Currently Have An Active Internet Connection?"):
-      user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-      if not user is None:
-        if not user['is_restricted']:
-          pass    # SHOW OTHER MENU OPTIONS   CHANGE HOME LINK TO COLLECT
+      if CTconfig.test_online_now():
+        user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+        if not (user is None):
+          if not user['is_restricted']:
+            pass    # SHOW OTHER MENU OPTIONS   CHANGE HOME LINK TO COLLECT
+      else:
+        alert("Internet Connection Not Detected")
 
 
 

@@ -80,3 +80,8 @@ def my_projects (my_email):
 @anvil.server.callable
 def my_roles (my_email, project_id):
   pass
+
+@anvil.server.callable
+def test_online():
+    # do nothing
+    pass

@@ -5,10 +5,13 @@ from anvil_extras.storage import local_storage
 from datetime import datetime, timezone
 from . import CTconfig
 
-__d_user = {}
-__d_project = {}  # "Project Title" : "<project title>"
+__d_user_project_role = {}  # "Project Title" : "<project title>" 
 __d_biomass = {}  # <biomass name> : <select frequency>
+__d_locations = {}
 __d_kilns = {}  # <kiln id> : <kiln type>
+__d_kiln_operators = {}
+__d_data_collectors = {}
+
 
 def set_online_now_status(online_now):
   global __online_now

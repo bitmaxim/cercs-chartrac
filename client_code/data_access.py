@@ -31,11 +31,6 @@ __user_projects = []
 __user_roles = []
 __cur_user_project = None
 
-def is_app_online():
-  global __app_online
-  
-  return __app_online
-
 def set_app_online_status(status):
   global __app_online
   
@@ -113,9 +108,7 @@ def the_user():
       return __user
     if CTconfig.test_online_now():
       __user = anvil.server.call('get_user')
-    else:
-    __user = None
-  return __user
+    return __user
 
 def curr_user_dev_restricted():
   global __app_online
