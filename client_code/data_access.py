@@ -99,15 +99,15 @@ def add_operator(fn, ln, uid, adddate):
 
 def the_user():
   global __user
-
+  
   if CTconfig.is_offline_mode():
     # __user = get user from cache
     return __user
   else:
     if __user:
       return __user
-    if CTconfig.test_online_now():
-      __user = anvil.server.call('get_user')
+    # if CTconfig.test_online_now():
+    __user = anvil.server.call('get_user')
     return __user
 
 def curr_user_dev_restricted():

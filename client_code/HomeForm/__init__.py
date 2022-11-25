@@ -19,9 +19,11 @@ class HomeForm(HomeFormTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     # Any code you write here will run when the form opens.
-    if not anvil.server.is_app_online():
-      alert("Here 1")
-      CTconfig.set_online_now(False)
+    # if not anvil.server.is_app_online():
+    #   alert("Here 1")
+    #   CTconfig.set_online_now(False)
+    # else:
+    #   anvil.server.call('test_online')
     self.base_title = self.label_title.text
     navigat.home_form = self
     # anvil.server.call('save_data', data)
