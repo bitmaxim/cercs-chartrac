@@ -7,6 +7,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 import data_access
+from . import CTconfig
 # This is a module.
 # You can define variables and functions here, and use them from any form. For example, in a top-level form:
 #
@@ -40,6 +41,7 @@ def get_form():
   return home_form
 
 def go_charcoal_production():
+    
     set_title("Charcoal Productiom")
     set_active_nav('charcoalproduction')
     
@@ -55,6 +57,7 @@ def go_charcoal_production():
       form.load_component(CharcoalProductionComponent())
 
 def go_charcoal_storage():
+    
     set_title("Charcoal Storage")
     set_active_nav('charcoalstorage')
     
@@ -70,6 +73,7 @@ def go_charcoal_storage():
       form.load_component(CharcoalStorageComponent())
 
 def go_biochar_activation():
+    
     set_title("Biochar Activation")
     set_active_nav('biocharactivation')
     
@@ -85,6 +89,7 @@ def go_biochar_activation():
       form.load_component(BiocharActivationComponent())
 
 def go_biochar_siting():
+    
     set_title("Biochar Siting")
     set_active_nav('biocharsiting')
     

@@ -10,6 +10,7 @@ from anvil.tables import app_tables
 from anvil_extras.storage import local_storage
 from .. import navigat
 from .. import data_access
+from .. import CTconfig
 from ..HomeAnonComponent import HomeAnonComponent
 from ..RegisterLocationComponent import RegisterLocationComponent
 
@@ -42,6 +43,11 @@ class HomeForm(HomeFormTemplate):
   
   def click_charcoal_production(self, **event_args):
     self.call_js('hideSidebarIfModal')
+    if CTconfig.is_dev_mode():
+      t = TextBox(placeholder="")
+      alert(content=t, title="Unauthorized Access")
+      if not CTconfig.checkdac(t.text):
+        return
     navigat.go_charcoal_production()
     # if data_access.curr_user_dev_restricted:
     #  alert("Access Restricted")
@@ -51,18 +57,42 @@ class HomeForm(HomeFormTemplate):
   
   def click_charcoal_storage(self, **event_args):
     self.call_js('hideSidebarIfModal')
+    if CTconfig.is_dev_mode():
+      t = TextBox(placeholder="")
+      alert(content=t, title="Unauthorized Access")
+      if not CTconfig.checkdac(t.text):
+        return
+    
     navigat.go_charcoal_storage()
   
   def click_biochar_activation(self, **event_args):
     self.call_js('hideSidebarIfModal')
+    if CTconfig.is_dev_mode():
+      t = TextBox(placeholder="")
+      alert(content=t, title="Unauthorized Access")
+      if not CTconfig.checkdac(t.text):
+        return
+    
     navigat.go_biochar_activation()
   
   def click_biochar_siting(self, **event_args):
     self.call_js('hideSidebarIfModal')
+    if CTconfig.is_dev_mode():
+      t = TextBox(placeholder="")
+      alert(content=t, title="Unauthorized Access")
+      if not CTconfig.checkdac(t.text):
+        return
+    
     navigat.go_biochar_siting()
   
   def click_register_location(self, **event_args):
     self.call_js('hideSidebarIfModal')
+    if CTconfig.is_dev_mode():
+      t = TextBox(placeholder="")
+      alert(content=t, title="Unauthorized Access")
+      if not CTconfig.checkdac(t.text):
+        return
+    
     navigat.go_register_location()
 
   def click_register_asset(self, **event_args):
