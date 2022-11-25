@@ -8,6 +8,7 @@ from anvil.google.drive import app_files
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+from . import CTconfig
 # import re module
  
 # re module provides support
@@ -21,9 +22,11 @@ import re as re
 #
 #    Module1.say_hello()
 #
-__app_online = False
+
 __measurements = []
 __user = None
+__user_name = ""
+__user_email = ""
 __user_projects = []
 __user_roles = []
 __cur_user_project = None
@@ -101,13 +104,16 @@ def add_operator(fn, ln, uid, adddate):
 
 def the_user():
   global __user
-  global __app_online
-  
-  if __user:
+
+  if CTconfig.is_offline_mode():
+    # __user = get user from cache
     return __user
-  if __app_online:
-    __user = anvil.server.call('get_user')
   else:
+    if __user:
+      return __user
+    if CTconfig.test_online_now():
+      __user = anvil.server.call('get_user')
+    else:
     __user = None
   return __user
 

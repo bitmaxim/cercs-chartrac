@@ -16,6 +16,33 @@ __def_list = []
 __current_card = -1
 __home_form = None
 
+def test_online_now():
+  global __allow_excep
+  global __online_now
+  
+  try:
+    __allow_excep = True
+    anvil.server.call('test_online')
+  except anvil.server.AppOfflineError:
+    __online_now = False
+    # alert("No Internet Connection (Offline Data Collection Now Enabled)")
+  else:
+    __online_now = True
+    # alert("App is Online (All App Features Now Enabled)")
+  finally:
+    __allow_excep = False
+  return(__online_now)
+
+def set_online_now(online_now):
+  global __online_now
+
+  __online_now = online_now
+
+def is_online_now():
+  global __online_now
+
+  return(__online_now)
+
 def set_offline_mode(offline_mode):
   global __offline_mode
 
@@ -117,20 +144,5 @@ def error_handler(err):
   if not __allow_excep:
     alert(str(err), title="Error Notification")
   
-def ct_is_app_online():
-  global __allow_excep
-  global __online_now
-  
-  try:
-    __allow_excep = True
-    anvil.server.call('test_online')
-  except anvil.server.AppOfflineError:
-    __online_now = False
-    # alert("No Internet Connection (Offline Data Collection Now Enabled)")
-  else:
-    __online_now = True
-    # alert("App is Online (All App Features Now Enabled)")
-  finally:
-    __allow_excep = False
-  return(__online_now)
+
   
