@@ -34,4 +34,5 @@ if __name__ == "__main__":
     # check_user()
     # open_form('App')
     # open_form('GPSComponent')
-    open_form('HomeAnonComponent')
+    # open_form('HomeAnonComponent')
+    open_form('HomeForm')
