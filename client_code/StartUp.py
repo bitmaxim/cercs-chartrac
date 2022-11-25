@@ -35,4 +35,4 @@ if __name__ == "__main__":
     # open_form('App')
     # open_form('GPSComponent')
     # open_form('HomeAnonComponent')
-    open_form('HomeForm')
+    open_form('HomeForm', launch_mode="StartUp")

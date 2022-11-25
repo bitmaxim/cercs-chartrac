@@ -21,7 +21,7 @@ import re as re
 #
 #    Module1.say_hello()
 #
-__app_online = True
+__app_online = False
 __measurements = []
 __user = None
 __user_projects = []

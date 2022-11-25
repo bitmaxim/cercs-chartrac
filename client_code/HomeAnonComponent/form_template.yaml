@@ -23,33 +23,6 @@ components:
   properties: {}
   name: visit_ce_rc_sinfo_1
   layout_properties: {grid_position: 'XSPGLR,XZYUJG'}
-- type: Spacer
-  properties: {visible: true, spacing_above: none, spacing_below: none, height: 32,
-    tooltip: ''}
-  name: spacer_1
-  layout_properties: {grid_position: 'CVNONM,SLAZIR'}
-- type: GridPanel
-  properties: {spacing_above: large, spacing_below: small, background: '', foreground: '',
-    border: '', visible: true, role: null, tooltip: ''}
-  name: grid_panel_1
-  layout_properties: {grid_position: 'TZOHBD,SPNFXX'}
-  components:
-  - type: Button
-    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: COLLECT, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: 'fa:file'}
-    name: btn_collect
-    layout_properties: {row: EFEHXB, width_xs: 4, col_xs: 2, width: 303.333}
-    event_bindings: {click: btn_collect_click}
-  - type: Button
-    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: CONNECT, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: 'fa:wifi'}
-    name: btn_connect
-    layout_properties: {row: EFEHXB, width_xs: 4, col_xs: 6, width: 303.333}
-    event_bindings: {click: btn_connect_click}
 - type: form:Footer
   properties: {}
   name: footer_1

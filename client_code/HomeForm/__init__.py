@@ -14,7 +14,7 @@ from ..HomeAnonComponent import HomeAnonComponent
 from ..RegisterLocationComponent import RegisterLocationComponent
 
 class HomeForm(HomeFormTemplate):
-  def __init__(self, **properties):
+  def __init__(self, launch_mode, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     # Any code you write here will run when the form opens.
@@ -24,7 +24,10 @@ class HomeForm(HomeFormTemplate):
     navigat.home_form = self
     # anvil.server.call('save_data', data)
     user = data_access.the_user()
-    self.set_account_state(user, data_access.is_app_online())
+    if launch_mode == "StartUp":
+      self.set_account_state(user, False)
+    else:
+      self.set_account_state(user, data_access.is_app_online())
     navigat.go_home()
     if not data_access.is_app_online():
        # local_storage['unsaved_data'] = data
@@ -121,8 +124,14 @@ class HomeForm(HomeFormTemplate):
     #   self.column_panel_content.cp_gps.add_component(GPSComponent)
 
   def set_account_state(self, user, online):
-    self.link_account.visible = user is not None
-    self.link_logout.visible = user is not None
+    if not online:
+      self.link_connect.visible = True
+      self.link_account.visible = False
+      self.link_logout.visible = False
+    else:
+      self.link_connect.visible = False
+      self.link_account.visible = user is not None
+      self.link_logout.visible = user is not None
     if online:
       self.link_login.visible = user is None
       self.link_register.visible = user is None
@@ -143,6 +152,15 @@ class HomeForm(HomeFormTemplate):
     self.set_account_state(user)
     # navigat.home_form = self
     # navigat.go_home()
+
+  def link_connect_click(self, **event_args):
+    if confirm("Does This Device Currently Have An Active Internet Connection?"):
+      user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+      if not user is None:
+        if not user['is_restricted']:
+          pass    # SHOW OTHER MENU OPTIONS   CHANGE HOME LINK TO COLLECT
+
+
 
 
 
