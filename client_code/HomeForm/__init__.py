@@ -26,6 +26,7 @@ class HomeForm(HomeFormTemplate):
     #   anvil.server.call('test_online')
     self.base_title = self.label_title.text
     navigat.home_form = self
+    CTconfig.setHomeForm(self)
     # anvil.server.call('save_data', data)
     user = data_access.the_user()
     if launch_mode == "StartUp":

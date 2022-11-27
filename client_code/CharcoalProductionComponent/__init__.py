@@ -11,6 +11,8 @@ from anvil.tables import app_tables
 import CERCS_CharTrac.navigat
 import CERCS_CharTrac.data_access
 from datetime import date, datetime, timezone
+from ..DEF_CP import DEF_CP
+from .. import CTconfig
 
 class CharcoalProductionComponent(CharcoalProductionComponentTemplate):
   def __init__(self, **properties):
@@ -18,11 +20,14 @@ class CharcoalProductionComponent(CharcoalProductionComponentTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
-    self.weight = 0
-    self.rate = 0
-    self.date = datetime.now(timezone.utc)
-    self.date_of_measurement.date = datetime.now(timezone.utc)  # date.today()
-    
+    for i in range(10):
+      self.def_card.add_component(DEF_CP())
+    def_list = self.def_card.get_components()
+    CTconfig.set_def(def_list)
+    for i in range(10):
+      # def_list[i].lb_project.text = f"{i}"
+      def_list[i].visible = False
+
   def button_save_click(self, **event_args):
     self.label_error_msg.visible = False
     error = self.sync_data()
@@ -55,9 +60,4 @@ class CharcoalProductionComponent(CharcoalProductionComponentTemplate):
         return "Unknown Error {}".format(x)
     
     return None
-    
-
-  def file_loader_1_change(self, file, **event_args):
-    """This method is called when a new file is loaded into this FileLoader"""
-    self.image_1.source = self.file_loader_1.file
-
+  

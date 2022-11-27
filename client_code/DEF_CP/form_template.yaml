@@ -5,7 +5,7 @@ components:
 - type: ColumnPanel
   properties: {role: card, col_widths: '{}'}
   name: card_1
-  layout_properties: {grid_position: 'YHVWVZ,SGMTIP'}
+  layout_properties: {grid_position: 'YHVWVZ,KALZDF'}
   components:
   - type: form:C6ZZPAPN4YYF5NVJ:Tabs
     properties:
@@ -30,6 +30,13 @@ components:
     name: grid_configuration
     layout_properties: {grid_position: 'IJFOSK,TWVDEG'}
     components:
+    - type: CheckBox
+      properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
+        foreground: '', allow_indeterminate: false, visible: true, text: Tick Box If Data Source Is Paper Record Or Other Medium,
+        font_size: null, font: '', spacing_above: small, spacing_below: none, italic: false,
+        background: yellow, bold: true, checked: false, underline: false}
+      name: cb_paper_data
+      layout_properties: {row: BXXWDI, width_xs: 12, col_xs: 0, width: 946}
     - type: Label
       properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'DATE / TIME:', font_size: null, font: '', spacing_above: small,
@@ -44,9 +51,12 @@ components:
         col_xs: 0
         width: 376.667
     - type: DatePicker
-      properties: {}
-      name: date_picker_1
-      layout_properties: {row: HOWEYH, width_xs: 7, col_xs: 5}
+      properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
+        placeholder: '', border: '', enabled: true, foreground: '', visible: true,
+        font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
+        date: '', min_date: '', background: '', bold: false, underline: false, format: ''}
+      name: dp_dt
+      layout_properties: {row: HOWEYH, width_xs: 7, col_xs: 5, width: 539.333}
     - type: Label
       properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'PROJECT:', font_size: null, font: '', spacing_above: small,
@@ -504,6 +514,41 @@ components:
     name: grid_photos
     layout_properties: {row: GMPNWU, width_xs: 3, col_xs: 3, grid_position: 'XTOGCQ,NUQFLD'}
     components:
+    - type: Label
+      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'Private Notes for Data Reviewer (Optional):', font_size: null,
+        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: ''}
+      name: lb_private_notes
+      layout_properties: {grid_position: 'XTOGCQ,VCPJHZ', row: CPPMMM, width_xs: 12,
+        col_xs: 0, width: 458}
+    - type: TextArea
+      properties: {role: null, align: left, height: '', tooltip: '', placeholder: '',
+        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+        auto_expand: true, font: '', spacing_above: small, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
+      name: ta_notes_private
+      layout_properties: {row: OZPMOL, width_xs: 12, col_xs: 0, width: 928}
+    - type: Label
+      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'Public Notes (Optional):', font_size: null, font: '',
+        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: ''}
+      name: lb_public_notes
+      layout_properties:
+        col_widths: {}
+        grid_position: CRFGBF,HEPOIG
+        row: GGJLTX
+        width_xs: 12
+        col_xs: 0
+        width: 946
+    - type: TextArea
+      properties: {role: null, align: left, height: '', tooltip: '', placeholder: '',
+        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+        auto_expand: true, font: '', spacing_above: small, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
+      name: ta_notes_public
+      layout_properties: {row: UQEOVX, width_xs: 12, col_xs: 0, width: 928}
     - type: Image
       properties: {role: null, vertical_align: center, height: '200', tooltip: '',
         border: '', foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,

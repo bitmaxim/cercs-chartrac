@@ -1,4 +1,4 @@
-from ._anvil_designer import Form1Template
+from ._anvil_designer import DEF_CPTemplate
 from anvil import *
 import anvil.server
 import anvil.google.auth, anvil.google.drive
@@ -10,7 +10,7 @@ from anvil.tables import app_tables
 from datetime import date, datetime, timezone
 from ..CTconfig import *
 
-class Form1(Form1Template):
+class DEF_CP(DEF_CPTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
