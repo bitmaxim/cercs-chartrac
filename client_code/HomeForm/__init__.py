@@ -218,6 +218,35 @@ class HomeForm(HomeFormTemplate):
       else:
         alert("Internet Connection Not Detected")
 
+  def link_ds_0_click(self, **event_args):
+    CTconfig.def_link_click(0)
+
+  def link_ds_1_click(self, **event_args):
+    CTconfig.def_link_click(1)
+ 
+  def link_ds_2_click(self, **event_args):
+    CTconfig.def_link_click(2)
+
+  def link_ds_3_click(self, **event_args):
+    CTconfig.def_link_click(3)
+
+  def link_ds_4_click(self, **event_args):
+    CTconfig.def_link_click(4)
+
+  def link_ds_5_click(self, **event_args):
+    CTconfig.def_link_click(5)
+
+  def link_ds_6_click(self, **event_args):
+    CTconfig.def_link_click(6)
+
+  def link_ds_7_click(self, **event_args):
+    CTconfig.def_link_click(7)
+
+  def link_ds_8_click(self, **event_args):
+    CTconfig.def_link_click(8)
+
+  def link_ds_9_click(self, **event_args):
+    CTconfig.def_link_click(9)
 
 
 

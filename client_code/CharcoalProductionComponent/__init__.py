@@ -21,9 +21,10 @@ class CharcoalProductionComponent(CharcoalProductionComponentTemplate):
 
     # Any code you write here will run when the form opens.
     for i in range(10):
-      self.def_card.add_component(DEF_CP())
-    def_list = self.def_card.get_components()
+      self.cp_def.add_component(DEF_CP())
+    def_list = self.cp_def.get_components()
     CTconfig.set_def(def_list)
+    CTconfig.set_cpc(self)
     for i in range(10):
       # def_list[i].lb_project.text = f"{i}"
       def_list[i].visible = False
@@ -60,4 +61,10 @@ class CharcoalProductionComponent(CharcoalProductionComponentTemplate):
         return "Unknown Error {}".format(x)
     
     return None
+
   
+
+  
+  
+
+

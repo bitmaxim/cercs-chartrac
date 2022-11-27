@@ -49,4 +49,8 @@ components:
         width_xs: 6
         col_xs: 6
         width: 458
+- type: ColumnPanel
+  properties: {}
+  name: cp_def
+  layout_properties: {grid_position: 'HVPIST,BIOERL'}
 is_package: true

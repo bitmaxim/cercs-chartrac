@@ -15,6 +15,21 @@ __dev_mode = False
 __def_list = []
 __current_card = -1
 __home_form = None
+__CPC = None
+
+def def_link_click(def_index):
+    def_list = get_def()
+    def_list[def_index].visible = True
+    current_def_index = get_current_def_index()
+    if current_def_index != def_index:
+      def_list[current_def_index].visible = False
+      set_current_def_index(def_index)
+
+
+def set_cpc(x):
+  global __CPC
+
+  __CPC = x
 
 def test_online_now():
   global __allow_excep
