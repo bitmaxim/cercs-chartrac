@@ -266,11 +266,11 @@ components:
       layout_properties: {row: IMSNAU, width_xs: 5, col_xs: 7, width: 376.667}
     - type: Label
       properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'BIOMASS TYPE:', font_size: null, font: '', spacing_above: small,
+        visible: false, text: 'BIOMASS TYPE:', font_size: null, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
         underline: false, icon: ''}
       name: lb_bt
-      layout_properties: {row: FZSZXG, width_xs: 5, col_xs: 0, width: 132.667}
+      layout_properties: {row: FZSZXG, width_xs: 5, col_xs: 0, width: 376.667}
     - type: DropDown
       properties:
         role: null
@@ -281,7 +281,7 @@ components:
         enabled: true
         foreground: ''
         items: []
-        visible: true
+        visible: false
         font_size: null
         font: ''
         spacing_above: small
@@ -298,4 +298,216 @@ components:
         row: FZSZXG
         width_xs: 7
         col_xs: 5
+        width: 539.333
+    - type: Label
+      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+        visible: false, text: 'PRE-LOADED WEIGHING CONTAINER WEIGHT*:', font_size: null,
+        font: '', spacing_above: small, icon_align: left, spacing_below: none, italic: false,
+        background: '', bold: true, underline: false, icon: ''}
+      name: lb_pwcw
+      layout_properties: {row: LPHSWX, width_xs: 7, col_xs: 0, width: 539.333}
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: xxx.xxx,
+        border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+        font: '', spacing_above: small, type: number, spacing_below: none, italic: false,
+        background: '', bold: false, underline: false}
+      name: tb_pwcw
+      layout_properties: {row: LPHSWX, width_xs: 3, col_xs: 7, width: 214}
+    - type: Label
+      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+        visible: false, text: kg, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: lb_kg_pwcw
+      layout_properties: {row: LPHSWX, width_xs: 2, col_xs: 10, width: 132.667}
+    - type: Label
+      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+        visible: false, text: '* Includes Barrel, Lid, Collar Clamp, and Wire Handle',
+        font_size: null, font: '', spacing_above: none, icon_align: left, spacing_below: small,
+        italic: false, background: '', bold: false, underline: false, icon: ''}
+      name: lb_note_pwcw
+      layout_properties: {row: CHLRUP, width_xs: 12, col_xs: 0, width: 946}
+    - type: Label
+      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+        visible: false, text: 'CHARCOAL REMOVAL OPERATION:', font_size: null, font: '',
+        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: true, underline: false, icon: ''}
+      name: lb_cro
+      layout_properties: {row: KLHJUQ, width_xs: 7, col_xs: 0, width: 539.333}
+    - type: FileLoader
+      properties:
+        role: null
+        show_state: true
+        align: left
+        tooltip: ''
+        border: ''
+        file_types: null
+        enabled: true
+        files: []
+        foreground: ''
+        visible: false
+        text: PHOTOGRAPH
+        font_size: null
+        font: ''
+        spacing_above: small
+        icon_align: left
+        spacing_below: small
+        italic: false
+        file: null
+        background: ''
+        bold: false
+        underline: false
+        multiple: false
+        icon: fa:upload
+      name: fl_photo_cro
+      layout_properties:
+        col_widths: {}
+        grid_position: LCTJDX,MKTNSR
+        row: KLHJUQ
+        width_xs: 5
+        col_xs: 7
+        width: 376.667
+    - type: Label
+      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+        visible: false, text: 'LOADED WEIGHING CONTAINER ON SCALE:', font_size: null,
+        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: true, underline: false, icon: ''}
+      name: lb_wcos
+      layout_properties:
+        col_widths: {}
+        grid_position: QZLWUX,KQPTPW
+        row: RDIUNH
+        width_xs: 7
+        col_xs: 0
+        width: 539.333
+    - type: FileLoader
+      properties:
+        role: null
+        show_state: true
+        align: left
+        tooltip: ''
+        border: ''
+        file_types: null
+        enabled: true
+        files: []
+        foreground: ''
+        visible: false
+        text: PHOTOGRAPH
+        font_size: null
+        font: ''
+        spacing_above: small
+        icon_align: left
+        spacing_below: small
+        italic: false
+        file: null
+        background: ''
+        bold: false
+        underline: false
+        multiple: false
+        icon: fa:upload
+      name: fl_photo_wcos
+      layout_properties:
+        col_widths: {}
+        grid_position: NNGZQA,JHAPQA
+        row: RDIUNH
+        width_xs: 5
+        col_xs: 7
+        width: 376.667
+    - type: Label
+      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+        visible: false, text: 'LOADED WEIGHING CONTAINER WEIGHT*:', font_size: null,
+        font: '', spacing_above: small, icon_align: left, spacing_below: none, italic: false,
+        background: '', bold: true, underline: false, icon: ''}
+      name: lb_pwcw_copy
+      layout_properties:
+        col_widths: {}
+        grid_position: GUVOFV,KXXTKZ
+        row: QUNDRS
+        width_xs: 7
+        col_xs: 0
+        width: 539.333
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: xxx.xxx,
+        border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+        font: '', spacing_above: small, type: number, spacing_below: none, italic: false,
+        background: '', bold: false, underline: false}
+      name: tb_lwcw
+      layout_properties:
+        col_widths: {}
+        grid_position: TDRXAT,NADGAN
+        row: QUNDRS
+        width_xs: 3
+        col_xs: 7
+        width: 214
+    - type: Label
+      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+        visible: false, text: kg, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: lb_kg_lwcw
+      layout_properties:
+        col_widths: {}
+        grid_position: INOKIK,ZTCTUB
+        row: QUNDRS
+        width_xs: 2
+        col_xs: 10
+        width: 132.667
+    - type: Label
+      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+        visible: false, text: '* Includes Barrel, Lid, Collar Clamp, and Wire Handle',
+        font_size: null, font: '', spacing_above: none, icon_align: left, spacing_below: small,
+        italic: false, background: '', bold: false, underline: false, icon: ''}
+      name: lb_note_lwcw
+      layout_properties:
+        col_widths: {}
+        grid_position: PJDTXZ,ZTKOEZ
+        row: MLJTNL
+        width_xs: 12
+        col_xs: 0
+        width: 946
+    - type: Label
+      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+        visible: false, text: 'NET CHARCOAL WEIGHT:', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+        underline: false, icon: ''}
+      name: lb_ncw
+      layout_properties: {row: ENTZDI, width_xs: 7, col_xs: 0, width: 539.333}
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: xxx.xx,
+        border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+        font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
+      name: tb_ncw
+      layout_properties: {row: ENTZDI, width_xs: 3, col_xs: 7, width: 214}
+    - type: Label
+      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+        visible: false, text: kg, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: lb_kg_ncw
+      layout_properties:
+        col_widths: {}
+        grid_position: PEKUIF,HZCINW
+        row: ENTZDI
+        width_xs: 2
+        col_xs: 10
+        width: 132.667
+    - type: Image
+      properties: {role: null, vertical_align: center, height: '200', tooltip: '',
+        border: '', foreground: '', visible: false, display_mode: shrink_to_fit, spacing_above: small,
+        source: '', spacing_below: small, background: '', horizontal_align: center}
+      name: img_koic
+      layout_properties: {row: TTDLVX, width_xs: 3, col_xs: 0, width: 214}
+    - type: Image
+      properties: {role: null, vertical_align: center, height: '200', tooltip: '',
+        border: '', foreground: '', visible: false, display_mode: shrink_to_fit, spacing_above: small,
+        source: '', spacing_below: small, background: '', horizontal_align: center}
+      name: img_cro
+      layout_properties: {row: WFKZZD, width_xs: 3, col_xs: 0, width: 214}
+    - type: Image
+      properties: {role: null, vertical_align: center, height: '200', tooltip: '',
+        border: '', foreground: '', visible: false, display_mode: shrink_to_fit, spacing_above: small,
+        source: '', spacing_below: small, background: '', horizontal_align: center}
+      name: img_lwcos
+      layout_properties: {row: RGCCLN, width_xs: 3, col_xs: 0, width: 214}
 is_package: true
