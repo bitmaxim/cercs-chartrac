@@ -85,34 +85,34 @@ def setLauncherLinkLabel(ksn, ko):
     return
   x = getHomeForm()
   if ksn == None:
-    tksn = ""
+    tksn = "(Unspecified)"
   else:
     tksn = ksn
   if ko == None:
-    tko = ""
+    tko = "(Unspecified)"
   else:
     tko = ko
   labl = f"Kiln {tksn} - {tko}"
   if i == 0:
-    x.link_d0.text = labl
+    x.link_ds_0.text = labl
   elif i == 1:
-    x.link_d1.text = labl
+    x.link_ds_1.text = labl
   elif i == 2:
-    x.link_d2.text = labl
+    x.link_ds_2.text = labl
   elif i == 3:
-    x.link_d3.text = labl
+    x.link_ds_3.text = labl
   elif i == 4:
-    x.link_d4.text = labl
+    x.link_ds_4.text = labl
   elif i == 5:
-    x.link_d5.text = labl
+    x.link_ds_5.text = labl
   elif i == 6:
-    x.link_d6.text = labl
+    x.link_ds_6.text = labl
   elif i == 7:
-    x.link_d7.text = labl
+    x.link_ds_7.text = labl
   elif i == 8:
-    x.link_d8.text = labl
+    x.link_ds_8.text = labl
   elif i == 9:
-    x.link_d9.text = labl
+    x.link_ds_9.text = labl
 
   
 
