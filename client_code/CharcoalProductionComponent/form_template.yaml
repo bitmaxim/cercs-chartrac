@@ -10,46 +10,6 @@ components:
   name: label_1
   layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{}'}
-  name: def_card
-  layout_properties: {grid_position: 'GCTXWC,HAKCVM'}
-  components:
-  - type: GridPanel
-    properties: {}
-    name: grid_panel_1
-    layout_properties: {grid_position: 'RFCZEK,NABVED'}
-    components:
-    - type: Label
-      properties: {role: subheading, align: center, tooltip: '', border: '', foreground: '#FF0000',
-        visible: false, text: ERROR MESSAGE, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: lb_error_msg
-      layout_properties: {grid_position: 'YEAOZS,MFRVUE', row: KXWXJP, width_xs: 12,
-        col_xs: 0, width: 946}
-    - type: Button
-      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: SUBMIT, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: btn_submit
-      layout_properties: {grid_position: 'JAOTKT,ECOXXB', row: KPGPZE, width_xs: 6,
-        col_xs: 0, width: 458}
-      event_bindings: {click: button_save_click}
-    - type: Button
-      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: Cancel, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: btn_cancel
-      layout_properties:
-        col_widths: {}
-        grid_position: SETWXG,VOTNVH
-        row: KPGPZE
-        width_xs: 6
-        col_xs: 6
-        width: 458
-- type: ColumnPanel
   properties: {}
   name: cp_def
   layout_properties: {grid_position: 'HVPIST,BIOERL'}

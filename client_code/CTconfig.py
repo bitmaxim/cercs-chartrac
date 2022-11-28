@@ -16,7 +16,38 @@ __def_list = []
 __current_card = -1
 __home_form = None
 __CPC = None
+__num1 = 0
+__num2 = 0
+__num3 = 0
 
+def setNums(num1, num2, num3):
+  global __num1
+  global __num2
+  global __num3
+
+  __num1 = num1
+  __num2 = num2
+  __num3 = num3
+
+def getNum1():
+  global __num1
+
+  return(__num1)
+
+def getNum2():
+  global __num2
+
+  return(__num2)
+
+def getNum3():
+  global __num3
+
+  return(__num3)
+
+def UnHideMenu():
+  x = getHomeForm()
+  x.cp_menu_def.visible = True
+  
 def def_link_click(def_index):
     def_list = get_def()
     def_list[def_index].visible = True

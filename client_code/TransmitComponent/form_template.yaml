@@ -1,65 +1,80 @@
 container:
   type: ColumnPanel
-  properties: {col_widths: '{}'}
+  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: mobile, col_spacing: medium, spacing_above: large, col_widths: '{}',
+    spacing_below: small, background: ''}
 components:
 - type: Label
   properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: FINALIZE AND TRANSMIT, font_size: 20, font: '', spacing_above: small,
+    visible: true, text: REVIEW AND TRANSMIT, font_size: 20, font: '', spacing_above: small,
     icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
     underline: false, icon: ''}
   name: label_1
   layout_properties: {grid_position: 'BFBWRA,RTWCPR'}
-- type: RepeatingPanel
-  properties: {item_template: TransmitComponent.ItemTemplate1}
-  name: repeating_panel_1
-  layout_properties: {grid_position: 'MTDJCZ,VTHVEA'}
-- type: TextArea
-  properties: {role: null, align: left, height: '', tooltip: '', placeholder: Enter PRIVATE Notes and Narrative (Optional),
-    border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-    auto_expand: false, font: '', spacing_above: small, spacing_below: small, italic: false,
-    background: '', bold: false, underline: false}
-  name: text_area_1_copy
-  layout_properties:
-    col_widths: {}
-    grid_position: NPKOYB,IZEZLO
-- type: TextArea
-  properties: {role: null, align: left, height: '', tooltip: '', placeholder: Enter PUBLIC Notes and Narrative (Optional),
-    border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-    auto_expand: false, font: '', spacing_above: small, spacing_below: small, italic: false,
-    background: '', bold: false, underline: false}
-  name: text_area_1
-  layout_properties: {grid_position: 'CFNCKU,KCERJE'}
-- type: FileLoader
-  properties:
-    role: null
-    show_state: true
-    align: center
-    tooltip: ''
-    border: ''
-    file_types: null
-    enabled: true
-    files: []
-    foreground: ''
-    visible: true
-    text: Upload Cover Photo for Public Narrative
-    font_size: null
-    font: ''
-    spacing_above: small
-    icon_align: left
-    spacing_below: small
-    italic: false
-    file: null
-    background: ''
-    bold: false
-    underline: false
-    multiple: false
-    icon: fa:upload
-  name: file_loader_1
-  layout_properties: {grid_position: 'IMZJTP,UTGPPY'}
-- type: Image
+- type: GridPanel
   properties: {}
-  name: image_1
-  layout_properties: {grid_position: 'AHDRMI,JNZZLQ'}
+  name: grid_panel_1
+  layout_properties: {grid_position: 'MUIXJV,PXOKIT'}
+  components:
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: Date / Time, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_2
+    layout_properties: {row: BKNQQR, width_xs: 6, col_xs: 0, width: 136.667}
+  - type: DatePicker
+    properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
+      placeholder: '', border: '', enabled: true, foreground: '', visible: true, font_size: null,
+      font: '', spacing_above: small, spacing_below: small, italic: false, date: '',
+      min_date: '', background: '', bold: false, underline: false, format: ''}
+    name: dp
+    layout_properties: {row: BKNQQR, width_xs: 6, col_xs: 6, width: 289}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: 'Unloaded Weight (kg):', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_3
+    layout_properties: {row: VSTPEB, width_xs: 6, col_xs: 0, width: 470}
+  - type: Label
+    properties: {}
+    name: num1
+    layout_properties: {row: VSTPEB, width_xs: 6, col_xs: 6}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: 'Loaded Weight (kg):', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_3_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: YPMWWW,RANOVT
+      row: CTHXQV
+      width_xs: 6
+      col_xs: 0
+      width: 470
+  - type: Label
+    properties: {}
+    name: num2
+    layout_properties: {row: CTHXQV, width_xs: 6, col_xs: 6}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: 'Net Charcoal Produced (kg):', font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: ''}
+    name: label_3_copy_2
+    layout_properties:
+      col_widths: {}
+      grid_position: HUVKUF,DNLZIF
+      row: NDKAZM
+      width_xs: 6
+      col_xs: 0
+      width: 470
+  - type: Label
+    properties: {}
+    name: num3
+    layout_properties: {row: NDKAZM, width_xs: 6, col_xs: 6}
 - type: Button
   properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
     foreground: '', visible: true, text: TRANSMIT, font_size: null, font: '', spacing_above: small,
@@ -67,4 +82,5 @@ components:
     underline: false, icon: ''}
   name: button_1
   layout_properties: {grid_position: 'OQCYQG,BWCNXK'}
+  event_bindings: {click: button_1_click}
 is_package: true

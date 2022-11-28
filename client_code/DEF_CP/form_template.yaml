@@ -37,6 +37,7 @@ components:
         background: yellow, bold: true, checked: false, underline: false}
       name: cb_paper_data
       layout_properties: {row: BXXWDI, width_xs: 12, col_xs: 0, width: 946}
+      event_bindings: {change: cb_paper_data_change}
     - type: Label
       properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'DATE / TIME:', font_size: null, font: '', spacing_above: small,
@@ -67,9 +68,9 @@ components:
         col_xs: 0, width: 376.667}
     - type: Label
       properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: Biochar Pamoja, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+        visible: true, text: PSA Personal Biochar Operations, font_size: null, font: '',
+        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: ''}
       name: lb_project_name
       layout_properties: {row: BHYOLV, width_xs: 7, col_xs: 5, width: 539.333}
     - type: Label
@@ -88,7 +89,7 @@ components:
         border: ''
         enabled: true
         foreground: ''
-        items: []
+        items: [Home, B-Flat, Nica House]
         visible: true
         font_size: null
         font: ''
@@ -123,7 +124,7 @@ components:
         border: ''
         enabled: true
         foreground: ''
-        items: []
+        items: [1 (Paul Anderson)]
         visible: true
         font_size: null
         font: ''
@@ -181,7 +182,7 @@ components:
         border: ''
         enabled: true
         foreground: ''
-        items: []
+        items: ['1', '2', '3']
         visible: true
         font_size: null
         font: ''
@@ -194,6 +195,7 @@ components:
         include_placeholder: true
       name: dd_ksn
       layout_properties: {row: JOQKVR, width_xs: 7, col_xs: 5, width: 539.333}
+      event_bindings: {change: dd_ksn_change}
     - type: Label
       properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'KILN OPERATOR:', font_size: null, font: '', spacing_above: small,
@@ -216,7 +218,7 @@ components:
         border: ''
         enabled: true
         foreground: ''
-        items: []
+        items: [1 (Paul Anderson), 2 (Noeli Anderson)]
         visible: true
         font_size: null
         font: ''
@@ -455,6 +457,7 @@ components:
         width_xs: 3
         col_xs: 7
         width: 214
+      event_bindings: {change: tb_lwcw_change}
     - type: Label
       properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: kg, font_size: null, font: '', spacing_above: small,

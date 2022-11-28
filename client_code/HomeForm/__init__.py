@@ -214,6 +214,7 @@ class HomeForm(HomeFormTemplate):
             self.link_register_associate.visible = True
             self.link_biomass_configurator.visible = True
             self.link_gps.visible = True
+            self.link_transmit.visible = True
             
       else:
         alert("Internet Connection Not Detected")

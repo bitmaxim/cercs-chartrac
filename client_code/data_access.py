@@ -76,15 +76,15 @@ def my_projects():
   return __user_projects
 
 
-def add_measurement(record_date, weight_in_pounds, resting_heart_rate):
+def add_measurement(record_date, weight_in_pounds, resting_heart_rate, x):
   global __app_online
   global __measurements
   
   __measurements = []
-  if __app_online:
-    return anvil.server.call('add_measurement', record_date, weight_in_pounds, resting_heart_rate)
-  else:
-    pass
+  # if __app_online:
+  return anvil.server.call('add_measurement', record_date, weight_in_pounds, resting_heart_rate, x)
+  # else:
+  #   pass
 
 def add_location(loctype, project, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2, namephoto1, namephoto2):
   global __app_online

@@ -28,6 +28,7 @@ class CharcoalProductionComponent(CharcoalProductionComponentTemplate):
     for i in range(10):
       # def_list[i].lb_project.text = f"{i}"
       def_list[i].visible = False
+    CTconfig.UnHideMenu()
 
   def button_save_click(self, **event_args):
     self.label_error_msg.visible = False
