@@ -1,4 +1,4 @@
-from ._anvil_designer import HomeDetailsComponentTemplate
+from ._anvil_designer import LoadProjectComponentTemplate
 from anvil import *
 import plotly.graph_objects as go
 import anvil.server
@@ -12,12 +12,14 @@ from anvil.tables import app_tables
 import CERCS_CharTrac.data_access
 import CERCS_CharTrac.navigat
 from .. import data_access
+from .. import CTconfig
 
-class HomeDetailsComponent(HomeDetailsComponentTemplate):
+class LoadProjectComponent(LoadProjectComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
+    self.lb_project_loaded.visible = False
     user = data_access.the_user()
     uemail = user['email']
     y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=uemail)]
@@ -42,15 +44,21 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
       self.lb_projname.visible = True
       self.my_role.text = self.dd_projname.items[0][1]['Role']['Role']
       CERCS_CharTrac.data_access.set_cur_user_project(self.dd_projname.items[0][1])
-      measurements = CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
+      measurements = []  # CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
+      self.lb_project_loaded.visible = True
+      self.toggle_menu_items(True)
     else:
       if CERCS_CharTrac.data_access.get_cur_user_project() != None:
         self.dd_projname.selected_value = CERCS_CharTrac.data_access.get_cur_user_project()
         self.my_role.text = self.dd_projname.selected_value['Role']['Role']
-        measurements = CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
+        measurements = []  # CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
+        self.lb_project_loaded.visible = True
+        self.toggle_menu_items(True)
       else:
         self.my_role.text = "(No Role)"
         measurements = []
+        self.lb_project_loaded.visible = False
+        self.toggle_menu_items(False)
       self.lb_dd_projname.visible = True
       self.dd_projname.visible = True
       self.lb_lb_projname.visible = False
@@ -59,15 +67,30 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
     if len(measurements) > 0:
       for m in measurements:
         print("{} {} {}".format(m['RecordDate'], m['Cumulative'], m["RunWeight"]))
-      self.card_no_data.visible = False
+      # self.card_no_data.visible = False
       self.card_with_data.visible = True
       self.setup_graph()
       self.load_data()
     else:
-      self.card_no_data.visible = True
+      # self.card_no_data.visible = True
       self.card_with_data.visible = False
     
-  
+  def toggle_menu_items(self, turnon):
+    h = CTconfig.getHomeForm()
+    h.link_transmit.visible = turnon
+    h.spacer_1.visible = turnon
+    h.link_charcoal_production.visible = turnon
+    h.link_charcoal_storage.visible = turnon
+    h.link_biochar_activation.visible = turnon
+    h.link_biochar_siting.visible = turnon
+    h.spacer_2.visible = turnon
+    h.link_register_location.visible = turnon
+    h.link_register_asset.visible = turnon
+    h.link_register_associate.visible = turnon
+    h.link_biomass_configurator.visible = turnon
+    # h.spacer_3.visible = turnon
+    
+
   def setup_graph(self):
     self.plot_weight_history.layout.title = 'Most Recent Kiln Production Cycles'
     
@@ -126,19 +149,22 @@ class HomeDetailsComponent(HomeDetailsComponentTemplate):
       # self.lb_lb_projname.visible = False
       # self.lb_projname.visible = False
       self.my_role.text = "(No Role)"
-      
-      self.card_no_data.visible = True
+      self.lb_project_loaded.visible = False
+      self.toggle_menu_items(False)
+      # self.card_no_data.visible = True
       self.card_with_data.visible = False
     else:
       self.my_role.text = self.dd_projname.selected_value['Role']['Role']
-      measurements = CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
+      self.toggle_menu_items(True)
+      self.lb_project_loaded.visible = True
+      measurements = []  # CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
       if len(measurements) > 0:
         for m in measurements:
           print("{} {} {}".format(m['RecordDate'], m['Cumulative'], m["RunWeight"]))
-        self.card_no_data.visible = False
+        # self.card_no_data.visible = False
         self.card_with_data.visible = True
         self.setup_graph()
         self.load_data()
       else:
-        self.card_no_data.visible = True
+        # self.card_no_data.visible = True
         self.card_with_data.visible = False

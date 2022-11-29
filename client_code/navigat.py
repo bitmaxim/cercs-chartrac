@@ -24,9 +24,9 @@ from RegisterLocationComponent import RegisterLocationComponent
 from RegisterAssetComponent import RegisterAssetComponent
 from RegisterAssociateComponent import RegisterAssociateComponent
 from BiomassConfiguratorComponent import BiomassConfiguratorComponent
-from HomeAnonComponent import HomeAnonComponent
+from SplashComponent import SplashComponent
 from AccountComponent import AccountComponent
-from HomeDetailsComponent import HomeDetailsComponent
+from LoadProjectComponent import LoadProjectComponent
 from GPSComponent import GPSComponent
 from TransmitComponent import TransmitComponent
 from .RestrictedAccessComponent import RestrictedAccessComponent
@@ -47,11 +47,11 @@ def go_charcoal_production():
     
     user = require_account()
     if not user:
-      go_home()
+      go_splash()
       return
-    elif user['is_restricted'] == True:
-      form = get_form()
-      form.load_component(RestrictedAccessComponent())
+    # elif user['is_restricted'] == True:
+    #  form = get_form()
+    #  form.load_component(RestrictedAccessComponent())
     else:
       form = get_form()
       form.load_component(CharcoalProductionComponent())
@@ -63,7 +63,7 @@ def go_charcoal_storage():
     
     user = require_account()
     if not user:
-      go_home()
+      go_splash()
       return
     elif user['is_restricted'] == True:
       form = get_form()
@@ -79,7 +79,7 @@ def go_biochar_activation():
     
     user = require_account()
     if not user:
-      go_home()
+      go_splash()
       return
     elif user['is_restricted'] == True:
       form = get_form()
@@ -95,7 +95,7 @@ def go_biochar_siting():
     
     user = require_account()
     if not user:
-      go_home()
+      go_splash()
       return
     elif user['is_restricted'] == True:
       form = get_form()
@@ -110,11 +110,11 @@ def go_register_location():
     
     user = require_account()
     if not user:
-      go_home()
+      go_splash()
       return
-    # elif user['is_restricted'] == True:
-    #   form = get_form()
-    #   form.load_component(RestrictedAccessComponent())
+    elif user['is_restricted'] == True:
+      form = get_form()
+      form.load_component(RestrictedAccessComponent())
     else:
       form = get_form()
       form.load_component(RegisterLocationComponent())
@@ -125,7 +125,7 @@ def go_register_asset():
     
     user = require_account()
     if not user:
-      go_home()
+      go_splash()
       return
     elif user['is_restricted'] == True:
       form = get_form()
@@ -140,7 +140,7 @@ def go_register_associate():
     
     user = require_account()
     if not user:
-      go_home()
+      go_splash()
       return
     elif user['is_restricted'] == True:
       form = get_form()
@@ -155,7 +155,7 @@ def go_biomass_configurator():
     
     user = require_account()
     if not user:
-      go_home()
+      go_splash()
       return
     elif user['is_restricted'] == True:
       form = get_form()
@@ -169,7 +169,7 @@ def go_gps():
   set_active_nav('gps')
   user = require_account()
   if not user:
-    go_home()
+    go_splash()
     return
   elif user['is_restricted'] == True:
     form = get_form()
@@ -183,24 +183,29 @@ def go_transmit():
   set_active_nav('transmit')
   user = require_account()
   if not user:
-    go_home()
+    go_splash()
     return
-  elif user['is_restricted'] == True:
-    form = get_form()
-    form.load_component(RestrictedAccessComponent())
+  # elif user['is_restricted'] == True:
+  #   form = get_form()
+  #   form.load_component(RestrictedAccessComponent())
   else:
     form = get_form()
     form.load_component(TransmitComponent())
-  
-def go_home():
-  set_title("")
-  set_active_nav('home')
+
+def go_splash():
+  form = get_form()
+  # user = data_access.the_user()
+  form.load_component(SplashComponent())
+
+def go_load_project():
+  set_title("Load Project")
+  set_active_nav('loadproject')
   form = get_form()
   user = data_access.the_user()
   if user:
-    form.load_component(HomeDetailsComponent())
+    form.load_component(LoadProjectComponent())
   else:
-    form.load_component(HomeAnonComponent())
+    form.load_component(SplashComponent())
 
 def go_account():
   set_title("Your Account")

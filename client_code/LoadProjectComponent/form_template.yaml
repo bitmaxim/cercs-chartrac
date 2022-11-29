@@ -1,0 +1,122 @@
+container:
+  type: ColumnPanel
+  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: never, col_spacing: medium, spacing_above: small, col_widths: '{}', spacing_below: small,
+    background: ''}
+components:
+- type: Label
+  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+    visible: true, text: LOAD PROJECT, font_size: 28, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: 'fa:star'}
+  name: label_1
+  layout_properties:
+    col_widths: {}
+    grid_position: STASVR,QHDVFS
+- type: ColumnPanel
+  properties: {role: card, col_widths: '{}'}
+  name: card_1
+  layout_properties: {grid_position: 'AXJWND,ZTDPVK'}
+  components:
+  - type: GridPanel
+    properties: {}
+    name: grid_panel_1
+    layout_properties: {grid_position: 'MPIZUO,SPNQCK'}
+    components:
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'Project Name: ', font_size: 18, font: '', spacing_above: small,
+        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: lb_dd_projname
+      layout_properties: {grid_position: 'HBADLF,NTEHHQ', row: QNCSFA, width_xs: 6,
+        col_xs: 0, width: 458}
+    - type: DropDown
+      properties:
+        role: null
+        align: left
+        tooltip: ''
+        placeholder: (Select)
+        border: ''
+        enabled: true
+        foreground: ''
+        items: []
+        visible: true
+        font_size: null
+        font: ''
+        spacing_above: small
+        spacing_below: none
+        italic: false
+        background: ''
+        bold: false
+        underline: false
+        include_placeholder: true
+      name: dd_projname
+      layout_properties:
+        col_widths: {}
+        grid_position: HBADLF,NXSPXR
+        row: QNCSFA
+        width_xs: 6
+        col_xs: 6
+        width: 458
+      event_bindings: {change: dd_projname_change}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'Project Name: ', font_size: 18, font: '', spacing_above: none,
+        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: lb_lb_projname
+      layout_properties:
+        col_widths: {}
+        grid_position: FUAUBV,ELJOEJ
+        row: BZRZBX
+        width_xs: 6
+        col_xs: 0
+    - type: Label
+      properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: '', font_size: null, font: '', spacing_above: none, icon_align: left,
+        spacing_below: none, italic: false, background: '', bold: false, underline: false,
+        icon: ''}
+      name: lb_projname
+      layout_properties: {grid_position: 'FUAUBV,XFWDTV', row: BZRZBX, width_xs: 6,
+        col_xs: 6}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'My Role: ', font_size: 18, font: '', spacing_above: none,
+        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: lb_myrole
+      layout_properties:
+        col_widths: {}
+        grid_position: WTSOGO,XRXZOZ
+        row: AORNKL
+        width_xs: 6
+        col_xs: 0
+    - type: Label
+      properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: (No Role), font_size: null, font: '', spacing_above: none,
+        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: my_role
+      layout_properties: {grid_position: 'WTSOGO,XMBDEY', row: AORNKL, width_xs: 6,
+        col_xs: 6}
+    - type: Label
+      properties: {role: subheading, align: center, tooltip: '', border: '', foreground: '',
+        visible: false, text: PROJECT LOADED - CHOOSE MENU OPTION, font_size: null,
+        font: '', spacing_above: large, icon_align: left, spacing_below: small, italic: false,
+        background: yellow, bold: true, underline: false, icon: 'fa:check'}
+      name: lb_project_loaded
+      layout_properties: {row: GNQZOS, width_xs: 12, col_xs: 0, width: 946}
+- type: ColumnPanel
+  properties: {role: card, tooltip: '', border: '', foreground: '', visible: false,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+    spacing_below: small, background: ''}
+  name: card_with_data
+  layout_properties: {grid_position: 'VEYBVM,OTUDBQ'}
+  components:
+  - type: Plot
+    properties: {spacing_above: small, spacing_below: small, height: 450, visible: false,
+      tooltip: '', interactive: true}
+    name: plot_weight_history
+    layout_properties: {grid_position: 'ZDMNEK,ALUWOD'}
+is_package: true

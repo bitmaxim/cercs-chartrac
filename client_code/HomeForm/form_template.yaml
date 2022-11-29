@@ -76,22 +76,118 @@ components:
   components:
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Home, font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:home'}
-    name: link_home
+      visible: false, text: Load Project, font_size: null, wrap_on: mobile, font: '',
+      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:star'}
+    name: link_load_project
     layout_properties: {grid_position: 'ICMDJQ,CMBHAM'}
-    event_bindings: {click: click_home}
+    event_bindings: {click: click_load_project}
     components: []
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
+      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
+    name: link_ds_0
+    layout_properties: {grid_position: 'XDXGZF,ZQLPHS'}
+    components: []
+    event_bindings: {click: link_ds_0_click}
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
+      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
+    name: link_ds_1
+    layout_properties: {grid_position: 'ESISNS,WOBSFK'}
+    event_bindings: {click: link_ds_1_click}
+    components: []
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
+      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
+    name: link_ds_2
+    layout_properties: {grid_position: 'RTQVFJ,CALTRG'}
+    event_bindings: {click: link_ds_2_click}
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
+      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
+    name: link_ds_3
+    layout_properties: {grid_position: 'JAXDPW,HNAJPA'}
+    components: []
+    event_bindings: {click: link_ds_3_click}
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
+      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
+    name: link_ds_4
+    layout_properties: {grid_position: 'XMHCCO,KEVSCM'}
+    event_bindings: {click: link_ds_4_click}
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
+      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
+    name: link_ds_5
+    layout_properties: {grid_position: 'LFQGPT,FMHAHI'}
+    event_bindings: {click: link_ds_5_click}
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
+      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
+    name: link_ds_6
+    layout_properties: {grid_position: 'YSBKVE,BKYNOI'}
+    event_bindings: {click: link_ds_6_click}
+    components: []
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
+      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
+    name: link_ds_7
+    layout_properties: {grid_position: 'EJEUJC,EWWYXH'}
+    event_bindings: {click: link_ds_7_click}
+    components: []
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
+      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
+    name: link_ds_8
+    layout_properties: {grid_position: 'OVQPVE,THUAGZ'}
+    event_bindings: {click: link_ds_8_click}
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
+      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
+    name: link_ds_9
+    layout_properties: {grid_position: 'SNRQUH,KZTJSV'}
+    event_bindings: {click: link_ds_9_click}
+    components: []
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: TRANSMIT, font_size: null, wrap_on: mobile, font: '',
+      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:check'}
+    name: link_transmit
+    layout_properties: {grid_position: 'OWZOUO,KACWQB', slot: default}
+    event_bindings: {click: click_transmit}
   - type: Spacer
     properties: {visible: false, spacing_above: small, spacing_below: small, height: '10',
       tooltip: ''}
-    name: spacer_3
+    name: spacer_1
     layout_properties: {grid_position: 'YCWKIZ,FRMVTO', row_background: 'theme:Gray
         200'}
   - type: Link
     properties: {role: clnav, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Charcoal Production, font_size: null, wrap_on: mobile,
+      visible: false, text: Charcoal Production, font_size: null, wrap_on: mobile,
       font: '', col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
       spacing_below: small, italic: false, background: '', bold: false, underline: false,
       icon: 'fa:balance-scale'}
@@ -101,7 +197,7 @@ components:
     components: []
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Charcoal Storage, font_size: null, wrap_on: mobile, font: '',
+      visible: false, text: Charcoal Storage, font_size: null, wrap_on: mobile, font: '',
       col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
       spacing_below: small, italic: false, background: '', bold: false, underline: false,
       icon: 'fa:cubes'}
@@ -111,8 +207,8 @@ components:
     event_bindings: {click: click_charcoal_storage}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Biochar Activation, font_size: null, wrap_on: mobile, font: '',
-      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
+      visible: false, text: Biochar Activation, font_size: null, wrap_on: mobile,
+      font: '', col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
       spacing_below: small, italic: false, background: '', bold: false, underline: false,
       icon: 'fa:tint'}
     name: link_biochar_activation
@@ -123,7 +219,7 @@ components:
     event_bindings: {click: click_biochar_activation}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Biochar Siting, font_size: null, wrap_on: mobile, font: '',
+      visible: false, text: Biochar Siting, font_size: null, wrap_on: mobile, font: '',
       col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
       spacing_below: small, italic: false, background: '', bold: false, underline: false,
       icon: 'fa:globe'}
@@ -136,7 +232,7 @@ components:
   - type: Spacer
     properties: {visible: false, spacing_above: small, spacing_below: small, height: '10',
       tooltip: ''}
-    name: spacer_1
+    name: spacer_2
     layout_properties: {grid_position: 'KHCDXN,XDXVAD', row_background: 'theme:Gray
         200'}
   - type: Link
@@ -180,7 +276,7 @@ components:
   - type: Spacer
     properties: {visible: false, spacing_above: small, spacing_below: small, height: '10',
       tooltip: ''}
-    name: spacer_2
+    name: spacer_3
     layout_properties: {grid_position: 'SMFZWM,IUFUKL', row_background: 'theme:Gray
         200'}
   - type: Link
@@ -193,15 +289,6 @@ components:
     data_bindings: []
     event_bindings: {click: click_gps}
     components: []
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: TRANSMIT, font_size: null, wrap_on: mobile, font: '',
-      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:check'}
-    name: link_transmit
-    layout_properties: {grid_position: 'ATRBSQ,EIXLFH', slot: default}
-    event_bindings: {click: click_transmit}
   - type: Spacer
     properties: {visible: false, spacing_above: small, spacing_below: small, height: '10',
       tooltip: ''}
@@ -215,101 +302,7 @@ components:
       spacing_below: small, background: ''}
     name: cp_menu_def
     layout_properties: {grid_position: 'TUBIMQ,DFRRWD'}
-    components:
-    - type: Link
-      properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: (Blank), font_size: null, wrap_on: mobile, font: '',
-        col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
-        spacing_below: small, italic: false, background: '', bold: false, underline: false,
-        icon: 'fa:file'}
-      name: link_ds_0
-      layout_properties: {grid_position: 'GMJJOZ,ZIQHVH'}
-      components:
-      - type: Link
-        properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: (Blank), font_size: null, wrap_on: mobile, font: '',
-          col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-          spacing_below: small, italic: false, background: '', bold: false, underline: false,
-          icon: 'fa:file'}
-        name: link_ds_1
-        layout_properties: {grid_position: 'CMPUUQ,BKXNBY'}
-        event_bindings: {click: link_ds_1_click}
-      - type: Link
-        properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: (Blank), font_size: null, wrap_on: mobile, font: '',
-          col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-          spacing_below: small, italic: false, background: '', bold: false, underline: false,
-          icon: 'fa:file'}
-        name: link_ds_2
-        layout_properties: {grid_position: 'HCEIWD,WMOAEE'}
-        event_bindings: {click: link_ds_2_click}
-      - type: Link
-        properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: (Blank), font_size: null, wrap_on: mobile, font: '',
-          col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
-          spacing_below: small, italic: false, background: '', bold: false, underline: false,
-          icon: 'fa:file'}
-        name: link_ds_3
-        layout_properties: {grid_position: 'ECQWNF,GSOTLW'}
-        components: []
-        event_bindings: {click: link_ds_3_click}
-      - type: Link
-        properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: (Blank), font_size: null, wrap_on: mobile, font: '',
-          col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-          spacing_below: small, italic: false, background: '', bold: false, underline: false,
-          icon: 'fa:file'}
-        name: link_ds_4
-        layout_properties: {grid_position: 'TKUZNM,MCUKPJ'}
-        event_bindings: {click: link_ds_4_click}
-      - type: Link
-        properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: (Blank), font_size: null, wrap_on: mobile, font: '',
-          col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-          spacing_below: small, italic: false, background: '', bold: false, underline: false,
-          icon: 'fa:file'}
-        name: link_ds_5
-        layout_properties: {grid_position: 'ALDLQQ,HNFPKV'}
-        event_bindings: {click: link_ds_5_click}
-      - type: Link
-        properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: (Blank), font_size: null, wrap_on: mobile, font: '',
-          col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
-          spacing_below: small, italic: false, background: '', bold: false, underline: false,
-          icon: 'fa:file'}
-        name: link_ds_6
-        layout_properties: {grid_position: 'AZIGKT,YLSWRP'}
-        event_bindings: {click: link_ds_6_click}
-        components: []
-      - type: Link
-        properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: (Blank), font_size: null, wrap_on: mobile, font: '',
-          col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
-          spacing_below: small, italic: false, background: '', bold: false, underline: false,
-          icon: 'fa:file'}
-        name: link_ds_7
-        layout_properties: {grid_position: 'BAEMPB,HIWENR'}
-        event_bindings: {click: link_ds_7_click}
-        components: []
-      - type: Link
-        properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: (Blank), font_size: null, wrap_on: mobile, font: '',
-          col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-          spacing_below: small, italic: false, background: '', bold: false, underline: false,
-          icon: 'fa:file'}
-        name: link_ds_8
-        layout_properties: {grid_position: 'PHAKZT,BUJQVP'}
-        event_bindings: {click: link_ds_8_click}
-      - type: Link
-        properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: (Blank), font_size: null, wrap_on: mobile, font: '',
-          col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-          spacing_below: small, italic: false, background: '', bold: false, underline: false,
-          icon: 'fa:file'}
-        name: link_ds_9
-        layout_properties: {grid_position: 'JHMBGM,YDHRIL'}
-        event_bindings: {click: link_ds_9_click}
-      event_bindings: {click: link_ds_0_click}
+    components: []
   event_bindings: {show: column_panel_1_show}
 - type: Label
   properties: {role: headline}

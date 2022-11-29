@@ -11,11 +11,11 @@ from anvil_extras.storage import local_storage
 from .. import navigat
 from .. import data_access
 from .. import CTconfig
-from ..HomeAnonComponent import HomeAnonComponent
+from ..SplashComponent import SplashComponent
 from ..RegisterLocationComponent import RegisterLocationComponent
 
 class HomeForm(HomeFormTemplate):
-  def __init__(self, launch_mode, **properties):
+  def __init__(self, launchmode, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     # Any code you write here will run when the form opens.
@@ -24,16 +24,17 @@ class HomeForm(HomeFormTemplate):
     #   CTconfig.set_online_now(False)
     # else:
     #   anvil.server.call('test_online')
+    if launchmode == "StartUpMode":
+      CTconfig.set_offline_mode(True)
     self.base_title = self.label_title.text
     navigat.home_form = self
-    CTconfig.setHomeForm(self)
+    
     # anvil.server.call('save_data', data)
-    user = data_access.the_user()
-    if launch_mode == "StartUp":
-      self.set_account_state(user)
-    else:
-      self.set_account_state(user)
-    navigat.go_home()
+    # user = data_access.the_user()
+    self.set_account_state(user = None)
+    CTconfig.setHomeForm(self)
+
+    navigat.go_splash()
     # if not data_access.is_app_online():
        # local_storage['unsaved_data'] = data
     #   alert("Offline (Data Collection Only)")
@@ -41,8 +42,9 @@ class HomeForm(HomeFormTemplate):
     # else:
     #  self.load_component(HomeDetailsComponent())
     
-  def click_home(self, **event_args):
-    navigat.go_home()
+  def click_load_project(self, **event_args):
+    self.call_js('hideSidebarIfModal')
+    navigat.go_load_project()
 
   
   def click_charcoal_production(self, **event_args):
@@ -152,7 +154,7 @@ class HomeForm(HomeFormTemplate):
     navigat.go_home()
     
   def set_active_nav(self, state):
-    self.link_home.role = 'selected' if state == 'home' else None
+    self.link_load_project.role = 'selected' if state == 'loadproject' else None
     self.link_charcoal_production.role = 'selected' if state == 'charcoalproduction' else None
     self.link_charcoal_storage.role = 'selected' if state == 'charcoalstorage' else None
     self.link_biochar_activation.role = 'selected' if state == 'biocharactivation' else None
@@ -207,14 +209,14 @@ class HomeForm(HomeFormTemplate):
         if not (user is None):
           self.set_account_state(user) 
           if not user['is_restricted']:
-            # SHOW OTHER MENU OPTIONS   CHANGE HOME LINK TO COLLECT
-            self.spacer_1.visible = True
-            self.link_register_location.visible = True
-            self.link_register_asset.visible = True
-            self.link_register_associate.visible = True
-            self.link_biomass_configurator.visible = True
-            self.link_gps.visible = True
-            self.link_transmit.visible = True
+            self.link_load_project.visible = True
+            # self.spacer_1.visible = True
+            # self.link_register_location.visible = True
+            # self.link_register_asset.visible = True
+            # self.link_register_associate.visible = True
+            # self.link_biomass_configurator.visible = True
+            # self.link_gps.visible = True
+            # self.link_transmit.visible = True
             
       else:
         alert("Internet Connection Not Detected")

@@ -32,4 +32,4 @@ if __name__ == "__main__":
     CTconfig.set_offline_mode(True)
     # mimic_offline_behaviour(False) # set to True to mimic offline behaviour
     set_default_error_handling(CTconfig.error_handler)
-    open_form('HomeForm', launch_mode="StartUp")
+    open_form('HomeForm', "StartUpMode")
