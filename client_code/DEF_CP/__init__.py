@@ -16,12 +16,18 @@ class DEF_CP(DEF_CPTemplate):
     self.init_components(**properties)
     
     # Any code you write here will run when the form opens.
-    self.dp_dt.date = datetime.now(timezone.utc)
-    self.dp_dt.enabled = False
+    # self.dp_dt.date = datetime.now(timezone.utc)
+    self.lb_project_name.text = getCurrentProject()
+    # self.dp_dt.enabled = False
     self.tb_ncw.enabled = False
 
   def dd_ksn_change(self, **event_args):
-    setLauncherLinkLabel(self.dd_ksn.selected_value, self.dd_ko.selected_value)
+    x = self.dd_ko.selected_value
+    if x:
+      y = x[3:-1]
+    else:
+      y = None
+    setLauncherLinkLabel(self.dd_ksn.selected_value, y)
     if not self.cb_paper_data.checked:
       self.dp_dt.enabled = True
       self.dp_dt.date = datetime.now(timezone.utc)
@@ -33,7 +39,12 @@ class DEF_CP(DEF_CPTemplate):
     self.grid_photos.visible = tab_title == "PHOTOS"
 
   def dd_ko_change(self, **event_args):
-    setLauncherLinkLabel(self.dd_ksn.selected_value, self.dd_ko.selected_value)
+    x = self.dd_ko.selected_value
+    if x:
+      y = x[3:-1]
+    else:
+      y = None
+    setLauncherLinkLabel(self.dd_ksn.selected_value, y)
 
   def fl_phkoc_change(self, file, **event_args):
     small_img = anvil.image.generate_thumbnail(self.fl_phkoc.file, 800)

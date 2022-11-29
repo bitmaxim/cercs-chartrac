@@ -14,11 +14,22 @@ __offline_mode = True
 __dev_mode = False
 __def_list = []
 __current_card = -1
+__current_project = ""
 __home_form = None
 __CPC = None
 __num1 = 0
 __num2 = 0
 __num3 = 0
+
+def setCurrentProject(x):
+  global __current_project
+
+  __current_project = x
+
+def getCurrentProject():
+  global __current_project
+
+  return(__current_project)
 
 def setNums(num1, num2, num3):
   global __num1
@@ -46,7 +57,17 @@ def getNum3():
 
 def UnHideMenu():
   x = getHomeForm()
-  x.cp_menu_def.visible = True
+  x.link_ds_0.visible = True
+  x.link_ds_1.visible = True
+  x.link_ds_2.visible = True
+  x.link_ds_3.visible = True
+  x.link_ds_4.visible = True
+  x.link_ds_5.visible = True
+  x.link_ds_6.visible = True
+  x.link_ds_7.visible = True
+  x.link_ds_8.visible = True
+  x.link_ds_9.visible = True
+  x.link_load_project.visible = False
   
 def def_link_click(def_index):
     def_list = get_def()
@@ -135,7 +156,7 @@ def setLauncherLinkLabel(ksn, ko):
   else:
     tksn = ksn
   if ko == None:
-    tko = "(Unspecified)"
+    tko = "(Operator Unspecified)"
   else:
     tko = ko
   labl = f"Kiln {tksn} - {tko}"

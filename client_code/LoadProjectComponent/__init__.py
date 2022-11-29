@@ -42,6 +42,7 @@ class LoadProjectComponent(LoadProjectComponentTemplate):
       self.lb_lb_projname.visible = True
       self.lb_projname.text = self.dd_projname.items[0][1]['Project']['ProjectTitle']
       self.lb_projname.visible = True
+      CTconfig.setCurrentProject(self.lb_projname.text)
       self.my_role.text = self.dd_projname.items[0][1]['Role']['Role']
       CERCS_CharTrac.data_access.set_cur_user_project(self.dd_projname.items[0][1])
       measurements = []  # CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
@@ -54,11 +55,13 @@ class LoadProjectComponent(LoadProjectComponentTemplate):
         measurements = []  # CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
         self.lb_project_loaded.visible = True
         self.toggle_menu_items(True)
+        CTconfig.setCurrentProject(self.dd_projname.selected_value['Project']['ProjectTitle'])
       else:
         self.my_role.text = "(No Role)"
         measurements = []
         self.lb_project_loaded.visible = False
         self.toggle_menu_items(False)
+        CTconfig.setCurrentProject("None")
       self.lb_dd_projname.visible = True
       self.dd_projname.visible = True
       self.lb_lb_projname.visible = False
@@ -153,8 +156,10 @@ class LoadProjectComponent(LoadProjectComponentTemplate):
       self.toggle_menu_items(False)
       # self.card_no_data.visible = True
       self.card_with_data.visible = False
+      CTconfig.setCurrentProject("None")
     else:
       self.my_role.text = self.dd_projname.selected_value['Role']['Role']
+      CTconfig.setCurrentProject(self.dd_projname.selected_value['Project']['ProjectTitle'])
       self.toggle_menu_items(True)
       self.lb_project_loaded.visible = True
       measurements = []  # CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
