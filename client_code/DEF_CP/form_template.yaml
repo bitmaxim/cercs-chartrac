@@ -31,7 +31,7 @@ components:
     layout_properties: {grid_position: 'IJFOSK,TWVDEG'}
     components:
     - type: CheckBox
-      properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
+      properties: {role: null, align: left, tooltip: '', border: '', enabled: false,
         foreground: '', allow_indeterminate: false, visible: true, text: Tick Box If Data Source Is Paper Record Or Other Medium,
         font_size: null, font: '', spacing_above: small, spacing_below: none, italic: false,
         background: yellow, bold: true, checked: true, underline: false}
@@ -89,7 +89,8 @@ components:
         border: ''
         enabled: true
         foreground: ''
-        items: [Home, B-Flat, Nica House]
+        items: [VICTORIA BWIRE FARM, JOYCE WEKESA FARM, FRED NAMAZAKHE FARM, VIOLET MISANYA FARM,
+          ROSE NAMACHANJA FARM, AGANO SELF-HELP GROUP FARM, ALEX WAFULA & OTHERS GROUP FARM]
         visible: true
         font_size: null
         font: ''
@@ -124,7 +125,7 @@ components:
         border: ''
         enabled: true
         foreground: ''
-        items: [1 (Paul Anderson)]
+        items: [1 (GILBERT MWANGI), 3 (MOSES SHIRAVU), 4 (HARON MUKWAMBO)]
         visible: true
         font_size: null
         font: ''
@@ -136,7 +137,7 @@ components:
         underline: false
         include_placeholder: true
       name: dd_dc
-      layout_properties: {row: JWEDTC, width_xs: 7, col_xs: 5, width: 539.333}
+      layout_properties: {row: JWEDTC, width_xs: 7, col_xs: 5, width: 389.604}
     - type: Label
       properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'ARE YOU PRESENTLY AT THIS LOCATION?', font_size: null,
@@ -151,7 +152,7 @@ components:
         tooltip: ''
         placeholder: (SELECT)
         border: ''
-        enabled: true
+        enabled: false
         foreground: ''
         items: ['YES', 'NO']
         visible: true
@@ -164,7 +165,7 @@ components:
         bold: false
         underline: false
         include_placeholder: true
-      name: drop_down_1
+      name: dd_at_location
       layout_properties: {row: JODVJO, width_xs: 5, col_xs: 7, width: 376.667}
     - type: Label
       properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
@@ -182,7 +183,8 @@ components:
         border: ''
         enabled: true
         foreground: ''
-        items: ['1', '2', '3']
+        items: [BP001 (RoCC 1B), BP002 (RoCC 1B), BP003 (RoCC 1B), BP004 (RoCC 2B),
+          BP005 (RoCC 1B), BP006 (RoCC 2B), BP007 (RoCC 2B), BP008 (RoCC 2B), BP009 (RoCC 2B)]
         visible: true
         font_size: null
         font: ''
@@ -194,7 +196,7 @@ components:
         underline: false
         include_placeholder: true
       name: dd_ksn
-      layout_properties: {row: JOQKVR, width_xs: 7, col_xs: 5, width: 539.333}
+      layout_properties: {row: JOQKVR, width_xs: 7, col_xs: 5, width: 389.604}
       event_bindings: {change: dd_ksn_change}
     - type: Label
       properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
@@ -218,7 +220,8 @@ components:
         border: ''
         enabled: true
         foreground: ''
-        items: [1 (Paul Anderson), 2 (Noeli Anderson)]
+        items: [1 (GILBERT MWANGI), 2 (FRED NAMAZAKHE), 3 (MOSES SHIRAVU), 4 (HARON MUKWAMBO),
+          5 (ANDREW MUKWAMBO), 6 (JOSEPH MASIKA), '7 (MICHAEL WAFULA) ']
         visible: true
         font_size: null
         font: ''
@@ -230,7 +233,7 @@ components:
         underline: false
         include_placeholder: true
       name: dd_ko
-      layout_properties: {row: RBCBSO, width_xs: 7, col_xs: 5, width: 539.333}
+      layout_properties: {row: RBCBSO, width_xs: 7, col_xs: 5, width: 389.604}
       event_bindings: {change: dd_ko_change}
     - type: Label
       properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
@@ -240,9 +243,12 @@ components:
       name: lb_gps
       layout_properties: {row: BKTIXT, width_xs: 2, col_xs: 0, width: 132.667}
     - type: TextBox
-      properties: {}
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+        border: '', enabled: false, foreground: '', visible: true, text: '', font_size: null,
+        font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
       name: tb_gps
-      layout_properties: {row: BKTIXT, width_xs: 7, col_xs: 5}
+      layout_properties: {row: BKTIXT, width_xs: 7, col_xs: 5, width: 539.333}
     - type: Label
       properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'KILN AND OPERATOR ID CARD:', font_size: null, font: '',
@@ -299,7 +305,10 @@ components:
         border: ''
         enabled: true
         foreground: ''
-        items: []
+        items: [SUGARCANE FIELD WASTE / TRASH, CORN / MAIZE PLANT, MIXED HEDGE TRIMS,
+          BEAN PLANT, BAGASSE (SUGARCANE), MEXICAN SUNFLOWER (WEED), BAMBOO PLANT,
+          BANANA PLANT / TREE, BIOMASS SORGHUM, CYPRESS TREE, RICE STRAW, GRASSES (CUT),
+          GREVILLEA TREE, EUCALYPTUS (BLUE GUM), EUCALYPTUS (NOT BLUE GUM), ACACIA BREVISPICA SHRUB / TREE]
         visible: true
         font_size: null
         font: ''
@@ -317,21 +326,22 @@ components:
         row: LPAHJF
         width_xs: 7
         col_xs: 5
-        width: 539.333
+        width: 389.604
     - type: Label
       properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'PRE-LOADED WEIGHING CONTAINER WEIGHT*:', font_size: null,
+        visible: true, text: 'EMPTY WEIGHING CONTAINER WEIGHT*:', font_size: null,
         font: '', spacing_above: small, icon_align: left, spacing_below: none, italic: false,
         background: '', bold: true, underline: false, icon: ''}
-      name: lb_pwcw
+      name: lb_ewcw
       layout_properties: {row: UZQJFX, width_xs: 7, col_xs: 0, width: 539.333}
     - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: xxx.xxx,
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
         border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
         font: '', spacing_above: small, type: number, spacing_below: none, italic: false,
         background: '', bold: false, underline: false}
-      name: tb_pwcw
+      name: tb_ewcw
       layout_properties: {row: UZQJFX, width_xs: 3, col_xs: 7, width: 214}
+      event_bindings: {change: tb_ewcw_change}
     - type: Label
       properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: kg, font_size: null, font: '', spacing_above: small,
@@ -437,7 +447,7 @@ components:
         visible: true, text: 'LOADED WEIGHING CONTAINER WEIGHT*:', font_size: null,
         font: '', spacing_above: small, icon_align: left, spacing_below: none, italic: false,
         background: '', bold: true, underline: false, icon: ''}
-      name: lb_pwcw_copy
+      name: lb_lwcw
       layout_properties:
         col_widths: {}
         grid_position: GUVOFV,KXXTKZ
@@ -446,7 +456,7 @@ components:
         col_xs: 0
         width: 539.333
     - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: xxx.xxx,
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
         border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
         font: '', spacing_above: small, type: number, spacing_below: none, italic: false,
         background: '', bold: false, underline: false}
@@ -493,7 +503,7 @@ components:
       name: lb_ncw
       layout_properties: {row: EKUQDZ, width_xs: 7, col_xs: 0, width: 539.333}
     - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: xxx.xx,
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
         border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
         font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
         background: '', bold: false, underline: false}

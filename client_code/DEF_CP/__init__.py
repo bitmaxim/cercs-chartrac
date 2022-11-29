@@ -20,6 +20,7 @@ class DEF_CP(DEF_CPTemplate):
     self.lb_project_name.text = getCurrentProject()
     # self.dp_dt.enabled = False
     self.tb_ncw.enabled = False
+    self.dd_at_location.selected_value = "YES"
 
   def dd_ksn_change(self, **event_args):
     x = self.dd_ko.selected_value
@@ -67,17 +68,31 @@ class DEF_CP(DEF_CPTemplate):
       self.tb_ncw.enabled = False
 
   def tb_lwcw_change(self, **event_args):
-    if self.tb_pwcw.text == "":
+    if self.tb_ewcw.text == "":
       num1 = 0.0
     else:
-      num1 = float(self.tb_pwcw.text)
+      num1 = float(self.tb_ewcw.text)
     if self.tb_lwcw.text == "":
       num2 = 0.0
     else:
       num2 = float(self.tb_lwcw.text)
-    num3 = num2 - num1
-    self.tb_ncw.text = f"{num3}"
+    num3 = round(num2 - num1, 3)
+    self.tb_ncw.text = f"{num3:.3f}"
     setNums(num1, num2, num3)
+
+  def tb_ewcw_change(self, **event_args):
+    if self.tb_ewcw.text:
+      num1 = float(self.tb_ewcw.text)
+    else:
+      num1 = 0.0
+    if self.tb_lwcw.text:
+      num2 = float(self.tb_lwcw.text)
+    else:
+      num2 = 0.0
+    num3 = round(num2 - num1, 3)
+    self.tb_ncw.text = f"{num3:.3f}"
+    setNums(num1, num2, num3)
+
 
       
 
