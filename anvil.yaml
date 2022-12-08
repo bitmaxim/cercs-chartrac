@@ -254,7 +254,7 @@ db_schema:
     server: full
     columns:
     - name: LocationType
-      admin_ui: {width: 200}
+      admin_ui: {width: 145}
       type: string
     - name: Project
       admin_ui: {width: 200}
@@ -480,6 +480,30 @@ db_schema:
       type: link_single
       target: counties
     - name: City
+      admin_ui: {width: 200}
+      type: string
+  piles:
+    title: Piles
+    client: none
+    server: full
+    columns:
+    - name: OpLocation
+      admin_ui: {width: 200}
+      type: link_single
+      target: locationsregistered
+    - name: StakeDigits
+      admin_ui: {width: 200}
+      type: string
+    - name: Latitude
+      admin_ui: {width: 200}
+      type: string
+    - name: Longitude
+      admin_ui: {width: 200}
+      type: string
+    - name: DateString
+      admin_ui: {width: 200}
+      type: string
+    - name: TimeString
       admin_ui: {width: 200}
       type: string
   biomassconfigurations:

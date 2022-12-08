@@ -25,6 +25,8 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     else:
       self.card_no_project.visible = False
       self.dd_locations.items = [(row['ShortName'], row) for row in app_tables.locationsregistered.search(tables.order_by('ShortName'), Project=CERCS_CharTrac.data_access.get_cur_user_project()['Project'])]
+      self.dd_sos.items = self.dd_locations.items
+      self.btn_select_action_cancel.visible = False   # DELETE THIS TEMP FIX
       self.cb_freezegps.checked = False
       self.latsave = ""
       self.lonsave = ""
@@ -635,6 +637,54 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
 
   def btn_return_to_home_click(self, **event_args):
     CERCS_CharTrac.navigat.go_home()
+
+  def btn_reg_farm_click(self, **event_args):
+    alert("This feature is temporarily disabled.")
+
+  def btn_reg_pile_click(self, **event_args):
+    self.cp_sos.visible = True
+
+  def dd_sos_change(self, **event_args):
+    if self.dd_sos.selected_value == None:
+      self.cp_esn.visible = False
+      self.dd_sd1.selected_value = self.dd_sd1.items[0]
+      self.dd_sd2.selected_value = self.dd_sd2.items[0]
+      self.dd_sd3.selected_value = self.dd_sd3.items[0]
+      self.dd_sd4.selected_value = self.dd_sd4_items[0]
+    else:
+      self.cp_esn.visible = True 
+
+  def button_1_click(self, **event_args):
+    digits = f"{self.dd_sd1.selected_value}{self.dd_sd2.selected_value}{self.dd_sd3.selected_value}{self.dd_sd4.selected_value}"
+    if digits == "0000":
+      alert("Error: 0000 is invalid as a stake number")
+    else:
+      self.gp_more_reg_new_loc.visible = True
+
+  def button_2_click(self, **event_args):
+    operations_site = self.dd_sos.selected_value['ShortName']
+    digits = f"{self.dd_sd1.selected_value}{self.dd_sd2.selected_value}{self.dd_sd3.selected_value}{self.dd_sd4.selected_value}"
+    if digits == "0000":
+      alert("Error: 0000 is invalid as a stake number")
+    else:
+      msg = f"Operations Site: {operations_site}\nStake Number: {digits}\nLatitude: {self.tb_latitude.text}\nLongitude: {self.tb_longitude.text}\nDate: {self.lb_logged_date.text} (UTC)\nTime: {self.lb_logged_time.text} (UTC)\n\nIs This Correct?"
+      c = confirm(msg)
+      if c:
+        alert("Submitting Data")
+        errorcode = CERCS_CharTrac.data_access.add_pile(self.dd_sos.selected_value, digits, self.tb_latitude.text, self.tb_longitude.text, self.lb_logged_date.text, self.lb_logged_time.text)
+        if errorcode:
+          alert("Error Code 37")
+        CERCS_CharTrac.navigat.go_load_project()
+
+  def button_3_click(self, **event_args):
+    CERCS_CharTrac.navigat.go_load_project()
+
+
+
+      
+
+
+
 
 
 

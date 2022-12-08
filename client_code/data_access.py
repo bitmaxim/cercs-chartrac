@@ -93,6 +93,13 @@ def add_location(loctype, project, locshortname, locdesc, loclat, loclon, regdat
     anvil.server.call('add_location', loctype, project, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2, namephoto1, namephoto2)
   return False
 
+def add_pile(sos, digits, latitude, longitude, logged_date, logged_time):
+  global __app_online
+  
+  # if __app_online:
+  anvil.server.call('add_pile', sos, digits, latitude, longitude, logged_date, logged_time)
+  return False
+
 def add_associate(fn, ln, uid, adddate):
   anvil.server.call('add_associate', fn, ln, uid, adddate)
   return False

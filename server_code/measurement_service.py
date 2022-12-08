@@ -49,6 +49,11 @@ def add_location(loctype, project, locshortname, locdesc, loclat, loclon, regdat
   return True
 
 @anvil.server.callable
+def add_pile(sos, digits, latitude, longitude, logged_date, logged_time):
+  app_tables.piles.add_row(OpLocation=sos, StakeDigits=digits, Latitude=latitude, Longitude=longitude, DateString=logged_date, TimeString=logged_time)
+  return True
+
+@anvil.server.callable
 def add_associate(fn, ln, uid, adddate):
   user = anvil.users.get_user()
   if not user:

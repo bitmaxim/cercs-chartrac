@@ -93,11 +93,11 @@ class HomeForm(HomeFormTemplate):
   
   def click_register_location(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    if CTconfig.is_dev_mode():
-      t = TextBox(placeholder="")
-      alert(content=t, title="Unauthorized Access")
-      if not CTconfig.checkdac(t.text):
-        return
+    # if CTconfig.is_dev_mode():
+    #   t = TextBox(placeholder="")
+    #   alert(content=t, title="Unauthorized Access")
+    #   if not CTconfig.checkdac(t.text):
+    #     return
     
     navigat.go_register_location()
 
@@ -134,7 +134,7 @@ class HomeForm(HomeFormTemplate):
     
   def click_transmit(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    navigat.go_transmit()
+    # navigat.go_transmit()
 
   def click_account(self, **event_args):
     self.call_js('hideSidebarIfModal')
