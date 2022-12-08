@@ -670,10 +670,12 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
       msg = f"Operations Site: {operations_site}\nStake Number: {digits}\nLatitude: {self.tb_latitude.text}\nLongitude: {self.tb_longitude.text}\nDate: {self.lb_logged_date.text} (UTC)\nTime: {self.lb_logged_time.text} (UTC)\n\nIs This Correct?"
       c = confirm(msg)
       if c:
-        alert("Submitting Data")
+        # alert("Submitting Data")
         errorcode = CERCS_CharTrac.data_access.add_pile(self.dd_sos.selected_value, digits, self.tb_latitude.text, self.tb_longitude.text, self.lb_logged_date.text, self.lb_logged_time.text)
         if errorcode:
           alert("Error Code 37")
+        else:
+          alert("Success")
         CERCS_CharTrac.navigat.go_load_project()
 
   def button_3_click(self, **event_args):
