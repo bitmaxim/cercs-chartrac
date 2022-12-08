@@ -143,15 +143,15 @@ class HomeForm(HomeFormTemplate):
   def click_login(self, **event_args):
     self.call_js('hideSidebarIfModal')
     user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-    self.set_account_state(user, True)
-    navigat.go_home()
+    self.set_account_state(user)
+    navigat.go_splash()
 
   def click_logout(self, **event_args):
     self.call_js('hideSidebarIfModal')
     anvil.users.logout()
     self.set_account_state(None)
     data_access.logout()
-    navigat.go_home()
+    navigat.go_splash()
     
   def set_active_nav(self, state):
     self.link_load_project.role = 'selected' if state == 'loadproject' else None
