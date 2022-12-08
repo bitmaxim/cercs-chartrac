@@ -650,7 +650,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
       self.dd_sd1.selected_value = self.dd_sd1.items[0]
       self.dd_sd2.selected_value = self.dd_sd2.items[0]
       self.dd_sd3.selected_value = self.dd_sd3.items[0]
-      self.dd_sd4.selected_value = self.dd_sd4_items[0]
+      self.dd_sd4.selected_value = self.dd_sd4.items[0]
     else:
       self.cp_esn.visible = True 
 
