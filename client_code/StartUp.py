@@ -28,8 +28,6 @@ from . import CTconfig
 #     anvil.users.login_with_form = offline_call
 
 if __name__ == "__main__":
-    CTconfig.set_dev_mode(True)
-    CTconfig.set_offline_mode(True)
-    # mimic_offline_behaviour(False) # set to True to mimic offline behaviour
     set_default_error_handling(CTconfig.error_handler)
+    # mimic_offline_behaviour(False) # set to True to mimic offline behaviour
     open_form('HomeForm', "StartUpMode")

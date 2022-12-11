@@ -33,7 +33,6 @@ class HomeForm(HomeFormTemplate):
     # user = data_access.the_user()
     self.set_account_state(user = None)
     CTconfig.setHomeForm(self)
-
     navigat.go_splash()
     # if not data_access.is_app_online():
        # local_storage['unsaved_data'] = data
@@ -143,6 +142,7 @@ class HomeForm(HomeFormTemplate):
   def click_login(self, **event_args):
     self.call_js('hideSidebarIfModal')
     user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+    CTconfig.set_cached_user(user)
     self.set_account_state(user)
     navigat.go_splash()
 

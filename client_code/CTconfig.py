@@ -13,7 +13,7 @@ __current_user = { "first_name" : "", "last_name" : "", "email" : "", is_develop
 __allow_excep = False
 __online_now = False
 __offline_mode = True
-__dev_mode = False
+
 __def_list = []
 __current_card = -1
 __current_project = ""
@@ -22,6 +22,15 @@ __CPC = None
 __num1 = 0
 __num2 = 0
 __num3 = 0
+
+def set_cached_user(user):
+  if user is None:
+    __current_user["first_name"] = ""
+    __current_user["last_name"] = ""
+    __current_user["email"] = ""
+    __current_user["is_developer"] = False
+    __current_user["is_restricted"] = True
+  
 
 def setCurrentProject(x):
   global __current_project
@@ -122,16 +131,6 @@ def is_offline_mode():
 
   return(__offline_mode)
 
-def set_dev_mode(dev_mode):
-  global __dev_mode
-
-  __dev_mode = dev_mode
-
-def is_dev_mode():
-  global __dev_mode
-
-  return(__dev_mode)
-
 def checkdac(x):
   return(x == dac_code)
 
@@ -210,6 +209,7 @@ def set_current_def_index(current_def_index):
 # the default red box when an error occurs.
 def error_handler(err):
   global __allow_excep
+  
   if not __allow_excep:
     alert(str(err), title="Error Notification")
   
