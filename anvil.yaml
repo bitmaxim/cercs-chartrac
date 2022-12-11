@@ -121,8 +121,12 @@ db_schema:
       admin_ui: {width: 200}
       type: string
     - name: LocationType
-      admin_ui: {width: 200}
+      admin_ui: {width: 385}
       type: string
+    - name: ProjectTypes
+      admin_ui: {width: 200}
+      type: link_multiple
+      target: projecttypes
   measurements:
     title: Measurements
     client: none
@@ -376,7 +380,13 @@ db_schema:
     title: ProjectTypes
     client: none
     server: full
-    columns: []
+    columns:
+    - name: TypeID
+      admin_ui: {width: 200}
+      type: string
+    - name: TypeDescription
+      admin_ui: {width: 587}
+      type: string
   countries:
     title: Countries
     client: search
@@ -464,6 +474,10 @@ db_schema:
     - name: DateRegistered
       admin_ui: {width: 200}
       type: date
+    - name: ProjectType
+      admin_ui: {width: 200}
+      type: link_single
+      target: projecttypes
     - name: ProjectOwner
       admin_ui: {width: 200}
       type: link_single
