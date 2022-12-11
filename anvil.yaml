@@ -372,6 +372,11 @@ db_schema:
     - name: n_password_failures
       admin_ui: {width: 200}
       type: number
+  projecttypes:
+    title: ProjectTypes
+    client: none
+    server: full
+    columns: []
   countries:
     title: Countries
     client: search
