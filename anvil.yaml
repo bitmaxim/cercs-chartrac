@@ -349,6 +349,9 @@ db_schema:
     - name: enabled
       admin_ui: {width: 100}
       type: bool
+    - name: is_developer
+      admin_ui: {width: 200}
+      type: bool
     - name: is_restricted
       admin_ui: {width: 200}
       type: bool
