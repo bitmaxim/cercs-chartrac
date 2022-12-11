@@ -176,12 +176,15 @@ class HomeForm(HomeFormTemplate):
 
   def set_account_state(self, user):
     if CTconfig.is_offline_mode():
+      # TO DO HERE -- fetch __current_user dictionary from cache
       self.link_connect.visible = True
       self.link_account.visible = False
       self.link_logout.visible = False
       self.link_login.visible = False
       self.link_register.visible = False
     else:
+      if user is not None:
+        CTconfig.set_current_user(user['first_name'], user['last_name'], user['email'], user['is_developer'], user['is_restricted'])
       self.link_connect.visible = False
       self.link_account.visible = user is not None
       self.link_logout.visible = user is not None

@@ -8,6 +8,8 @@ from anvil.tables import app_tables
 from anvil import alert
 
 dac_code = "757563"
+__current_user = { "first_name" : "", "last_name" : "", "email" : "", is_developer: False, is_restricted: True }
+
 __allow_excep = False
 __online_now = False
 __offline_mode = True
