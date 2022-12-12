@@ -11,7 +11,6 @@ from anvil_extras.storage import local_storage
 from .. import navigat
 from .. import data_access
 from .. import CTconfig
-# from ..SplashComponent import SplashComponent
 # from ..RegisterLocationComponent import RegisterLocationComponent
 
 class HomeForm(HomeFormTemplate):
@@ -24,13 +23,11 @@ class HomeForm(HomeFormTemplate):
     #   CTconfig.set_online_now(False)
     # else:
     #   anvil.server.call('test_online')
-    CTconfig.setHomeForm(self)
+    navigat.set_home_form(self)
     if init_mode == "StartUpMode":
       CTconfig.set_offline_mode(True)
-      self.set_account_state(user = None)
+      
     self.base_title = self.label_title.text
-    navigat.set_home_form(self)
-
     navigat.go_splash()
     # if not data_access.is_app_online():
        # local_storage['unsaved_data'] = data
@@ -38,7 +35,12 @@ class HomeForm(HomeFormTemplate):
     #  self.load_component(HomeAnonComponent())
     # else:
     #  self.load_component(HomeDetailsComponent())
-    
+
+  def form_show(self, **event_args):
+    """This method is called when the form is shown on the screen"""
+    self.set_account_state(user = None)
+    alert("Welcome")
+
   def click_load_project(self, **event_args):
     self.call_js('hideSidebarIfModal')
     navigat.go_load_project()
@@ -206,7 +208,7 @@ class HomeForm(HomeFormTemplate):
   def link_connect_click(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
-      navigat.go_maintenance_mode()
+      alert("App is undergoing maintenance; please try again later.")
       self.link_connect.visible = True
       self.link_account.visible = False
       self.link_logout.visible = False

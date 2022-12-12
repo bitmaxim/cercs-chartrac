@@ -14,5 +14,5 @@ class SplashComponent(SplashComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-
+    self.rt_mm.visible = CTconfig.is_maintenance_mode()
 
