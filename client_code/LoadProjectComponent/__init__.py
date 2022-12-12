@@ -37,6 +37,7 @@ class LoadProjectComponent(LoadProjectComponentTemplate):
     # alert (tmessage)
     
     if projcount == 1:
+      self.label_1.visible = False
       self.lb_dd_projname.visible = False
       self.dd_projname.visible = False
       self.lb_lb_projname.visible = True

@@ -5,24 +5,30 @@ container:
     background: ''}
 components:
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{}'}
+  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: mobile, col_spacing: medium, spacing_above: none, col_widths: '{}', spacing_below: small,
+    background: ''}
   name: card_1
   layout_properties: {grid_position: 'AXJWND,ZTDPVK'}
   components:
-  - type: Label
-    properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-      visible: true, text: ' LOAD PROJECT', font_size: 14, font: '', spacing_above: none,
-      icon_align: left, spacing_below: none, italic: false, background: '#FAF884',
-      bold: false, underline: false, icon: 'fa:star'}
-    name: label_1
-    layout_properties:
-      col_widths: {}
-      grid_position: FFQMAI,JPIWYV
   - type: GridPanel
     properties: {}
     name: grid_panel_1
     layout_properties: {grid_position: 'MPIZUO,SPNQCK'}
     components:
+    - type: Label
+      properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
+        visible: true, text: ' SELECT PROJECT', font_size: 14, font: '', spacing_above: none,
+        icon_align: left, spacing_below: none, italic: false, background: lightgrey,
+        bold: true, underline: false, icon: 'fa:star'}
+      name: label_1
+      layout_properties:
+        col_widths: {}
+        grid_position: HUMQEM,DUGLLM
+        row: XOSRDO
+        width_xs: 12
+        col_xs: 0
+        width: 946
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'Project Name: ', font_size: 18, font: '', spacing_above: small,

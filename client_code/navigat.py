@@ -229,6 +229,7 @@ def set_active_nav(state):
   form.set_active_nav(state)
 
 def set_title(text):
+  return
   form = get_home_form()
   base_title = form.base_title
   if text:

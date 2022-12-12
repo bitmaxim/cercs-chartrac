@@ -1,13 +1,8 @@
 components:
-- type: Label
-  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: ' REGISTER LOCATION', font_size: 14, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '#FAF884',
-    bold: false, underline: false, icon: 'fa:bullseye'}
-  name: lb_banner_title
-  layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"PIKHSX":40}'}
+  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: mobile, col_spacing: medium, spacing_above: none, col_widths: '{"PIKHSX":40}',
+    spacing_below: small, background: ''}
   name: card_1
   layout_properties: {grid_position: 'ASNFZE,PNPDHM'}
   components:
@@ -17,22 +12,21 @@ components:
     layout_properties: {grid_position: 'QDTGHH,OGXWVV', row: NZFRVA, width_xs: 12,
       col_xs: 0}
     components:
-    - type: Button
-      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: Register Charcoal Pile, font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: ''}
-      name: btn_reg_pile
-      layout_properties: {row: XROCDM, width_xs: 6, col_xs: 0, width: 458}
-      event_bindings: {click: btn_reg_pile_click}
-    - type: Button
-      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: Register Operations Site, font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: ''}
-      name: btn_reg_farm
-      layout_properties: {row: XROCDM, width_xs: 6, col_xs: 6, width: 376.667}
-      event_bindings: {click: btn_reg_farm_click}
+    - type: Label
+      properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
+        visible: true, text: ' REGISTER LOCATION', font_size: 14, font: '', spacing_above: none,
+        icon_align: left, spacing_below: small, italic: false, background: '#FAF884',
+        bold: true, underline: false, icon: 'fa:bullseye'}
+      name: lb_banner_title
+      layout_properties: {grid_position: 'GPWPEF,GVJMGJ', row: HGMFXD, width_xs: 12,
+        col_xs: 0, width: 946}
+    - type: Label
+      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'SELECT LOCATION TYPE:', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_3
+      layout_properties: {row: RFLWAA, width_xs: 6, col_xs: 0, width: 458}
     - type: DropDown
       properties:
         role: null
@@ -55,8 +49,8 @@ components:
         underline: false
         include_placeholder: true
       name: drop_down_1
-      layout_properties: {grid_position: 'MZVRPC,OCWVSC', row: AKUVPA, width_xs: 12,
-        col_xs: 0, width: 946}
+      layout_properties: {grid_position: 'MZVRPC,OCWVSC', row: RFLWAA, width_xs: 6,
+        col_xs: 6, width: 946}
   - type: ColumnPanel
     properties: {role: null, tooltip: '', border: '', foreground: '', visible: false,
       wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
@@ -85,7 +79,7 @@ components:
         underline: false
         include_placeholder: true
       name: dd_sos
-      layout_properties: {row: VODUOY, width_xs: 12, col_xs: 0, width: 946, grid_position: 'ECJQHZ,UFFQZG'}
+      layout_properties: {row: VODUOY, width_xs: 12, col_xs: 0, width: 946, grid_position: 'KZJWVT,QCQMQS'}
       event_bindings: {change: dd_sos_change}
   - type: ColumnPanel
     properties: {role: null, tooltip: '', border: '', foreground: '', visible: false,

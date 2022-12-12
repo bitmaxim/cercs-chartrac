@@ -226,7 +226,7 @@ class HomeForm(HomeFormTemplate):
           else:
             self.set_account_state(user) 
             if not user['is_restricted']:
-              self.link_load_project.visible = True
+              self.click_load_project()
               # self.spacer_1.visible = True
               # self.link_register_location.visible = True
               # self.link_register_asset.visible = True
