@@ -8,14 +8,6 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import data_access
 from . import CTconfig
-# This is a module.
-# You can define variables and functions here, and use them from any form. For example, in a top-level form:
-#
-#    from . import Module1
-#
-#    Module1.say_hello()
-#
-
 from CharcoalProductionComponent import CharcoalProductionComponent
 from CharcoalStorageComponent import CharcoalStorageComponent
 from BiocharActivationComponent import BiocharActivationComponent
@@ -32,19 +24,24 @@ from TransmitComponent import TransmitComponent
 from .RestrictedAccessComponent import RestrictedAccessComponent
 from .RegisterComponent import RegisterComponent
 
-home_form = None
+__home_form = None
 
-def get_form():
-  if home_form is None:
+def set_home_form(home_form):
+  global __home_form
+
+  __home_form = home_form
+
+def get_home_form():
+  global __home_form
+  
+  if __home_form is None:
     raise Exception("You must set the home form first.")
-    
-  return home_form
+  return __home_form
 
 def go_charcoal_production():
     
     set_title("Charcoal Productiom")
     set_active_nav('charcoalproduction')
-    
     user = require_account()
     if not user:
       go_splash()
@@ -53,7 +50,7 @@ def go_charcoal_production():
     #  form = get_form()
     #  form.load_component(RestrictedAccessComponent())
     else:
-      form = get_form()
+      form = get_home_form()
       form.load_component(CharcoalProductionComponent())
 
 def go_charcoal_storage():
@@ -66,10 +63,10 @@ def go_charcoal_storage():
       go_splash()
       return
     elif user['is_restricted'] == True:
-      form = get_form()
+      form = get_home_form()
       form.load_component(RestrictedAccessComponent())
     else:
-      form = get_form()
+      form = get_home_form()
       form.load_component(CharcoalStorageComponent())
 
 def go_biochar_activation():
@@ -82,10 +79,10 @@ def go_biochar_activation():
       go_splash()
       return
     elif user['is_restricted'] == True:
-      form = get_form()
+      form = get_home_form()
       form.load_component(RestrictedAccessComponent())
     else:
-      form = get_form()
+      form = get_home_form()
       form.load_component(BiocharActivationComponent())
 
 def go_biochar_siting():
@@ -98,10 +95,10 @@ def go_biochar_siting():
       go_splash()
       return
     elif user['is_restricted'] == True:
-      form = get_form()
+      form = get_home_form()
       form.load_component(RestrictedAccessComponent())
     else:
-      form = get_form()
+      form = get_home_form()
       form.load_component(BiocharSitingComponent())
 
 def go_register_location():
@@ -113,10 +110,10 @@ def go_register_location():
       go_splash()
       return
     elif user['is_restricted'] == True:
-      form = get_form()
+      form = get_home_form()
       form.load_component(RestrictedAccessComponent())
     else:
-      form = get_form()
+      form = get_home_form()
       form.load_component(RegisterLocationComponent())
 
 def go_register_asset():
@@ -128,10 +125,10 @@ def go_register_asset():
       go_splash()
       return
     elif user['is_restricted'] == True:
-      form = get_form()
+      form = get_home_form()
       form.load_component(RestrictedAccessComponent())
     else:
-      form = get_form()
+      form = get_home_form()
       form.load_component(RegisterAssetComponent())
 
 def go_register_associate():
@@ -143,10 +140,10 @@ def go_register_associate():
       go_splash()
       return
     elif user['is_restricted'] == True:
-      form = get_form()
+      form = get_home_form()
       form.load_component(RestrictedAccessComponent())
     else:
-      form = get_form()
+      form = get_home_form()
       form.load_component(RegisterAssociateComponent())
 
 def go_biomass_configurator():
@@ -158,10 +155,10 @@ def go_biomass_configurator():
       go_splash()
       return
     elif user['is_restricted'] == True:
-      form = get_form()
+      form = get_home_form()
       form.load_component(RestrictedAccessComponent())
     else:
-      form = get_form()
+      form = get_home_form()
       form.load_component(BiomassConfiguratorComponent())
 
 def go_gps():
@@ -172,10 +169,10 @@ def go_gps():
     go_splash()
     return
   elif user['is_restricted'] == True:
-    form = get_form()
+    form = get_home_form()
     form.load_component(RestrictedAccessComponent())
   else:
-    form = get_form()
+    form = get_home_form()
     form.load_component(GPSComponent())
 
 def go_transmit():
@@ -189,23 +186,23 @@ def go_transmit():
   #   form = get_form()
   #   form.load_component(RestrictedAccessComponent())
   else:
-    form = get_form()
+    form = get_home_form()
     form.load_component(TransmitComponent())
 
 def go_splash():
-  form = get_form()
+  form = get_home_form()
   # user = data_access.the_user()
   form.load_component(SplashComponent())
 
 def go_maintenance():
-  form = get_form()
+  form = get_home_form()
   # user = data_access.the_user()
   form.load_component(AppMaintenanceForm())
 
 def go_load_project():
   set_title("Load Project")
   set_active_nav('loadproject')
-  form = get_form()
+  form = get_home_form()
   user = data_access.the_user()
   if user:
     form.load_component(LoadProjectComponent())
@@ -216,12 +213,11 @@ def go_account():
   set_title("Your Account")
   set_active_nav('account')
         
-  user = require_account()
-  if not user:
-    go_home()
-    return
-    
-  form = get_form()
+  # user = require_account()
+  # if not user:
+  #   go_home()
+  #   return
+  form = get_home_form()
   form.load_component(AccountComponent())
 
 def go_register():
@@ -230,15 +226,15 @@ def go_register():
         
   user = anvil.users.get_user()
   if not user:
-    form = get_form()
+    form = get_home_form()
     form.load_component(RegisterComponent())
 
 def set_active_nav(state):
-  form = get_form()
+  form = get_home_form()
   form.set_active_nav(state)
 
 def set_title(text):
-  form = get_form()
+  form = get_home_form()
   base_title = form.base_title
   if text:
     form.label_title.text = base_title + " >> " + text
@@ -255,7 +251,6 @@ def require_account():
       user = data_access.the_user()
       if user is None:
         user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-        form = get_form()
+        form = get_home_form()
         form.set_account_state(user)
   return user
-  

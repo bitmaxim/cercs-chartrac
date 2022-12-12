@@ -11,11 +11,11 @@ from anvil_extras.storage import local_storage
 from .. import navigat
 from .. import data_access
 from .. import CTconfig
-from ..SplashComponent import SplashComponent
-from ..RegisterLocationComponent import RegisterLocationComponent
+# from ..SplashComponent import SplashComponent
+# from ..RegisterLocationComponent import RegisterLocationComponent
 
 class HomeForm(HomeFormTemplate):
-  def __init__(self, launchmode, **properties):
+  def __init__(self, init_mode, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     # Any code you write here will run when the form opens.
@@ -24,15 +24,13 @@ class HomeForm(HomeFormTemplate):
     #   CTconfig.set_online_now(False)
     # else:
     #   anvil.server.call('test_online')
-    if launchmode == "StartUpMode":
-      CTconfig.set_offline_mode(True)
-    self.base_title = self.label_title.text
-    navigat.home_form = self
-    
-    # anvil.server.call('save_data', data)
-    # user = data_access.the_user()
-    self.set_account_state(user = None)
     CTconfig.setHomeForm(self)
+    if init_mode == "StartUpMode":
+      CTconfig.set_offline_mode(True)
+      self.set_account_state(user = None)
+    self.base_title = self.label_title.text
+    navigat.set_home_form(self)
+
     navigat.go_splash()
     # if not data_access.is_app_online():
        # local_storage['unsaved_data'] = data
@@ -177,6 +175,8 @@ class HomeForm(HomeFormTemplate):
   def set_account_state(self, user):
     if CTconfig.is_offline_mode():
       # TO DO HERE -- fetch __current_user dictionary from cache
+      if not CTconfig.set_cached_user(None):
+        alert("You must connect and login.")
       self.link_connect.visible = True
       self.link_account.visible = False
       self.link_logout.visible = False

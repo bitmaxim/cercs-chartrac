@@ -16,7 +16,7 @@ __current_user = { "first_name" : "", "last_name" : "", "email" : "", "is_develo
 __def_list = []
 __current_card = -1
 __current_project = ""
-__home_form = None
+
 __CPC = None
 __num1 = 0
 __num2 = 0
@@ -168,16 +168,6 @@ def is_offline_mode():
 
 def checkdac(x):
   return(x == dac_code)
-
-def setHomeForm(x):
-  global __home_form
-  
-  __home_form = x
-
-def getHomeForm():
-  global __home_form
-  
-  return(__home_form)
 
 def setLauncherLinkLabel(ksn, ko):
   i = 0
