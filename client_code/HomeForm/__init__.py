@@ -35,12 +35,12 @@ class HomeForm(HomeFormTemplate):
     #  self.load_component(HomeAnonComponent())
     # else:
     #  self.load_component(HomeDetailsComponent())
+    print("Ending init")
 
   def form_show(self, **event_args):
     """This method is called when the form is shown on the screen"""
     self.set_account_state(user = None)
-    alert("Welcome")
-
+  
   def click_load_project(self, **event_args):
     self.call_js('hideSidebarIfModal')
     navigat.go_load_project()
@@ -177,7 +177,7 @@ class HomeForm(HomeFormTemplate):
   def set_account_state(self, user):
     if CTconfig.is_offline_mode():
       # TO DO HERE -- fetch __current_user dictionary from cache
-      if not CTconfig.set_cached_user(None):
+      if not CTconfig.is_maintenance_mode() and not CTconfig.set_cached_user(None):
         alert("You must connect and login.")
       self.link_connect.visible = True
       self.link_account.visible = False
