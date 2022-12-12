@@ -79,7 +79,7 @@ class LoadProjectComponent(LoadProjectComponentTemplate):
       self.card_with_data.visible = False
     
   def toggle_menu_items(self, turnon):
-    h = CTconfig.getHomeForm()
+    h = CERCS_CharTrac.navigat.get_home_form()
     h.link_transmit.visible = turnon
     h.spacer_1.visible = turnon
     h.link_charcoal_production.visible = turnon

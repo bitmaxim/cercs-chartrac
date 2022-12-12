@@ -47,9 +47,10 @@ def set_cached_user(user):
     __current_user["is_developer"] = user['is_developer']
     __current_user["is_restricted"] = user['is_restricted']
     if "user" in local_storage:
-      local_storage.update(("user", __current_user))
-    else:
+    #   local_storage.update("user", __current_user)
+    # else:
       local_storage.store('user', __current_user)
+      print(__current_user)
     return(True)
 
 def get_current_user_fn():

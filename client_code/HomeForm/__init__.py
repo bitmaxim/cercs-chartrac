@@ -35,7 +35,6 @@ class HomeForm(HomeFormTemplate):
     #  self.load_component(HomeAnonComponent())
     # else:
     #  self.load_component(HomeDetailsComponent())
-    print("Ending init")
 
   def form_show(self, **event_args):
     """This method is called when the form is shown on the screen"""
@@ -185,13 +184,18 @@ class HomeForm(HomeFormTemplate):
       self.link_login.visible = False
       self.link_register.visible = False
     else:
-      if CTconfig.set_cached_user(user):
-        CTconfig.set_current_user(user['first_name'], user['last_name'], user['email'], user['is_developer'], user['is_restricted'])
-      self.link_connect.visible = False
-      self.link_account.visible = user is not None
-      self.link_logout.visible = user is not None
-      self.link_login.visible = user is None
-      self.link_register.visible = user is None
+      if not CTconfig.set_cached_user(user):
+        self.link_connect.visible = False
+        self.link_account.visible = False
+        self.link_logout.visible = False
+        self.link_login.visible = True
+        self.link_register.visible = False
+      else:
+        self.link_connect.visible = False
+        self.link_account.visible = True
+        self.link_logout.visible = True
+        self.link_login.visible = False
+        self.link_register.visible = False
 
   def column_panel_1_show(self, **event_args):
     """This method is called when the column panel is shown on the screen"""
@@ -207,19 +211,19 @@ class HomeForm(HomeFormTemplate):
 
   def link_connect_click(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    if CTconfig.is_maintenance_mode():
-      alert("App is undergoing maintenance; please try again later.")
-      self.link_connect.visible = True
-      self.link_account.visible = False
-      self.link_logout.visible = False
-      self.link_login.visible = False
-      self.link_register.visible = False
-    else:
-      if confirm("Does This Device Currently Have An Active Internet Connection?"):
-        if CTconfig.test_online_now():
-          CTconfig.set_offline_mode(False)
-          user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-          if not (user is None):
+    if confirm("Does This Device Currently Have An Active Internet Connection?"):
+      if CTconfig.test_online_now():
+        CTconfig.set_offline_mode(False)
+        user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+        if not (user is None):
+          if CTconfig.is_maintenance_mode() and not user['is_developer']:
+            alert("App is undergoing maintenance; please try again later.")
+            self.link_connect.visible = True
+            self.link_account.visible = False
+            self.link_logout.visible = False
+            self.link_login.visible = False
+            self.link_register.visible = False
+          else:
             self.set_account_state(user) 
             if not user['is_restricted']:
               self.link_load_project.visible = True
@@ -230,8 +234,8 @@ class HomeForm(HomeFormTemplate):
               # self.link_biomass_configurator.visible = True
               # self.link_gps.visible = True
               # self.link_transmit.visible = True
-        else:
-          alert("Internet Connection Not Detected")
+      else:
+        alert("Internet Connection Not Detected")
 
   def link_ds_0_click(self, **event_args):
     CTconfig.def_link_click(0)
