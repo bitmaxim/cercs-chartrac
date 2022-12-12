@@ -7,12 +7,10 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 from anvil import alert
 
-dac_code = "757563"
-__current_user = { "first_name" : "", "last_name" : "", "email" : "", "is_developer" : False, "is_restricted" : True }
-
-__allow_excep = False
-__online_now = False
+__maintenance_mode = True
 __offline_mode = True
+__allow_excep = False
+__current_user = { "first_name" : "", "last_name" : "", "email" : "", "is_developer" : False, "is_restricted" : True }
 
 __def_list = []
 __current_card = -1
@@ -23,6 +21,9 @@ __num1 = 0
 __num2 = 0
 __num3 = 0
 
+def is_maintenance_mode():
+  return(__maintenance_mode)
+
 def set_cached_user(user):
   if user is None:
     __current_user["first_name"] = ""
@@ -31,6 +32,20 @@ def set_cached_user(user):
     __current_user["is_developer"] = False
     __current_user["is_restricted"] = True
   
+def get_current_user_fn():
+  return(__current_user['first_name'])
+
+def get_current_user_ln():
+  return(__current_user['last_name'])
+
+def get_current_user_email():
+  return(__current_user['email'])
+
+def is_current_user_developer():
+  return(__current_user['is_developer'])
+
+def is_current_user_restricted():
+  return(__current_user['is_restricted'])
 
 def setCurrentProject(x):
   global __current_project

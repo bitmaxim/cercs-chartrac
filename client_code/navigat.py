@@ -197,6 +197,11 @@ def go_splash():
   # user = data_access.the_user()
   form.load_component(SplashComponent())
 
+def go_maintenance():
+  form = get_form()
+  # user = data_access.the_user()
+  form.load_component(AppMaintenanceForm())
+
 def go_load_project():
   set_title("Load Project")
   set_active_nav('loadproject')

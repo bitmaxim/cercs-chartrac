@@ -1,7 +1,7 @@
 container:
   type: HtmlTemplate
   properties: {tooltip: '', background: '', foreground: '', border: '', visible: true,
-    role: null, html: "<center style=\"font-size: 1.2em; color:#888; margin: 1em 2em\
+    role: null, html: "<center style=\"font-size: 1em; color:#888; margin: 1em 2em\
       \ 1em 2em;\">Access to CERCS&trade; CharTrac is<br>restricted to approved registrants<br>and\
       \ their invited associates.<br>\n  </center><center style=\"font-size: 0.9em;\
       \ color: #888; margin: 0.7em 2em 0 2em;\">\nVisit <a href=\"https://cercs.io/chartrac\"\

@@ -19,7 +19,7 @@ components:
   components:
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Register, font_size: 16, wrap_on: mobile, font: '', col_spacing: medium,
+      visible: false, text: Register, font_size: 14, wrap_on: mobile, font: '', col_spacing: medium,
       spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:pencil'}
     name: link_register
@@ -27,7 +27,7 @@ components:
     event_bindings: {click: click_register}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Account, font_size: 16, wrap_on: mobile, font: '', col_spacing: medium,
+      visible: false, text: Account, font_size: 14, wrap_on: mobile, font: '', col_spacing: medium,
       spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:user'}
     name: link_account
@@ -36,7 +36,7 @@ components:
     event_bindings: {click: click_account}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Logout, font_size: 16, wrap_on: mobile, font: '', col_spacing: medium,
+      visible: false, text: Logout, font_size: 14, wrap_on: mobile, font: '', col_spacing: medium,
       spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:sign-out'}
     name: link_logout
@@ -45,7 +45,7 @@ components:
     event_bindings: {click: click_logout}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Login, font_size: 16, wrap_on: mobile, font: '', col_spacing: medium,
+      visible: false, text: Login, font_size: 14, wrap_on: mobile, font: '', col_spacing: medium,
       spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:sign-in'}
     name: link_login
@@ -54,7 +54,7 @@ components:
     event_bindings: {click: click_login}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Connect, font_size: 16, wrap_on: mobile, font: '', col_spacing: medium,
+      visible: true, text: Connect, font_size: 14, wrap_on: mobile, font: '', col_spacing: medium,
       spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:wifi'}
     name: link_connect
@@ -62,8 +62,8 @@ components:
     event_bindings: {click: link_connect_click}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
-    text: CERCS CharTrac, font_size: 16, font: '', spacing_above: small, icon_align: left,
-    spacing_below: small, italic: false, background: '', bold: true, underline: false,
+    text: CERCS™ CharTrac, font_size: 14, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
     icon: ''}
   name: label_title
   layout_properties: {slot: title}

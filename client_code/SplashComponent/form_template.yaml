@@ -16,7 +16,7 @@ components:
   name: app_name_version
   layout_properties: {grid_position: 'FZOCZP,HCRFUC'}
 - type: Spacer
-  properties: {height: 32}
+  properties: {height: 28}
   name: spacer_1
   layout_properties: {grid_position: 'VZIXIV,YDGLSE'}
 - type: form:VisitCERCSInfo
