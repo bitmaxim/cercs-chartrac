@@ -1,0 +1,13 @@
+container:
+  type: HtmlTemplate
+  properties: {tooltip: '', background: '', foreground: '', border: '', visible: true,
+    role: null, html: '<center style="margin: 0.5em 3em; 0.5em 3em">
+
+      <span style="font-size: 16px; font-weight: bold;">CERCS&trade; CharTrac</span><br>
+
+      <span style="font-size: 12px;">Release: 2022.12.11</span>
+
+      </center>'}
+components: []
+is_package: true
+custom_component: true
