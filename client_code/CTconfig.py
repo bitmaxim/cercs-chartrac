@@ -6,6 +6,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 from anvil import alert
+from anvil_extras.storage import local_storage
 
 __maintenance_mode = True
 __offline_mode = True
@@ -25,13 +26,32 @@ def is_maintenance_mode():
   return(__maintenance_mode)
 
 def set_cached_user(user):
-  if user is None:
-    __current_user["first_name"] = ""
-    __current_user["last_name"] = ""
-    __current_user["email"] = ""
-    __current_user["is_developer"] = False
-    __current_user["is_restricted"] = True
+  global __current_user
   
+  if user is None:
+    cached_user = local_storage.get('user')
+    if cached_user is None:
+      __current_user["first_name"] = ""
+      __current_user["last_name"] = ""
+      __current_user["email"] = ""
+      __current_user["is_developer"] = False
+      __current_user["is_restricted"] = True
+      return(False)
+    else:
+      __current_user = cached_user
+      return(True)
+  else:
+    __current_user["first_name"] = user['first_name']
+    __current_user["last_name"] = user['last_name']
+    __current_user["email"] = user['email']
+    __current_user["is_developer"] = user['is_developer']
+    __current_user["is_restricted"] = user['is_restricted']
+    if "user" in local_storage:
+      local_storage.update(("user", __current_user))
+    else:
+      local_storage.store('user', __current_user)
+    return(True)
+
 def get_current_user_fn():
   return(__current_user['first_name'])
 

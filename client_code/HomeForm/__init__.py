@@ -183,7 +183,7 @@ class HomeForm(HomeFormTemplate):
       self.link_login.visible = False
       self.link_register.visible = False
     else:
-      if user is not None:
+      if CTconfig.set_cached_user(user):
         CTconfig.set_current_user(user['first_name'], user['last_name'], user['email'], user['is_developer'], user['is_restricted'])
       self.link_connect.visible = False
       self.link_account.visible = user is not None
