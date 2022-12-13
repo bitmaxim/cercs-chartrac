@@ -528,6 +528,12 @@ db_schema:
     - name: TimeString
       admin_ui: {width: 200}
       type: string
+    - name: DateCreated
+      admin_ui: {width: 200}
+      type: date
+    - name: DateUpdated
+      admin_ui: {width: 200}
+      type: date
   biomassconfigurations:
     title: BiomassConfigurations
     client: full
