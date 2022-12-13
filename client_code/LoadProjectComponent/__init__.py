@@ -19,9 +19,10 @@ class LoadProjectComponent(LoadProjectComponentTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
+  def form_show(self, **event_args):
     self.lb_project_loaded.visible = False
-    user = data_access.the_user()
-    uemail = user['email']
+    # user = data_access.the_user()
+    uemail = CTconfig.get_current_user_email()
     y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=uemail)]
     # SORT DD ITEMS BY PROJNAME
     y.sort()
@@ -81,7 +82,7 @@ class LoadProjectComponent(LoadProjectComponentTemplate):
     
   def toggle_menu_items(self, turnon):
     h = CERCS_CharTrac.navigat.get_home_form()
-    h.link_transmit.visible = turnon
+    # h.link_transmit.visible = turnon
     h.spacer_1.visible = turnon
     h.link_charcoal_production.visible = turnon
     h.link_charcoal_storage.visible = turnon

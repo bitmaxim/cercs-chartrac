@@ -42,8 +42,18 @@ class HomeForm(HomeFormTemplate):
   
   def click_load_project(self, **event_args):
     self.call_js('hideSidebarIfModal')
+    self.spacer_1.visible = False
+    self.link_charcoal_production.visible = False
+    self.link_charcoal_storage.visible = False
+    self.link_biochar_activation.visible = False
+    self.link_biochar_siting.visible = False
+    self.spacer_2.visible = False
+    self.link_register_location.visible = False
+    self.link_register_asset.visible = False
+    self.link_register_associate.visible = False
+    self.link_biomass_configurator.visible = False
+    CTconfig.setCurrentProject("")
     navigat.go_load_project()
-
   
   def click_charcoal_production(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -136,7 +146,13 @@ class HomeForm(HomeFormTemplate):
 
   def click_account(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    navigat.go_account()
+    fn = CTconfig.get_current_user_fn()
+    ln = CTconfig.get_current_user_ln()
+    email = CTconfig.get_current_user_email()
+    details = f"User Name: {fn} {ln}\nEmail Address: {email}"
+    alert(content=details,
+               title="Account Currently Logged In\nOn This Device",
+               large=True)
  
   def click_login(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -227,6 +243,7 @@ class HomeForm(HomeFormTemplate):
             self.set_account_state(user) 
             if not user['is_restricted']:
               self.click_load_project()
+              self.link_load_project.visible = True
               # self.spacer_1.visible = True
               # self.link_register_location.visible = True
               # self.link_register_asset.visible = True
