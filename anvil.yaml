@@ -510,30 +510,40 @@ db_schema:
     server: full
     columns:
     - name: OpLocation
-      admin_ui: {width: 200}
+      admin_ui: {width: 168}
       type: link_single
       target: locationsregistered
     - name: StakeDigits
-      admin_ui: {width: 200}
+      admin_ui: {width: 120}
       type: string
     - name: Latitude
       admin_ui: {width: 200}
       type: string
     - name: Longitude
-      admin_ui: {width: 200}
+      admin_ui: {width: 134}
       type: string
     - name: DateString
-      admin_ui: {width: 200}
+      admin_ui: {width: 128}
       type: string
     - name: TimeString
       admin_ui: {width: 200}
       type: string
-    - name: DateCreated
+    - name: Recorder
       admin_ui: {width: 200}
-      type: date
-    - name: DateUpdated
+      type: link_single
+      target: users
+    - name: DateTimeCreated
       admin_ui: {width: 200}
-      type: date
+      type: datetime
+    - name: DateTimeUpdated
+      admin_ui: {width: 200}
+      type: datetime
+    - name: Image
+      admin_ui: {width: 200}
+      type: media
+    - name: ImageName
+      admin_ui: {width: 200}
+      type: string
   biomassconfigurations:
     title: BiomassConfigurations
     client: full
