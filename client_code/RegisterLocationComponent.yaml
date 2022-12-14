@@ -51,6 +51,17 @@ components:
       name: drop_down_1
       layout_properties: {grid_position: 'MZVRPC,OCWVSC', row: RFLWAA, width_xs: 6,
         col_xs: 6, width: 946}
+  - type: RepeatingPanel
+    properties: {item_template: ItemTemplate3}
+    name: repeating_panel_1
+    layout_properties: {grid_position: 'QXQNZH,MAZIXY'}
+  - type: Label
+    properties: {role: input-prompt, align: center, tooltip: '', border: '', foreground: '',
+      visible: true, text: ENTER STAKE NUMBER OF CHARCOAL PILE, font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: true, underline: false, icon: ''}
+    name: label_2
+    layout_properties: {row: YHTETJ, width_xs: 12, col_xs: 0, width: 946, grid_position: 'LTSIPV,WOSYBI'}
   - type: ColumnPanel
     properties: {role: null, tooltip: '', border: '', foreground: '', visible: false,
       wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
@@ -93,13 +104,6 @@ components:
       name: grid_panel_3
       layout_properties: {grid_position: 'GYLSWK,VCSYAU'}
       components:
-      - type: Label
-        properties: {role: input-prompt, align: center, tooltip: '', border: '', foreground: '',
-          visible: true, text: ENTER STAKE NUMBER OF CHARCOAL PILE, font_size: null,
-          font: '', spacing_above: small, icon_align: left, spacing_below: small,
-          italic: false, background: '', bold: true, underline: false, icon: ''}
-        name: label_2
-        layout_properties: {row: ILWCEJ, width_xs: 12, col_xs: 0, width: 946}
       - type: DropDown
         properties:
           role: null
