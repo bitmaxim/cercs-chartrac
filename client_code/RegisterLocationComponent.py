@@ -20,20 +20,21 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     
     # Any code you write here will run when the form opens.
     # self.curr_user.text = anvil.server.call('get_curr_user')
-    if CERCS_CharTrac.data_access.get_cur_user_project() == None:
-      self.card_1.visible = False
-    else:
-      self.card_no_project.visible = False
-      self.dd_locations.items = [(row['ShortName'], row) for row in app_tables.locationsregistered.search(tables.order_by('ShortName'), Project=CERCS_CharTrac.data_access.get_cur_user_project()['Project'])]
-      self.dd_sos.items = self.dd_locations.items
-      self.btn_select_action_cancel.visible = False   # DELETE THIS TEMP FIX
-      self.cb_freezegps.checked = False
-      self.latsave = ""
-      self.lonsave = ""
-      self.namephoto1 = ""
-      self.namephoto2 = ""
-      self.image_1.source = None
-      self.image_2.source = None
+    # if CERCS_CharTrac.data_access.get_cur_user_project() == None:
+    #   self.card_1.visible = False
+    # else:
+    #   self.card_no_project.visible = False
+    #   self.dd_locations.items = [(row['ShortName'], row) for row in app_tables.locationsregistered.search(tables.order_by('ShortName'), Project=CERCS_CharTrac.data_access.get_cur_user_project()['Project'])]
+    #   self.dd_sos.items = self.dd_locations.items
+    #   self.btn_select_action_cancel.visible = False   # DELETE THIS TEMP FIX
+    #   self.cb_freezegps.checked = False
+    #   self.latsave = ""
+    #   self.lonsave = ""
+    #   self.namephoto1 = ""
+    #   self.namephoto2 = ""
+    #   self.image_1.source = None
+    #   self.image_2.source = None
+    self.custom_1.tb_lat.text = "YESY"
 
   def rb_action_reset(self):
     self.lb_no_reg_loc.visible = False
@@ -638,11 +639,6 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
   def btn_return_to_home_click(self, **event_args):
     CERCS_CharTrac.navigat.go_home()
 
-  def btn_reg_farm_click(self, **event_args):
-    alert("This feature is temporarily disabled.")
-
-  def btn_reg_pile_click(self, **event_args):
-    self.cp_sos.visible = True
 
   def dd_sos_change(self, **event_args):
     if self.dd_sos.selected_value == None:
