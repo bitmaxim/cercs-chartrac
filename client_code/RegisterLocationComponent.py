@@ -23,17 +23,17 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     # if CERCS_CharTrac.data_access.get_cur_user_project() == None:
     #   self.card_1.visible = False
     # else:
-    #   self.card_no_project.visible = False
+    # self.card_no_project.visible = False
     #   self.dd_locations.items = [(row['ShortName'], row) for row in app_tables.locationsregistered.search(tables.order_by('ShortName'), Project=CERCS_CharTrac.data_access.get_cur_user_project()['Project'])]
     #   self.dd_sos.items = self.dd_locations.items
     #   self.btn_select_action_cancel.visible = False   # DELETE THIS TEMP FIX
-    #   self.cb_freezegps.checked = False
-    #   self.latsave = ""
-    #   self.lonsave = ""
-    #   self.namephoto1 = ""
-    #   self.namephoto2 = ""
-    #   self.image_1.source = None
-    #   self.image_2.source = None
+    self.cb_freezegps.checked = False
+    self.latsave = ""
+    self.lonsave = ""
+    self.namephoto1 = ""
+    self.namephoto2 = ""
+    self.image_1.source = None
+    self.image_2.source = None
     self.custom_1.tb_lat.text = "YESY"
 
   def rb_action_reset(self):
@@ -525,7 +525,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
         self.lb_rnl.visible = False
         self.gp_buttons.visible = False
         manual_gps = not self.use_device_gps()
-        if manual_gps == "YES":
+        if not manual_gps:
           # self.toggle_gps_question(False)
           if self.rb_view_edit_loc.selected == True:
             self.dd_locations.visible = False
@@ -629,6 +629,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
             self.image_2.visible = True
             self.btn_submit.visible = True
             self.btn_cancel_submit.visible = True
+            self.gp_more_reg_new_loc.visible = True
     
 
   def btn_continue_cancel_click(self, **event_args):

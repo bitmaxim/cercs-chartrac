@@ -12,10 +12,9 @@ __maintenance_mode = True
 __offline_mode = True
 __allow_excep = False
 __current_user = { "first_name" : "", "last_name" : "", "email" : "", "is_developer" : False, "is_restricted" : True }
-
+__current_project = { "project_name" : "", "project_type_id" : "(None)", "project_type_desc" : "(None)", "current_user_role" : "(None)" }
 __def_list = []
 __current_card = -1
-__current_project = ""
 
 __CPC = None
 __num1 = 0
@@ -46,37 +45,80 @@ def set_cached_user(user):
     __current_user["email"] = user['email']
     __current_user["is_developer"] = user['is_developer']
     __current_user["is_restricted"] = user['is_restricted']
-    if "user" in local_storage:
+    # if "user" in local_storage:
     #   local_storage.update("user", __current_user)
     # else:
-      local_storage.store('user', __current_user)
-      print(__current_user)
+    local_storage.store('user', __current_user)
+    print(__current_user)
     return(True)
 
 def get_current_user_fn():
+  global __current_user
+  
   return(__current_user['first_name'])
 
 def get_current_user_ln():
+  global __current_user
+  
   return(__current_user['last_name'])
 
 def get_current_user_email():
+  global __current_user
+  
   return(__current_user['email'])
 
 def is_current_user_developer():
+  global __current_user
+  
   return(__current_user['is_developer'])
 
 def is_current_user_restricted():
+  global __current_user
+  
   return(__current_user['is_restricted'])
 
-def setCurrentProject(x):
+def set_cached_project(project_name, project_type_id, project_type_desc, current_user_role):
+  global __current_project
+  
+  if project_name == "":
+    cached_project = local_storage.get('project')
+    if cached_project is None:
+      __current_project["project_name"] = ""
+      __current_project["project_type_id"] = "(None)"
+      __current_project["project_type_desc"] = "(None)"
+      __current_project["current_user_role"] = "(None)"
+      return(False)
+    else:
+      __current_project = cached_project
+      return(True)
+  else:
+    __current_project["project_name"] = project_name
+    __current_project["project_type_id"] = project_type_id
+    __current_project["project_type_desc"] = project_type_desc
+    __current_project["current_user_role"] = current_user_role
+    local_storage.store('project', __current_project)
+    print(__current_project)
+    return(True)
+
+def get_current_project_name():
   global __current_project
 
-  __current_project = x
+  return(__current_project['project_name'])
 
-def getCurrentProject():
+def get_current_project_type_id():
   global __current_project
 
-  return(__current_project)
+  return(__current_project['project_type_id'])
+
+def get_current_project_type_desc():
+  global __current_project
+
+  return(__current_project['project_type_desc'])
+
+def get_current_project_user_role():
+  global __current_project
+
+  return(__current_project['current_user_role'])
 
 def setNums(num1, num2, num3):
   global __num1

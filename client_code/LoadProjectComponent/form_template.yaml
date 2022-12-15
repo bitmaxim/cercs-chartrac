@@ -19,7 +19,7 @@ components:
     components:
     - type: Label
       properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
-        visible: true, text: ' SELECT PROJECT', font_size: 14, font: '', spacing_above: none,
+        visible: true, text: ' SELECT PROJECT', font_size: 16, font: '', spacing_above: none,
         icon_align: left, spacing_below: none, italic: false, background: lightgrey,
         bold: true, underline: false, icon: 'fa:star'}
       name: label_1
@@ -31,12 +31,12 @@ components:
         col_xs: 0
         width: 946
     - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'Project Name: ', font_size: 18, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: lb_dd_projname
-      layout_properties: {grid_position: 'HBADLF,NTEHHQ', row: QNCSFA, width_xs: 6,
+      layout_properties: {grid_position: 'HBADLF,NTEHHQ', row: QNCSFA, width_xs: 5,
         col_xs: 0, width: 458}
     - type: DropDown
       properties:
@@ -63,12 +63,12 @@ components:
         col_widths: {}
         grid_position: HBADLF,NXSPXR
         row: QNCSFA
-        width_xs: 6
-        col_xs: 6
+        width_xs: 7
+        col_xs: 5
         width: 458
       event_bindings: {change: dd_projname_change}
     - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'Project Name: ', font_size: 18, font: '', spacing_above: none,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
@@ -77,18 +77,39 @@ components:
         col_widths: {}
         grid_position: FUAUBV,ELJOEJ
         row: BZRZBX
-        width_xs: 6
+        width_xs: 5
         col_xs: 0
+        width: 458
     - type: Label
       properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: '', font_size: null, font: '', spacing_above: none, icon_align: left,
         spacing_below: none, italic: false, background: '', bold: false, underline: false,
         icon: ''}
       name: lb_projname
-      layout_properties: {grid_position: 'FUAUBV,XFWDTV', row: BZRZBX, width_xs: 6,
-        col_xs: 6}
+      layout_properties: {grid_position: 'FUAUBV,XFWDTV', row: BZRZBX, width_xs: 7,
+        col_xs: 5}
     - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'Project Type: ', font_size: 18, font: '', spacing_above: none,
+        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: lb_lb_projname_copy
+      layout_properties:
+        col_widths: {}
+        grid_position: LZMYAU,WDMWXS
+        row: UFSYLM
+        width_xs: 5
+        col_xs: 0
+        width: 458
+    - type: Label
+      properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: (None), font_size: null, font: '', spacing_above: none,
+        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: lb_project_type_desc
+      layout_properties: {row: UFSYLM, width_xs: 7, col_xs: 5, width: 458}
+    - type: Label
+      properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'My Role: ', font_size: 18, font: '', spacing_above: none,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
@@ -97,16 +118,17 @@ components:
         col_widths: {}
         grid_position: WTSOGO,XRXZOZ
         row: AORNKL
-        width_xs: 6
+        width_xs: 5
         col_xs: 0
+        width: 458
     - type: Label
       properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: (No Role), font_size: null, font: '', spacing_above: none,
+        visible: true, text: (None), font_size: null, font: '', spacing_above: none,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: my_role
-      layout_properties: {grid_position: 'WTSOGO,XMBDEY', row: AORNKL, width_xs: 6,
-        col_xs: 6}
+      layout_properties: {grid_position: 'WTSOGO,XMBDEY', row: AORNKL, width_xs: 7,
+        col_xs: 5, width: 458}
     - type: Label
       properties: {role: subheading, align: center, tooltip: '', border: '', foreground: '',
         visible: false, text: PROJECT LOADED - CHOOSE MENU OPTION, font_size: null,

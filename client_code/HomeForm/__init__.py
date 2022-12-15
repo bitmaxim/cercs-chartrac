@@ -52,7 +52,7 @@ class HomeForm(HomeFormTemplate):
     self.link_register_asset.visible = False
     self.link_register_associate.visible = False
     self.link_biomass_configurator.visible = False
-    CTconfig.setCurrentProject("")
+    # CTconfig.setCurrentProject("")
     navigat.go_load_project()
   
   def click_charcoal_production(self, **event_args):
