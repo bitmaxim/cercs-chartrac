@@ -114,7 +114,7 @@ db_schema:
       target: userroles
   locationtypes:
     title: LocationTypes
-    client: none
+    client: search
     server: full
     columns:
     - name: LocationTypeID

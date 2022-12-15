@@ -34,19 +34,22 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.namephoto2 = ""
     self.image_1.source = None
     self.image_2.source = None
-    self.custom_1.tb_lat.text = "YESY"
+    self.dd_loc_type.items = [(row['LocationType'], row) for row in app_tables.locationtypes.search(tables.order_by('LocationType'))]
+    self.dd_op_loc.items = [(row['ShortName'], row) for row in app_tables.locationsregistered.search(tables.order_by('ShortName'), Project=CERCS_CharTrac.data_access.get_cur_user_project()['Project'])]
 
   def rb_action_reset(self):
+    self.dd_loc_type.visible = False
     self.lb_no_reg_loc.visible = False
+    self.btn_select_action_cancel.visible = True
     self.rb_register_new_loc.selected = False
     self.rb_register_new_loc.enabled = True
     self.rb_view_edit_loc.selected = False
     self.rb_view_edit_loc.enabled = True
     self.rb_delete_loc.selected = False
     self.rb_delete_loc.enabled = True
-    self.btn_select_action_cancel.visible = True
-  
+
   def rb_action_lock(self):
+    self.dd_loc_type.visible = True
     self.lb_no_reg_loc.visible = False
     self.btn_select_action_cancel.visible = not self.rb_register_new_loc.selected
     self.rb_register_new_loc.enabled = self.rb_register_new_loc.selected
@@ -55,15 +58,15 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
 
   def toggle_dd_loc(self, show_dd):
     if show_dd:
-      if len(self.dd_locations.items) == 0:
+      if len(self.dd_op_loc.items) == 0:
         self.lb_no_reg_loc.visible = True
       else:
         self.rb_action_lock()
-        self.dd_locations.selected_value = None
-        self.dd_locations.visible = True
+        self.dd_op_loc.selected_value = None
+        self.dd_op_loc.visible = True
     else:
       self.lb_no_reg_loc.visible = False
-      self.dd_locations.visible = False
+      self.dd_op_loc.visible = False
 
   def toggle_gp_loc_name_desc(self, show_gp, name_editable, desc_editable):
     if show_gp:
@@ -134,7 +137,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
 
   def btn_select_action_cancel_click(self, **event_args):
     if self.rb_register_new_loc.selected or self.rb_view_edit_loc.selected or self.rb_delete_loc.selected:
-      self.dd_locations.visible = False
+      self.dd_op_loc.visible = False
       self.rb_action_reset()
       self.toggle_gp_loc_name_desc(False, True, True)
       self.gp_buttons.visible = False
