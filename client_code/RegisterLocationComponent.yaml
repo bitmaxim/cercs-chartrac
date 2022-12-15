@@ -75,6 +75,7 @@ components:
       name: dd_loc_type
       layout_properties: {grid_position: 'MZVRPC,OCWVSC', row: ROGKWF, width_xs: 12,
         col_xs: 0, width: 946}
+      event_bindings: {change: dd_loc_type_change}
     - type: DropDown
       properties:
         role: null
@@ -97,6 +98,7 @@ components:
         include_placeholder: true
       name: dd_op_loc
       layout_properties: {row: LZCBZT, width_xs: 12, col_xs: 0, width: 946}
+      event_bindings: {change: dd_op_loc_change}
     - type: DropDown
       properties:
         role: null

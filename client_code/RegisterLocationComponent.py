@@ -12,6 +12,7 @@ import CERCS_CharTrac.navigat
 import CERCS_CharTrac.data_access
 from datetime import date, datetime, timezone
 import anvil.image
+import CERCS_CharTrac.CTconfig
 
 class RegisterLocationComponent(RegisterLocationComponentTemplate):
   def __init__(self, **properties):
@@ -35,7 +36,10 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
     self.image_1.source = None
     self.image_2.source = None
     self.dd_loc_type.items = [(row['LocationType'], row) for row in app_tables.locationtypes.search(tables.order_by('LocationType'))]
-    self.dd_op_loc.items = [(row['ShortName'], row) for row in app_tables.locationsregistered.search(tables.order_by('ShortName'), Project=CERCS_CharTrac.data_access.get_cur_user_project()['Project'])]
+    t = CERCS_CharTrac.CTconfig.get_current_project_name()
+    p = app_tables.projects.search(ProjectTitle=t)
+    pp = p[0]
+    self.dd_op_loc.items = [(row['ShortName'], row) for row in app_tables.locationsregistered.search(tables.order_by('ShortName'), Project=pp)]
 
   def rb_action_reset(self):
     self.dd_loc_type.visible = False
@@ -680,6 +684,16 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
 
   def button_3_click(self, **event_args):
     CERCS_CharTrac.navigat.go_load_project()
+
+  def dd_loc_type_change(self, **event_args):
+    self.dd_op_loc.visible = True
+    # self.dd_op_loc.items = FILTER locations according to type
+
+  def dd_op_loc_change(self, **event_args):
+    self.dd_cp.visible = True
+    # self.dd_cp.items = FILTER charcoal piles by loc(ation)
+
+
 
 
 
