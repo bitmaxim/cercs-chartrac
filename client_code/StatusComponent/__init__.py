@@ -1,4 +1,4 @@
-from ._anvil_designer import LoadProjectComponentTemplate
+from ._anvil_designer import StatusComponentTemplate
 from anvil import *
 import plotly.graph_objects as go
 import anvil.server
@@ -14,10 +14,17 @@ import CERCS_CharTrac.navigat
 from .. import data_access
 from .. import CTconfig
 
-class LoadProjectComponent(LoadProjectComponentTemplate):
+class StatusComponent(StatusComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
+    fn = CTconfig.get_current_user_fn()
+    ln = CTconfig.get_current_user_ln()
+    email = CTconfig.get_current_user_email()
+    details = f"User Name: {fn} {ln}\nEmail Address: {email}"
+    alert(content=details,
+               title="Account Currently Logged In\nOn This Device",
+               large=True)
 
   def form_show(self, **event_args):
     self.lb_project_loaded.visible = False

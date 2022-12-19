@@ -18,7 +18,6 @@ from RegisterAssociateComponent import RegisterAssociateComponent
 from BiomassConfiguratorComponent import BiomassConfiguratorComponent
 from SplashComponent import SplashComponent
 from AccountComponent import AccountComponent
-from LoadProjectComponent import LoadProjectComponent
 from GPSComponent import GPSComponent
 from TransmitComponent import TransmitComponent
 from .RestrictedAccessComponent import RestrictedAccessComponent
@@ -194,18 +193,8 @@ def go_splash():
   # user = data_access.the_user()
   form.load_component(SplashComponent())
 
-def go_load_project():
-  set_title("Load Project")
-  set_active_nav('loadproject')
-  form = get_home_form()
-  user = data_access.the_user()
-  if user:
-    form.load_component(LoadProjectComponent())
-  else:
-    form.load_component(SplashComponent())
-
 def go_status():
-  set_title("Your Account")
+  set_title("Status")
   set_active_nav('status')
         
   # user = require_account()

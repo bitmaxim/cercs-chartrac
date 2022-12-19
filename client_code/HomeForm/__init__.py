@@ -40,21 +40,6 @@ class HomeForm(HomeFormTemplate):
     """This method is called when the form is shown on the screen"""
     self.set_account_state(user = None)
   
-  def click_load_project(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    self.spacer_1.visible = False
-    self.link_charcoal_production.visible = False
-    self.link_charcoal_storage.visible = False
-    self.link_biochar_activation.visible = False
-    self.link_biochar_siting.visible = False
-    self.spacer_2.visible = False
-    self.link_register_location.visible = False
-    self.link_register_asset.visible = False
-    self.link_register_associate.visible = False
-    self.link_biomass_configurator.visible = False
-    # CTconfig.setCurrentProject("")
-    navigat.go_load_project()
-  
   def click_charcoal_production(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_dev_mode():
@@ -106,7 +91,6 @@ class HomeForm(HomeFormTemplate):
     #   alert(content=t, title="Unauthorized Access")
     #   if not CTconfig.checkdac(t.text):
     #     return
-    
     navigat.go_register_location()
 
   def click_register_asset(self, **event_args):
@@ -146,13 +130,8 @@ class HomeForm(HomeFormTemplate):
 
   def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    fn = CTconfig.get_current_user_fn()
-    ln = CTconfig.get_current_user_ln()
-    email = CTconfig.get_current_user_email()
-    details = f"User Name: {fn} {ln}\nEmail Address: {email}"
-    alert(content=details,
-               title="Account Currently Logged In\nOn This Device",
-               large=True)
+    navigat.go_status()
+    
  
   def click_login(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -169,7 +148,6 @@ class HomeForm(HomeFormTemplate):
     navigat.go_splash()
     
   def set_active_nav(self, state):
-    self.link_load_project.role = 'selected' if state == 'loadproject' else None
     self.link_charcoal_production.role = 'selected' if state == 'charcoalproduction' else None
     self.link_charcoal_storage.role = 'selected' if state == 'charcoalstorage' else None
     self.link_biochar_activation.role = 'selected' if state == 'biocharactivation' else None
@@ -195,20 +173,20 @@ class HomeForm(HomeFormTemplate):
       if not CTconfig.is_maintenance_mode() and not CTconfig.set_cached_user(None):
         alert("You must connect and login.")
       self.link_connect.visible = True
-      self.link_status.visible = False
+      # self.link_status.visible = False
       self.link_logout.visible = False
       self.link_login.visible = False
       self.link_register.visible = False
     else:
       if not CTconfig.set_cached_user(user):
         self.link_connect.visible = False
-        self.link_status.visible = False
+        # self.link_status.visible = False
         self.link_logout.visible = False
         self.link_login.visible = True
         self.link_register.visible = False
       else:
         self.link_connect.visible = False
-        self.link_status.visible = True
+        # self.link_status.visible = True
         self.link_logout.visible = True
         self.link_login.visible = False
         self.link_register.visible = False

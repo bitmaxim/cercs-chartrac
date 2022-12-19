@@ -19,9 +19,9 @@ components:
     components:
     - type: Label
       properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
-        visible: true, text: ' SELECT PROJECT', font_size: 16, font: '', spacing_above: none,
+        visible: true, text: STATUS, font_size: 16, font: '', spacing_above: none,
         icon_align: left, spacing_below: none, italic: false, background: lightgrey,
-        bold: true, underline: false, icon: 'fa:star'}
+        bold: true, underline: false, icon: 'fa:list-alt'}
       name: label_1
       layout_properties:
         col_widths: {}
