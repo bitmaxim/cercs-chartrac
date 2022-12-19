@@ -217,7 +217,7 @@ class HomeForm(HomeFormTemplate):
           if CTconfig.is_maintenance_mode() and not user['is_developer']:
             alert("App is undergoing maintenance; please try again later.")
             self.link_connect.visible = True
-            self.link_status.visible = False
+            self.link_status.visible = True
             self.link_logout.visible = False
             self.link_login.visible = False
             self.link_register.visible = False

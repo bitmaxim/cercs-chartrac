@@ -10,9 +10,10 @@ from anvil_extras.storage import local_storage
 
 __maintenance_mode = True
 __offline_mode = True
+__online_now = False
 __allow_excep = False
-__current_user = { "first_name" : "", "last_name" : "", "email" : "", "is_developer" : False, "is_restricted" : True }
-__current_project = { "project_name" : "", "project_type_id" : "(None)", "project_type_desc" : "(None)", "current_user_role" : "(None)" }
+__current_user = { "first_name" : "(None)", "last_name" : "(None)", "email" : "(None)", "is_developer" : False, "is_restricted" : True }
+__current_project = { "project_id" : "(None)", "project_name" : "(None)", "project_type_id" : "(None)", "project_type_desc" : "(None)", "current_user_role" : "(None)" }
 __def_list = []
 __current_card = -1
 
@@ -24,10 +25,10 @@ __num3 = 0
 def is_maintenance_mode():
   return(__maintenance_mode)
 
-def set_cached_user(user):
+def set_cached_user(anvil_user):
   global __current_user
   
-  if user is None:
+  if anvil_user is None:
     cached_user = local_storage.get('user')
     if cached_user is None:
       __current_user["first_name"] = "(None)"
@@ -38,19 +39,18 @@ def set_cached_user(user):
       return(False)
     else:
       __current_user = cached_user
-      return(True)
   else:
-    __current_user["first_name"] = user['first_name']
-    __current_user["last_name"] = user['last_name']
-    __current_user["email"] = user['email']
-    __current_user["is_developer"] = user['is_developer']
-    __current_user["is_restricted"] = user['is_restricted']
+    __current_user["first_name"] = anvil_user['first_name']
+    __current_user["last_name"] = anvil_user['last_name']
+    __current_user["email"] = anvil_user['email']
+    __current_user["is_developer"] = anvil_user['is_developer']
+    __current_user["is_restricted"] = anvil_user['is_restricted']
     # if "user" in local_storage:
     #   local_storage.update("user", __current_user)
     # else:
     local_storage.store('user', __current_user)
-    print(__current_user)
-    return(True)
+    print("Current User:" + __current_user)
+  return(True)
 
 def get_current_user_fn():
   global __current_user
@@ -77,28 +77,34 @@ def is_current_user_restricted():
   
   return(__current_user['is_restricted'])
 
-def set_cached_project(project_name, project_type_id, project_type_desc, current_user_role):
+def set_cached_project(project_id, project_name, project_type_id, project_type_desc, current_user_role):
   global __current_project
   
-  if project_name == "":
+  if project_id == "(None)":
     cached_project = local_storage.get('project')
     if cached_project is None:
-      __current_project["project_name"] = ""
+      __current_project["project_id"] = "(None)"
+      __current_project["project_name"] = "(None)"
       __current_project["project_type_id"] = "(None)"
       __current_project["project_type_desc"] = "(None)"
       __current_project["current_user_role"] = "(None)"
       return(False)
     else:
       __current_project = cached_project
-      return(True)
   else:
+    __current_project["project_id"] = project_id
     __current_project["project_name"] = project_name
     __current_project["project_type_id"] = project_type_id
     __current_project["project_type_desc"] = project_type_desc
     __current_project["current_user_role"] = current_user_role
     local_storage.store('project', __current_project)
     print(__current_project)
-    return(True)
+  return(True)
+
+def get_current_project_id():
+  global __current_projec
+
+  return(__current_project['project_id'])
 
 def get_current_project_name():
   global __current_project
