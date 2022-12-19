@@ -204,9 +204,9 @@ def go_load_project():
   else:
     form.load_component(SplashComponent())
 
-def go_account():
+def go_status():
   set_title("Your Account")
-  set_active_nav('account')
+  set_active_nav('status')
         
   # user = require_account()
   # if not user:

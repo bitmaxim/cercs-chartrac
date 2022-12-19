@@ -144,7 +144,7 @@ class HomeForm(HomeFormTemplate):
     self.call_js('hideSidebarIfModal')
     # navigat.go_transmit()
 
-  def click_account(self, **event_args):
+  def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
     fn = CTconfig.get_current_user_fn()
     ln = CTconfig.get_current_user_ln()
@@ -181,7 +181,7 @@ class HomeForm(HomeFormTemplate):
     self.link_transmit.role = 'selected' if state == 'transmit' else None
     self.link_gps.role = 'selected' if state == 'gps' else None
     self.link_register.role = 'selected' if state == 'register' else None
-    self.link_account.role = 'selected' if state == 'account' else None
+    self.link_status.role = 'selected' if state == 'status' else None
 
   def load_component(self, cmpt):
     self.column_panel_content.clear()
@@ -195,20 +195,20 @@ class HomeForm(HomeFormTemplate):
       if not CTconfig.is_maintenance_mode() and not CTconfig.set_cached_user(None):
         alert("You must connect and login.")
       self.link_connect.visible = True
-      self.link_account.visible = False
+      self.link_status.visible = False
       self.link_logout.visible = False
       self.link_login.visible = False
       self.link_register.visible = False
     else:
       if not CTconfig.set_cached_user(user):
         self.link_connect.visible = False
-        self.link_account.visible = False
+        self.link_status.visible = False
         self.link_logout.visible = False
         self.link_login.visible = True
         self.link_register.visible = False
       else:
         self.link_connect.visible = False
-        self.link_account.visible = True
+        self.link_status.visible = True
         self.link_logout.visible = True
         self.link_login.visible = False
         self.link_register.visible = False
@@ -235,7 +235,7 @@ class HomeForm(HomeFormTemplate):
           if CTconfig.is_maintenance_mode() and not user['is_developer']:
             alert("App is undergoing maintenance; please try again later.")
             self.link_connect.visible = True
-            self.link_account.visible = False
+            self.link_status.visible = False
             self.link_logout.visible = False
             self.link_login.visible = False
             self.link_register.visible = False
