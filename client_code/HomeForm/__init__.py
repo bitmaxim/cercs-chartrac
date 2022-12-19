@@ -26,6 +26,7 @@ class HomeForm(HomeFormTemplate):
     navigat.set_home_form(self)
     if init_mode == "StartUpMode":
       CTconfig.set_offline_mode(True)
+      CTconfig.set_cached_user(None)
       
     self.base_title = self.label_title.text
     navigat.go_splash()
@@ -130,7 +131,10 @@ class HomeForm(HomeFormTemplate):
 
   def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    navigat.go_status()
+    if CTconfig.is_maintenance_mode():
+      alert("Status Settings Are Restricted During Maintenance Mode")
+    else:
+      navigat.go_status()
     
  
   def click_login(self, **event_args):

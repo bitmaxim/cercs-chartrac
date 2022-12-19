@@ -18,6 +18,7 @@ from RegisterAssociateComponent import RegisterAssociateComponent
 from BiomassConfiguratorComponent import BiomassConfiguratorComponent
 from SplashComponent import SplashComponent
 from AccountComponent import AccountComponent
+from StatusComponent import StatusComponent
 from GPSComponent import GPSComponent
 from TransmitComponent import TransmitComponent
 from .RestrictedAccessComponent import RestrictedAccessComponent
@@ -202,7 +203,7 @@ def go_status():
   #   go_home()
   #   return
   form = get_home_form()
-  form.load_component(AccountComponent())
+  form.load_component(StatusComponent())
 
 def go_register():
   set_title("Register Account")

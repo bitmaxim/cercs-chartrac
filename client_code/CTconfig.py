@@ -30,9 +30,9 @@ def set_cached_user(user):
   if user is None:
     cached_user = local_storage.get('user')
     if cached_user is None:
-      __current_user["first_name"] = ""
-      __current_user["last_name"] = ""
-      __current_user["email"] = ""
+      __current_user["first_name"] = "(None)"
+      __current_user["last_name"] = "(None)"
+      __current_user["email"] = "(None)"
       __current_user["is_developer"] = False
       __current_user["is_restricted"] = True
       return(False)
