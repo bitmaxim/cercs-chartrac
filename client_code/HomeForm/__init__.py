@@ -211,8 +211,13 @@ class HomeForm(HomeFormTemplate):
     self.call_js('hideSidebarIfModal')
     if confirm("Does This Device Currently Have An Active Internet Connection?"):
       if CTconfig.test_online_now():
-        CTconfig.set_offline_mode(False)
+        
         user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+        if CTconfig.set_cached_user(user):
+          CTconfig.set_offline_mode(False)
+          
+        else:
+           CTconfig.set_offline_mode(True)
         if not (user is None):
           if CTconfig.is_maintenance_mode() and not user['is_developer']:
             alert("App is undergoing maintenance; please try again later.")
