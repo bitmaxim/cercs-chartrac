@@ -32,7 +32,7 @@ class HomeForm(HomeFormTemplate):
   def form_show(self, **event_args):
     """This method is called when the form is shown on the screen"""
     if CTconfig.is_maintenance_mode():
-      if CTconfig.is_current_user_developer():
+      if 7CTconfig.is_current_user_developer():
       if not CTconfig.set_cached_user(None):
         user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
         if not CTconfig.set_cached_user(user):
