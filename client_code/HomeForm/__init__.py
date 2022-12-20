@@ -23,23 +23,21 @@ class HomeForm(HomeFormTemplate):
     #   CTconfig.set_online_now(False)
     # else:
     #   anvil.server.call('test_online')
+    self.base_title = self.label_title.text
     navigat.set_home_form(self)
     if init_mode == "StartUpMode":
       CTconfig.set_offline_mode(True)
-      CTconfig.set_cached_user(None)
-      
-    self.base_title = self.label_title.text
     navigat.go_splash()
-    # if not data_access.is_app_online():
-       # local_storage['unsaved_data'] = data
-    #   alert("Offline (Data Collection Only)")
-    #  self.load_component(HomeAnonComponent())
-    # else:
-    #  self.load_component(HomeDetailsComponent())
 
   def form_show(self, **event_args):
     """This method is called when the form is shown on the screen"""
-    self.set_account_state(user = None)
+    if CTconfig.is_maintenance_mode():
+      if CTconfig.is_current_user_developer():
+      if not CTconfig.set_cached_user(None):
+        user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+        if not CTconfig.set_cached_user(user):
+          alert("A Valid User Account Is Required For Access")
+          # self.set_account_state(user = None)
   
   def click_charcoal_production(self, **event_args):
     self.call_js('hideSidebarIfModal')
