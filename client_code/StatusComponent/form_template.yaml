@@ -315,7 +315,7 @@ components:
         width: 864.667
     - type: Button
       properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: ' Show DEVICE Location', font_size: null,
+        foreground: '', visible: true, text: ' Show Device Location', font_size: null,
         font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
         background: '', bold: false, underline: false, icon: 'fa:map-marker'}
       name: btn_show_device_location
@@ -327,6 +327,20 @@ components:
         col_xs: 1
         width: 864.667
       event_bindings: {click: btn_show_device_location_click}
+    - type: Button
+      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: ' Delete All Saved Data', font_size: null,
+        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: 'fa:exclamation-triangle'}
+      name: btn_delete_all_saved_data
+      layout_properties:
+        col_widths: {}
+        grid_position: WOMBRR,MEMQMF
+        row: SDRMHV
+        width_xs: 11
+        col_xs: 1
+        width: 864.667
+      event_bindings: {click: btn_delete_all_saved_data_click}
 - type: ColumnPanel
   properties: {role: card, tooltip: '', border: '', foreground: '', visible: false,
     wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',

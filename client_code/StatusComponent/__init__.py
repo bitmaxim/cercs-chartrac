@@ -51,6 +51,7 @@ class StatusComponent(StatusComponentTemplate):
         alert("Enable Internet Connection On Device And Try Again")
         navigat.go_splash()
     if not CTconfig.is_offline_mode():
+      uemail = CTconfig.get_current_user_email()
       y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=uemail)]
       # SORT DD ITEMS BY PROJNAME
       y.sort()
@@ -63,6 +64,7 @@ class StatusComponent(StatusComponentTemplate):
         self.dd_projname.items = yy
       else:
         alert("Clear Your Web Browser Cache And Try Again")
+        local_storage.clear()
         navigat.go_splash()
     # userprojs = app_tables.projectsusers.search(User_Email=uemail)
     # uplist = [r[]]
@@ -260,4 +262,10 @@ class StatusComponent(StatusComponentTemplate):
   def btn_show_device_location_click(self, **event_args):
     """This method is called when the button is clicked"""
     navigat.go_gps()
+
+  def btn_delete_all_saved_data_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    alert("WARNING: THIS DELETES ALL CERCS CHARTRAC DATA ON THIS DEVICE")
+    local_storage.clear()
+
 
