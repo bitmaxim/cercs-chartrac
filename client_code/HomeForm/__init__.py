@@ -124,14 +124,38 @@ class HomeForm(HomeFormTemplate):
   def click_gps(self, **event_args):
     self.call_js('hideSidebarIfModal')
     navigat.go_gps()
+
+  def toggle_activities(self):
+    if self.link_select_activity.icon == "fa:chevron-right":
+      show_open = True
+      self.link_select_activity.icon = "fa:chevron-down"
+      self.link_select_activity.bold = True
+    else:
+      show_open = False
+      self.link_select_activity.icon = "fa:chevron-right"
+      self.link_select_activity.bold = False
+    self.link_charcoal_production.visible = show_open
+    self.link_charcoal_storage.visible = show_open
+    self.link_biochar_activation.visible = show_open
+    self.link_biochar_siting.visible = show_open
+    self.spacer_1.visible = show_open
+    self.link_register_location.visible = show_open
+    self.link_register_asset.visible = show_open
+    self.link_register_associate.visible = show_open
+    self.link_biomass_configurator.visible = show_open
     
-  def click_transmit(self, **event_args):
-    self.call_js('hideSidebarIfModal')
+  def click_link_select_activity(self, **event_args):
+    # self.call_js('hideSidebarIfModal')
     # navigat.go_transmit()
+    if CTconfig.is_maintenance_mode() and not CTconfig.is_current_user_developer():
+      alert("App is undergoing maintenance; please try again later.")
+    else:
+      self.toggle_activities()
+
 
   def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    if CTconfig.is_maintenance_mode():
+    if CTconfig.is_maintenance_mode() and not CTconfig.is_current_user_developer():
       alert("Status Settings Are Restricted During Maintenance Mode")
     else:
       navigat.go_status()
@@ -160,8 +184,8 @@ class HomeForm(HomeFormTemplate):
     self.link_register_asset.role = 'selected' if state == 'registerasset' else None
     self.link_register_associate.role = 'selected' if state == 'registerassociate' else None
     self.link_biomass_configurator.role = 'selected' if state == 'biomassconfigurator' else None
-    self.link_transmit.role = 'selected' if state == 'transmit' else None
-    self.link_gps.role = 'selected' if state == 'gps' else None
+    # self.link_transmit.role = 'selected' if state == 'transmit' else None
+    # self.link_gps.role = 'selected' if state == 'gps' else None
     self.link_register.role = 'selected' if state == 'register' else None
     self.link_status.role = 'selected' if state == 'status' else None
 
@@ -176,7 +200,7 @@ class HomeForm(HomeFormTemplate):
       # TO DO HERE -- fetch __current_user dictionary from cache
       if not CTconfig.is_maintenance_mode() and not CTconfig.set_cached_user(None):
         alert("You must connect and login.")
-      self.link_connect.visible = True
+      # self.link_connect.visible = True
       # self.link_status.visible = False
       self.link_logout.visible = False
       self.link_login.visible = False

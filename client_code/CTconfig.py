@@ -49,7 +49,7 @@ def set_cached_user(anvil_user):
     #   local_storage.update("user", __current_user)
     # else:
     local_storage.store('user', __current_user)
-    print("Current User:" + __current_user)
+    print(f"Current User: {__current_user}")
   return(True)
 
 def get_current_user_fn():

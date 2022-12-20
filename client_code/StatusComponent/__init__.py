@@ -62,7 +62,7 @@ class StatusComponent(StatusComponentTemplate):
       self.lb_project_loaded.visible = True
       self.toggle_menu_items(True)
     else:
-      if CTconfig.set_cached_project("", "(None)", "(None)", "(None)"):
+      if CTconfig.set_cached_project("(None)", "(None)", "(None)", "(None)", "(None)"):
         pn = CTconfig.get_current_project_name()
         alert(pn)
         for i in range(projcount):
@@ -73,14 +73,14 @@ class StatusComponent(StatusComponentTemplate):
         self.my_role.text = CTconfig.get_current_project_user_role()
         measurements = []  # CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
         self.lb_project_loaded.visible = True
-        self.toggle_menu_items(True)
+        # self.toggle_menu_items(True)
         # CTconfig.setCurrentProject(self.dd_projname.selected_value['Project']['ProjectTitle'])
       else:
         self.lb_project_type_desc.text = "(None)"
         self.my_role.text = "(None)"
         measurements = []
         self.lb_project_loaded.visible = False
-        self.toggle_menu_items(False)
+        # self.toggle_menu_items(False)
         # CTconfig.setCurrentProject("None")
       self.lb_dd_projname.visible = True
       self.dd_projname.visible = True
