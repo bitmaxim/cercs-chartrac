@@ -215,9 +215,6 @@ def is_offline_mode():
 
   return(__offline_mode)
 
-def checkdac(x):
-  return(x == dac_code)
-
 def setLauncherLinkLabel(ksn, ko):
   i = 0
   while i < 10 and not __def_list[i].visible:
@@ -256,7 +253,6 @@ def setLauncherLinkLabel(ksn, ko):
   elif i == 9:
     x.link_ds_9.text = labl
 
-  
 
 def set_def(def_list):
   global __def_list, __current_card

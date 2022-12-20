@@ -37,5 +37,3 @@ class GPSComponent(GPSComponentTemplate):
   def lng_change(self, **event_args):
     self.geolocator_1_update_location(self.lat.text,self.lng.text)
   
-
-

@@ -41,82 +41,34 @@ class HomeForm(HomeFormTemplate):
   
   def click_charcoal_production(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    if CTconfig.is_dev_mode():
-      t = TextBox(placeholder="")
-      alert(content=t, title="Unauthorized Access")
-      if not CTconfig.checkdac(t.text):
-        return
     navigat.go_charcoal_production()
-    # if data_access.curr_user_dev_restricted:
-    #  alert("Access Restricted")
-    #  navigat.go_home()
-    #  return
-    
-  
+
   def click_charcoal_storage(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    if CTconfig.is_dev_mode():
-      t = TextBox(placeholder="")
-      alert(content=t, title="Unauthorized Access")
-      if not CTconfig.checkdac(t.text):
-        return
-    
     navigat.go_charcoal_storage()
   
   def click_biochar_activation(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    if CTconfig.is_dev_mode():
-      t = TextBox(placeholder="")
-      alert(content=t, title="Unauthorized Access")
-      if not CTconfig.checkdac(t.text):
-        return
-    
     navigat.go_biochar_activation()
   
   def click_biochar_siting(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    if CTconfig.is_dev_mode():
-      t = TextBox(placeholder="")
-      alert(content=t, title="Unauthorized Access")
-      if not CTconfig.checkdac(t.text):
-        return
-    
     navigat.go_biochar_siting()
   
   def click_register_location(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    # if CTconfig.is_dev_mode():
-    #   t = TextBox(placeholder="")
-    #   alert(content=t, title="Unauthorized Access")
-    #   if not CTconfig.checkdac(t.text):
-    #     return
     navigat.go_register_location()
 
   def click_register_asset(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    if CTconfig.is_dev_mode():
-      t = TextBox(placeholder="")
-      alert(content=t, title="Unauthorized Access")
-      if not CTconfig.checkdac(t.text):
-        return
     navigat.go_register_asset()
 
   def click_register_associate(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    if CTconfig.is_dev_mode():
-      t = TextBox(placeholder="")
-      alert(content=t, title="Unauthorized Access")
-      if not CTconfig.checkdac(t.text):
-        return
     navigat.go_register_associate()
 
   def click_biomass_configurator(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    if CTconfig.is_dev_mode():
-      t = TextBox(placeholder="")
-      alert(content=t, title="Unauthorized Access")
-      if not CTconfig.checkdac(t.text):
-        return
     navigat.go_biomass_configurator()
 
   def click_gps(self, **event_args):
@@ -133,15 +85,6 @@ class HomeForm(HomeFormTemplate):
     self.link_register_asset.visible = show_open
     self.link_register_associate.visible = show_open
     self.link_biomass_configurator.visible = show_open
-    
-  def click_link_select_activity(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    # navigat.go_transmit()
-    if CTconfig.is_maintenance_mode() and not CTconfig.is_current_user_developer():
-      alert("App is undergoing maintenance; please try again later.")
-    else:
-      self.toggle_activities(True)
-
 
   def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -149,8 +92,7 @@ class HomeForm(HomeFormTemplate):
       alert("Status Settings Are Restricted During Maintenance Mode")
     else:
       navigat.go_status()
-    
- 
+
   def click_login(self, **event_args):
     self.call_js('hideSidebarIfModal')
     user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)

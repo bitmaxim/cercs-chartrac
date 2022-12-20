@@ -164,16 +164,16 @@ def go_biomass_configurator():
 def go_gps():
   set_title("GPS")
   set_active_nav('gps')
-  user = require_account()
-  if not user:
-    go_splash()
-    return
-  elif user['is_restricted'] == True:
-    form = get_home_form()
-    form.load_component(RestrictedAccessComponent())
-  else:
-    form = get_home_form()
-    form.load_component(GPSComponent())
+  # user = require_account()
+  # if not user:
+  #   go_splash()
+  #   return
+  # elif user['is_restricted'] == True:
+  #   form = get_home_form()
+  #   form.load_component(RestrictedAccessComponent())
+  # else:
+  form = get_home_form()
+  form.load_component(GPSComponent())
 
 def go_transmit():
   set_title("Transmit")
