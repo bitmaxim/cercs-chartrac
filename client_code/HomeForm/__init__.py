@@ -125,15 +125,7 @@ class HomeForm(HomeFormTemplate):
     self.call_js('hideSidebarIfModal')
     navigat.go_gps()
 
-  def toggle_activities(self):
-    if self.link_select_activity.icon == "fa:chevron-right":
-      show_open = True
-      self.link_select_activity.icon = "fa:chevron-down"
-      self.link_select_activity.bold = True
-    else:
-      show_open = False
-      self.link_select_activity.icon = "fa:chevron-right"
-      self.link_select_activity.bold = False
+  def toggle_activities(self, show_open):
     self.link_charcoal_production.visible = show_open
     self.link_charcoal_storage.visible = show_open
     self.link_biochar_activation.visible = show_open
@@ -145,12 +137,12 @@ class HomeForm(HomeFormTemplate):
     self.link_biomass_configurator.visible = show_open
     
   def click_link_select_activity(self, **event_args):
-    # self.call_js('hideSidebarIfModal')
+    self.call_js('hideSidebarIfModal')
     # navigat.go_transmit()
     if CTconfig.is_maintenance_mode() and not CTconfig.is_current_user_developer():
       alert("App is undergoing maintenance; please try again later.")
     else:
-      self.toggle_activities()
+      self.toggle_activities(True)
 
 
   def click_status(self, **event_args):
