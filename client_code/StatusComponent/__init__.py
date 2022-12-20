@@ -14,6 +14,7 @@ from anvil.tables import app_tables
 from .. import data_access
 from .. import CTconfig
 from .. import navigat
+from anvil_extras.storage import local_storage
 
 class StatusComponent(StatusComponentTemplate):
   def __init__(self, **properties):
@@ -38,7 +39,7 @@ class StatusComponent(StatusComponentTemplate):
           if CTconfig.set_cached_user(user):
             CTconfig.set_offline_mode(False)
           else:
-             CTconfig.set_offline_mode(True)
+            CTconfig.set_offline_mode(True)
           if not (user is None):
             if CTconfig.is_maintenance_mode() and not user['is_developer']:
               alert("App is undergoing maintenance; please try again later.")
@@ -49,12 +50,20 @@ class StatusComponent(StatusComponentTemplate):
       else:
         alert("Enable Internet Connection On Device And Try Again")
         navigat.go_splash()
-    y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=uemail)]
-    # SORT DD ITEMS BY PROJNAME
-    y.sort()
-    self.dd_projname.items = y
-    # self.plot_weight_history.visible = False
-    
+    if not CTconfig.is_offline_mode():
+      y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=uemail)]
+      # SORT DD ITEMS BY PROJNAME
+      y.sort()
+      self.dd_projname.items = y
+      local_storage.store('ddprojnameitems', y)
+      # self.plot_weight_history.visible = False
+    else:
+      yy = local_storage.get('ddprojnameitems')
+      if yy:
+        self.dd_projname.items = yy
+      else:
+        alert("Clear Your Web Browser Cache And Try Again")
+        navigat.go_splash()
     # userprojs = app_tables.projectsusers.search(User_Email=uemail)
     # uplist = [r[]]
     # self.dd_projname.items = [(r['BiomassName'], r) for r in app_tables.projectsusers.search(tables.order_by('BiomassName'))]

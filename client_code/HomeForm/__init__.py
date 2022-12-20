@@ -88,10 +88,10 @@ class HomeForm(HomeFormTemplate):
 
   def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    if CTconfig.is_maintenance_mode() and not CTconfig.is_current_user_developer():
-      alert("Status Settings Are Restricted During Maintenance Mode")
-    else:
-      navigat.go_status()
+    # if CTconfig.is_maintenance_mode() and not CTconfig.is_current_user_developer():
+    #   alert("Status Settings Are Restricted During Maintenance Mode")
+    # else:
+    navigat.go_status()
 
   def click_login(self, **event_args):
     self.call_js('hideSidebarIfModal')
