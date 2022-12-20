@@ -27,17 +27,17 @@ class HomeForm(HomeFormTemplate):
     navigat.set_home_form(self)
     if init_mode == "StartUpMode":
       CTconfig.set_offline_mode(True)
+      CTconfig.set_cached_user(None)
     navigat.go_splash()
 
   def form_show(self, **event_args):
     """This method is called when the form is shown on the screen"""
-    if CTconfig.is_maintenance_mode():
-      if 7CTconfig.is_current_user_developer():
-      if not CTconfig.set_cached_user(None):
-        user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-        if not CTconfig.set_cached_user(user):
-          alert("A Valid User Account Is Required For Access")
-          # self.set_account_state(user = None)
+    pass
+  
+  def link_forms_header_click(self, **event_args):
+    self.call_js('hideSidebarIfModal')
+    if self.link_forms_header.icon == "fa:file-o":
+      alert("Load Forms By Choosing An Activity From The Status Panel")
   
   def click_charcoal_production(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -284,23 +284,3 @@ class HomeForm(HomeFormTemplate):
 
   def link_ds_9_click(self, **event_args):
     CTconfig.def_link_click(9)
-
-
-
-
- 
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-

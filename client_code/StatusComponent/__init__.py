@@ -27,7 +27,7 @@ class StatusComponent(StatusComponentTemplate):
                large=True)
 
   def form_show(self, **event_args):
-    self.lb_project_loaded.visible = False
+    # self.lb_project_loaded.visible = False
     # user = data_access.the_user()
     uemail = CTconfig.get_current_user_email()
     y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=uemail)]
@@ -59,8 +59,8 @@ class StatusComponent(StatusComponentTemplate):
                                   self.dd_projname.items[0][1]['Role']['Role'])
       # CERCS_CharTrac.data_access.set_cur_user_project(self.dd_projname.items[0][1])
       measurements = []  # CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
-      self.lb_project_loaded.visible = True
-      h.toggle_activities(True)
+      # self.lb_project_loaded.visible = True
+      self.toggle_activities(True)
     else:
       if CTconfig.set_cached_project("(None)", "(None)", "(None)", "(None)", "(None)"):
         pn = CTconfig.get_current_project_name()
@@ -72,15 +72,15 @@ class StatusComponent(StatusComponentTemplate):
         self.lb_project_type_desc.text = CTconfig.get_current_project_type_desc()
         self.my_role.text = CTconfig.get_current_project_user_role()
         measurements = []  # CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
-        self.lb_project_loaded.visible = True
-        h.toggle_activities(True)
+        # self.lb_project_loaded.visible = True
+        self.toggle_activities(True)
         # CTconfig.setCurrentProject(self.dd_projname.selected_value['Project']['ProjectTitle'])
       else:
         self.lb_project_type_desc.text = "(None)"
         self.my_role.text = "(None)"
         measurements = []
-        self.lb_project_loaded.visible = False
-        h.toggle_activities(False)
+        # self.lb_project_loaded.visible = False
+        self.toggle_activities(False)
         # CTconfig.setCurrentProject("None")
       self.lb_dd_projname.visible = True
       self.dd_projname.visible = True
@@ -98,19 +98,19 @@ class StatusComponent(StatusComponentTemplate):
       # self.card_no_data.visible = True
       self.card_with_data.visible = False
     
-  def toggle_menu_items(self, turnon):
-    h = CERCS_CharTrac.navigat.get_home_form()
+  def toggle_activities(self, turnon):
+    # h = CERCS_CharTrac.navigat.get_home_form()
     # h.link_transmit.visible = turnon
-    h.spacer_1.visible = turnon
-    h.link_charcoal_production.visible = turnon
-    h.link_charcoal_storage.visible = turnon
-    h.link_biochar_activation.visible = turnon
-    h.link_biochar_siting.visible = turnon
-    h.spacer_2.visible = turnon
-    h.link_register_location.visible = turnon
-    h.link_register_asset.visible = turnon
-    h.link_register_associate.visible = turnon
-    h.link_biomass_configurator.visible = turnon
+    # h.spacer_1.visible = turnon
+    self.btn_charcoal_production.enabled = turnon
+    self.btn_charcoal_storage.enabled = turnon
+    self.btn_biochar_activation.enabled = turnon
+    self.btn_biochar_siting.enabled = turnon
+    # h.spacer_2.visible = turnon
+    self.btn_register_asset.enabled = turnon
+    self.btn_register_location.enabled = turnon
+    self.btn_register_associate.enabled = turnon
+    self.btn_register_biomass.enabled = turnon
     # h.spacer_3.visible = turnon
     
 
