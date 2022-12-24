@@ -21,6 +21,57 @@ __CPC = None
 __num1 = 0
 __num2 = 0
 __num3 = 0
+__home_form = None
+
+def set_home_form(home_form):
+  global __home_form
+
+  __home_form = home_form
+
+def get_home_form():
+  global __home_form
+  
+  if __home_form is None:
+    raise Exception("You must set the home form first.")
+  return __home_form
+
+def get_login_email():
+    """If the app is offline then use the cached user email if one exists
+    If we're online then login with form and return the user email"""
+    # set_default_error_handling(error_handler)
+    alert("Get login")
+    try:
+      anvil.server.call('test_online')
+    except anvil.server.AppOfflineError:
+      alert("OFFLINE")
+      # use the cache
+      email = local_storage.get('email')
+      print(f'app is offline - using cached user email {email}')
+      if email is not None:
+        alert("OK Use")
+        return email
+      else:
+        alert("Unverified Use")
+        quit()
+    user = anvil.users.login_with_form()
+    while user is None:
+        user = anvil.users.login_with_form()
+    
+    email = user['email']
+    print(f'app is online for user - {email}')
+    return email
+
+
+def check_user():
+    """Check our user email matches the previously cached user email
+    if it doesn't then clear the cache"""
+    email = get_login_email()
+    alert("returned")
+    remembered = local_storage.get('email', email)
+    if remembered != email:
+        # we have a different user clear their todos
+        local_storage.clear()
+    local_storage['email'] = email
 
 def is_maintenance_mode():
   return(__maintenance_mode)
@@ -253,7 +304,6 @@ def setLauncherLinkLabel(ksn, ko):
   elif i == 9:
     x.link_ds_9.text = labl
 
-
 def set_def(def_list):
   global __def_list, __current_card
 
@@ -274,14 +324,27 @@ def set_current_def_index(current_def_index):
   global __current_card
   
   __current_card = current_def_index
-  
-# This code displays a friendly alert overlay rather than
-# the default red box when an error occurs.
+
 def error_handler(err):
   global __allow_excep
   
+  # Display a friendly alert overlay rather than
+  # the Anvil default red box when an error occurs.
   if not __allow_excep:
     alert(str(err), title="Error Notification")
-  
+
+def require_account():
+  user = None
+  if CTconfig.is_offline_mode():
+    pass
+    # get account from cache
+  else:
+    if CTconfig.test_online_now():
+      user = data_access.the_user()
+      if user is None:
+        user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+        form = get_home_form()
+        form.set_account_state(user)
+  return user
 
   

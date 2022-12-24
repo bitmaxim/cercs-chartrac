@@ -14,7 +14,7 @@ from .. import CTconfig
 # from ..RegisterLocationComponent import RegisterLocationComponent
 
 class HomeForm(HomeFormTemplate):
-  def __init__(self, init_mode, **properties):
+  def __init__(self, is_init_mode, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     # Any code you write here will run when the form opens.
@@ -24,8 +24,8 @@ class HomeForm(HomeFormTemplate):
     # else:
     #   anvil.server.call('test_online')
     self.base_title = self.label_title.text
-    navigat.set_home_form(self)
-    if init_mode == "StartUpMode":
+    CTconfig.set_home_form(self)
+    if is_init_mode:
       CTconfig.set_offline_mode(True)
       CTconfig.set_cached_user(None)
     navigat.go_splash()
