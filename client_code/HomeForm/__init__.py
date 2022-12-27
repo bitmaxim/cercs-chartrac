@@ -27,12 +27,13 @@ class HomeForm(HomeFormTemplate):
     CTconfig.set_home_form(self)
     if is_init_mode:
       CTconfig.set_offline_mode(True)
-      CTconfig.set_cached_user(None)
     navigat.go_splash()
 
   def form_show(self, **event_args):
     """This method is called when the form is shown on the screen"""
-    pass
+    if not CTconfig.set_cached_user(None):
+      if not CTconfig.require_account():
+        alert("Uninitialized Mode - You Must Log In To Initialize The App")
   
   def link_forms_header_click(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -165,7 +166,7 @@ class HomeForm(HomeFormTemplate):
 
   def link_connect_click(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    if confirm("Does This Device Currently Have An Active Internet Connection?"):
+    if confirm("Does This Device Currently Have An Active Internet Connection Or Mobile Data Connection?"):
       if CTconfig.test_online_now():
         
         user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)

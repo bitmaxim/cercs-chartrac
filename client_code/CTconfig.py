@@ -334,10 +334,21 @@ def error_handler(err):
     alert(str(err), title="Error Notification")
 
 def require_account():
-  user = None
-  if CTconfig.is_offline_mode():
-    pass
-    # get account from cache
+  if is_maintenance_mode():
+    alert("Initialization and User Login Operations Are Disabled While App In Maintenance Mode")
+    return False
+  else:
+    if is_offline_mode():
+      if confirm("Does This Device Currently Have An Active Internet Connection Or Mobile Data Connection?"):
+        if test_online_now():
+        
+        user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+        if CTconfig.set_cached_user(user):
+          CTconfig.set_offline_mode(False)
+          
+        else:
+           CTconfig.set_offline_mode(True)
+        if not (user is None):
   else:
     if CTconfig.test_online_now():
       user = data_access.the_user()
