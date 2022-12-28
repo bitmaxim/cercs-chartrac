@@ -10,8 +10,9 @@ from anvil_extras.storage import local_storage
 
 __maintenance_mode = True
 __offline_mode = True
-__online_now = False
+# __online_now = False
 __allow_excep = False
+__logged_in_user = None
 __current_user = { "first_name" : "(None)", "last_name" : "(None)", "email" : "(None)", "is_developer" : False, "is_restricted" : True }
 __current_project = { "project_id" : "(None)", "project_name" : "(None)", "project_type_id" : "(None)", "project_type_desc" : "(None)", "current_user_role" : "(None)" }
 __def_list = []
@@ -35,46 +36,62 @@ def get_home_form():
     raise Exception("You must set the home form first.")
   return __home_form
 
-def get_login_email():
-    """If the app is offline then use the cached user email if one exists
-    If we're online then login with form and return the user email"""
-    # set_default_error_handling(error_handler)
-    alert("Get login")
-    try:
-      anvil.server.call('test_online')
-    except anvil.server.AppOfflineError:
-      alert("OFFLINE")
-      # use the cache
-      email = local_storage.get('email')
-      print(f'app is offline - using cached user email {email}')
-      if email is not None:
-        alert("OK Use")
-        return email
-      else:
-        alert("Unverified Use")
-        quit()
-    user = anvil.users.login_with_form()
-    while user is None:
-        user = anvil.users.login_with_form()
-    
-    email = user['email']
-    print(f'app is online for user - {email}')
-    return email
+# def get_login_email():
+#     """If the app is offline then use the cached user email if one exists
+#     If we're online then login with form and return the user email"""
+#     # set_default_error_handling(error_handler)
+#     alert("Get login")
+#     try:
+#       anvil.server.call('test_online')
+#     except anvil.server.AppOfflineError:
+#       alert("OFFLINE")
+#       # use the cache
+#       email = local_storage.get('email')
+#       print(f'app is offline - using cached user email {email}')
+#       if email is not None:
+#         alert("OK Use")
+#         return email
+#       else:
+#         alert("Unverified Use")
+#         quit()
+#     user = anvil.users.login_with_form()
+#     while user is None:
+#         user = anvil.users.login_with_form()
+#     
+#     email = user['email']
+#     print(f'app is online for user - {email}')
+#     return email
 
+# def get_logged_in_user_email():
+#   global __logged_in_user
+# 
+#   if __logged_in_user is None:
+#     return "(None)"
+#   else:
+#     return __logged_in_user['email']
 
-def check_user():
-    """Check our user email matches the previously cached user email
-    if it doesn't then clear the cache"""
-    email = get_login_email()
-    alert("returned")
-    remembered = local_storage.get('email', email)
-    if remembered != email:
-        # we have a different user clear their todos
-        local_storage.clear()
-    local_storage['email'] = email
+# def check_user():
+#     """Check logged in user email matches the previously cached user email
+#     if it doesn't then clear the cache"""
+#      email = get_login_email()
+#     email = get_logged_in_user_email()
+#     cached_user = local_storage.get('user')
+#     if cached_user is not None:    
+#     remembered = local_storage.get('email', email)
+#     if remembered != email:
+#         # we have a different user clear their todos
+#         local_storage.clear()
+#     local_storage['email'] = email
+
+def set_maintenance_mode(maintenance_mode):
+  global __maintenance_mode
+
+  __maintenance_mode = maintenance_mode
 
 def is_maintenance_mode():
-  return(__maintenance_mode)
+  global __maintenance_mode
+  
+  return __maintenance_mode
 
 def set_cached_user(anvil_user):
   global __current_user
@@ -231,30 +248,29 @@ def set_cpc(x):
 
 def test_online_now():
   global __allow_excep
-  global __online_now
   
   try:
     __allow_excep = True
     anvil.server.call('test_online')
   except anvil.server.AppOfflineError:
-    __online_now = False
+    online_now = False
     # alert("No Internet Connection (Offline Data Collection Now Enabled)")
   else:
-    __online_now = True
+    online_now = True
     # alert("App is Online (All App Features Now Enabled)")
   finally:
     __allow_excep = False
-  return(__online_now)
+  return online_now
 
-def set_online_now(online_now):
-  global __online_now
-
-  __online_now = online_now
-
-def is_online_now():
-  global __online_now
-
-  return(__online_now)
+# def set_online_now(online_now):
+#   global __online_now
+# 
+#   __online_now = online_now
+# 
+# def is_online_now():
+#   global __online_now
+# 
+#   return(__online_now)
 
 def set_offline_mode(offline_mode):
   global __offline_mode
@@ -333,29 +349,29 @@ def error_handler(err):
   if not __allow_excep:
     alert(str(err), title="Error Notification")
 
-def require_account():
+def require_logged_in_online():
+  global __logged_in_user
+  
   if is_maintenance_mode():
     alert("Initialization and User Login Operations Are Disabled While App In Maintenance Mode")
     return False
   else:
-    if is_offline_mode():
-      if confirm("Does This Device Currently Have An Active Internet Connection Or Mobile Data Connection?"):
-        if test_online_now():
-        
-        user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-        if CTconfig.set_cached_user(user):
-          CTconfig.set_offline_mode(False)
-          
-        else:
-           CTconfig.set_offline_mode(True)
-        if not (user is None):
-  else:
-    if CTconfig.test_online_now():
-      user = data_access.the_user()
-      if user is None:
-        user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-        form = get_home_form()
-        form.set_account_state(user)
-  return user
-
-  
+    if is_offline_mode() and not confirm("Does This Device Currently Have An Active Internet Connection Or Mobile Data Connection?"):
+      alert("Login Is Possible Only With An Active Internet Connection Or Mobile Data Connection")
+      return False
+    if test_online_now():
+      # set_online_now()
+      if __logged_in_user == None:
+        __logged_in_user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+      # form = get_home_form()
+      # form.set_account_state(__logged_in_user)
+      if set_cached_user(__logged_in_user) and (__logged_in_user is not None):
+        set_offline_mode(False)
+        return True
+      else:
+        set_offline_mode(True)
+        alert("Login Unsuccessful")
+        return False
+    else:
+      alert("Please Check Your Internet Connection Or Mobile Data Connection")
+      return False
