@@ -32,6 +32,7 @@ class StatusComponent(StatusComponentTemplate):
     # self.lb_project_loaded.visible = False
     # user = data_access.the_user()
     uemail = CTconfig.get_current_user_email()
+    skipnext = False
     if uemail == "(None)":
       if confirm("Does This Device Currently Have An Active Internet Connection?"):
         if CTconfig.test_online_now():
@@ -43,34 +44,40 @@ class StatusComponent(StatusComponentTemplate):
           if not (user is None):
             if CTconfig.is_maintenance_mode() and not user['is_developer']:
               alert("App is undergoing maintenance; please try again later.")
+              skipnext = True
               navigat.go_splash()
         else:
           alert("Enable Internet Connection On Device And Try Again")
+          skipnext = True
           navigat.go_splash()
       else:
         alert("Enable Internet Connection On Device And Try Again")
+        skipnext = True
         navigat.go_splash()
+    if skipnext:
+      return
     if not CTconfig.is_offline_mode():
       uemail = CTconfig.get_current_user_email()
       y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=uemail)]
       # SORT DD ITEMS BY PROJNAME
       y.sort()
       self.dd_projname.items = y
-      local_storage.store('ddprojnameitems', y)
+      projcount = len(self.dd_projname.items)
+      # local_storage.store('ddprojnameitems', y)
       # self.plot_weight_history.visible = False
     else:
-      yy = local_storage.get('ddprojnameitems')
+      yy = CTconfig.set_cached_project("(None)", "(None)", "None", "(None)", "(None)")
       if yy:
         self.dd_projname.items = yy
       else:
-        alert("Clear Your Web Browser Cache And Try Again")
-        local_storage.clear()
+        alert("You Must Log In To Initialize Your Project")
+        # local_storage.clear()
         navigat.go_splash()
     # userprojs = app_tables.projectsusers.search(User_Email=uemail)
     # uplist = [r[]]
     # self.dd_projname.items = [(r['BiomassName'], r) for r in app_tables.projectsusers.search(tables.order_by('BiomassName'))]
     # Any code you write here will run when the form opens.
-    projcount = len(self.dd_projname.items)
+    
     # tmessage = "Number of dd items = " + str(projcount)
     # alert (tmessage)
     # h = CERCS_CharTrac.navigat.get_home_form()

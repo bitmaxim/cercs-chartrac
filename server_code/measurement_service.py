@@ -89,5 +89,4 @@ def my_roles (my_email, project_id):
 @anvil.server.callable
 def test_online():
   # do nothing
-  raise Exception("Testing Online")
-  # pass
+  pass

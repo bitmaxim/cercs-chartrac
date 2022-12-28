@@ -254,10 +254,10 @@ def test_online_now():
     anvil.server.call('test_online')
   except anvil.server.AppOfflineError:
     online_now = False
-    # alert("No Internet Connection (Offline Data Collection Now Enabled)")
+    alert("No Internet Connection (Offline Data Collection Now Enabled)")
   else:
     online_now = True
-    # alert("App is Online (All App Features Now Enabled)")
+    alert("App is Online (All App Features Now Enabled)")
   finally:
     __allow_excep = False
   return online_now
@@ -356,13 +356,23 @@ def require_logged_in_online():
     alert("Initialization and User Login Operations Are Disabled While App In Maintenance Mode")
     return False
   else:
-    if is_offline_mode() and not confirm("Does This Device Currently Have An Active Internet Connection Or Mobile Data Connection?"):
+    conn = alert(content="Does This Device Currently Have An Active Internet Connection Or Mobile Data Connection?",
+               title="Important",
+               large=True,
+               buttons=[
+                 ("Yes", "YES"),
+                 ("No", "NO")
+               ])
+    if is_offline_mode() and not conn == "YES":
       alert("Login Is Possible Only With An Active Internet Connection Or Mobile Data Connection")
       return False
     if test_online_now():
       # set_online_now()
       if __logged_in_user == None:
+        alert("about to login")
         __logged_in_user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+      else:
+        alert(__logged_in_user['email'])
       # form = get_home_form()
       # form.set_account_state(__logged_in_user)
       if set_cached_user(__logged_in_user) and (__logged_in_user is not None):
