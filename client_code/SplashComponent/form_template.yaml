@@ -43,5 +43,5 @@ components:
     background: '', bold: false, underline: false}
   name: tb_unlock_mm
   layout_properties: {grid_position: 'SEOWGO,BYFTOV'}
-  event_bindings: {change: tb_unlock_mm_change}
+  event_bindings: {pressed_enter: tb_unlock_mm_pressed_enter}
 is_package: true
