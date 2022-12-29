@@ -166,7 +166,7 @@ def set_cached_project(project_id, project_name, project_type_id, project_type_d
     __current_project["project_type_desc"] = project_type_desc
     __current_project["current_user_role"] = current_user_role
     local_storage.store('project', __current_project)
-    print(__current_project)
+    # print(__current_project)
   return(True)
 
 def get_current_project_id():

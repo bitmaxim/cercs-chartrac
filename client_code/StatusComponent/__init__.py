@@ -20,6 +20,26 @@ class StatusComponent(StatusComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
+    uemail = CTconfig.get_current_user_email()
+    skipnext = False
+    if uemail == "(None)":
+      if confirm("Does This Device Currently Have An Active Internet Connection?"):
+        if CTconfig.test_online_now():
+          user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+          if CTconfig.set_cached_user(user):
+            CTconfig.set_offline_mode(False)
+          else:
+            CTconfig.set_offline_mode(True)
+        else:
+          alert("Enable Internet Connection On Device And Try Again")
+          skipnext = True
+          navigat.go_splash()
+      else:
+        alert("Enable Internet Connection On Device And Try Again")
+        skipnext = True
+        navigat.go_splash()
+    if skipnext:
+      return
     # fn = CTconfig.get_current_user_fn()
     # ln = CTconfig.get_current_user_ln()
     # email = CTconfig.get_current_user_email()
@@ -31,31 +51,8 @@ class StatusComponent(StatusComponentTemplate):
   def form_show(self, **event_args):
     # self.lb_project_loaded.visible = False
     # user = data_access.the_user()
-    uemail = CTconfig.get_current_user_email()
-    skipnext = False
-    if uemail == "(None)":
-      if confirm("Does This Device Currently Have An Active Internet Connection?"):
-        if CTconfig.test_online_now():
-          user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-          if CTconfig.set_cached_user(user):
-            CTconfig.set_offline_mode(False)
-          else:
-            CTconfig.set_offline_mode(True)
-          if not (user is None):
-            if CTconfig.is_maintenance_mode() and not user['is_developer']:
-              alert("App is undergoing maintenance; please try again later.")
-              skipnext = True
-              navigat.go_splash()
-        else:
-          alert("Enable Internet Connection On Device And Try Again")
-          skipnext = True
-          navigat.go_splash()
-      else:
-        alert("Enable Internet Connection On Device And Try Again")
-        skipnext = True
-        navigat.go_splash()
-    if skipnext:
-      return
+    
+    proj_cached = CTconfig.set_cached_project("(None)", "(None)", "None", "(None)", "(None)")
     if not CTconfig.is_offline_mode():
       uemail = CTconfig.get_current_user_email()
       y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=uemail)]
@@ -63,17 +60,21 @@ class StatusComponent(StatusComponentTemplate):
       y.sort()
       self.dd_projname.items = y
       projcount = len(self.dd_projname.items)
+      if proj_cached:
+        pn = CTconfig.get_current_project_name()
+        # alert(pn)
+        for i in range(projcount):
+          if self.dd_projname.items[i][0] == pn:
+            self.dd_projname.selected_value = self.dd_projname.items[i][1]
       # local_storage.store('ddprojnameitems', y)
       # self.plot_weight_history.visible = False
     else:
-      yy = CTconfig.set_cached_project("(None)", "(None)", "None", "(None)", "(None)")
-      if yy:
-        self.dd_projname.items = yy
-        projcount = 1
+      projcount = 1
       else:
         alert("You Must Log In To Initialize Your Project")
         # local_storage.clear()
         navigat.go_splash()
+        return
     # userprojs = app_tables.projectsusers.search(User_Email=uemail)
     # uplist = [r[]]
     # self.dd_projname.items = [(r['BiomassName'], r) for r in app_tables.projectsusers.search(tables.order_by('BiomassName'))]
@@ -87,9 +88,15 @@ class StatusComponent(StatusComponentTemplate):
       self.lb_dd_projname.visible = False
       self.dd_projname.visible = False
       self.lb_lb_projname.visible = True
-      self.lb_projname.text = self.dd_projname.items[0][1]['Project']['ProjectTitle']
+      if proj_cached:
+        pass
+      else:
+        self.lb_projname.text = self.dd_projname.items[0][1]['Project']['ProjectTitle']
       self.lb_projname.visible = True
-      self.lb_project_type_desc.text = self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
+      if proj_cached:
+        pass
+      else:
+        self.lb_project_type_desc.text = self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
       fn = CTconfig.get_current_user_fn()
       ln = CTconfig.get_current_user_ln()
       if fn == "(None)" and ln == "None":
