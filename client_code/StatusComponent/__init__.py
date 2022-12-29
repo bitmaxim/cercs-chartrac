@@ -70,11 +70,10 @@ class StatusComponent(StatusComponentTemplate):
       # self.plot_weight_history.visible = False
     else:
       projcount = 1
-      else:
-        alert("You Must Log In To Initialize Your Project")
+      alert("You Must Log In To Initialize Your Project")
         # local_storage.clear()
-        navigat.go_splash()
-        return
+      navigat.go_splash()
+      return
     # userprojs = app_tables.projectsusers.search(User_Email=uemail)
     # uplist = [r[]]
     # self.dd_projname.items = [(r['BiomassName'], r) for r in app_tables.projectsusers.search(tables.order_by('BiomassName'))]
