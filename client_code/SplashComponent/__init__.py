@@ -15,4 +15,15 @@ class SplashComponent(SplashComponentTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     self.rt_mm.visible = CTconfig.is_maintenance_mode()
+    self.tb_unlock_mm.enabled = CTconfig.is_maintenance_mode()
+    self.tb_unlock_mm.visible = CTconfig.is_maintenance_mode()
+
+  def tb_unlock_mm_change(self, **event_args):
+    """This method is called when the text in this text box is edited"""
+    if anvil.server.call('check_unlock_mm', self.tb_unlock_mm.text):
+      CTconfig.set_maintenance_mode(False)
+      self.rt_mm.visible = False
+      self.tb_unlock_mm.enabled = False
+      self.tb_unlock_mm.visible = False
+
 

@@ -71,6 +71,9 @@ def get_curr_user():
   user = anvil.users.get_user()
   return user['email']
 
+@anvil.server.callable
+def check_unlock_mm(s):
+  return s == "jss333"
 
 @anvil.server.callable
 def my_projects (my_email):
