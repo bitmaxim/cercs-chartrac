@@ -32,9 +32,11 @@ class HomeForm(HomeFormTemplate):
   def form_show(self, **event_args):
     """This method is called when the form is shown on the screen"""
     self.link_status.visible = not CTconfig.is_maintenance_mode()  
-    if not CTconfig.is_maintenance_mode() and not CTconfig.set_cached_user(None):
-        if not CTconfig.require_logged_in_online():
-          alert("Uninitialized Mode - You Must Log In To Initialize The App")
+    while not CTconfig.is_maintenance_mode() and not CTconfig.set_cached_user(None) and not CTconfig.require_logged_in_online():
+      # alert("Uninitialized Mode - You Must Log In To Initialize The App")
+      pass
+    if not CTconfig.is_maintenance_mode():
+      alert(CTconfig.get_current_user_email())
     
   def link_forms_header_click(self, **event_args):
     self.call_js('hideSidebarIfModal')

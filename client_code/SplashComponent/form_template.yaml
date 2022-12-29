@@ -38,7 +38,7 @@ components:
   layout_properties: {grid_position: 'XBRVAD,TFSBBA'}
 - type: TextBox
   properties: {role: null, align: center, hide_text: true, tooltip: '', placeholder: '',
-    border: '', enabled: false, foreground: '', visible: false, text: '', font_size: 12,
+    border: '0', enabled: false, foreground: '', visible: false, text: '', font_size: 12,
     font: '', spacing_above: none, type: text, spacing_below: none, italic: false,
     background: '', bold: false, underline: false}
   name: tb_unlock_mm

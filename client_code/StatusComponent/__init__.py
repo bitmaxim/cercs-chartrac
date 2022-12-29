@@ -69,6 +69,7 @@ class StatusComponent(StatusComponentTemplate):
       yy = CTconfig.set_cached_project("(None)", "(None)", "None", "(None)", "(None)")
       if yy:
         self.dd_projname.items = yy
+        projcount = 1
       else:
         alert("You Must Log In To Initialize Your Project")
         # local_storage.clear()

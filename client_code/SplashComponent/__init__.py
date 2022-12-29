@@ -25,6 +25,8 @@ class SplashComponent(SplashComponentTemplate):
       self.rt_mm.visible = False
       self.tb_unlock_mm.enabled = False
       self.tb_unlock_mm.visible = False
+      home_form = CTconfig.get_home_form()
+      home_form.form_show()
 
 
 
