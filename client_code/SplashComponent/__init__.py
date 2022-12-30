@@ -19,14 +19,11 @@ class SplashComponent(SplashComponentTemplate):
     self.tb_unlock_mm.visible = CTconfig.is_maintenance_mode()
 
   def tb_unlock_mm_pressed_enter(self, **event_args):
-    """This method is called when the user presses Enter in this text box"""
+    """This unlock maintenance mode (mm) method is called when the user presses Enter in this text box"""
     if anvil.server.call('check_unlock_mm', self.tb_unlock_mm.text):
       CTconfig.set_maintenance_mode(False)
       self.rt_mm.visible = False
-      self.tb_unlock_mm.enabled = False
       self.tb_unlock_mm.visible = False
+      self.tb_unlock_mm.enabled = False
       home_form = CTconfig.get_home_form()
       home_form.form_show()
-
-
-

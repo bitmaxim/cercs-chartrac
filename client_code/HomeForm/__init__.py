@@ -14,7 +14,7 @@ from .. import CTconfig
 # from ..RegisterLocationComponent import RegisterLocationComponent
 
 class HomeForm(HomeFormTemplate):
-  def __init__(self, is_init_mode, **properties):
+  def __init__(self, init_offline_mode, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     # Any code you write here will run when the form opens.
@@ -23,10 +23,9 @@ class HomeForm(HomeFormTemplate):
     #   CTconfig.set_online_now(False)
     # else:
     #   anvil.server.call('test_online')
-    self.base_title = self.label_title.text
+    CTconfig.set_offline_mode(init_offline_mode)
     CTconfig.set_home_form(self)
-    if is_init_mode:
-      CTconfig.set_offline_mode(True)
+    self.base_title = self.label_title.text
     navigat.go_splash()
 
   def form_show(self, **event_args):
@@ -34,9 +33,9 @@ class HomeForm(HomeFormTemplate):
     self.link_status.visible = not CTconfig.is_maintenance_mode()  
     while not CTconfig.is_maintenance_mode() and not CTconfig.set_cached_user(None):
       if not CTconfig.require_logged_in_online():
-        alert("Uninitialized Mode - You Must Log In To Initialize The App")
-    if not CTconfig.is_maintenance_mode():
-      alert(CTconfig.get_current_user_email())
+        alert("Uninitialized Status - You Must Log In To Initialize The App")
+    # if not CTconfig.is_maintenance_mode():
+    #   alert(CTconfig.get_current_user_email())
     
   def link_forms_header_click(self, **event_args):
     self.call_js('hideSidebarIfModal')

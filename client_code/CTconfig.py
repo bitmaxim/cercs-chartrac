@@ -353,11 +353,11 @@ def require_logged_in_online():
   global __logged_in_user
   
   if is_maintenance_mode():
-    alert("Initialization and User Login Operations Are Disabled While App In Maintenance Mode")
+    alert("Initialization And User Login Operations Are Disabled While App In Maintenance Mode")
     return False
   else:
     conn = alert(content="Does This Device Currently Have An Active Internet Connection Or Mobile Data Connection?",
-               title="Important",
+               title="Preparing To Go Online",
                large=True,
                buttons=[
                  ("Yes", "YES"),
@@ -369,10 +369,10 @@ def require_logged_in_online():
     if test_online_now():
       # set_online_now()
       if __logged_in_user == None:
-        alert("about to login")
+        # alert("about to login")
         __logged_in_user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-      else:
-        alert(__logged_in_user['email'])
+      # else:
+      #   alert(__logged_in_user['email'])
       # form = get_home_form()
       # form.set_account_state(__logged_in_user)
       if set_cached_user(__logged_in_user) and (__logged_in_user is not None):

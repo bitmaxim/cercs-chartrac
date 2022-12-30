@@ -21,7 +21,7 @@ class StatusComponent(StatusComponentTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     uemail = CTconfig.get_current_user_email()
-    skipnext = False
+    # skipnext = False
     if uemail == "(None)":
       if confirm("Does This Device Currently Have An Active Internet Connection?"):
         if CTconfig.test_online_now():
