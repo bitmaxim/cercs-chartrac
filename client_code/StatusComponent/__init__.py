@@ -20,22 +20,18 @@ class StatusComponent(StatusComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    uemail = CTconfig.get_current_user_email()
-    # skipnext = False
-    if uemail == "(None)" and not CTconfig.require_logged_in_online():
-      navigat.go_splash()
 
   def form_show(self, **event_args):
     # self.lb_project_loaded.visible = False
     # user = data_access.the_user()
     
-    uemail = CTconfig.get_current_user_email()
-    if uemail == "(None)":
+    current_user_email = CTconfig.get_current_user_email()
+    if current_user_email == "(None)" and not CTconfig.require_logged_in_online():
+      navigat.go_splash()
       return
     proj_cached = CTconfig.set_cached_project("(None)", "(None)", "None", "(None)", "(None)")
     if not CTconfig.is_offline_mode():
-      uemail = CTconfig.get_current_user_email()
-      y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=uemail)]
+      y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=current_user_email)]
       # SORT DD ITEMS BY PROJNAME
       y.sort()
       self.dd_projname.items = y
