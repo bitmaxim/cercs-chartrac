@@ -22,36 +22,16 @@ class StatusComponent(StatusComponentTemplate):
     self.init_components(**properties)
     uemail = CTconfig.get_current_user_email()
     # skipnext = False
-    if uemail == "(None)":
-      if confirm("Does This Device Currently Have An Active Internet Connection?"):
-        if CTconfig.test_online_now():
-          user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-          if CTconfig.set_cached_user(user):
-            CTconfig.set_offline_mode(False)
-          else:
-            CTconfig.set_offline_mode(True)
-        else:
-          alert("Enable Internet Connection On Device And Try Again")
-          skipnext = True
-          navigat.go_splash()
-      else:
-        alert("Enable Internet Connection On Device And Try Again")
-        skipnext = True
-        navigat.go_splash()
-    if skipnext:
-      return
-    # fn = CTconfig.get_current_user_fn()
-    # ln = CTconfig.get_current_user_ln()
-    # email = CTconfig.get_current_user_email()
-    # details = f"User Name: {fn} {ln}\nEmail Address: {email}"
-    # alert(content=details,
-    #            title="Account Currently Logged In\nOn This Device",
-    #            large=True)
+    if uemail == "(None)" and not CTconfig.require_logged_in_online():
+      navigat.go_splash()
 
   def form_show(self, **event_args):
     # self.lb_project_loaded.visible = False
     # user = data_access.the_user()
     
+    uemail = CTconfig.get_current_user_email()
+    if uemail == "(None)":
+      return
     proj_cached = CTconfig.set_cached_project("(None)", "(None)", "None", "(None)", "(None)")
     if not CTconfig.is_offline_mode():
       uemail = CTconfig.get_current_user_email()
