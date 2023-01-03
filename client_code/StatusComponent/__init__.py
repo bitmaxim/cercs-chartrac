@@ -14,6 +14,7 @@ from anvil.tables import app_tables
 from .. import data_access
 from .. import CTconfig
 from .. import navigat
+from .. import Store
 from anvil_extras.storage import local_storage
 
 class StatusComponent(StatusComponentTemplate):
@@ -26,9 +27,11 @@ class StatusComponent(StatusComponentTemplate):
     # user = data_access.the_user()
     
     current_user_email = CTconfig.get_current_user_email()
+    # if there is no cached user, then the device user must log in to select/initialize a project for offline data collection
     if current_user_email == "(None)" and not CTconfig.require_logged_in_online():
       navigat.go_splash()
       return
+    # We know at this point that a cached user exists and the device is offline, or that a user is logged in and the device is online
     proj_cached = CTconfig.set_cached_project("(None)", "(None)", "None", "(None)", "(None)")
     if not CTconfig.is_offline_mode():
       y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=current_user_email)]
@@ -36,12 +39,18 @@ class StatusComponent(StatusComponentTemplate):
       y.sort()
       self.dd_projname.items = y
       projcount = len(self.dd_projname.items)
-      if proj_cached:
+      if proj_cached and projcount > 1:
         pn = CTconfig.get_current_project_name()
         # alert(pn)
+        cached_proj_in_user_list = False
         for i in range(projcount):
           if self.dd_projname.items[i][0] == pn:
             self.dd_projname.selected_value = self.dd_projname.items[i][1]
+            cached_proj_in_user_list = True
+        if not cached_proj_in_user_list:
+          # This device potentially has cached data from a data collector of project pn that must be uploaded
+          alert("There may be a brief delay while cached data from another data collector using this device is uploaded.")
+          Store.upload_cache()
       # local_storage.store('ddprojnameitems', y)
       # self.plot_weight_history.visible = False
     else:
