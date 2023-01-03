@@ -31,8 +31,9 @@ class StatusComponent(StatusComponentTemplate):
     if current_user_email == "(None)" and not CTconfig.require_logged_in_online():
       navigat.go_splash()
       return
-    # We know at this point that a cached user exists and the device is offline, or that a user is logged in and the device is online
+    # We know at this point that a cached user exists and the device is offline, or that a cached user is logged in and the device is online
     proj_cached = CTconfig.set_cached_project("(None)", "(None)", "None", "(None)", "(None)")
+    # if proj_cached is true, then we have a cached project that the cached user may or may not be associated with 
     if not CTconfig.is_offline_mode():
       y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=current_user_email)]
       # SORT DD ITEMS BY PROJNAME
