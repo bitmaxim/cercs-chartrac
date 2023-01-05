@@ -26,6 +26,10 @@ class HomeForm(HomeFormTemplate):
     CTconfig.set_offline_mode(init_offline_mode)
     CTconfig.set_home_form(self)
     self.base_title = self.label_title.text
+    appver = local_storage.get('appver')
+    if appver is None:
+      local_storage.clear()  # clear pre-version-setting junk
+      local_storage.store('appver', CTconfig.get_app_version())
     navigat.go_splash()
 
   def form_show(self, **event_args):

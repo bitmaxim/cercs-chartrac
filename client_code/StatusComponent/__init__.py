@@ -39,23 +39,19 @@ class StatusComponent(StatusComponentTemplate):
       self.lb_dd_projname.visible = False
       self.dd_projname.visible = False
       self.lb_lb_projname.visible = True
-      if proj_cached:
-        pass
-      else:
-        self.lb_projname.text = self.dd_projname.items[0][1]['Project']['ProjectTitle']
+      self.lb_projname.text = CTconfig.get_current_project_name()    # self.dd_projname.items[0][1]['Project']['ProjectTitle']
       self.lb_projname.visible = True
-      if proj_cached:
-        pass
-      else:
-        self.lb_project_type_desc.text = self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
+      self.lb_project_type.text = CTconfig.get_current_project_type_desc()
+      self.lb_project_id.text = CTconfig.get_current_project_id()   # self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
       fn = CTconfig.get_current_user_fn()
       ln = CTconfig.get_current_user_ln()
       if fn == "(None)" and ln == "None":
-        self.lbl_name.text = fn
+        self.lb_dc_name.text = fn
       else:
-        self.lbl_name.text = fn + " " + ln
-      self.lbl_email.text = CTconfig.get_current_user_email()
-      self.lbl_role.text = self.dd_projname.items[0][1]['Role']['Role']
+        self.lb_dc_name.text = fn + " " + ln
+      self.lb_dc_email.text = cached_project_dc_email
+      self.lb_dc_role.text = CTconfig.get_current_data_collector_role()    # self.dd_projname.items[0][1]['Role']['Role']
+      self.toggle_activities(False, CTconfig.get_db_integrity_check_status())
       return
     if not CTconfig.is_offline_mode():
       y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=cached_user_email)]
@@ -166,11 +162,13 @@ class StatusComponent(StatusComponentTemplate):
     else:
       # self.card_no_data.visible = True
       self.card_with_data.visible = False
-    
-  def toggle_activities(self, turnon):
+  
+  def toggle_activities(self, turnon, resolve_data_issues):
     # h = CERCS_CharTrac.navigat.get_home_form()
     # h.link_transmit.visible = turnon
     # h.spacer_1.visible = turnon
+    self.btn_resolve_data_issues.enabled = resolve_data_issues
+    self.btn_resolve_data_issues.visible = resolve_data_issues
     self.btn_charcoal_production.enabled = turnon
     self.btn_charcoal_storage.enabled = turnon
     self.btn_biochar_activation.enabled = turnon
@@ -181,7 +179,7 @@ class StatusComponent(StatusComponentTemplate):
     self.btn_register_associate.enabled = turnon
     self.btn_register_biomass.enabled = turnon
     # h.spacer_3.visible = turnon
-    
+    self.btn_show_device_location.enabled = turnon
 
   def setup_graph(self):
     self.plot_weight_history.layout.title = 'Most Recent Kiln Production Cycles'
@@ -290,5 +288,10 @@ class StatusComponent(StatusComponentTemplate):
     """This method is called when the button is clicked"""
     alert("WARNING: THIS DELETES ALL CERCS CHARTRAC DATA ON THIS DEVICE")
     local_storage.clear()
+
+  def btn_resolve_data_issues_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    pass
+
 
 

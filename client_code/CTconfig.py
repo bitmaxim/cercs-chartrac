@@ -17,12 +17,34 @@ __current_user = { "first_name" : "(None)", "last_name" : "(None)", "email" : "(
 __current_project = { "project_id" : "(None)", "project_name" : "(None)", "project_type_id" : "(None)", "project_type_desc" : "(None)", "data_collector_email" : "(None)", "data_collector_role" : "(None)" }
 __def_list = []
 __current_card = -1
+__do_db_integrity_check = False
+__app_version = "(None)"
 
 __CPC = None
 __num1 = 0
 __num2 = 0
 __num3 = 0
 __home_form = None
+
+def set_app_version(app_version):
+  global __app_version
+
+  __app_version = app_version
+
+def get_app_version():
+  global __app_version
+
+  return __app_version
+
+def set_db_integrity_check_status(do_db_integrity_check):
+  global __do_db_integrity_check
+  
+  __do_db_integrity_check = do_db_integrity_check
+  
+def get_db_integrity_check_status():
+  global __do_db_integrity_check
+  
+  return __do_db_integrity_check
 
 def set_home_form(home_form):
   global __home_form

@@ -118,17 +118,17 @@ components:
       layout_properties: {row: KQMXVI, width_xs: 7, col_xs: 5, width: 539.333}
     - type: Label
       properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'CERCS ID:', font_size: null, font: '', spacing_above: small,
+        visible: true, text: 'ID:', font_size: null, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: label_3
-      layout_properties: {row: MGVTYE, width_xs: 2, col_xs: 1, width: 132.667}
+      name: lb_lb_project_id
+      layout_properties: {row: MGVTYE, width_xs: 4, col_xs: 1, width: 132.667}
     - type: Label
       properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: (None), font_size: 14, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: lb_project_type_copy
+      name: lb_project_id
       layout_properties:
         col_widths: {}
         grid_position: CBIJRK,QGFXRP
@@ -235,6 +235,20 @@ components:
         col_xs: 0
         width: 946
     - type: Button
+      properties: {role: raised, align: left, tooltip: '', border: '', enabled: false,
+        foreground: white, visible: false, text: ' RESOLVE DATA ISSUES', font_size: null,
+        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: red, bold: false, underline: false, icon: 'fa:exclamation-triangle'}
+      name: btn_resolve_data_issues
+      layout_properties:
+        col_widths: {}
+        grid_position: WOMBRR,MEMQMF
+        row: AMTTQY
+        width_xs: 11
+        col_xs: 1
+        width: 864.667
+      event_bindings: {click: btn_resolve_data_issues_click}
+    - type: Button
       properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: false,
         foreground: '', visible: true, text: ' Charcoal Production', font_size: null,
         font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
@@ -333,7 +347,7 @@ components:
         col_xs: 1
         width: 864.667
     - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: false,
         foreground: '', visible: true, text: ' Show Device Location', font_size: null,
         font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
         background: '', bold: false, underline: false, icon: 'fa:map-marker'}
@@ -346,20 +360,6 @@ components:
         col_xs: 1
         width: 864.667
       event_bindings: {click: btn_show_device_location_click}
-    - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: ' Delete All Saved Data', font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: 'fa:exclamation-triangle'}
-      name: btn_delete_all_saved_data
-      layout_properties:
-        col_widths: {}
-        grid_position: WOMBRR,MEMQMF
-        row: SDRMHV
-        width_xs: 11
-        col_xs: 1
-        width: 864.667
-      event_bindings: {click: btn_delete_all_saved_data_click}
 - type: ColumnPanel
   properties: {role: card, tooltip: '', border: '', foreground: '', visible: false,
     wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
