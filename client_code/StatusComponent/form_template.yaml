@@ -101,11 +101,11 @@ components:
         visible: true, text: 'Type: ', font_size: 14, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: lb_lb_projname_copy
+      name: lb_lb_project_type
       layout_properties:
         col_widths: {}
         grid_position: LZMYAU,WDMWXS
-        row: UFSYLM
+        row: KQMXVI
         width_xs: 4
         col_xs: 1
         width: 295.333
@@ -114,8 +114,27 @@ components:
         visible: true, text: (None), font_size: 14, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: lb_project_type_desc
-      layout_properties: {row: UFSYLM, width_xs: 7, col_xs: 5, width: 539.333}
+      name: lb_project_type
+      layout_properties: {row: KQMXVI, width_xs: 7, col_xs: 5, width: 539.333}
+    - type: Label
+      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'CERCS ID:', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_3
+      layout_properties: {row: MGVTYE, width_xs: 2, col_xs: 1, width: 132.667}
+    - type: Label
+      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: (None), font_size: 14, font: '', spacing_above: small,
+        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: lb_project_type_copy
+      layout_properties:
+        col_widths: {}
+        grid_position: CBIJRK,QGFXRP
+        row: MGVTYE
+        width_xs: 7
+        col_xs: 5
     - type: Label
       properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: DATA COLLECTOR, font_size: null, font: '', spacing_above: small,
@@ -134,7 +153,7 @@ components:
         visible: true, text: 'Name: ', font_size: 14, font: '', spacing_above: none,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: lb_myrole_copy
+      name: lb_lb_dc_name
       layout_properties:
         col_widths: {}
         grid_position: ULOBEZ,ANSMQG
@@ -147,7 +166,7 @@ components:
         visible: true, text: (None), font_size: 14, font: '', spacing_above: none,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: lbl_name
+      name: lb_dc_name
       layout_properties:
         col_widths: {}
         grid_position: WIKODY,JQGZKJ
@@ -160,7 +179,7 @@ components:
         visible: true, text: 'Email: ', font_size: 14, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: lb_myrole_copy_2
+      name: lb_lb_dc_email
       layout_properties:
         col_widths: {}
         grid_position: IUAVLC,WZTXZL
@@ -173,7 +192,7 @@ components:
         visible: true, text: (None), font_size: 14, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: lbl_email
+      name: lb_dc_email
       layout_properties:
         col_widths: {}
         grid_position: GKINDP,FYGIGX
@@ -186,7 +205,7 @@ components:
         visible: true, text: 'Role: ', font_size: 14, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: lb_myrole
+      name: lb_lb_dc_role
       layout_properties:
         col_widths: {}
         grid_position: WTSOGO,XRXZOZ
@@ -199,7 +218,7 @@ components:
         visible: true, text: (None), font_size: 14, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: lbl_role
+      name: lb_dc_role
       layout_properties: {grid_position: 'WTSOGO,XMBDEY', row: AORNKL, width_xs: 7,
         col_xs: 5, width: 539.333}
     - type: Label
