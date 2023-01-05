@@ -2,7 +2,7 @@ container:
   type: HtmlTemplate
   properties: {tooltip: '', background: '', foreground: '', border: '', visible: true,
     role: null, html: "<center style=\"font-size: 0.9em; color:#888; margin: 3.8em\
-      \ 2em 1em 2em;\">\n  &copy; 2021-2022 <a href=\"https://bitmaxim.com\" target=\"\
+      \ 2em 1em 2em;\">\n  &copy; 2021-2023 <a href=\"https://bitmaxim.com\" target=\"\
       _blank\">Bitmaxim Laboratories</a><br>Champaign, Illinois USA\n</center>"}
 components: []
 custom_component: true

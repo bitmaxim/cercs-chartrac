@@ -26,7 +26,6 @@ class HomeForm(HomeFormTemplate):
     CTconfig.set_offline_mode(init_offline_mode)
     CTconfig.set_home_form(self)
     self.base_title = self.label_title.text
-    
     navigat.go_splash()
 
   def form_show(self, **event_args):

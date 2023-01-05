@@ -9,14 +9,14 @@ from anvil import alert
 from anvil_extras.storage import local_storage
 
 __maintenance_mode = False
-__offline_mode = True   # Default state of the app is offline (running local to the device with no Internet connection)
-__db_integrity_flag = False
-__app_version = None
+__offline_mode = True   # The default state of the app is offline_mode = True (running local to the device with no Internet connection)
+__db_integrity_flag = False   # If True, a database integrity check with any needed repairs must be performed as soon as possible
+__app_release_id = None   # This will be set to a string value
 
 __home_form = None
-__allow_exceptions = False
+__allow_exceptions = False   # If True, temporarily allow one or more expected Python exceptions to occur without user notification
 
-__logged_in_user = None
+__logged_in_user = None   # This is set to a single row of the Anvil Users table
 __current_user = { "first_name" : "(None)", "last_name" : "(None)", "email" : "(None)", "is_developer" : False, "is_restricted" : True }
 __current_project = { "project_id" : "(None)", "project_name" : "(None)", "project_type_id" : "(None)", "project_type_desc" : "(None)", "data_collector_email" : "(None)", "data_collector_role" : "(None)" }
 
@@ -28,19 +28,19 @@ __num1 = 0
 __num2 = 0
 __num3 = 0
 
-def set_app_version(app_version):
-  global __app_version
+def set_app_release_id(app_release_id):
+  global __app_release_id
 
-  appver = local_storage.get('appver')
-  if appver is None:
-    local_storage.clear()  # clear pre-version-setting junk
-  local_storage.store('appver', app_version)
-  __app_version = app_version
+  apprelid = local_storage.get('apprelid')
+  if apprelid is None:
+    local_storage.clear()  # clear pre-release-id-setting junk
+  local_storage.store('apprelid', app_release_id)
+  __app_release_id = app_release_id
 
-def get_app_version():
-  global __app_version
+def get_app_release_id():
+  global __app_release_id
 
-  return __app_version or "(None)"
+  return __app_release_id or "(None)"
 
 def set_logged_in_user(user):
   global __logged_in_user
