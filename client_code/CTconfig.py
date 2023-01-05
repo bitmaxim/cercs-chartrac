@@ -14,7 +14,7 @@ __offline_mode = True
 __allow_excep = False
 __logged_in_user = None
 __current_user = { "first_name" : "(None)", "last_name" : "(None)", "email" : "(None)", "is_developer" : False, "is_restricted" : True }
-__current_project = { "project_id" : "(None)", "project_name" : "(None)", "project_type_id" : "(None)", "project_type_desc" : "(None)", "current_user_role" : "(None)" }
+__current_project = { "project_id" : "(None)", "project_name" : "(None)", "project_type_id" : "(None)", "project_type_desc" : "(None)", "data_collector_email" : "(None)", "data_collector_role" : "(None)" }
 __def_list = []
 __current_card = -1
 
@@ -143,7 +143,7 @@ def is_current_user_restricted():
   
   return(__current_user['is_restricted'])
 
-def set_cached_project(project_id, project_name, project_type_id, project_type_desc, current_user_role):
+def set_cached_project(project_id, project_name, project_type_id, project_type_desc, data_collector_email, data_collector_role):
   global __current_project
   
   if project_id == "(None)":
@@ -153,7 +153,8 @@ def set_cached_project(project_id, project_name, project_type_id, project_type_d
       __current_project["project_name"] = "(None)"
       __current_project["project_type_id"] = "(None)"
       __current_project["project_type_desc"] = "(None)"
-      __current_project["current_user_role"] = "(None)"
+      __current_project["data_collector_email"] = "(None)"
+      __current_project["data_collector_role"] = "(None)"
       return(False)
     else:
       __current_project = cached_project
@@ -162,7 +163,8 @@ def set_cached_project(project_id, project_name, project_type_id, project_type_d
     __current_project["project_name"] = project_name
     __current_project["project_type_id"] = project_type_id
     __current_project["project_type_desc"] = project_type_desc
-    __current_project["current_user_role"] = current_user_role
+    __current_project["data_collector_email"] = data_collector_email
+    __current_project["data_collector_role"] = data_collector_role
     local_storage.store('project', __current_project)
     # print(__current_project)
   return(True)
@@ -187,10 +189,15 @@ def get_current_project_type_desc():
 
   return(__current_project['project_type_desc'])
 
-def get_current_project_user_role():
+def get_current_data_collector_email():
   global __current_project
 
-  return(__current_project['current_user_role'])
+  return(__current_project['data_collector_email'])
+
+def get_current_data_collector_role():
+  global __current_project
+
+  return(__current_project['data_collector_role'])
 
 def setNums(num1, num2, num3):
   global __num1

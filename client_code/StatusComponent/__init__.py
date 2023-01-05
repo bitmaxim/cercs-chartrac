@@ -26,16 +26,39 @@ class StatusComponent(StatusComponentTemplate):
     # self.lb_project_loaded.visible = False
     # user = data_access.the_user()
     
-    current_user_email = CTconfig.get_current_user_email()
+    cached_user_email = CTconfig.get_current_user_email()
     # if there is no cached user, then the device user must log in to select/initialize a project for offline data collection
-    if current_user_email == "(None)" and not CTconfig.require_logged_in_online():
+    if cached_user_email == "(None)" and not CTconfig.require_logged_in_online():
       navigat.go_splash()
       return
-    # We know at this point that a cached user exists and the device is offline, or that a cached user is logged in and the device is online
-    proj_cached = CTconfig.set_cached_project("(None)", "(None)", "None", "(None)", "(None)")
-    # if proj_cached is true, then we have a cached project that the cached user may or may not be associated with 
+    # We know at this point that a cached user exists and the device is either offline or the currently cached user is logged in and the device is online
+    proj_cached = CTconfig.set_cached_project("(None)", "(None)", "(None)", "(None)", "(None)", "(None)")
+    cached_project_dc_email = CTconfig.get_current_data_collector_email()
+    # if proj_cached is true, then check that the cached user is serving as the project's data collector
+    if proj_cached and (cached_user_email == cached_project_dc_email):
+      self.lb_dd_projname.visible = False
+      self.dd_projname.visible = False
+      self.lb_lb_projname.visible = True
+      if proj_cached:
+        pass
+      else:
+        self.lb_projname.text = self.dd_projname.items[0][1]['Project']['ProjectTitle']
+      self.lb_projname.visible = True
+      if proj_cached:
+        pass
+      else:
+        self.lb_project_type_desc.text = self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
+      fn = CTconfig.get_current_user_fn()
+      ln = CTconfig.get_current_user_ln()
+      if fn == "(None)" and ln == "None":
+        self.lbl_name.text = fn
+      else:
+        self.lbl_name.text = fn + " " + ln
+      self.lbl_email.text = CTconfig.get_current_user_email()
+      self.lbl_role.text = self.dd_projname.items[0][1]['Role']['Role']
+      return
     if not CTconfig.is_offline_mode():
-      y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=current_user_email)]
+      y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=cached_user_email)]
       # SORT DD ITEMS BY PROJNAME
       y.sort()
       self.dd_projname.items = y
