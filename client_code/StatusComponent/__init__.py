@@ -35,24 +35,36 @@ class StatusComponent(StatusComponentTemplate):
     proj_cached = CTconfig.set_cached_project("(None)", "(None)", "(None)", "(None)", "(None)", "(None)")
     cached_project_dc_email = CTconfig.get_current_data_collector_email()
     # if proj_cached is true, then check that the cached user is serving as the project's data collector
-    if proj_cached and (cached_user_email == cached_project_dc_email):
-      self.lb_dd_projname.visible = False
-      self.dd_projname.visible = False
-      self.lb_lb_projname.visible = True
-      self.lb_projname.text = CTconfig.get_current_project_name()    # self.dd_projname.items[0][1]['Project']['ProjectTitle']
-      self.lb_projname.visible = True
-      self.lb_project_type.text = CTconfig.get_current_project_type_desc()
-      self.lb_project_id.text = CTconfig.get_current_project_id()   # self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
-      fn = CTconfig.get_current_user_fn()
-      ln = CTconfig.get_current_user_ln()
-      if fn == "(None)" and ln == "None":
-        self.lb_dc_name.text = fn
-      else:
-        self.lb_dc_name.text = fn + " " + ln
-      self.lb_dc_email.text = cached_project_dc_email
-      self.lb_dc_role.text = CTconfig.get_current_data_collector_role()    # self.dd_projname.items[0][1]['Role']['Role']
-      self.toggle_activities(False, CTconfig.get_db_integrity_check_status())
-      return
+    if proj_cached:
+      if cached_user_email == cached_project_dc_email:
+        self.lb_dd_projname.visible = False
+        self.dd_projname.visible = False
+        self.lb_lb_projname.visible = True
+        self.lb_projname.text = CTconfig.get_current_project_name()    # self.dd_projname.items[0][1]['Project']['ProjectTitle']
+        self.lb_projname.visible = True
+        self.lb_project_type.text = CTconfig.get_current_project_type_desc()
+        self.lb_project_id.text = CTconfig.get_current_project_id()   # self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
+        fn = CTconfig.get_current_user_fn()
+        ln = CTconfig.get_current_user_ln()
+        if fn == "(None)" and ln == "None":
+          self.lb_dc_name.text = fn
+        else:
+          self.lb_dc_name.text = fn + " " + ln
+        self.lb_dc_email.text = cached_project_dc_email
+        self.lb_dc_role.text = CTconfig.get_current_data_collector_role()    # self.dd_projname.items[0][1]['Role']['Role']
+        self.toggle_activities(False, CTconfig.get_db_integrity_check_status())
+        return
+      else:  # User must log in to upload cached data from another collector
+        if cached_project_dc_email != "(None)":
+          if not CTconfig.require_logged_in_online():
+            s = "This device is locked until the cached data from " + cached_project_dc_email + " is uploaded to CERCS servers."
+            alert(s)
+            navigat.go_splash()
+            return
+          else: 
+            alert("There may be a brief delay while cached data from another data collector using this device is uploaded.")
+            Store.upload_cache()
+      
     if not CTconfig.is_offline_mode():
       y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=cached_user_email)]
       # SORT DD ITEMS BY PROJNAME
