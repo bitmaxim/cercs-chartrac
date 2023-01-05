@@ -8,43 +8,59 @@ from anvil.tables import app_tables
 from anvil import alert
 from anvil_extras.storage import local_storage
 
-__maintenance_mode = True
-__offline_mode = True
-# __online_now = False
-__allow_excep = False
+__maintenance_mode = False
+__offline_mode = True   # Default state of the app is offline (running local to the device with no Internet connection)
+__db_integrity_flag = False
+__app_version = None
+
+__home_form = None
+__allow_exceptions = False
+
 __logged_in_user = None
 __current_user = { "first_name" : "(None)", "last_name" : "(None)", "email" : "(None)", "is_developer" : False, "is_restricted" : True }
 __current_project = { "project_id" : "(None)", "project_name" : "(None)", "project_type_id" : "(None)", "project_type_desc" : "(None)", "data_collector_email" : "(None)", "data_collector_role" : "(None)" }
+
 __def_list = []
 __current_card = -1
-__do_db_integrity_check = False
-__app_version = "(None)"
 
 __CPC = None
 __num1 = 0
 __num2 = 0
 __num3 = 0
-__home_form = None
 
 def set_app_version(app_version):
   global __app_version
 
+  appver = local_storage.get('appver')
+  if appver is None:
+    local_storage.clear()  # clear pre-version-setting junk
+  local_storage.store('appver', app_version)
   __app_version = app_version
 
 def get_app_version():
   global __app_version
 
-  return __app_version
+  return __app_version or "(None)"
 
-def set_db_integrity_check_status(do_db_integrity_check):
-  global __do_db_integrity_check
+def set_logged_in_user(user):
+  global __logged_in_user
+
+  __logged_in_user = user
+
+def get_logged_in_user():
+  global __logged_in_user
+
+  return __logged_in_user
+
+def set_db_integrity_flag(db_integrity_flag):
+  global __db_integrity_flag
   
-  __do_db_integrity_check = do_db_integrity_check
+  __db_integrity_flag = db_integrity_flag
   
-def get_db_integrity_check_status():
-  global __do_db_integrity_check
+def get_db_integrity_flag():
+  global __db_integrity_flag
   
-  return __do_db_integrity_check
+  return __db_integrity_flag
 
 def set_home_form(home_form):
   global __home_form
@@ -276,10 +292,10 @@ def set_cpc(x):
   __CPC = x
 
 def test_online_now():
-  global __allow_excep
+  global __allow_exceptions
   
   try:
-    __allow_excep = True
+    __allow_exceptions = True
     anvil.server.call('test_online')
   except anvil.server.AppOfflineError:
     online_now = False
@@ -288,7 +304,7 @@ def test_online_now():
     online_now = True
     alert("App is Online (All App Features Now Enabled)")
   finally:
-    __allow_excep = False
+    __allow_exceptions = False
   return online_now
 
 # def set_online_now(online_now):
@@ -309,7 +325,7 @@ def set_offline_mode(offline_mode):
 def is_offline_mode():
   global __offline_mode
 
-  return(__offline_mode)
+  return __offline_mode
 
 def setLauncherLinkLabel(ksn, ko):
   i = 0
@@ -371,11 +387,11 @@ def set_current_def_index(current_def_index):
   __current_card = current_def_index
 
 def error_handler(err):
-  global __allow_excep
+  global __allow_exceptions
   
   # Display a friendly alert overlay rather than
   # the Anvil default red box when an error occurs.
-  if not __allow_excep:
+  if not __allow_exceptions:
     alert(str(err), title="Error Notification")
 
 def require_logged_in_online():
