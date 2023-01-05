@@ -119,14 +119,16 @@ def set_cached_user(anvil_user):
   global __current_user
   
   if anvil_user is None:
-    __current_user = local_storage.get('user')
-    if __current_user is None:
+    current_user = local_storage.get('user')
+    if current_user is None:
       __current_user["first_name"] = "(None)"
       __current_user["last_name"] = "(None)"
       __current_user["email"] = "(None)"
       __current_user["is_developer"] = False
       __current_user["is_restricted"] = True
       return(False)
+    else:
+      __current_user = current_user
   else:
     __current_user["first_name"] = anvil_user['first_name']
     __current_user["last_name"] = anvil_user['last_name']

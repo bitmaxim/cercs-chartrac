@@ -118,7 +118,7 @@ class StatusComponent(StatusComponentTemplate):
       # self.lb_project_loaded.visible = True
       self.toggle_activities(True)
     else:
-      if CTconfig.set_cached_project("(None)", "(None)", "(None)", "(None)", "(None)"):
+      if CTconfig.set_cached_project("(None)", "(None)", "(None)", "(None)", "(None)", "(None)"):
         pn = CTconfig.get_current_project_name()
         # alert(pn)
         for i in range(projcount):
