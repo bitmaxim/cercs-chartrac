@@ -11,7 +11,8 @@ from anvil_extras.storage import local_storage
 __maintenance_mode = False
 __offline_mode = True   # The default state of the app is offline_mode = True (running local to the device with no Internet connection)
 __db_integrity_flag = False   # If True, a database integrity check with any needed repairs must be performed as soon as possible
-__app_release_id = None   # This will be set to a string value
+__app_release_date = "2023.01.05"
+__clear_cache_before_date = "2023.01.05"
 
 __home_form = None
 __allow_exceptions = False   # If True, temporarily allow one or more expected Python exceptions to occur without user notification
@@ -28,19 +29,20 @@ __num1 = 0
 __num2 = 0
 __num3 = 0
 
-def set_app_release_id(app_release_id):
-  global __app_release_id
+def get_app_release_date():
+  global __app_release_date
 
-  apprelid = local_storage.get('apprelid')
-  if apprelid is None:
-    local_storage.clear()  # clear pre-release-id-setting junk
-  local_storage.store('apprelid', app_release_id)
-  __app_release_id = app_release_id
+  return __app_release_date
 
-def get_app_release_id():
-  global __app_release_id
+def check_cache():
+  global __app_release_date
+  global __clear_cache_before_date
 
-  return __app_release_id or "(None)"
+  appreldate = local_storage.get('appreldate')
+  if (not appreldate) or (len(appreldate) < 10) or (appreldate < __clear_cache_before_date):
+    alert("App Update Will Clear Existing Cache")
+    local_storage.clear()  # clear cache
+  local_storage.store('appreldate', __app_release_date)
 
 def set_logged_in_user(user):
   global __logged_in_user
@@ -302,7 +304,7 @@ def test_online_now():
     alert("No Internet Connection (Offline Data Collection Now Enabled)")
   else:
     online_now = True
-    alert("App is Online (All App Features Now Enabled)")
+    # alert("App is Online (All App Features Now Enabled)")
   finally:
     __allow_exceptions = False
   return online_now

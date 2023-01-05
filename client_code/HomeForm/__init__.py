@@ -17,12 +17,7 @@ class HomeForm(HomeFormTemplate):
   def __init__(self, init_offline_mode, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    # Any code you write here will run when the form opens.
-    # if not anvil.server.is_app_online():
-    #   alert("Here 1")
-    #   CTconfig.set_online_now(False)
-    # else:
-    #   anvil.server.call('test_online')
+    
     CTconfig.set_offline_mode(init_offline_mode)
     CTconfig.set_home_form(self)
     self.base_title = self.label_title.text
@@ -30,13 +25,12 @@ class HomeForm(HomeFormTemplate):
 
   def form_show(self, **event_args):
     """This method is called when the form is shown on the screen"""
-    self.link_status.visible = not CTconfig.is_maintenance_mode()  
-    while not CTconfig.is_maintenance_mode() and not CTconfig.set_cached_user(None):
-      if not CTconfig.require_logged_in_online():
-        alert("Uninitialized Status - You Must Log In To Initialize The App")
-    # if not CTconfig.is_maintenance_mode():
-    #   alert(CTconfig.get_current_user_email())
-    
+    if not CTconfig.is_maintenance_mode():
+      while not CTconfig.set_cached_user(None):
+        if not CTconfig.require_logged_in_online():
+          alert("Uninitialized Status - You Must Log In To Initialize The App")
+      self.link_status.visible = True
+
   def link_forms_header_click(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if self.link_forms_header.icon == "fa:file-o":
