@@ -21,21 +21,25 @@ class ResolveDataIssuesComponent(ResolveDataIssuesComponentTemplate):
   def file_loader_1_change(self, file, **event_args):
     # self.image_4.source = file
     # app_tables.resolutions.add_row(Location="Alex Wafula & Others Group Farm", FileName=file.name, MediaObj=file)
+    fn = file.name
     trimmed_img = anvil.image.generate_thumbnail(file, 1000)
     self.image_1.source = trimmed_img
-    app_tables.resolutions.add_row(Location="Agano Self-Help Group Farm", FileName=trimmed_img.name, MediaObj=trimmed_img)
+    app_tables.resolutions.add_row(Location="Agano Self-Help Group Farm", FileName=fn, MediaObj=trimmed_img)
 
   def file_loader_2_change(self, file, **event_args):
+    fn = file.name
     trimmed_img = anvil.image.generate_thumbnail(file, 1000)
     self.image_2.source = trimmed_img
-    app_tables.resolutions.add_row(Location="Agano Self-Help Group Farm", FileName=trimmed_img.name, MediaObj=trimmed_img)
+    app_tables.resolutions.add_row(Location="Agano Self-Help Group Farm", FileName=fn, MediaObj=trimmed_img)
     
   def file_loader_3_change(self, file, **event_args):
+    fn = file.name
     trimmed_img = anvil.image.generate_thumbnail(file, 1000)
     self.image_3.source = trimmed_img
-    app_tables.resolutions.add_row(Location="Alex Wafula & Others Group Farm", FileName=trimmed_img.name, MediaObj=trimmed_img)
+    app_tables.resolutions.add_row(Location="Alex Wafula & Others Group Farm", FileName=fn, MediaObj=trimmed_img)
 
   def file_loader_4_change(self, file, **event_args):
+    fn = file.name
     trimmed_img = anvil.image.generate_thumbnail(file, 1000)
     self.image_4.source = trimmed_img
-    app_tables.resolutions.add_row(Location="Alex Wafula & Others Group Farm", FileName=trimmed_img.name, MediaObj=trimmed_img)
+    app_tables.resolutions.add_row(Location="Alex Wafula & Others Group Farm", FileName=fn, MediaObj=trimmed_img)

@@ -1,3 +1,4 @@
+import anvil.server
 from anvil import open_form, alert, set_default_error_handling
 from . import CTconfig
 
