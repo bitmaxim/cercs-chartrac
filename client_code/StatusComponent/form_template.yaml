@@ -20,7 +20,7 @@ components:
     components:
     - type: Label
       properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
-        visible: true, text: STATUS, font_size: 16, font: '', spacing_above: none,
+        visible: true, text: ' STATUS', font_size: 16, font: '', spacing_above: none,
         icon_align: left, spacing_below: none, italic: false, background: yellow,
         bold: true, underline: false, icon: 'fa:list-alt'}
       name: label_1
@@ -224,7 +224,7 @@ components:
     - type: Label
       properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: PROJECT / PROGRAM ACTIVITIES, font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        spacing_above: small, icon_align: left, spacing_below: none, italic: false,
         background: '', bold: true, underline: false, icon: ''}
       name: label_2_copy_2
       layout_properties:
@@ -238,7 +238,7 @@ components:
       properties: {role: raised, align: left, tooltip: '', border: '', enabled: false,
         foreground: white, visible: false, text: ' RESOLVE DATA ISSUES', font_size: null,
         font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: red, bold: false, underline: false, icon: 'fa:exclamation-triangle'}
+        background: red, bold: false, underline: false, icon: 'fa:database'}
       name: btn_resolve_data_issues
       layout_properties:
         col_widths: {}
@@ -347,7 +347,7 @@ components:
         col_xs: 1
         width: 864.667
     - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: false,
+      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
         foreground: '', visible: true, text: ' Show Device Location', font_size: null,
         font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
         background: '', bold: false, underline: false, icon: 'fa:map-marker'}

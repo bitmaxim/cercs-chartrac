@@ -55,7 +55,7 @@ class StatusComponent(StatusComponentTemplate):
           self.lb_dc_name.text = fn + " " + ln
         self.lb_dc_email.text = cached_project_dc_email
         self.lb_dc_role.text = CTconfig.get_current_data_collector_role()    # self.dd_projname.items[0][1]['Role']['Role']
-        self.toggle_activities(False, CTconfig.get_db_integrity_check_status())
+        self.toggle_activities(False, CTconfig.get_db_integrity_flag())
         return
       else:  # User must log in to upload cached data from another collector
         if cached_project_dc_email != "(None)":
@@ -178,23 +178,18 @@ class StatusComponent(StatusComponentTemplate):
       # self.card_no_data.visible = True
       self.card_with_data.visible = False
   
-  def toggle_activities(self, turnon, resolve_data_issues):
-    # h = CERCS_CharTrac.navigat.get_home_form()
-    # h.link_transmit.visible = turnon
-    # h.spacer_1.visible = turnon
-    self.btn_resolve_data_issues.enabled = resolve_data_issues
-    self.btn_resolve_data_issues.visible = resolve_data_issues
+  def toggle_activities(self, turnon, db_integrity_flag):
+    self.btn_resolve_data_issues.enabled = db_integrity_flag
+    self.btn_resolve_data_issues.visible = db_integrity_flag
     self.btn_charcoal_production.enabled = turnon
     self.btn_charcoal_storage.enabled = turnon
     self.btn_biochar_activation.enabled = turnon
     self.btn_biochar_siting.enabled = turnon
-    # h.spacer_2.visible = turnon
     self.btn_register_asset.enabled = turnon
     self.btn_register_location.enabled = turnon
     self.btn_register_associate.enabled = turnon
     self.btn_register_biomass.enabled = turnon
-    # h.spacer_3.visible = turnon
-    self.btn_show_device_location.enabled = turnon
+    # self.btn_show_device_location.enabled = turnon
 
   def setup_graph(self):
     self.plot_weight_history.layout.title = 'Most Recent Kiln Production Cycles'
@@ -296,17 +291,11 @@ class StatusComponent(StatusComponentTemplate):
        #  self.card_with_data.visible = False
 
   def btn_show_device_location_click(self, **event_args):
-    """This method is called when the button is clicked"""
     navigat.go_gps()
 
   def btn_delete_all_saved_data_click(self, **event_args):
-    """This method is called when the button is clicked"""
     alert("WARNING: THIS DELETES ALL CERCS CHARTRAC DATA ON THIS DEVICE")
     local_storage.clear()
 
   def btn_resolve_data_issues_click(self, **event_args):
-    """This method is called when the button is clicked"""
-    pass
-
-
-
+    navigat.go_resolve_data_issues()

@@ -20,6 +20,7 @@ from SplashComponent import SplashComponent
 from AccountComponent import AccountComponent
 from StatusComponent import StatusComponent
 from GPSComponent import GPSComponent
+from ResolveDataIssuesComponent import ResolveDataIssuesComponent
 from TransmitComponent import TransmitComponent
 from .RestrictedAccessComponent import RestrictedAccessComponent
 from .RegisterComponent import RegisterComponent
@@ -150,15 +151,7 @@ def go_biomass_configurator():
 
 def go_gps():
   set_title("GPS")
-  set_active_nav('gps')
-  # user = require_account()
-  # if not user:
-  #   go_splash()
-  #   return
-  # elif user['is_restricted'] == True:
-  #   form = get_home_form()
-  #   form.load_component(RestrictedAccessComponent())
-  # else:
+  # set_active_nav('gps')
   form = CTconfig.get_home_form()
   form.load_component(GPSComponent())
 
@@ -176,19 +169,19 @@ def go_transmit():
     form = CTconfig.get_home_form()
     form.load_component(TransmitComponent())
 
-def go_splash():
+def go_resolve_data_issues():
+  set_title("Resolve Data Issues")
   form = CTconfig.get_home_form()
-  # user = data_access.the_user()
+  form.load_component(ResolveDataIssuesComponent())
+  
+def go_splash():
+  set_title(None)
+  form = CTconfig.get_home_form()
   form.load_component(SplashComponent())
 
 def go_status():
   set_title("Status")
-  set_active_nav('status')
-        
-  # user = require_account()
-  # if not user:
-  #   go_home()
-  #   return
+  # set_active_nav('status')
   form = CTconfig.get_home_form()
   form.load_component(StatusComponent())
 
@@ -206,7 +199,6 @@ def set_active_nav(state):
   form.set_active_nav(state)
 
 def set_title(text):
-  return
   form = CTconfig.get_home_form()
   base_title = form.base_title
   if text:

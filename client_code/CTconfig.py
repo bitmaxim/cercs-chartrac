@@ -287,7 +287,6 @@ def def_link_click(def_index):
       def_list[current_def_index].visible = False
       set_current_def_index(def_index)
 
-
 def set_cpc(x):
   global __CPC
 

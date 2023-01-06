@@ -509,7 +509,7 @@ db_schema:
       type: string
   piles:
     title: Piles
-    client: none
+    client: full
     server: full
     columns:
     - name: OpLocation
