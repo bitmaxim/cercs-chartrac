@@ -33,4 +33,5 @@ components:
       date: '', min_date: '', background: '', bold: false, underline: false, format: ''}
     name: date_pile_created
     layout_properties: {row: XQEKYZ, width_xs: 4, col_xs: 8, width: 303.333}
+    event_bindings: {change: date_pile_created_change}
 is_package: true

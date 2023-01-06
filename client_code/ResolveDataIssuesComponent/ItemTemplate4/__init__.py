@@ -17,3 +17,7 @@ class ItemTemplate4(ItemTemplate4Template):
     # Any code you write here will run before the form opens.
     self.lb_stake_digits.text = self.item['StakeDigits']
     self.date_pile_created.date = self.item['DateTimeCreated']
+
+  def date_pile_created_change(self, **event_args):
+    """This method is called when the selected date changes"""
+    self.item['DateTimeCreated'] = self.date_pile_created.date
