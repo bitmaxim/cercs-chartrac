@@ -219,12 +219,18 @@ db_schema:
       target: users
   resolutions:
     title: Resolutions
-    client: none
+    client: full
     server: full
     columns:
     - name: Location
       admin_ui: {width: 200}
       type: string
+    - name: FileName
+      admin_ui: {width: 200}
+      type: string
+    - name: MediaObj
+      admin_ui: {width: 200}
+      type: media
   biomasstypes:
     title: BiomassTypes
     client: full
