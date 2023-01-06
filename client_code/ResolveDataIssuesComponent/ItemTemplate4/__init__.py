@@ -15,8 +15,8 @@ class ItemTemplate4(ItemTemplate4Template):
     self.init_components(**properties)
 
     # Any code you write here will run before the form opens.
+    self.lb_location.text = self.item['OpLocation']['ShortName']
     self.lb_stake_digits.text = self.item['StakeDigits']
-    self.item['DateTimeCreated'] = None
     self.date_pile_created.date = self.item['DateTimeCreated']
 
   def date_pile_created_change(self, **event_args):
