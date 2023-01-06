@@ -28,9 +28,12 @@ class StatusComponent(StatusComponentTemplate):
     
     cached_user_email = CTconfig.get_current_user_email()
     # if there is no cached user, then the device user must log in to select/initialize a project for offline data collection
-    if cached_user_email == "(None)" and not CTconfig.require_logged_in_online():
-      navigat.go_splash()
-      return
+    if cached_user_email == "(None)":
+      if not CTconfig.require_logged_in_online():
+        navigat.go_splash()
+        return
+      else:
+        cached_user_email = CTconfig.get_current_user_email()
     # We know at this point that a cached user exists and the device is either offline or the currently cached user is logged in and the device is online
     proj_cached = CTconfig.set_cached_project("(None)", "(None)", "(None)", "(None)", "(None)", "(None)")
     cached_project_dc_email = CTconfig.get_current_data_collector_email()
