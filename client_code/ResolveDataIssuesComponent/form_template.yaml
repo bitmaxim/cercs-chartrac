@@ -22,4 +22,189 @@ components:
     properties: {item_template: ResolveDataIssuesComponent.ItemTemplate4}
     name: rp_piles
     layout_properties: {grid_position: 'LXGDHH,JPDMUZ'}
+  - type: GridPanel
+    properties: {spacing_above: small, spacing_below: small, background: '', foreground: '',
+      border: solid black 2px, visible: true, role: null, tooltip: ''}
+    name: grid_panel_1
+    layout_properties: {grid_position: 'PPKGFK,VVUKQF'}
+    components:
+    - type: Label
+      properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+        visible: true, text: Agano Self-Help Group Farm, font_size: 16, font: '',
+        spacing_above: none, icon_align: left, spacing_below: none, italic: false,
+        background: '', bold: true, underline: false, icon: ''}
+      name: label_2
+      layout_properties: {grid_position: 'VMDWOU,YKXAWX', row: GUPMPO, width_xs: 12,
+        col_xs: 0, width: 942}
+    - type: Image
+      properties: {role: null, vertical_align: center, height: '200', tooltip: '',
+        border: '', foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: none,
+        source: '', spacing_below: none, background: '', horizontal_align: center}
+      name: image_1
+      layout_properties: {grid_position: 'CHNNRU,QYLDDU', row: UZXQUC, width_xs: 12,
+        col_xs: 0, width: 942}
+    - type: FileLoader
+      properties:
+        role: null
+        show_state: true
+        align: center
+        tooltip: ''
+        border: solid red 2px
+        file_types: null
+        enabled: true
+        files: []
+        foreground: ''
+        visible: true
+        text: Upload Photo 1 (AGANO SELF-HELP)
+        font_size: null
+        font: ''
+        spacing_above: none
+        icon_align: left
+        spacing_below: small
+        italic: false
+        file: null
+        background: ''
+        bold: false
+        underline: false
+        multiple: false
+        icon: fa:upload
+      name: file_loader_1
+      layout_properties: {grid_position: 'CHNNRU,APJMSK', row: LNNDCG, width_xs: 12,
+        col_xs: 0, width: 942}
+      event_bindings: {change: file_loader_1_change}
+    - type: Image
+      properties: {role: null, vertical_align: center, height: '200', tooltip: '',
+        border: '', foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
+        source: '', spacing_below: none, background: '', horizontal_align: center}
+      name: image_2
+      layout_properties: {row: OIZNOQ, width_xs: 12, col_xs: 0, width: 942}
+    - type: FileLoader
+      properties:
+        role: null
+        show_state: true
+        align: center
+        tooltip: ''
+        border: ''
+        file_types: null
+        enabled: true
+        files: []
+        foreground: ''
+        visible: true
+        text: UPLOAD PHOTO 2 (OPTIONAL)
+        font_size: null
+        font: ''
+        spacing_above: none
+        icon_align: left
+        spacing_below: small
+        italic: false
+        file: null
+        background: ''
+        bold: false
+        underline: false
+        multiple: false
+        icon: fa:upload
+      name: file_loader_2
+      layout_properties: {row: UMAMTE, width_xs: 12, col_xs: 0, width: 942}
+      event_bindings: {change: file_loader_2_change}
+  - type: Spacer
+    properties: {height: 68}
+    name: spacer_1
+    layout_properties: {grid_position: 'XNBAKV,BTDTHC'}
+  - type: GridPanel
+    properties: {}
+    name: grid_panel_2
+    layout_properties: {grid_position: 'EJCBUZ,BJKRAC'}
+    components:
+    - type: Label
+      properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+        visible: true, text: Alex Wafula & Others Group Farm, font_size: 16, font: '',
+        spacing_above: none, icon_align: left, spacing_below: none, italic: false,
+        background: '', bold: true, underline: false, icon: ''}
+      name: label_2_copy
+      layout_properties:
+        col_widths: {}
+        grid_position: WMDYJL,KPDEVV
+        row: HNYUHD
+        width_xs: 12
+        col_xs: 0
+    - type: Image
+      properties: {role: null, vertical_align: center, height: '200', tooltip: '',
+        border: '', foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: none,
+        source: '', spacing_below: none, background: '', horizontal_align: center}
+      name: image_3
+      layout_properties: {row: XDMGNF, width_xs: 12, col_xs: 0, width: 946}
+    - type: FileLoader
+      properties:
+        role: null
+        show_state: true
+        align: center
+        tooltip: ''
+        border: solid red 2px
+        file_types: null
+        enabled: true
+        files: []
+        foreground: ''
+        visible: true
+        text: Upload Photo 1 (ALEX WAFULA)
+        font_size: null
+        font: ''
+        spacing_above: none
+        icon_align: left
+        spacing_below: small
+        italic: false
+        file: null
+        background: ''
+        bold: false
+        underline: false
+        multiple: false
+        icon: fa:upload
+      name: file_loader_3
+      layout_properties:
+        col_widths: {}
+        grid_position: HQPDTL,ZUQQYE
+        row: WESGRJ
+        width_xs: 12
+        col_xs: 0
+        width: 946
+      event_bindings: {change: file_loader_3_change}
+    - type: Image
+      properties: {role: null, vertical_align: center, height: '200', tooltip: '',
+        border: '', foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
+        source: '', spacing_below: none, background: '', horizontal_align: center}
+      name: image_4
+      layout_properties: {row: QINCKN, width_xs: 12, col_xs: 0, width: 946}
+    - type: FileLoader
+      properties:
+        role: null
+        show_state: true
+        align: center
+        tooltip: ''
+        border: ''
+        file_types: null
+        enabled: true
+        files: []
+        foreground: ''
+        visible: true
+        text: UPLOAD PHOTO 2 (OPTIONAL)
+        font_size: null
+        font: ''
+        spacing_above: none
+        icon_align: left
+        spacing_below: small
+        italic: false
+        file: null
+        background: ''
+        bold: false
+        underline: false
+        multiple: false
+        icon: fa:upload
+      name: file_loader_4
+      layout_properties:
+        col_widths: {}
+        grid_position: QLAHDU,XLANHG
+        row: UYCUTG
+        width_xs: 12
+        col_xs: 0
+        width: 946
+      event_bindings: {change: file_loader_4_change}
 is_package: true

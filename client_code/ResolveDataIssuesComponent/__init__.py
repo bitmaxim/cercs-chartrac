@@ -1,5 +1,6 @@
 from ._anvil_designer import ResolveDataIssuesComponentTemplate
 from anvil import *
+import anvil.image
 import anvil.server
 import anvil.facebook.auth
 import anvil.google.auth, anvil.google.drive
@@ -16,3 +17,25 @@ class ResolveDataIssuesComponent(ResolveDataIssuesComponentTemplate):
 
     # Any code you write here will run before the form opens.
     self.rp_piles.items = app_tables.piles.search()
+
+  def file_loader_1_change(self, file, **event_args):
+    # self.image_4.source = file
+    # app_tables.resolutions.add_row(Location="Alex Wafula & Others Group Farm", FileName=file.name, MediaObj=file)
+    trimmed_img = anvil.image.generate_thumbnail(file, 1000)
+    self.image_1.source = trimmed_img
+    app_tables.resolutions.add_row(Location="Agano Self-Help Group Farm", FileName=trimmed_img.name, MediaObj=trimmed_img)
+
+  def file_loader_2_change(self, file, **event_args):
+    trimmed_img = anvil.image.generate_thumbnail(file, 1000)
+    self.image_2.source = trimmed_img
+    app_tables.resolutions.add_row(Location="Agano Self-Help Group Farm", FileName=trimmed_img.name, MediaObj=trimmed_img)
+    
+  def file_loader_3_change(self, file, **event_args):
+    trimmed_img = anvil.image.generate_thumbnail(file, 1000)
+    self.image_3.source = trimmed_img
+    app_tables.resolutions.add_row(Location="Alex Wafula & Others Group Farm", FileName=trimmed_img.name, MediaObj=trimmed_img)
+
+  def file_loader_4_change(self, file, **event_args):
+    trimmed_img = anvil.image.generate_thumbnail(file, 1000)
+    self.image_4.source = trimmed_img
+    app_tables.resolutions.add_row(Location="Alex Wafula & Others Group Farm", FileName=trimmed_img.name, MediaObj=trimmed_img)
