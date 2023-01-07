@@ -226,7 +226,7 @@ db_schema:
       admin_ui: {width: 200}
       type: string
     - name: FileName
-      admin_ui: {width: 200}
+      admin_ui: {width: 471}
       type: string
     - name: MediaObj
       admin_ui: {width: 200}
@@ -553,6 +553,9 @@ db_schema:
       admin_ui: {width: 289}
       type: datetime
     - name: DateTimeUpdated
+      admin_ui: {width: 200}
+      type: datetime
+    - name: DateTimeClosed
       admin_ui: {width: 200}
       type: datetime
     - name: Image
