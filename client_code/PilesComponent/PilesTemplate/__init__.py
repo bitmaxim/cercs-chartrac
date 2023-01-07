@@ -19,6 +19,7 @@ class PilesTemplate(PilesTemplateTemplate):
     self.lb_location.text = self.item['OpLocation']['ShortName']
     self.tb_stake_digits.text = self.item['StakeDigits']
     self.date_pile_created.date = self.item['DateTimeCreated']
+    self.tb_latlong.text = self.item['Latitude'] + " , " + self.item['Longitude']
 
   def date_pile_created_change(self, **event_args):
     """This method is called when the selected date changes"""
