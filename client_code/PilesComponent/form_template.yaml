@@ -11,15 +11,15 @@ components:
   components:
   - type: Label
     properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
-      visible: true, text: ' RESOLVE DATA ISSUES', font_size: 16, font: '', spacing_above: none,
+      visible: true, text: ' CHARCOAL PILES', font_size: 16, font: '', spacing_above: none,
       icon_align: left, spacing_below: none, italic: false, background: yellow, bold: true,
-      underline: false, icon: 'fa:database'}
+      underline: false, icon: 'fa:chevron-up'}
     name: label_1
     layout_properties:
       col_widths: {}
       grid_position: MFIMZU,LPPCHH
   - type: RepeatingPanel
-    properties: {item_template: ResolveDataIssuesComponent.ItemTemplate4}
+    properties: {item_template: PilesComponent.PilesTemplate}
     name: rp_piles
     layout_properties: {grid_position: 'LXGDHH,JPDMUZ'}
   - type: GridPanel

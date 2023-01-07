@@ -1,0 +1,42 @@
+from ._anvil_designer import PilesTemplateTemplate
+from anvil import *
+import anvil.server
+import anvil.image
+import anvil.facebook.auth
+import anvil.google.auth, anvil.google.drive
+from anvil.google.drive import app_files
+import anvil.users
+import anvil.tables as tables
+import anvil.tables.query as q
+from anvil.tables import app_tables
+
+class PilesTemplate(PilesTemplateTemplate):
+  def __init__(self, **properties):
+    # Set Form properties and Data Bindings.
+    self.init_components(**properties)
+
+    # Any code you write here will run before the form opens.
+    self.lb_location.text = self.item['OpLocation']['ShortName']
+    self.tb_stake_digits.text = self.item['StakeDigits']
+    self.date_pile_created.date = self.item['DateTimeCreated']
+
+  def date_pile_created_change(self, **event_args):
+    """This method is called when the selected date changes"""
+    self.item['DateTimeCreated'] = self.date_pile_created.date
+
+  def link_edit_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    alert("Editing Temporarily Disabled By CERCS Administrator")
+
+  def link_delete_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    alert("Deletion Temporarily Disabled By CERCS Administrator")
+
+  def file_loader_1_change(self, file, **event_args):
+    """This method is called when a new file is loaded into this FileLoader"""
+    fn = file.name
+    trimmed_img = anvil.image.generate_thumbnail(file, 1000)
+    self.img_stake_pile.source = trimmed_img
+
+
+

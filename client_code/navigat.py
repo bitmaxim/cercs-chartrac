@@ -20,7 +20,7 @@ from SplashComponent import SplashComponent
 from AccountComponent import AccountComponent
 from StatusComponent import StatusComponent
 from GPSComponent import GPSComponent
-from ResolveDataIssuesComponent import ResolveDataIssuesComponent
+from PilesComponent import PilesComponent
 from TransmitComponent import TransmitComponent
 from .RestrictedAccessComponent import RestrictedAccessComponent
 from .RegisterComponent import RegisterComponent
@@ -169,10 +169,10 @@ def go_transmit():
     form = CTconfig.get_home_form()
     form.load_component(TransmitComponent())
 
-def go_resolve_data_issues():
-  set_title("Resolve Data Issues")
+def go_piles():
+  set_title("Charcoal Piles")
   form = CTconfig.get_home_form()
-  form.load_component(ResolveDataIssuesComponent())
+  form.load_component(PilesComponent())
   
 def go_splash():
   set_title(None)

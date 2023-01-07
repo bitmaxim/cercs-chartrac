@@ -89,7 +89,7 @@ class HomeForm(HomeFormTemplate):
     #   alert("Status Settings Are Restricted During Maintenance Mode")
     # else:
     # navigat.go_status()
-    navigat.go_resolve_data_issues()
+    navigat.go_piles()
 
   def click_login(self, **event_args):
     self.call_js('hideSidebarIfModal')
