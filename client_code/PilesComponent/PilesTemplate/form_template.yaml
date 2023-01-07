@@ -142,9 +142,11 @@ components:
     name: notes_stake_pile
     layout_properties: {row: AYBHOI, width_xs: 12, col_xs: 0, width: 946}
   - type: Image
-    properties: {}
+    properties: {role: null, vertical_align: center, height: '200', tooltip: '', border: '',
+      foreground: '', visible: false, display_mode: shrink_to_fit, spacing_above: small,
+      source: '', spacing_below: small, background: '', horizontal_align: center}
     name: img_stake_pile
-    layout_properties: {row: CNNDWN, width_xs: 12, col_xs: 0}
+    layout_properties: {row: CNNDWN, width_xs: 12, col_xs: 0, width: 966}
   - type: FileLoader
     properties:
       role: null

@@ -20,6 +20,11 @@ class PilesTemplate(PilesTemplateTemplate):
     self.tb_stake_digits.text = self.item['StakeDigits']
     self.date_pile_created.date = self.item['DateTimeCreated']
     self.tb_latlong.text = self.item['Latitude'] + " , " + self.item['Longitude']
+    if self.item['Image']:
+      self.img_stake_pile.visible = True
+      self.img_stake_pile.source = self.item['Image']
+    else:
+      self.img_stake_pile.visible = False
 
   def date_pile_created_change(self, **event_args):
     """This method is called when the selected date changes"""
@@ -35,9 +40,13 @@ class PilesTemplate(PilesTemplateTemplate):
 
   def file_loader_1_change(self, file, **event_args):
     """This method is called when a new file is loaded into this FileLoader"""
-    fn = file.name
-    trimmed_img = anvil.image.generate_thumbnail(file, 1000)
-    self.img_stake_pile.source = trimmed_img
+    if file:
+      fn = file.name
+      trimmed_img = anvil.image.generate_thumbnail(file, 1000)
+      self.img_stake_pile.visible = True
+      self.img_stake_pile.source = trimmed_img
+      self.item['ImageName'] = fn
+      self.item['Image'] = trimmed_img
 
 
 
