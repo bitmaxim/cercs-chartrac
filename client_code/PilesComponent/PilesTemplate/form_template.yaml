@@ -5,13 +5,13 @@ container:
     spacing_below: small, background: ''}
 components:
 - type: GridPanel
-  properties: {spacing_above: small, spacing_below: small, background: '#FFFFEF',
+  properties: {spacing_above: small, spacing_below: small, background: '#EFFFFF',
     foreground: '', border: solid black 2px, visible: true, role: null, tooltip: ''}
   name: grid_panel_1
   layout_properties: {grid_position: 'BNYZOI,JFOHQH'}
   components:
   - type: Link
-    properties: {role: null, url: '', align: center, tooltip: '', border: solid black 3px,
+    properties: {role: null, url: '', align: center, tooltip: '', border: solid black 2px,
       foreground: black, visible: true, text: ' EDIT', font_size: 14, wrap_on: mobile,
       font: '', col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
       spacing_below: small, italic: false, background: '', bold: true, underline: false,
@@ -20,7 +20,7 @@ components:
     layout_properties: {row: IZULSF, width_xs: 6, col_xs: 0, width: 462}
     event_bindings: {click: link_edit_click}
   - type: Link
-    properties: {role: null, url: '', align: center, tooltip: '', border: solid red 3px,
+    properties: {role: null, url: '', align: center, tooltip: '', border: solid red 2px,
       foreground: red, visible: true, text: ' DELETE', font_size: 14, wrap_on: mobile,
       font: '', col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
       spacing_below: small, italic: false, background: '', bold: true, underline: false,
@@ -36,24 +36,30 @@ components:
     event_bindings: {click: link_delete_click}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: ' Pile ID (Stake Number):', font_size: null, font: '',
-      spacing_above: none, icon_align: left, spacing_below: none, italic: false, background: '',
-      bold: false, underline: false, icon: ''}
+      visible: true, text: ' Pile ID (Stake Number):', font_size: 14, font: '', spacing_above: none,
+      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
     name: label_1
     layout_properties: {grid_position: 'XXHYIN,DTAEHH', row: SVFSPT, width_xs: 7,
       col_xs: 0, width: 551}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: false, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: none, type: text, spacing_below: none, italic: false,
-      background: '', bold: false, underline: false}
-    name: tb_stake_digits
-    layout_properties: {row: SVFSPT, width_xs: 5, col_xs: 7, width: 385}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: ' Pile Location:', font_size: null, font: '', spacing_above: none,
-      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+      visible: true, text: '', font_size: 14, font: '', spacing_above: none, icon_align: left,
+      spacing_below: none, italic: false, background: yellow, bold: true, underline: false,
+      icon: ''}
+    name: lb_stake_digits
+    layout_properties:
+      col_widths: {}
+      grid_position: STNZLZ,EELIQH
+      row: SVFSPT
+      width_xs: 5
+      col_xs: 7
+      width: 385
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: ' Pile Location (Farm/Area):', font_size: null, font: '',
+      spacing_above: none, icon_align: left, spacing_below: none, italic: false, background: '',
+      bold: false, underline: false, icon: ''}
     name: label_1_copy
     layout_properties:
       col_widths: {}
@@ -82,15 +88,15 @@ components:
       width_xs: 7
       col_xs: 0
       width: 551
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: false, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: none, type: text, spacing_below: none, italic: false,
-      background: '', bold: false, underline: false}
-    name: tb_latlong
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: '', font_size: null, font: '', spacing_above: none, icon_align: left,
+      spacing_below: none, italic: false, background: '', bold: false, underline: false,
+      icon: ''}
+    name: lb_lat_long
     layout_properties:
       col_widths: {}
-      grid_position: TBYGIR,GXRDZN
+      grid_position: SWWFGG,ITXLJW
       row: MRQBIQ
       width_xs: 5
       col_xs: 7
@@ -99,15 +105,40 @@ components:
       visible: true, text: ' Pile Creation Date and Time:', font_size: null, font: '',
       spacing_above: none, icon_align: left, spacing_below: none, italic: false, background: '',
       bold: false, underline: false, icon: ''}
-    name: label_3
+    name: lb_lb_date_create_text
     layout_properties: {row: ZKGIEI, width_xs: 7, col_xs: 0, width: 551}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: '', font_size: null, font: '', spacing_above: none, icon_align: left,
+      spacing_below: none, italic: false, background: '', bold: false, underline: false,
+      icon: ''}
+    name: lb_date_create
+    layout_properties:
+      col_widths: {}
+      grid_position: XCUBEO,QTMQBD
+      row: ZKGIEI
+      width_xs: 5
+      col_xs: 7
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: ' Pile Creation Date and Time:', font_size: null, font: '',
+      spacing_above: none, icon_align: left, spacing_below: none, italic: false, background: '',
+      bold: false, underline: false, icon: ''}
+    name: lb_lb_date_create_date
+    layout_properties:
+      col_widths: {}
+      grid_position: DGWYZT,QGECDP
+      row: HCOMYO
+      width_xs: 7
+      col_xs: 0
+      width: 551
   - type: DatePicker
     properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
-      placeholder: (NOT SET), border: '', enabled: false, foreground: '', visible: true,
+      placeholder: (NOT SET), border: '', enabled: false, foreground: '', visible: false,
       font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
       date: '', min_date: '', background: '', bold: false, underline: false, format: ''}
     name: date_pile_created
-    layout_properties: {row: ZKGIEI, width_xs: 5, col_xs: 7, width: 385}
+    layout_properties: {row: HCOMYO, width_xs: 5, col_xs: 7, width: 385}
     event_bindings: {change: date_pile_created_change}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
@@ -134,6 +165,32 @@ components:
       row: QENFUE
       width_xs: 5
       col_xs: 7
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: ' Charcoal Content (Recorded):', font_size: null, font: '',
+      spacing_above: none, icon_align: left, spacing_below: none, italic: false, background: '',
+      bold: false, underline: false, icon: ''}
+    name: label_1_copy_3
+    layout_properties:
+      col_widths: {}
+      grid_position: KAPJHZ,UHQHDH
+      row: RARMLV
+      width_xs: 7
+      col_xs: 0
+      width: 551
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: (unrecorded) kg, font_size: 14, font: '', spacing_above: none,
+      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: lb_pile_charcoal_content
+    layout_properties:
+      col_widths: {}
+      grid_position: URRKVT,VTETMF
+      row: RARMLV
+      width_xs: 5
+      col_xs: 7
+      width: 385
   - type: TextArea
     properties: {role: null, align: left, height: '', tooltip: '', placeholder: (Optional Notes Here),
       border: solid black 1px, enabled: true, foreground: '', visible: true, text: '',
@@ -147,6 +204,7 @@ components:
       source: '', spacing_below: small, background: '', horizontal_align: center}
     name: img_stake_pile
     layout_properties: {row: CNNDWN, width_xs: 12, col_xs: 0, width: 966}
+    event_bindings: {mouse_down: img_stake_pile_mouse_down}
   - type: FileLoader
     properties:
       role: null
@@ -158,7 +216,7 @@ components:
       enabled: true
       files: []
       foreground: ''
-      visible: true
+      visible: false
       text: Set / Replace Pile Image
       font_size: null
       font: ''

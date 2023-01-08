@@ -322,6 +322,19 @@ components:
         width: 458
     - type: Button
       properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: false,
+        foreground: '', visible: true, text: ' Register Pile', font_size: null, font: '',
+        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: 'fa:chevron-up'}
+      name: btn_register_pile
+      layout_properties:
+        col_widths: {}
+        grid_position: RWVJSZ,DWZIZA
+        row: TADFJS
+        width_xs: 11
+        col_xs: 1
+        width: 864.667
+    - type: Button
+      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: false,
         foreground: '', visible: true, text: ' Register Associate', font_size: null,
         font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
         background: '', bold: false, underline: false, icon: 'fa:user'}

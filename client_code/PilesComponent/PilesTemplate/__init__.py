@@ -17,9 +17,11 @@ class PilesTemplate(PilesTemplateTemplate):
 
     # Any code you write here will run before the form opens.
     self.lb_location.text = self.item['OpLocation']['ShortName']
-    self.tb_stake_digits.text = self.item['StakeDigits']
-    self.date_pile_created.date = self.item['DateTimeCreated']
-    self.tb_latlong.text = self.item['Latitude'] + " , " + self.item['Longitude']
+    self.lb_stake_digits.text = " " + self.item['StakeDigits']
+    adjdatetime = self.item['DateTimeCreated']
+    self.lb_date_create.text = adjdatetime.strftime("%a, %Y/%m/%d, %H:%M:%S UTC%z")
+    self.date_pile_created.date = adjdatetime # self.item['DateTimeCreated']
+    self.lb_lat_long.text = self.item['Latitude'] + ", " + self.item['Longitude']
     if self.item['Image']:
       self.img_stake_pile.visible = True
       self.img_stake_pile.source = self.item['Image']
@@ -47,6 +49,9 @@ class PilesTemplate(PilesTemplateTemplate):
       self.img_stake_pile.source = trimmed_img
       self.item['ImageName'] = fn
       self.item['Image'] = trimmed_img
+
+  def img_stake_pile_mouse_down(self, x, y, button, **event_args):
+    pass
 
 
 
