@@ -193,11 +193,11 @@ components:
       width: 385
   - type: TextArea
     properties: {role: null, align: left, height: '', tooltip: '', placeholder: (Optional Notes Here),
-      border: solid black 1px, enabled: true, foreground: '', visible: true, text: '',
+      border: solid black 1px, enabled: false, foreground: '', visible: true, text: '',
       font_size: null, auto_expand: false, font: '', spacing_above: small, spacing_below: small,
       italic: false, background: '', bold: false, underline: false}
     name: notes_stake_pile
-    layout_properties: {row: AYBHOI, width_xs: 12, col_xs: 0, width: 946}
+    layout_properties: {row: AYBHOI, width_xs: 12, col_xs: 0, width: 948}
   - type: Image
     properties: {role: null, vertical_align: center, height: '200', tooltip: '', border: '',
       foreground: '', visible: false, display_mode: shrink_to_fit, spacing_above: small,
