@@ -16,7 +16,7 @@ class PilesComponent(PilesComponentTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run before the form opens.
-    self.rp_piles.items = app_tables.piles.search()
+    self.rp_piles.items = app_tables.piles.search(tables.order_by("StakeDigits", ascending=True))
 
   def file_loader_1_change(self, file, **event_args):
     # self.image_4.source = file
