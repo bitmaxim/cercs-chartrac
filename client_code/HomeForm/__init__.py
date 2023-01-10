@@ -149,9 +149,9 @@ class HomeForm(HomeFormTemplate):
         self.link_login.visible = False
         self.link_register.visible = False
 
-  def column_panel_1_show(self, **event_args):
-    """This method is called when the column panel is shown on the screen"""
-    pass
+  # def column_panel_1_show(self, **event_args):
+  #   """This method is called when the column panel is shown on the screen"""
+  #   pass
 
   def click_register(self, **event_args):
     self.call_js('hideSidebarIfModal')
