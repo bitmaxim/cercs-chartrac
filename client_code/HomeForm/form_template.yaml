@@ -117,8 +117,7 @@ components:
       border: ''
       enabled: true
       foreground: ''
-      items: [New Kiln Run, Register Location, Register Asset, Register Associate,
-        Register Biomass, Show GPS]
+      items: [Register Location, Register Asset, Register Associate, Register Biomass]
       visible: false
       font_size: null
       font: ''
@@ -139,8 +138,17 @@ components:
         200'}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: (Create New), font_size: null, wrap_on: mobile, font: '',
+      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:file-o'}
+    name: link_ds_new
+    layout_properties: {grid_position: 'JRBDVZ,FYRQUL'}
+    components: []
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
+      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: none,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
     name: link_ds_0
     layout_properties: {grid_position: 'XDXGZF,ZQLPHS'}
@@ -149,7 +157,7 @@ components:
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
+      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: none,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
     name: link_ds_1
     layout_properties: {grid_position: 'ESISNS,WOBSFK'}
@@ -158,7 +166,7 @@ components:
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
+      spacing_above: small, icon_align: left, col_widths: '', spacing_below: none,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
     name: link_ds_2
     layout_properties: {grid_position: 'RTQVFJ,CALTRG'}
@@ -166,7 +174,7 @@ components:
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
+      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: none,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
     name: link_ds_3
     layout_properties: {grid_position: 'JAXDPW,HNAJPA'}
@@ -175,7 +183,7 @@ components:
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
+      spacing_above: small, icon_align: left, col_widths: '', spacing_below: none,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
     name: link_ds_4
     layout_properties: {grid_position: 'XMHCCO,KEVSCM'}
@@ -183,7 +191,7 @@ components:
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
+      spacing_above: small, icon_align: left, col_widths: '', spacing_below: none,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
     name: link_ds_5
     layout_properties: {grid_position: 'LFQGPT,FMHAHI'}
@@ -191,7 +199,7 @@ components:
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
+      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: none,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
     name: link_ds_6
     layout_properties: {grid_position: 'YSBKVE,BKYNOI'}
@@ -200,7 +208,7 @@ components:
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
+      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: none,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
     name: link_ds_7
     layout_properties: {grid_position: 'EJEUJC,EWWYXH'}
@@ -209,7 +217,7 @@ components:
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
+      spacing_above: small, icon_align: left, col_widths: '', spacing_below: none,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
     name: link_ds_8
     layout_properties: {grid_position: 'OVQPVE,THUAGZ'}
@@ -217,7 +225,7 @@ components:
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
+      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: none,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
     name: link_ds_9
     layout_properties: {grid_position: 'SNRQUH,KZTJSV'}
