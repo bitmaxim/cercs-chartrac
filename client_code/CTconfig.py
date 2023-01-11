@@ -416,7 +416,7 @@ def require_logged_in_online():
     return False
   else:
     if not is_offline_mode():
-      conn = alert(content="Does This Device Currently Have An Active Internet Connection Or Mobile Data Connection?",
+      conn = alert(content="Does This Device Currently Have A Stable Internet Connection Or Mobile Data Connection?",
                    title="Preparing To Go Online",
                    large=True,
                    buttons=[
@@ -424,7 +424,7 @@ def require_logged_in_online():
                        ("No", "NO")
                    ])
       if not conn == "YES":
-        alert("Login Is Possible Only With An Active Internet Connection Or Mobile Data Connection")
+        alert("Login Is Possible Only With A Stable Internet Connection Or Mobile Data Connection")
         return False
   
   if test_online_now():

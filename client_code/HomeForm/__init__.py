@@ -34,7 +34,7 @@ class HomeForm(HomeFormTemplate):
   def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
-      alert("Status Settings Are Restricted During Maintenance Mode")
+      alert("Status Settings Disabled During Maintenance Mode")
     else:
       navigat.go_status()
 
@@ -161,9 +161,18 @@ class HomeForm(HomeFormTemplate):
 
   def link_connect_click(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    if confirm("Does This Device Currently Have An Active Internet Connection Or Mobile Data Connection?"):
+    if CTconfig.is_maintenance_mode():
+      if self.link_connect.background == "theme:Gray 300":
+        alert("Connect Option Disabled During Maintenance Mode")
+      else:
+        self.link_connect.background = "theme:Gray 300"
+        self.link_connect.foreground = "theme:Gray 600"
+        CTconfig.set_offline_mode(True)
+      return
+    
+    if confirm("Does This Device Currently Have A Stable Internet Connection Or Mobile Data Connection?"):
       if CTconfig.test_online_now():
-        
+        CTconfig.set_offline_mode(False)
         user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
         if CTconfig.set_cached_user(user):
           CTconfig.set_offline_mode(False)
