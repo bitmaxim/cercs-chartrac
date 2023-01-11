@@ -11,6 +11,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 # import CERCS_CharTrac.data_access
 # import CERCS_CharTrac.navigat
+from ..GPSComponent import GPSComponent
 from .. import data_access
 from .. import CTconfig
 from .. import navigat
@@ -26,6 +27,7 @@ class StatusComponent(StatusComponentTemplate):
     # self.lb_project_loaded.visible = False
     # user = data_access.the_user()
     
+    return
     cached_user_email = CTconfig.get_current_user_email()
     # if there is no cached user, then the device user must log in to select/initialize a project for offline data collection
     if cached_user_email == "(None)":
@@ -45,6 +47,7 @@ class StatusComponent(StatusComponentTemplate):
         self.lb_lb_projname.visible = True
         self.lb_projname.text = CTconfig.get_current_project_name()    # self.dd_projname.items[0][1]['Project']['ProjectTitle']
         self.lb_projname.visible = True
+        CTconfig.set_left_nav(self.lb_lb_projname.text)
         self.lb_project_type.text = CTconfig.get_current_project_type_desc()
         self.lb_project_id.text = CTconfig.get_current_project_id()   # self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
         fn = CTconfig.get_current_user_fn()
@@ -290,12 +293,20 @@ class StatusComponent(StatusComponentTemplate):
         # self.card_no_data.visible = True
        #  self.card_with_data.visible = False
 
-  def btn_show_device_location_click(self, **event_args):
-    navigat.go_gps()
-
   def btn_delete_all_saved_data_click(self, **event_args):
     alert("WARNING: THIS DELETES ALL CERCS CHARTRAC DATA ON THIS DEVICE")
     local_storage.clear()
 
   def btn_resolve_data_issues_click(self, **event_args):
     navigat.go_resolve_data_issues()
+
+  def link_sdl_click(self, **event_args):
+    if self.link_sdl.role == "selected":
+      self.link_sdl.text = " Show Device Location"
+      self.link_sdl.role = "default"
+      self.gps.remove_from_parent()
+    else:
+      self.link_sdl.text = " Close Device Location"
+      self.link_sdl.role = "selected"
+      self.gps = GPSComponent()
+      self.add_component(self.gps)

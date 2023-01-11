@@ -10,8 +10,10 @@ components:
   layout_properties: {slot: default}
   components:
   - type: ColumnPanel
-    properties: {}
-    name: column_panel_content
+    properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+      wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '',
+      spacing_below: small, background: ''}
+    name: cp_content
     layout_properties: {grid_position: 'ZRJWQG,SFOAYE'}
 - type: FlowPanel
   properties: {}
@@ -28,7 +30,7 @@ components:
     event_bindings: {click: click_register}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Status, font_size: 14, wrap_on: mobile, font: '', col_spacing: medium,
+      visible: true, text: Status, font_size: 14, wrap_on: mobile, font: '', col_spacing: medium,
       spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
       italic: false, background: '', bold: false, underline: false, icon: 'fa:list-alt'}
     name: link_status
@@ -77,101 +79,64 @@ components:
   components:
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: (No Project Loaded), font_size: null, wrap_on: mobile,
-      font: '', col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
+      visible: true, text: Open Project, font_size: null, wrap_on: mobile, font: '',
+      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
       spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:file-o'}
-    name: link_forms_header
+      icon: 'fa:folder'}
+    name: link_op
     layout_properties: {grid_position: 'PJGTQK,LCOFAM'}
-    event_bindings: {click: link_forms_header_click}
-  - type: Link
-    properties: {role: clnav, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Charcoal Production, font_size: null, wrap_on: mobile,
-      font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '{}',
-      spacing_below: none, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:balance-scale'}
-    name: link_charcoal_production
-    layout_properties: {grid_position: 'ONXEVN,PBALIU'}
-    event_bindings: {click: click_charcoal_production}
-    components: []
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Charcoal Storage, font_size: null, wrap_on: mobile, font: '',
-      col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '{}',
-      spacing_below: none, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:cubes'}
-    name: link_charcoal_storage
-    layout_properties: {grid_position: 'MJOHZC,TKMJXJ'}
-    components: []
-    event_bindings: {click: click_charcoal_storage}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Biochar Activation, font_size: null, wrap_on: mobile,
-      font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '{}',
-      spacing_below: none, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:tint'}
-    name: link_biochar_activation
-    layout_properties:
-      col_widths: {}
-      grid_position: QHORCJ,VWOKWD
-    components: []
-    event_bindings: {click: click_biochar_activation}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Biochar Siting, font_size: null, wrap_on: mobile, font: '',
-      col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '{}',
-      spacing_below: none, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:globe'}
-    name: link_biochar_siting
-    layout_properties:
-      col_widths: {}
-      grid_position: CTLWVF,SJVMFY
-    components: []
-    event_bindings: {click: click_biochar_siting}
+    event_bindings: {click: link_op_click}
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: (Select Operation)
+      border: ''
+      enabled: true
+      foreground: ''
+      items: [Charcoal Production, Charcoal Storage, Biochar Activation, Biochar Siting]
+      visible: false
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: dd_so
+    layout_properties: {grid_position: 'RSHVCF,KHHIFG'}
+  - type: DropDown
+    properties:
+      role: null
+      align: full
+      tooltip: ''
+      placeholder: (Select Task)
+      border: ''
+      enabled: true
+      foreground: ''
+      items: [New Kiln Run, Register Location, Register Asset, Register Associate,
+        Register Biomass, Show GPS]
+      visible: false
+      font_size: null
+      font: ''
+      spacing_above: small
+      spacing_below: small
+      italic: false
+      background: ''
+      bold: false
+      underline: false
+      include_placeholder: true
+    name: dd_st
+    layout_properties: {grid_position: 'BXWURI,WQFCUD'}
   - type: Spacer
     properties: {visible: false, spacing_above: none, spacing_below: none, height: 7,
       tooltip: ''}
     name: spacer_1
     layout_properties: {grid_position: 'KBANZE,NEROUZ', row_background: 'theme:Gray
         200'}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Register Location, font_size: null, wrap_on: mobile, font: '',
-      col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '{}',
-      spacing_below: none, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:bullseye'}
-    name: link_register_location
-    layout_properties: {grid_position: 'SDEWWV,DLZYTD'}
-    components: []
-    event_bindings: {click: click_register_location}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Register Asset, font_size: null, wrap_on: mobile, font: '',
-      col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '',
-      spacing_below: none, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:barcode'}
-    name: link_register_asset
-    layout_properties: {grid_position: 'QTGZBG,BIICUX'}
-    event_bindings: {click: click_register_asset}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Register Associate, font_size: null, wrap_on: mobile,
-      font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '{}',
-      spacing_below: none, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:user'}
-    name: link_register_associate
-    layout_properties: {grid_position: 'IQIKKE,QPUHRU'}
-    components: []
-    event_bindings: {click: click_register_associate}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Biomass Configurator, font_size: null, wrap_on: mobile,
-      font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '',
-      spacing_below: none, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:leaf'}
-    name: link_biomass_configurator
-    layout_properties: {grid_position: 'IOTJJQ,FOMNIJ'}
-    event_bindings: {click: click_biomass_configurator}
   - type: Link
     properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
@@ -259,7 +224,3 @@ components:
     event_bindings: {click: link_ds_9_click}
     components: []
   event_bindings: {}
-- type: Label
-  properties: {role: headline}
-  name: headline_1
-  layout_properties: {slot: default}

@@ -17,9 +17,9 @@ components:
     components:
     - type: Label
       properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
-        visible: true, text: YOUR CURRENT LOCATION, font_size: 16, font: '', spacing_above: none,
+        visible: true, text: ' DEVICE LOCATION', font_size: 16, font: '', spacing_above: none,
         icon_align: left, spacing_below: small, italic: false, background: yellow,
-        bold: true, underline: false, icon: ''}
+        bold: true, underline: false, icon: 'fa:map-marker'}
       name: label_1
       layout_properties: {row: RUKELE, width_xs: 12, col_xs: 0, width: 946}
     - type: Label

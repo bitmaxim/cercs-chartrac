@@ -76,6 +76,19 @@ def get_home_form():
     raise Exception("You must set the home form first.")
   return __home_form
 
+def set_left_nav(proj_title):
+  hf = get_home_form()
+  if proj_title:
+    hf.link_op.icon = "fa:folder-open"
+    hf.link_op.text = proj_title
+    hf.dd_so.visible = True
+    hf.dd_st.visible = True
+  else:
+    hf.link_op.icon = "fa:folder"
+    hf.link_op.text = "Open Project"
+    hf.dd_so.visible = False
+    hf.dd_st.visible = False
+
 # def get_login_email():
 #     """If the app is offline then use the cached user email if one exists
 #     If we're online then login with form and return the user email"""

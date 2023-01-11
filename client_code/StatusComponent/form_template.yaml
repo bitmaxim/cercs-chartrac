@@ -223,9 +223,9 @@ components:
         col_xs: 5, width: 539.333}
     - type: Label
       properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: PROJECT / PROGRAM ACTIVITIES, font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: none, italic: false,
-        background: '', bold: true, underline: false, icon: ''}
+        visible: false, text: ALERTS, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: none, italic: false, background: '', bold: true,
+        underline: false, icon: ''}
       name: label_2_copy_2
       layout_properties:
         col_widths: {}
@@ -248,131 +248,28 @@ components:
         col_xs: 1
         width: 864.667
       event_bindings: {click: btn_resolve_data_issues_click}
-    - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: false,
-        foreground: '', visible: true, text: ' Charcoal Production', font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: 'fa:balance-scale'}
-      name: btn_charcoal_production
-      layout_properties: {row: YNENMO, width_xs: 11, col_xs: 1, width: 864.667}
-    - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: false,
-        foreground: '', visible: true, text: ' Charcoal Storage', font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: 'fa:cubes'}
-      name: btn_charcoal_storage
+    - type: Label
+      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: TOOLS, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: none, italic: false, background: '', bold: true,
+        underline: false, icon: ''}
+      name: label_2_copy_3
       layout_properties:
         col_widths: {}
-        grid_position: FYTPNI,QUJFAA
-        row: CXXZGB
-        width_xs: 11
-        col_xs: 1
-        width: 864.667
-    - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: false,
-        foreground: '', visible: true, text: ' Biochar Activation', font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: 'fa:tint'}
-      name: btn_biochar_activation
-      layout_properties:
-        col_widths: {}
-        grid_position: SUZLOI,OXTUCX
-        row: SRHWMI
-        width_xs: 11
-        col_xs: 1
-        width: 458
-    - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: false,
-        foreground: '', visible: true, text: ' Biochar Siting', font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: 'fa:globe'}
-      name: btn_biochar_siting
-      layout_properties:
-        col_widths: {}
-        grid_position: OQOKHG,QTHRPV
-        row: IGPIVM
-        width_xs: 11
-        col_xs: 1
-        width: 458
-    - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: false,
-        foreground: '', visible: true, text: ' Register Asset', font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: 'fa:barcode'}
-      name: btn_register_asset
-      layout_properties:
-        col_widths: {}
-        grid_position: MJJGUJ,BJZMVZ
-        row: SEFWYK
-        width_xs: 11
-        col_xs: 1
-        width: 458
-    - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: false,
-        foreground: '', visible: true, text: ' Register Location', font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: 'fa:bullseye'}
-      name: btn_register_location
-      layout_properties:
-        col_widths: {}
-        grid_position: SSUPFW,QCFLTA
-        row: PFVYPQ
-        width_xs: 11
-        col_xs: 1
-        width: 458
-    - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: false,
-        foreground: '', visible: true, text: ' Register Pile', font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: 'fa:chevron-up'}
-      name: btn_register_pile
-      layout_properties:
-        col_widths: {}
-        grid_position: RWVJSZ,DWZIZA
-        row: TADFJS
-        width_xs: 11
-        col_xs: 1
-        width: 864.667
-    - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: false,
-        foreground: '', visible: true, text: ' Register Associate', font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: 'fa:user'}
-      name: btn_register_associate
-      layout_properties:
-        col_widths: {}
-        grid_position: UTYIXL,DVXPVE
-        row: WCMULT
-        width_xs: 11
-        col_xs: 1
-        width: 458
-    - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: false,
-        foreground: '', visible: true, text: ' Register Biomass', font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: 'fa:leaf'}
-      name: btn_register_biomass
-      layout_properties:
-        col_widths: {}
-        grid_position: AXWYGL,ZTAIXT
-        row: VDCZLB
-        width_xs: 11
-        col_xs: 1
-        width: 864.667
-    - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: ' Show Device Location', font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: 'fa:map-marker'}
-      name: btn_show_device_location
-      layout_properties:
-        col_widths: {}
-        grid_position: YGDKJA,WBHMIT
-        row: XRVCDR
-        width_xs: 11
-        col_xs: 1
-        width: 864.667
-      event_bindings: {click: btn_show_device_location_click}
+        grid_position: SACJXM,VGAGTK
+        row: OERIJW
+        width_xs: 12
+        col_xs: 0
+        width: 946
+    - type: Link
+      properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: ' Show Device Location', font_size: null, wrap_on: mobile,
+        font: '', col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
+        spacing_below: small, italic: false, background: '', bold: false, underline: false,
+        icon: 'fa:map-marker'}
+      name: link_sdl
+      layout_properties: {row: QJVQBS, width_xs: 11, col_xs: 1, width: 864.667}
+      event_bindings: {click: link_sdl_click}
 - type: ColumnPanel
   properties: {role: card, tooltip: '', border: '', foreground: '', visible: false,
     wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',

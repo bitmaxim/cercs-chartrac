@@ -31,10 +31,19 @@ class HomeForm(HomeFormTemplate):
           alert("Uninitialized Status - You Must Log In To Initialize The App")
       self.link_status.visible = True
 
-  def link_forms_header_click(self, **event_args):
+  def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    if self.link_forms_header.icon == "fa:file-o":
-      alert("Load Forms By Choosing An Activity From The Status Panel")
+    if CTconfig.is_maintenance_mode():
+      alert("Status Settings Are Restricted During Maintenance Mode")
+    else:
+      navigat.go_status()
+
+  def link_op_click(self, **event_args):
+    self.call_js('hideSidebarIfModal')
+    if CTconfig.is_maintenance_mode():
+      alert("Projects Are Locked During Maintenance Mode")
+    else:
+      navigat.go_status()
   
   def click_charcoal_production(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -68,10 +77,6 @@ class HomeForm(HomeFormTemplate):
     self.call_js('hideSidebarIfModal')
     navigat.go_biomass_configurator()
 
-  def click_gps(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    navigat.go_gps()
-
   def toggle_activities(self, show_open):
     self.link_charcoal_production.visible = show_open
     self.link_charcoal_storage.visible = show_open
@@ -83,13 +88,6 @@ class HomeForm(HomeFormTemplate):
     self.link_register_associate.visible = show_open
     self.link_biomass_configurator.visible = show_open
 
-  def click_status(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    # if CTconfig.is_maintenance_mode() and not CTconfig.is_current_user_developer():
-    #   alert("Status Settings Are Restricted During Maintenance Mode")
-    # else:
-    # navigat.go_status()
-    navigat.go_piles()
 
   def click_login(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -120,8 +118,8 @@ class HomeForm(HomeFormTemplate):
     self.link_status.role = 'selected' if state == 'status' else None
 
   def load_component(self, cmpt):
-    self.column_panel_content.clear()
-    self.column_panel_content.add_component(cmpt)
+    self.cp_content.clear()
+    self.cp_content.add_component(cmpt)
     # if cmpt == RegisterLocationComponent:
     #   self.column_panel_content.cp_gps.add_component(GPSComponent)
 
