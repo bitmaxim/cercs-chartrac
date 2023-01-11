@@ -70,7 +70,12 @@ class StatusComponent(StatusComponentTemplate):
             alert("There may be a brief delay while cached data from another data collector using this device is uploaded.")
             Store.upload_cache()
       
-    if not CTconfig.is_offline_mode():
+    if not CTconfig.is_offline_mode() and not CTconfig.require_logged_in_online():
+      alert("User Must Login To Continue")
+      navigat.go_splash()
+      return
+    else:
+      cached_user_email = CTconfig.get_current_user_email()
       y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=cached_user_email)]
       # SORT DD ITEMS BY PROJNAME
       y.sort()
@@ -90,12 +95,12 @@ class StatusComponent(StatusComponentTemplate):
           Store.upload_cache()
       # local_storage.store('ddprojnameitems', y)
       # self.plot_weight_history.visible = False
-    else:
-      projcount = 1
-      alert("You Must Log In To Initialize Your Project")
+    # else:
+    #   projcount = 1
+    #  alert("You Must Log In To Initialize Your Project")
         # local_storage.clear()
-      navigat.go_splash()
-      return
+     #  navigat.go_splash()
+     # return
     # userprojs = app_tables.projectsusers.search(User_Email=uemail)
     # uplist = [r[]]
     # self.dd_projname.items = [(r['BiomassName'], r) for r in app_tables.projectsusers.search(tables.order_by('BiomassName'))]
@@ -156,7 +161,7 @@ class StatusComponent(StatusComponentTemplate):
         self.toggle_activities(True)
         # CTconfig.setCurrentProject(self.dd_projname.selected_value['Project']['ProjectTitle'])
       else:
-        self.lb_project_type_desc.text = "(None)"
+        self.lb_project_type.text = "(None)"
         self.lbl_name.text = "(None)"
         self.lbl_email.text = "(None)"
         self.lbl_role.text = "(None)"
