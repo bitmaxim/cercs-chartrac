@@ -34,14 +34,25 @@ def get_app_release_date():
 
   return __app_release_date
 
+def upgrade_cache(oldreldate):
+  # convert cache format of app version oldreldate to latest cache format
+  # return true if old cache format successfully upgraded
+  return False
+  
 def check_cache():
   global __app_release_date
   global __clear_cache_before_date
 
   appreldate = local_storage.get('appreldate')
-  if (not appreldate) or (len(appreldate) < 10) or (appreldate < __clear_cache_before_date):
+  if (not appreldate) or (len(appreldate) != 10):
+    local_storage.clear()   # clear cache
+    local_storage.store('appreldate', __app_release_date)
+  elif (appreldate < __clear_cache_before_date) and not upgrade_cache(appreldate):
     alert("App Update Will Clear Existing Cache")
     local_storage.clear()  # clear cache
+    local_storage.store('appreldate', __app_release_date)
+   
+    
   local_storage.store('appreldate', __app_release_date)
 
 def set_logged_in_user(user):
