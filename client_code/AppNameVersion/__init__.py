@@ -8,6 +8,7 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+from .. import CTconfig
 
 class AppNameVersion(AppNameVersionTemplate):
   def __init__(self, **properties):
@@ -15,3 +16,4 @@ class AppNameVersion(AppNameVersionTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run before the form opens.
+    self.label_1.text = CTconfig.__app_release_date

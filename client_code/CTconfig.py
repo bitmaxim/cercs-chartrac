@@ -11,8 +11,8 @@ from anvil_extras.storage import local_storage
 __maintenance_mode = False
 __offline_mode = True   # The default state of the app is offline_mode = True (running local to the device with no Internet connection)
 __db_integrity_flag = False   # If True, a database integrity check with any needed repairs must be performed as soon as possible
-__app_release_date = "2023.01.05"
-__clear_cache_before_date = "2023.01.05"
+__app_release_date = "2023.02.15"
+__cache_format_date = "2023.02.15"
 
 __home_form = None
 __allow_exceptions = False   # If True, temporarily allow one or more expected Python exceptions to occur without user notification
@@ -35,9 +35,15 @@ def get_app_release_date():
   return __app_release_date
 
 def upgrade_cache(oldreldate):
-  # convert cache format of app version oldreldate to latest cache format
-  # return true if old cache format successfully upgraded
-  return False
+  global __cache_format_date
+
+  if oldreldate < __clear_cache_before_date:
+    # convert cache format of app version oldreldate to latest cache format
+    # return true if old cache format successfully upgraded
+    return False
+  else:
+    # cache format matches that of latest version of app
+    return True
   
 def check_cache():
   global __app_release_date
