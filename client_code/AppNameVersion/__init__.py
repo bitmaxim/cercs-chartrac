@@ -16,4 +16,4 @@ class AppNameVersion(AppNameVersionTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run before the form opens.
-    self.label_1.text = CTconfig.__app_release_date
+    self.label_1.text = self.label_1.text + CTconfig.get_app_release_date()

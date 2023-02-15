@@ -5,13 +5,16 @@ container:
 
       <span style="font-size: 16px; font-weight: bold;">CERCS&trade; CharTrac</span><br>
 
-      <span style="font-size: 12px;">Release: </span><span anvil-slot-repeat="default"></span>2023.02.15
+      <span anvil-slot-repeat="default" style="font-size: 12px;"></span>
 
       </center>'}
   data_bindings: []
 components:
 - type: Label
-  properties: {}
+  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'Release: ', font_size: 12, font: '', spacing_above: none,
+    icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
   name: label_1
   layout_properties: {slot: default}
 is_package: true

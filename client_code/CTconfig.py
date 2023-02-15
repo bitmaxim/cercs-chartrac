@@ -7,10 +7,12 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 from anvil import alert
 from anvil_extras.storage import local_storage
+import re as re
 
 __maintenance_mode = False
 __offline_mode = True   # The default state of the app is offline_mode = True (running local to the device with no Internet connection)
 __db_integrity_flag = False   # If True, a database integrity check with any needed repairs must be performed as soon as possible
+__regex_date = r"\d{4}\.\d\d\.\d\d"
 __app_release_date = "2023.02.15"
 __cache_format_date = "2023.02.15"
 
@@ -37,7 +39,7 @@ def get_app_release_date():
 def upgrade_cache(oldreldate):
   global __cache_format_date
 
-  if oldreldate < __clear_cache_before_date:
+  if not re.search(__regex_date, oldreldate) or (oldreldate < __cache_format_date):
     # convert cache format of app version oldreldate to latest cache format
     # return true if old cache format successfully upgraded
     return False
@@ -46,20 +48,15 @@ def upgrade_cache(oldreldate):
     return True
   
 def check_cache():
-  global __app_release_date
-  global __clear_cache_before_date
-
-  appreldate = local_storage.get('appreldate')
-  if (not appreldate) or (len(appreldate) != 10):
-    local_storage.clear()   # clear cache
-    local_storage.store('appreldate', __app_release_date)
-  elif (appreldate < __clear_cache_before_date) and not upgrade_cache(appreldate):
-    alert("App Update Will Clear Existing Cache")
-    local_storage.clear()  # clear cache
-    local_storage.store('appreldate', __app_release_date)
-   
-    
+  cfdate = local_storage.get('cacheformatdate')
   local_storage.store('appreldate', __app_release_date)
+  local_storage.store('cacheformatdate', __cache_format_date)
+  if cfdate:
+    if (len(cfdate) == 10) and upgrade_cache(cfdate):
+      return
+    else:
+      alert("App Update Will Clear Existing Cache")
+    local_storage.clear()   # clear cache
 
 def set_logged_in_user(user):
   global __logged_in_user
