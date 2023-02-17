@@ -13,8 +13,8 @@ __maintenance_mode = False
 __offline_mode = True   # The default state of the app is offline_mode = True (running local to the device with no Internet connection)
 __db_integrity_flag = False   # If True, a database integrity check with any needed repairs must be performed as soon as possible
 __regex_date = r"\d{4}\.\d\d\.\d\d"
-__app_release_date = "2023.02.15"
-__cache_format_date = "2023.02.15"
+__app_release_date = "2023.02.17"
+__cache_format_date = "2023.02.17"
 
 __home_form = None
 __allow_exceptions = False   # If True, temporarily allow one or more expected Python exceptions to occur without user notification
@@ -48,6 +48,9 @@ def upgrade_cache(oldreldate):
     return True
   
 def check_cache():
+  global __app_release_date
+  global __cache_format_date
+  
   cfdate = local_storage.get('cacheformatdate')
   local_storage.store('appreldate', __app_release_date)
   local_storage.store('cacheformatdate', __cache_format_date)
