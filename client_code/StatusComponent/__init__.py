@@ -51,7 +51,7 @@ class StatusComponent(StatusComponentTemplate):
         self.lb_project_id.text = CTconfig.get_current_project_id()   # self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
         fn = CTconfig.get_current_user_fn()
         ln = CTconfig.get_current_user_ln()
-        if fn == "(None)" and ln == "None":
+        if fn == "(None)" and ln == "(None)":
           self.lb_dc_name.text = fn
         else:
           self.lb_dc_name.text = fn + " " + ln
