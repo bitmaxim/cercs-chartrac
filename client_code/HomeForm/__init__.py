@@ -236,6 +236,6 @@ class HomeForm(HomeFormTemplate):
     alert("Operations Will Be Available After Onboarding Tasks Are Completed")
 
   def dd_st_change(self, **event_args):
-    alert("Tasks Will Reopen When Database Integrity Re-Established")
+    alert("Tasks Will Reopen After Database Integrity Is Re-Established")
 
 
