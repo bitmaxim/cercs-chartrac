@@ -217,20 +217,6 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: users
-  resolutions:
-    title: Resolutions
-    client: full
-    server: full
-    columns:
-    - name: Location
-      admin_ui: {width: 200}
-      type: string
-    - name: FileName
-      admin_ui: {width: 471}
-      type: string
-    - name: MediaObj
-      admin_ui: {width: 200}
-      type: media
   biomasstypes:
     title: BiomassTypes
     client: full
@@ -521,6 +507,24 @@ db_schema:
     - name: City
       admin_ui: {width: 200}
       type: string
+  dataintegrity:
+    title: DataIntegrity
+    client: full
+    server: full
+    columns:
+    - name: Location
+      admin_ui: {width: 200}
+      type: string
+    - name: FileName
+      admin_ui: {width: 471}
+      type: string
+    - name: MediaObj
+      admin_ui: {width: 200}
+      type: media
+    - name: Project
+      admin_ui: {order: 3, width: 200}
+      type: link_single
+      target: projects
   piles:
     title: Piles
     client: full
