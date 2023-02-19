@@ -231,3 +231,11 @@ class HomeForm(HomeFormTemplate):
 
   def link_ds_9_click(self, **event_args):
     CTconfig.def_link_click(9)
+
+  def dd_so_change(self, **event_args):
+    alert("Operations Will Be Available After Onboarding Tasks Are Completed")
+
+  def dd_st_change(self, **event_args):
+    alert("Tasks Will Reopen When Database Integrity Re-Established")
+
+
