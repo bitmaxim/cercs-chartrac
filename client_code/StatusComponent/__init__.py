@@ -297,20 +297,22 @@ class StatusComponent(StatusComponentTemplate):
         # self.card_no_data.visible = True
        #  self.card_with_data.visible = False
 
-  def btn_delete_all_saved_data_click(self, **event_args):
-    alert("WARNING: THIS DELETES ALL CERCS CHARTRAC DATA ON THIS DEVICE")
-    local_storage.clear()
-
   def btn_resolve_data_issues_click(self, **event_args):
     navigat.go_resolve_data_issues()
 
-  def link_sdl_click(self, **event_args):
-    if self.link_sdl.role == "selected":
-      self.link_sdl.text = " Show Device Location"
-      self.link_sdl.role = "default"
+  def link_sml_click(self, **event_args):
+    if self.link_sml.role == "selected":
+      self.link_sml.text = " Show My Location"
+      self.link_sml.role = "default"
       self.gps.remove_from_parent()
     else:
-      self.link_sdl.text = " Close Device Location"
-      self.link_sdl.role = "selected"
+      self.link_sml.text = " Close My Location"
+      self.link_sml.role = "selected"
       self.gps = GPSComponent()
       self.add_component(self.gps)
+
+  def link_ecd_click(self, **event_args):
+    result = alert(content = "WARNING: THIS DELETES ALL CERCS CHARTRAC DATA ON THIS DEVICE - PROCEED WITH DELETION?", title="", large=True, buttons=[("Yes",True), ("No",False)])
+    if result:
+      local_storage.clear()
+

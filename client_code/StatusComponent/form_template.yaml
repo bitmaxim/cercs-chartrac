@@ -277,13 +277,28 @@ components:
         width: 946
     - type: Link
       properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: ' Show Device Location', font_size: null, wrap_on: mobile,
+        visible: true, text: ' Show My Location', font_size: null, wrap_on: mobile,
         font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '',
         spacing_below: small, italic: false, background: '', bold: false, underline: false,
         icon: 'fa:map-marker'}
-      name: link_sdl
+      name: link_sml
       layout_properties: {row: QJVQBS, width_xs: 11, col_xs: 1, width: 864.667}
-      event_bindings: {click: link_sdl_click}
+      event_bindings: {click: link_sml_click}
+    - type: Link
+      properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: ' Erase All Cached Data On This Device', font_size: null,
+        wrap_on: mobile, font: '', col_spacing: medium, spacing_above: none, icon_align: left,
+        col_widths: '', spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: 'fa:eraser'}
+      name: link_ecd
+      layout_properties:
+        col_widths: {}
+        grid_position: CKHOII,CWNLUS
+        row: NSJQYT
+        width_xs: 11
+        col_xs: 1
+        width: 864.667
+      event_bindings: {click: link_ecd_click}
 - type: ColumnPanel
   properties: {role: card, tooltip: '', border: '', foreground: '', visible: false,
     wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
