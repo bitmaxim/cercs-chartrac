@@ -29,7 +29,7 @@ class HomeForm(HomeFormTemplate):
       if not CTconfig.set_cached_user(None):
         if not CTconfig.require_logged_in_online():
           alert("Uninitialized Status - You Must Log In To Initialize The App")
-      self.link_status.visible = True
+      # self.link_status.visible = True
 
   def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
