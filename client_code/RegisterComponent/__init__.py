@@ -466,7 +466,7 @@ class RegisterComponent(RegisterComponentTemplate):
     self.rb_cic_yes.visible = False
     self.rb_cic_no.selected = False
     self.rb_cic_no.visible = False
-    navigat.go_home()
+    navigat.go_splash()
 
   def btn_cancel_country_click(self, **event_args):
     self.lb_loc_heading.visible = False

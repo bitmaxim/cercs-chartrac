@@ -26,7 +26,7 @@ class HomeForm(HomeFormTemplate):
   def form_show(self, **event_args):
     """This method is called when the form is shown on the screen"""
     if not CTconfig.is_maintenance_mode():
-      while not CTconfig.set_cached_user(None):
+      if not CTconfig.set_cached_user(None):
         if not CTconfig.require_logged_in_online():
           alert("Uninitialized Status - You Must Log In To Initialize The App")
       self.link_status.visible = True
@@ -104,14 +104,14 @@ class HomeForm(HomeFormTemplate):
     navigat.go_splash()
     
   def set_active_nav(self, state):
-    self.link_charcoal_production.role = 'selected' if state == 'charcoalproduction' else None
-    self.link_charcoal_storage.role = 'selected' if state == 'charcoalstorage' else None
-    self.link_biochar_activation.role = 'selected' if state == 'biocharactivation' else None
-    self.link_biochar_siting.role = 'selected' if state == 'biocharsiting' else None
-    self.link_register_location.role = 'selected' if state == 'registerlocation' else None
-    self.link_register_asset.role = 'selected' if state == 'registerasset' else None
-    self.link_register_associate.role = 'selected' if state == 'registerassociate' else None
-    self.link_biomass_configurator.role = 'selected' if state == 'biomassconfigurator' else None
+    # self.link_charcoal_production.role = 'selected' if state == 'charcoalproduction' else None
+    # self.link_charcoal_storage.role = 'selected' if state == 'charcoalstorage' else None
+    # self.link_biochar_activation.role = 'selected' if state == 'biocharactivation' else None
+    # self.link_biochar_siting.role = 'selected' if state == 'biocharsiting' else None
+    # self.link_register_location.role = 'selected' if state == 'registerlocation' else None
+    # self.link_register_asset.role = 'selected' if state == 'registerasset' else None
+    # self.link_register_associate.role = 'selected' if state == 'registerassociate' else None
+    # self.link_biomass_configurator.role = 'selected' if state == 'biomassconfigurator' else None
     # self.link_transmit.role = 'selected' if state == 'transmit' else None
     # self.link_gps.role = 'selected' if state == 'gps' else None
     self.link_register.role = 'selected' if state == 'register' else None
@@ -132,14 +132,14 @@ class HomeForm(HomeFormTemplate):
       # self.link_status.visible = False
       self.link_logout.visible = False
       self.link_login.visible = False
-      self.link_register.visible = False
+      self.link_register.visible = True
     else:
       if not CTconfig.set_cached_user(user):
         self.link_connect.visible = False
         # self.link_status.visible = False
         self.link_logout.visible = False
         self.link_login.visible = True
-        self.link_register.visible = False
+        self.link_register.visible = True
       else:
         self.link_connect.visible = False
         # self.link_status.visible = True
