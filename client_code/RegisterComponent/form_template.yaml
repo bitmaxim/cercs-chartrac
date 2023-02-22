@@ -5,7 +5,7 @@ container:
     spacing_below: small, background: ''}
 components:
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{"WKTNBN":8,"YPRBGP":7,"ZZPFEV":7,"IQGKYK":10,"LHKZQY":50,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"SIGWRG":41,"IBBXVO":41,"YBJYUT":46,"YVAVDA":4,"SGDQKY":24,"QTWCRX":24,"YOVVTA":36,"ASVQBQ":7,"ZYQIQF":53,"KVFZRB":10,"XMMTLB":50,"RGNTSU":10,"AHJDJY":50,"JXMGFE":7,"NUDJAV":53,"MMCCOV":7,"RDTRMH":53,"FDVZBY":7,"KKFMFV":53,"NJZEKB":8,"ZLVVGO":46,"IHIFNM":14,"JSHTKB":46}'}
+  properties: {role: card, col_widths: '{"WKTNBN":9,"YPRBGP":8,"ZZPFEV":8,"IQGKYK":10,"LHKZQY":50,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"SIGWRG":44,"IBBXVO":44,"YBJYUT":49,"YVAVDA":4,"SGDQKY":24,"QTWCRX":24,"YOVVTA":36,"ASVQBQ":7,"ZYQIQF":53,"KVFZRB":10,"XMMTLB":50,"RGNTSU":10,"AHJDJY":50,"JXMGFE":7,"NUDJAV":53,"MMCCOV":7,"RDTRMH":53,"FDVZBY":7,"KKFMFV":53,"NJZEKB":10,"ZLVVGO":50,"IHIFNM":14,"JSHTKB":46,"YGJARL":10,"ICTYWY":50}'}
   name: card_1
   layout_properties: {grid_position: 'NISOJR,QFLMBY'}
   components:
@@ -360,6 +360,25 @@ components:
     layout_properties: {grid_position: 'OWYETW,HBAHEM'}
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: 'Organization:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
+    name: label_authorized_fnl_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: QBTSKM,YGJARL
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' Enter
+        Your Business or Organization Name Here', border: solid black 2px, enabled: true,
+      foreground: '', visible: false, text: '', font_size: null, font: '', spacing_above: small,
+      type: text, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false}
+    name: tb_fname_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: QBTSKM,ICTYWY
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
       visible: false, text: 'First Name:', font_size: null, font: '', spacing_above: small,
       icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
       underline: false, icon: ''}
@@ -428,9 +447,9 @@ components:
       grid_position: TBLAMB,ZLVVGO
   - type: Label
     properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Project/Operation/Enterprise:', font_size: null, font: '',
-      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: true, underline: false, icon: ''}
+      visible: false, text: 'Project/Operation:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
     name: label_authorized_po
     layout_properties:
       col_widths: {}
