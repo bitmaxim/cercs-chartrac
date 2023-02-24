@@ -112,7 +112,7 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: userroles
-    - name: Grantee
+    - name: GranteeOB
       admin_ui: {order: 9, width: 200}
       type: string
   locationtypes:
@@ -255,6 +255,44 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: biomassformtypes
+  obapplicants:
+    client: none
+    server: full
+    columns:
+    - name: OBID
+      admin_ui: {order: 0, width: 200}
+      type: string
+    - name: OBName
+      admin_ui: {order: 1, width: 200}
+      type: string
+    - name: OBStreet
+      admin_ui: {order: 2, width: 200}
+      type: string
+    - name: OBCounty
+      admin_ui: {order: 3, width: 200}
+      type: link_single
+      target: counties
+    - name: OBState
+      admin_ui: {order: 4, width: 200}
+      type: link_single
+      target: states
+    - name: Column5
+      admin_ui: {order: 5, width: 200}
+      type: link_single
+      target: countries
+    - name: OBCity
+      admin_ui: {order: 6, width: 200}
+      type: string
+    - name: AppDateOrig
+      admin_ui: {order: 7, width: 200}
+      type: date
+    - name: AppDateLast
+      admin_ui: {order: 8, width: 200}
+      type: date
+    - name: AppCount
+      admin_ui: {order: 9, width: 200}
+      type: number
+    title: OBApplicants
   locationsregistered:
     title: LocationsRegistered
     client: full
