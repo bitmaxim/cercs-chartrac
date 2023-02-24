@@ -145,15 +145,12 @@ class RegisterComponent(RegisterComponentTemplate):
           self.btn_cancel_coe.visible = False
           self.label_coe_submit_msg.text = "Code Verified"
           self.label_coe_submit_msg.visible = True
-          self.label_authorized_eam.text = "The following account details have been pre-authorized by a project or program principal:"
+          self.label_authorized_eam.text = "The following account details have been pre-authorized by an operations principal:"
           self.label_authorized_eam.visible = True    
         else:
           self.label_coe_submit_msg.text = "Invalid CERCS Invitation Code"
           self.label_coe_submit_msg.visible = True
           return
-      self.label_authorized_fnl.visible = True
-      self.label_authorized_lnl.visible = True
-      self.label_authorized_emaill.visible = True
       if coe_Is_Email:
         self.tb_fname.text = ''
         self.tb_lname.text = ''
