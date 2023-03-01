@@ -366,7 +366,7 @@ components:
     components:
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Project/Operation:', font_size: null, font: '', spacing_above: small,
+        visible: true, text: Operation Name, font_size: null, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
         underline: false, icon: ''}
       name: label_authorized_po
@@ -382,7 +382,7 @@ components:
         border: solid black 2px, enabled: false, foreground: '', visible: true, text: '',
         font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
         italic: false, background: '', bold: false, underline: false}
-      name: tb_po
+      name: tb_opname
       layout_properties:
         col_widths: {}
         grid_position: PEUEWZ,JSHTKB
@@ -392,10 +392,10 @@ components:
         width: 698
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Organization/Business:', font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: true, underline: false, icon: ''}
-      name: lbl_org
+        visible: true, text: 'Operation Owner:', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+        underline: false, icon: ''}
+      name: lbl_opowner
       layout_properties:
         col_widths: {}
         grid_position: QBTSKM,YGJARL
@@ -408,7 +408,7 @@ components:
         border: solid black 2px, enabled: false, foreground: '', visible: true, text: '',
         font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
         italic: false, background: '', bold: false, underline: false}
-      name: tb_org
+      name: tb_oo
       layout_properties:
         col_widths: {}
         grid_position: QBTSKM,ICTYWY
@@ -512,10 +512,10 @@ components:
         width: 698
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Verify that your name is entered correctly, then confirm
-          below.', font_size: null, font: '', spacing_above: small, icon_align: left,
-        spacing_below: small, italic: false, background: '', bold: true, underline: false,
-        icon: 'fa:pencil'}
+        visible: true, text: 'Verify that your first name and last name are entered
+          correctly, then confirm below.', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+        underline: false, icon: 'fa:pencil'}
       name: label_accountq
       layout_properties: {grid_position: 'HWIMWH,EUQHTK', row: CJFZWK, width_xs: 12,
         col_xs: 0, width: 946}
