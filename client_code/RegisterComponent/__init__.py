@@ -38,7 +38,7 @@ class RegisterComponent(RegisterComponentTemplate):
     self.rb_cic_yes.selected = False
     self.rb_cic_no.selected = False
     self.dd_country.items = [(row['CountryName'], row) for row in app_tables.countries.search(tables.order_by("CountryName"))]
-    self.dd_state.items = [(row['StateName'], row) for row in app_tables.states.search(tables.order_by('StateName'))]
+    self.dd_state.items = [(row['StateProvinceName'], row) for row in app_tables.statesprovinces.search(tables.order_by('StateProvinceName'))]
     self.dd_county.items = [(row['CountyName'], row) for row in app_tables.counties.search(tables.order_by('CountyName'))]
 
 
