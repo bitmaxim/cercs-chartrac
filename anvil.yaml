@@ -57,26 +57,6 @@ runtime_options: {version: 2, client_version: '3', server_version: python3-sandb
 metadata: {description: CERCS Charcoal Operations and Data Collection App, logo_img: 'asset:CT300px.png',
   title: CERCS CharTrac}
 db_schema:
-  projectsusers:
-    title: ProjectsUsers
-    client: full
-    server: full
-    columns:
-    - name: Project
-      admin_ui: {width: 200}
-      type: link_single
-      target: projects
-    - name: User
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
-    - name: User_Email
-      admin_ui: {width: 200}
-      type: string
-    - name: Role
-      admin_ui: {width: 200}
-      type: link_single
-      target: userroles
   preauthusers:
     title: PreAuthUsers
     client: none
@@ -98,7 +78,7 @@ db_schema:
     - name: GranteePO
       admin_ui: {width: 200}
       type: link_single
-      target: projects
+      target: operations
     - name: GranteeOB
       admin_ui: {width: 200}
       type: string
@@ -129,7 +109,7 @@ db_schema:
     - name: ProjectTypes
       admin_ui: {width: 200}
       type: link_multiple
-      target: projecttypes
+      target: operationtypes
   measurements:
     title: Measurements
     client: none
@@ -138,7 +118,7 @@ db_schema:
     - name: Project
       admin_ui: {width: 200}
       type: link_single
-      target: projects
+      target: operations
     - name: User
       admin_ui: {width: 200}
       type: link_single
@@ -191,7 +171,7 @@ db_schema:
     - name: Project
       admin_ui: {width: 200}
       type: link_single
-      target: projects
+      target: operations
   associatesregistered:
     title: AssociatesRegistered
     client: full
@@ -200,7 +180,7 @@ db_schema:
     - name: Project
       admin_ui: {width: 200}
       type: link_single
-      target: projects
+      target: operations
     - name: AssociateID
       admin_ui: {width: 200}
       type: string
@@ -313,7 +293,7 @@ db_schema:
     - name: Project
       admin_ui: {width: 200}
       type: link_single
-      target: projects
+      target: operations
     - name: RegisteringUser
       admin_ui: {width: 200}
       type: link_single
@@ -371,6 +351,26 @@ db_schema:
     - name: Abbreviation
       admin_ui: {width: 200}
       type: string
+  operationsusers:
+    title: OperationsUsers
+    client: none
+    server: full
+    columns:
+    - name: Operation
+      admin_ui: {width: 200}
+      type: link_single
+      target: operations
+    - name: User
+      admin_ui: {width: 200}
+      type: link_single
+      target: users
+    - name: User_Email
+      admin_ui: {width: 200}
+      type: string
+    - name: Role
+      admin_ui: {width: 200}
+      type: link_single
+      target: userroles
   assetcategories:
     title: AssetCategories
     client: search
@@ -429,17 +429,6 @@ db_schema:
     - name: n_password_failures
       admin_ui: {width: 200}
       type: number
-  projecttypes:
-    title: ProjectTypes
-    client: none
-    server: full
-    columns:
-    - name: TypeID
-      admin_ui: {width: 200}
-      type: string
-    - name: TypeDescription
-      admin_ui: {width: 587}
-      type: string
   countries:
     title: Countries
     client: search
@@ -466,6 +455,17 @@ db_schema:
       target: states
     - name: CountyName
       admin_ui: {width: 200}
+      type: string
+  operationtypes:
+    title: OperationTypes
+    client: none
+    server: full
+    columns:
+    - name: TypeID
+      admin_ui: {width: 200}
+      type: string
+    - name: TypeDescription
+      admin_ui: {width: 587}
       type: string
   assettypes:
     title: AssetTypes
@@ -496,7 +496,7 @@ db_schema:
     - name: ProjectRole
       admin_ui: {width: 200}
       type: bool
-    - name: EnterpriseRole
+    - name: BusinessRole
       admin_ui: {width: 200}
       type: bool
     - name: DDOrder
@@ -513,53 +513,6 @@ db_schema:
     - name: FormType
       admin_ui: {width: 200}
       type: string
-  projects:
-    title: Projects
-    client: full
-    server: full
-    columns:
-    - name: ProjectID
-      admin_ui: {width: 200}
-      type: string
-    - name: OBApplicant
-      admin_ui: {width: 200}
-      type: link_single
-      target: obapplicants
-    - name: OperationTitle
-      admin_ui: {width: 233}
-      type: string
-    - name: Description
-      admin_ui: {width: 317}
-      type: string
-    - name: DateRegistered
-      admin_ui: {width: 200}
-      type: date
-    - name: StartDate
-      admin_ui: {width: 200}
-      type: date
-    - name: ProjectType
-      admin_ui: {width: 200}
-      type: link_single
-      target: projecttypes
-    - name: ManagerOfOps
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
-    - name: City
-      admin_ui: {width: 200}
-      type: string
-    - name: County
-      admin_ui: {width: 200}
-      type: link_single
-      target: counties
-    - name: State
-      admin_ui: {width: 200}
-      type: link_single
-      target: states
-    - name: Country
-      admin_ui: {width: 200}
-      type: link_single
-      target: countries
   dataintegrity:
     title: DataIntegrity
     client: full
@@ -568,7 +521,7 @@ db_schema:
     - name: Project
       admin_ui: {width: 200}
       type: link_single
-      target: projects
+      target: operations
     - name: Location
       admin_ui: {width: 263.66666599999996}
       type: string
@@ -654,4 +607,51 @@ db_schema:
     - name: PFORM6
       admin_ui: {width: 200}
       type: number
+  operations:
+    title: Operations
+    client: none
+    server: full
+    columns:
+    - name: ProjectID
+      admin_ui: {width: 200}
+      type: string
+    - name: OBApplicant
+      admin_ui: {width: 200}
+      type: link_single
+      target: obapplicants
+    - name: OperationTitle
+      admin_ui: {width: 233}
+      type: string
+    - name: Description
+      admin_ui: {width: 317}
+      type: string
+    - name: DateRegistered
+      admin_ui: {width: 200}
+      type: date
+    - name: StartDate
+      admin_ui: {width: 200}
+      type: date
+    - name: ProjectType
+      admin_ui: {width: 200}
+      type: link_single
+      target: operationtypes
+    - name: ManagerOfOps
+      admin_ui: {width: 200}
+      type: link_single
+      target: users
+    - name: City
+      admin_ui: {width: 200}
+      type: string
+    - name: County
+      admin_ui: {width: 200}
+      type: link_single
+      target: counties
+    - name: State
+      admin_ui: {width: 200}
+      type: link_single
+      target: states
+    - name: Country
+      admin_ui: {width: 200}
+      type: link_single
+      target: countries
 renamed: true
