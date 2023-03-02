@@ -156,21 +156,23 @@ class RegisterComponent(RegisterComponentTemplate):
         self.tb_lname.text = ''
         self.tb_email.text = coe
       else:
-        self.tb_fname.text = cic_row['GranteeFN']
-        self.tb_lname.text = cic_row['GranteeLN']
+        self.tb_fn.text = cic_row['GranteeFN']
+        self.tb_ln.text = cic_row['GranteeLN']
         self.tb_email.text = cic_row['GranteeEmail']
-        self.label_authorized_po.visible = True
-        self.tb_po.text = cic_row['GranteePO']['ProjectTitle']
-        self.label_authorized_role.visible = True
+        # self.label_authorized_po.visible = True
+        self.tb_oo.text = cic_row['GranteeOp']['IOBEApplicant']['OBName']
+        self.tb_opname.text = cic_row['GranteeOp']['OperationTitle']
+        # self.label_authorized_role.visible = True
         self.tb_role.text = cic_row['GranteeRole']['Role']
+        self.gp_verify_account_info.visible = True
       self.label_accountq.visible = True
       self.btn_confirm_ne.visible = True
       self.btn_cancel_ne.visible = True
-      self.tb_fname.visible = True
-      self.tb_lname.visible = True
-      self.tb_email.visible = True
-      self.tb_po.visible = True
-      self.tb_role.visible = True
+      # self.tb_fname.visible = True
+      # self.tb_lname.visible = True
+      # self.tb_email.visible = True
+      # self.tb_po.visible = True
+      # self.tb_role.visible = True
  
   def btn_cancel_coe_click(self, **event_args):
     self.label_coe.text = ""
@@ -195,8 +197,8 @@ class RegisterComponent(RegisterComponentTemplate):
       self.btn_cancel_pdesc.visible = True
     
   def btn_confirm_ne_click(self, **event_args):
-    fntext = self.tb_fname.text
-    lntext = self.tb_lname.text
+    fntext = self.tb_fn.text
+    lntext = self.tb_ln.text
     if len(fntext.strip()) < 1:
       self.label_nm_err_msg.text = "First Name Is Missing"
       self.label_nm_err_msg.visible = True
@@ -222,16 +224,17 @@ class RegisterComponent(RegisterComponentTemplate):
     self.label_nm_err_msg.text = ""
     self.label_nm_err_msg.visible = False
     self.label_authorized_eam.visible = False
-    self.label_authorized_fnl.visible = False
-    self.label_authorized_lnl.visible = False
-    self.label_authorized_emaill.visible = False
-    self.label_authorized_po.visible = False
-    self.label_authorized_role.visible = False
-    self.tb_fname.visible = False
-    self.tb_lname.visible = False
-    self.tb_email.visible = False
-    self.tb_po.visible = False
-    self.tb_role.visible = False
+    # self.label_authorized_fnl.visible = False
+    # self.label_authorized_lnl.visible = False
+    # self.label_authorized_emaill.visible = False
+    # self.label_authorized_po.visible = False
+    # self.label_authorized_role.visible = False
+    # self.tb_fname.visible = False
+    # self.tb_lname.visible = False
+    # self.tb_email.visible = False
+    # self.tb_po.visible = False
+    # self.tb_role.visible = False
+    self.gp_verify_account_info.visible = False
     self.label_coe_submit_msg.visible = False
     self.label_accountq.visible = False
     self.label_cicq.visible = True
@@ -273,8 +276,8 @@ class RegisterComponent(RegisterComponentTemplate):
             user = None
           if user != None:
             email = self.tb_email.text.strip()
-            fname = self.tb_fname.text.strip()
-            lname = self.tb_lname.text.strip()
+            fname = self.tb_fn.text.strip()
+            lname = self.tb_ln.text.strip()
             anvil.server.call('update_name', email, fname, lname)
             cic = self.tb_coe.text.strip()
             anvil.server.call('invalidate_cic', cic)
