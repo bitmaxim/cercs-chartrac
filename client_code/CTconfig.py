@@ -12,7 +12,7 @@ import re as re
 __maintenance_mode = False
 __offline_mode = True   # The default state of the app is offline_mode = True (running local to the device with no Internet connection)
 __db_integrity_flag = False   # If True, a database integrity check with any needed repairs must be performed as soon as possible
-__regex_date = r"\d{4}\.\d\d\.\d\d"
+__regex_date = r"\d{4}\.\d\d\.\d\d"    # Regular expression for date format (example: 2023.03.15)
 __app_release_date = "2023.02.17"
 __cache_format_date = "2023.02.17"
 
@@ -36,12 +36,13 @@ def get_app_release_date():
 
   return __app_release_date
 
-def upgrade_cache(oldreldate):
+def upgrade_cache(devcfdate):
   global __cache_format_date
 
-  if not re.search(__regex_date, oldreldate) or (oldreldate < __cache_format_date):
-    # convert cache format of app version oldreldate to latest cache format
-    # return true if old cache format successfully upgraded
+  # If current cache format date is newer than devcfdate (the device's cache format date), then upgrade the device's cache and return True if successful or False if unsuccessful.
+  if not re.search(__regex_date, devcfdate) or (devcfdate < __cache_format_date):
+    # Insert code here to convert the device's cache format to the current (newer) cache format
+    # return true if device cache format successfully upgraded; otherwise, return False
     return False
   else:
     # cache format matches that of latest version of app
