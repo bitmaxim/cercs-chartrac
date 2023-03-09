@@ -316,3 +316,8 @@ class UserStatusComponent(UserStatusComponentTemplate):
     if result:
       local_storage.clear()
 
+  def link_create_user_account_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    pass
+
+

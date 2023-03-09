@@ -299,6 +299,21 @@ components:
         col_xs: 1
         width: 864.667
       event_bindings: {click: link_ecd_click}
+    - type: Link
+      properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: ' Create New User Account', font_size: null, wrap_on: mobile,
+        font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '',
+        spacing_below: small, italic: false, background: '', bold: false, underline: false,
+        icon: 'fa:pencil'}
+      name: link_create_user_account
+      layout_properties:
+        col_widths: {}
+        grid_position: BQPFKC,VEALJY
+        row: QJLHGF
+        width_xs: 11
+        col_xs: 1
+        width: 864.667
+      event_bindings: {click: link_create_user_account_click}
 - type: ColumnPanel
   properties: {role: card, tooltip: '', border: '', foreground: '', visible: false,
     wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',

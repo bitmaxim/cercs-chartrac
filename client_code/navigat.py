@@ -179,7 +179,7 @@ def go_splash():
   form = CTconfig.get_home_form()
   form.load_component(SplashComponent())
 
-def go_status():
+def go_user_status():
   set_title("User Status")
   # set_active_nav('status')
   form = CTconfig.get_home_form()
