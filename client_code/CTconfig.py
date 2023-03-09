@@ -13,8 +13,8 @@ __maintenance_mode = False
 __offline_mode = True   # The default state of the app is offline_mode = True (running local to the device with no Internet connection)
 __db_integrity_flag = False   # If True, a database integrity check with any needed repairs must be performed as soon as possible
 __regex_date = r"\d{4}\.\d\d\.\d\d"    # Regular expression for date format (example: 2023.03.15)
-__app_release_date = "2023.02.17"
-__cache_format_date = "2023.02.17"
+__app_release_date = "2023.03.09"
+__cache_format_date = "2023.03.09"
 
 __home_form = None
 __allow_exceptions = False   # If True, temporarily allow one or more expected Python exceptions to occur without user notification

@@ -31,12 +31,12 @@ class HomeForm(HomeFormTemplate):
           alert("Uninitialized Status - You Must Log In To Initialize The App")
       # self.link_status.visible = True
 
-  def click_status(self, **event_args):
+  def click_user_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
-      alert("Status Settings Disabled During Maintenance Mode")
+      alert("User Status Settings Disabled During Maintenance Mode")
     else:
-      navigat.go_status()
+      navigat.go_user_status()
 
   def link_op_click(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -115,7 +115,7 @@ class HomeForm(HomeFormTemplate):
     # self.link_transmit.role = 'selected' if state == 'transmit' else None
     # self.link_gps.role = 'selected' if state == 'gps' else None
     self.link_register.role = 'selected' if state == 'register' else None
-    self.link_status.role = 'selected' if state == 'status' else None
+    self.link_user_status.role = 'selected' if state == 'status' else None
 
   def load_component(self, cmpt):
     self.cp_content.clear()
@@ -130,22 +130,22 @@ class HomeForm(HomeFormTemplate):
         alert("You must connect and login.")
       # self.link_connect.visible = True
       # self.link_status.visible = False
-      self.link_logout.visible = False
-      self.link_login.visible = False
-      self.link_register.visible = True
+      ## self.link_logout.visible = False
+      ## self.link_login.visible = False
+      ## self.link_register.visible = True
     else:
       if not CTconfig.set_cached_user(user):
         self.link_connect.visible = False
         # self.link_status.visible = False
-        self.link_logout.visible = False
-        self.link_login.visible = True
-        self.link_register.visible = True
+        ## self.link_logout.visible = False
+        ## self.link_login.visible = True
+        ## self.link_register.visible = True
       else:
         self.link_connect.visible = False
         # self.link_status.visible = True
-        self.link_logout.visible = True
-        self.link_login.visible = False
-        self.link_register.visible = False
+        ## self.link_logout.visible = True
+        ## self.link_login.visible = False
+        ## self.link_register.visible = False
 
   # def column_panel_1_show(self, **event_args):
   #   """This method is called when the column panel is shown on the screen"""
@@ -183,10 +183,10 @@ class HomeForm(HomeFormTemplate):
           if CTconfig.is_maintenance_mode() and not user['is_developer']:
             alert("App is undergoing maintenance; please try again later.")
             self.link_connect.visible = True
-            self.link_status.visible = True
-            self.link_logout.visible = False
-            self.link_login.visible = False
-            self.link_register.visible = False
+            self.link_user_status.visible = True
+            ## self.link_logout.visible = False
+            ## self.link_login.visible = False
+            ## self.link_register.visible = False
           else:
             self.set_account_state(user) 
             if not user['is_restricted']:

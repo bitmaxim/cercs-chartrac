@@ -20,9 +20,9 @@ components:
     components:
     - type: Label
       properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
-        visible: true, text: ' STATUS', font_size: 16, font: '', spacing_above: none,
+        visible: true, text: ' USER', font_size: 16, font: '', spacing_above: none,
         icon_align: left, spacing_below: none, italic: false, background: yellow,
-        bold: true, underline: false, icon: 'fa:list-alt'}
+        bold: true, underline: false, icon: 'fa:user'}
       name: label_1
       layout_properties:
         col_widths: {}
