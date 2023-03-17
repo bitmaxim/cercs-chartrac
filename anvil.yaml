@@ -144,13 +144,13 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: assettypes
-    - name: CERCSAssetID
+    - name: OpAssetID
       admin_ui: {width: 200}
       type: string
-    - name: MemorableName
+    - name: AssetMemName
       admin_ui: {width: 200}
       type: string
-    - name: RegisteredDate
+    - name: AssetRegDate
       admin_ui: {width: 200}
       type: date
     - name: GPSLat
@@ -162,7 +162,7 @@ db_schema:
     - name: PHOTO1
       admin_ui: {width: 200}
       type: media
-    - name: PHOTO2
+    - name: AssetImg2
       admin_ui: {width: 200}
       type: media
     - name: Operation
@@ -174,7 +174,7 @@ db_schema:
     client: full
     server: full
     columns:
-    - name: Project
+    - name: Operation
       admin_ui: {width: 200}
       type: link_single
       target: operations
@@ -190,7 +190,7 @@ db_schema:
     - name: LastName
       admin_ui: {width: 200}
       type: string
-    - name: DateTimeRegistered
+    - name: AssocRegDateTime
       admin_ui: {width: 200}
       type: datetime
     - name: RegisteringUser
