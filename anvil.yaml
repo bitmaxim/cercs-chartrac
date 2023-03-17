@@ -137,7 +137,7 @@ db_schema:
       type: number
   assetsregistered:
     title: AssetsRegistered
-    client: full
+    client: search
     server: full
     columns:
     - name: AssetType
@@ -472,7 +472,7 @@ db_schema:
     - name: AssetTypeID
       admin_ui: {width: 143.667}
       type: string
-    - name: Name
+    - name: AssetTypeName
       admin_ui: {width: 268.333666}
       type: string
     - name: AssetCategory
