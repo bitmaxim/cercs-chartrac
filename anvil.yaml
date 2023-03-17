@@ -455,7 +455,7 @@ db_schema:
       type: string
   operationtypes:
     title: OperationTypes
-    client: none
+    client: search
     server: full
     columns:
     - name: TypeID
@@ -481,7 +481,7 @@ db_schema:
       target: assetcategories
   userroles:
     title: UserRoles
-    client: none
+    client: search
     server: full
     columns:
     - name: Role
@@ -606,7 +606,7 @@ db_schema:
       type: number
   operations:
     title: Operations
-    client: none
+    client: search
     server: full
     columns:
     - name: OperationID
