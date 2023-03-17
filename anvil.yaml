@@ -159,7 +159,7 @@ db_schema:
     - name: GPSLon
       admin_ui: {width: 200}
       type: string
-    - name: PHOTO1
+    - name: AssetImg1
       admin_ui: {width: 200}
       type: media
     - name: AssetImg2
@@ -169,34 +169,6 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: operations
-  associatesregistered:
-    title: AssociatesRegistered
-    client: full
-    server: full
-    columns:
-    - name: Operation
-      admin_ui: {width: 200}
-      type: link_single
-      target: operations
-    - name: AssociateID
-      admin_ui: {width: 200}
-      type: string
-    - name: UserEmail
-      admin_ui: {width: 200}
-      type: string
-    - name: FirstName
-      admin_ui: {width: 200}
-      type: string
-    - name: LastName
-      admin_ui: {width: 200}
-      type: string
-    - name: AssocRegDateTime
-      admin_ui: {width: 200}
-      type: datetime
-    - name: RegisteringUser
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
   biomasstypes:
     title: BiomassTypes
     client: full
@@ -321,53 +293,6 @@ db_schema:
     - name: Abbreviation
       admin_ui: {width: 200}
       type: string
-  iobeapplicants:
-    title: IOBEApplicants
-    client: none
-    server: full
-    columns:
-    - name: OBID
-      admin_ui: {width: 200}
-      type: string
-    - name: AppDateOrig
-      admin_ui: {width: 200}
-      type: date
-    - name: AppDateLast
-      admin_ui: {width: 200}
-      type: date
-    - name: AppCount
-      admin_ui: {width: 200}
-      type: number
-    - name: OBName
-      admin_ui: {width: 200}
-      type: string
-    - name: OBStreet
-      admin_ui: {width: 200}
-      type: string
-    - name: OBCity
-      admin_ui: {width: 200}
-      type: string
-    - name: OBCounty
-      admin_ui: {width: 200}
-      type: link_single
-      target: counties
-    - name: OBState
-      admin_ui: {width: 200}
-      type: link_single
-      target: statesprovinces
-    - name: OBZIPPC
-      admin_ui: {width: 200}
-      type: string
-    - name: OBCountry
-      admin_ui: {width: 200}
-      type: link_single
-      target: countries
-    - name: OBEmail
-      admin_ui: {width: 200}
-      type: string
-    - name: OBPhone
-      admin_ui: {width: 200}
-      type: string
   assetcategories:
     title: AssetCategories
     client: search
@@ -461,7 +386,7 @@ db_schema:
     - name: TypeID
       admin_ui: {width: 200}
       type: string
-    - name: TypeDescription
+    - name: OpTypeDesc
       admin_ui: {width: 587}
       type: string
   assettypes:
@@ -508,6 +433,53 @@ db_schema:
       admin_ui: {width: 200}
       type: string
     - name: FormType
+      admin_ui: {width: 200}
+      type: string
+  operationowners:
+    title: OperationOwners
+    client: none
+    server: full
+    columns:
+    - name: OOID
+      admin_ui: {width: 200}
+      type: string
+    - name: AppDateOrig
+      admin_ui: {width: 200}
+      type: date
+    - name: AppDateLast
+      admin_ui: {width: 200}
+      type: date
+    - name: AppCount
+      admin_ui: {width: 200}
+      type: number
+    - name: OOName
+      admin_ui: {width: 200}
+      type: string
+    - name: OOStreet
+      admin_ui: {width: 200}
+      type: string
+    - name: OOCity
+      admin_ui: {width: 200}
+      type: string
+    - name: OOCounty
+      admin_ui: {width: 200}
+      type: link_single
+      target: counties
+    - name: OOStateProv
+      admin_ui: {width: 200}
+      type: link_single
+      target: statesprovinces
+    - name: OOZIPPC
+      admin_ui: {width: 200}
+      type: string
+    - name: OOCountry
+      admin_ui: {width: 200}
+      type: link_single
+      target: countries
+    - name: OOEmail
+      admin_ui: {width: 200}
+      type: string
+    - name: OOPhone
       admin_ui: {width: 200}
       type: string
   dataintegrity:
@@ -609,30 +581,30 @@ db_schema:
     client: search
     server: full
     columns:
-    - name: OperationID
+    - name: OpID
       admin_ui: {width: 200}
       type: string
-    - name: IOBEApplicant
+    - name: OpOwner
       admin_ui: {width: 200}
       type: link_single
-      target: iobeapplicants
+      target: operationowners
     - name: OperationTitle
       admin_ui: {width: 233}
       type: string
-    - name: Description
+    - name: OpDesc
       admin_ui: {width: 317}
       type: string
-    - name: DateRegistered
+    - name: OpRegDate
       admin_ui: {width: 200}
       type: date
-    - name: StartDate
+    - name: OpStartDate
       admin_ui: {width: 200}
       type: date
-    - name: OperationType
+    - name: OpType
       admin_ui: {width: 200}
       type: link_single
       target: operationtypes
-    - name: ManagerOfOps
+    - name: OpManager
       admin_ui: {width: 200}
       type: link_single
       target: users
@@ -647,7 +619,7 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: statesprovinces
-    - name: Country
+    - name: OpCountry
       admin_ui: {width: 200}
       type: link_single
       target: countries
