@@ -165,7 +165,7 @@ db_schema:
     - name: PHOTO2
       admin_ui: {width: 200}
       type: media
-    - name: Project
+    - name: Operation
       admin_ui: {width: 200}
       type: link_single
       target: operations
