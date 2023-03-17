@@ -36,19 +36,19 @@ class UserStatusComponent(UserStatusComponentTemplate):
       else:
         cached_user_email = CTconfig.get_current_user_email()
     # We know at this point that a cached user exists and the device is either offline or the currently cached user is logged in and the device is online
-    proj_cached = CTconfig.set_cached_project("(None)", "(None)", "(None)", "(None)", "(None)", "(None)")
-    cached_project_dc_email = CTconfig.get_current_data_collector_email()
+    op_cached = CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)")
+    cached_op_dc_email = CTconfig.get_current_data_collector_email()
     # if proj_cached is true, then check that the cached user is serving as the project's data collector
-    if proj_cached:
-      if cached_user_email == cached_project_dc_email:
-        self.lb_dd_projname.visible = False
-        self.dd_projname.visible = False
-        self.lb_lb_projname.visible = True
-        self.lb_projname.text = CTconfig.get_current_project_name()    # self.dd_projname.items[0][1]['Project']['ProjectTitle']
-        self.lb_projname.visible = True
-        CTconfig.set_left_nav(self.lb_lb_projname.text)
-        self.lb_project_type.text = CTconfig.get_current_project_type_desc()
-        self.lb_project_id.text = CTconfig.get_current_project_id()   # self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
+    if op_cached:
+      if cached_user_email == cached_op_dc_email:
+        self.lb_dd_opname.visible = False
+        self.dd_opname.visible = False
+        self.lb_lb_opname.visible = True
+        self.lb_opname.text = CTconfig.get_current_op_name()    # self.dd_projname.items[0][1]['Project']['ProjectTitle']
+        self.lb_opname.visible = True
+        CTconfig.set_left_nav(self.lb_lb_opname.text)
+        self.lb_op_type.text = CTconfig.get_current_op_type_desc()
+        self.lb_op_id.text = CTconfig.get_current_op_id()   # self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
         fn = CTconfig.get_current_user_fn()
         ln = CTconfig.get_current_user_ln()
         if fn == "(None)" and ln == "(None)":
@@ -60,7 +60,7 @@ class UserStatusComponent(UserStatusComponentTemplate):
         self.toggle_activities(False, CTconfig.get_db_integrity_flag())
         return
       else:  # User must log in to upload cached data from another collector
-        if cached_project_dc_email != "(None)":
+        if cached_op_dc_email != "(None)":
           if not CTconfig.require_logged_in_online():
             s = "This device is locked until the cached data from " + cached_project_dc_email + " is uploaded to CERCS servers."
             alert(s)
@@ -76,20 +76,20 @@ class UserStatusComponent(UserStatusComponentTemplate):
       return
     else:
       cached_user_email = CTconfig.get_current_user_email()
-      y = [(row['Project']['ProjectTitle'], row) for row in app_tables.projectsusers.search(User_Email=cached_user_email)]
+      y = [(row['Operation']['OperationTitle'], row) for row in app_tables.operationsusers.search(User_Email=cached_user_email)]
       # SORT DD ITEMS BY PROJNAME
       y.sort()
-      self.dd_projname.items = y
-      projcount = len(self.dd_projname.items)
-      if proj_cached and projcount > 1:
-        pn = CTconfig.get_current_project_name()
+      self.dd_opname.items = y
+      opcount = len(self.dd_opname.items)
+      if op_cached and opcount > 1:
+        pn = CTconfig.get_current_op_name()
         # alert(pn)
-        cached_proj_in_user_list = False
-        for i in range(projcount):
-          if self.dd_projname.items[i][0] == pn:
-            self.dd_projname.selected_value = self.dd_projname.items[i][1]
-            cached_proj_in_user_list = True
-        if not cached_proj_in_user_list:
+        cached_op_in_user_list = False
+        for i in range(opcount):
+          if self.dd_opname.items[i][0] == pn:
+            self.dd_opname.selected_value = self.dd_opname.items[i][1]
+            cached_op_in_user_list = True
+        if not cached_op_in_user_list:
           # This device potentially has cached data from a data collector of project pn that must be uploaded
           alert("There may be a brief delay while cached data from another data collector using this device is uploaded.")
           Store.upload_cache()
@@ -109,20 +109,20 @@ class UserStatusComponent(UserStatusComponentTemplate):
     # tmessage = "Number of dd items = " + str(projcount)
     # alert (tmessage)
     # h = CERCS_CharTrac.navigat.get_home_form()
-    if projcount == 1:
+    if opcount == 1:
       # self.label_1.visible = False
-      self.lb_dd_projname.visible = False
-      self.dd_projname.visible = False
-      self.lb_lb_projname.visible = True
-      if proj_cached:
+      self.lb_dd_opname.visible = False
+      self.dd_opname.visible = False
+      self.lb_lb_opname.visible = True
+      if op_cached:
         pass
       else:
-        self.lb_projname.text = self.dd_projname.items[0][1]['Project']['ProjectTitle']
-      self.lb_projname.visible = True
-      if proj_cached:
+        self.lb_opname.text = self.dd_opname.items[0][1]['Operation']['OperationTitle']
+      self.lb_opname.visible = True
+      if op_cached:
         pass
       else:
-        self.lb_project_type_desc.text = self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
+        self.lb_op_type_desc.text = self.dd_opname.items[0][1]['Operation']['OperationType']['TypeDescription']
       fn = CTconfig.get_current_user_fn()
       ln = CTconfig.get_current_user_ln()
       if fn == "(None)" and ln == "None":
@@ -130,24 +130,24 @@ class UserStatusComponent(UserStatusComponentTemplate):
       else:
         self.lbl_name.text = fn + " " + ln
       self.lbl_email.text = CTconfig.get_current_user_email()
-      self.lbl_role.text = self.dd_projname.items[0][1]['Role']['Role']
-      CTconfig.set_cached_project(self.lb_projname.text,
-                                  self.dd_projname.items[0][1]['Project']['ProjectType']['TypeID'],
-                                  self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription'],
-                                  self.dd_projname.items[0][1]['Role']['Role'])
+      self.lbl_role.text = self.dd_opname.items[0][1]['Role']['Role']
+      CTconfig.set_cached_project(self.lb_opname.text,
+                                  self.dd_opname.items[0][1]['Operation']['OperationType']['TypeID'],
+                                  self.dd_opname.items[0][1]['Operation']['OperationType']['TypeDescription'],
+                                  self.dd_opname.items[0][1]['Role']['Role'])
       # CERCS_CharTrac.data_access.set_cur_user_project(self.dd_projname.items[0][1])
       measurements = []  # CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
       # self.lb_project_loaded.visible = True
       self.toggle_activities(True)
     else:
-      if CTconfig.set_cached_project("(None)", "(None)", "(None)", "(None)", "(None)", "(None)"):
-        pn = CTconfig.get_current_project_name()
+      if CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)"):
+        pn = CTconfig.get_current_op_name()
         # alert(pn)
-        for i in range(projcount):
-          if self.dd_projname.items[i][0] == pn:
-            self.dd_projname.selected_value = self.dd_projname.items[i][1]
+        for i in range(opcount):
+          if self.dd_opname.items[i][0] == pn:
+            self.dd_opname.selected_value = self.dd_opname.items[i][1]
         # self.dd_projname.selected_value = CTconfig.get_current_project_name()
-        self.lb_project_type_desc.text = CTconfig.get_current_project_type_desc()
+        self.lb_op_type_desc.text = CTconfig.get_current_op_type_desc()
         fn = CTconfig.get_current_user_fn()
         ln = CTconfig.get_current_user_ln()
         if fn == "(None)" and ln == "None":
@@ -155,13 +155,13 @@ class UserStatusComponent(UserStatusComponentTemplate):
         else:
           self.lbl_name.text = fn + " " + ln
         self.lbl_email.text = CTconfig.get_current_user_email()
-        self.lbl_role.text = CTconfig.get_current_project_user_role()
+        self.lbl_role.text = CTconfig.get_current_op_user_role()
         measurements = []  # CERCS_CharTrac.data_access.my_measurements(self.dd_projname.selected_value['Project'])
         # self.lb_project_loaded.visible = True
         self.toggle_activities(True)
         # CTconfig.setCurrentProject(self.dd_projname.selected_value['Project']['ProjectTitle'])
       else:
-        self.lb_project_type.text = "(None)"
+        self.lb_op_type.text = "(None)"
         self.lbl_name.text = "(None)"
         self.lbl_email.text = "(None)"
         self.lbl_role.text = "(None)"
@@ -169,10 +169,10 @@ class UserStatusComponent(UserStatusComponentTemplate):
         # self.lb_project_loaded.visible = False
         self.toggle_activities(False)
         # CTconfig.setCurrentProject("None")
-      self.lb_dd_projname.visible = True
-      self.dd_projname.visible = True
-      self.lb_lb_projname.visible = False
-      self.lb_projname.visible = False
+      self.lb_dd_opname.visible = True
+      self.dd_opname.visible = True
+      self.lb_lb_opname.visible = False
+      self.lb_opname.visible = False
       
     if len(measurements) > 0:
       for m in measurements:
@@ -247,16 +247,16 @@ class UserStatusComponent(UserStatusComponentTemplate):
   #   """This method is called when the button is clicked"""
   #   CERCS_CharTrac.navigat.go_add()
 
-  def dd_projname_change(self, **event_args):
+  def dd_opname_change(self, **event_args):
     # CTconfig.set_cur_user_project(self.dd_projname.selected_value)
     data_access.reset_measurements()
     # h = CERCS_CharTrac.navigat.get_home_form()
-    if self.dd_projname.selected_value == None:
+    if self.dd_opname.selected_value == None:
       # self.lb_dd_projname.visible = True
       # self.dd_projname.visible = True
       # self.lb_lb_projname.visible = False
       # self.lb_projname.visible = False
-      self.lb_project_type_desc.text = "(None)"
+      self.lb_op_type_desc.text = "(None)"
       self.lbl_name.text = "(None)"
       self.lbl_email.text = "(None)"
       self.lbl_role.text = "(None)"
@@ -264,16 +264,16 @@ class UserStatusComponent(UserStatusComponentTemplate):
       self.toggle_activities(False)
       # self.card_no_data.visible = True
       # self.card_with_data.visible = False
-      CTconfig.set_cached_project("(None)", "(None)", "(None)", "(None)", "(None)")
+      CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)")
     else:
       # self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
       # self.my_role.text = self.dd_projname.items[0][1]['Role']['Role']
-      CTconfig.set_cached_project(self.dd_projname.selected_value['Project']['ProjectID'],
-                                  self.dd_projname.selected_value['Project']['ProjectTitle'],
-                                  self.dd_projname.selected_value['Project']['ProjectType']['TypeID'],
-                                  self.dd_projname.selected_value['Project']['ProjectType']['TypeDescription'],
-                                  self.dd_projname.selected_value['Role']['Role'] )
-      self.lb_project_type_desc.text = CTconfig.get_current_project_type_desc()
+      CTconfig.set_cached_op(self.dd_opname.selected_value['Operation']['OperationID'],
+                                  self.dd_opname.selected_value['Operation']['OperationTitle'],
+                                  self.dd_opname.selected_value['Operation']['OperationType']['TypeID'],
+                                  self.dd_opname.selected_value['Operation']['OperationType']['TypeDescription'],
+                                  self.dd_opname.selected_value['Role']['Role'] )
+      self.lb_op_type_desc.text = CTconfig.get_current_op_type_desc()
       fn = CTconfig.get_current_user_fn()
       ln = CTconfig.get_current_user_ln()
       if fn == "(None)" and ln == "None":
@@ -281,7 +281,8 @@ class UserStatusComponent(UserStatusComponentTemplate):
       else:
          self.lbl_name.text = fn + " " + ln
       self.lbl_email.text = CTconfig.get_current_user_email()
-      self.lbl_role.text = CTconfig.get_current_project_user_role()
+      # THINK ABOUT HOW BEST TO SET ROLE VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+      self.lbl_role.text = CTconfig.get_current_data_collector_role()
       # CTconfig.setCurrentProject(self.dd_projname.selected_value['Project']['ProjectTitle'])
       self.toggle_activities(True)
       # self.lb_project_loaded.visible = True

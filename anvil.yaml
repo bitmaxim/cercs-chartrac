@@ -288,7 +288,7 @@ db_schema:
       type: string
   operationsusers:
     title: OperationsUsers
-    client: none
+    client: search
     server: full
     columns:
     - name: Operation
@@ -609,7 +609,7 @@ db_schema:
     client: none
     server: full
     columns:
-    - name: ProjectID
+    - name: OperationID
       admin_ui: {width: 200}
       type: string
     - name: IOBEApplicant
@@ -628,7 +628,7 @@ db_schema:
     - name: StartDate
       admin_ui: {width: 200}
       type: date
-    - name: ProjectType
+    - name: OperationType
       admin_ui: {width: 200}
       type: link_single
       target: operationtypes

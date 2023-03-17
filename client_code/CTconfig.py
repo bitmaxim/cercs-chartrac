@@ -21,7 +21,7 @@ __allow_exceptions = False   # If True, temporarily allow one or more expected P
 
 __logged_in_user = None   # This is set to a single row of the Anvil Users table
 __current_user = { "first_name" : "(None)", "last_name" : "(None)", "email" : "(None)", "is_developer" : False, "is_restricted" : True }
-__current_project = { "project_id" : "(None)", "project_name" : "(None)", "project_type_id" : "(None)", "project_type_desc" : "(None)", "data_collector_email" : "(None)", "data_collector_role" : "(None)" }
+__current_op = { "op_id" : "(None)", "op_name" : "(None)", "op_type_id" : "(None)", "op_type_desc" : "(None)", "data_collector_email" : "(None)", "data_collector_role" : "(None)" }
 
 __def_list = []
 __current_card = -1
@@ -94,11 +94,11 @@ def get_home_form():
     raise Exception("You must set the home form first.")
   return __home_form
 
-def set_left_nav(proj_title):
+def set_left_nav(op_title):
   hf = get_home_form()
-  if proj_title:
+  if op_title:
     hf.link_op.icon = "fa:folder-open"
-    hf.link_op.text = proj_title
+    hf.link_op.text = op_title
     hf.dd_so.visible = True
     hf.dd_st.visible = True
   else:
@@ -216,61 +216,61 @@ def is_current_user_restricted():
   
   return(__current_user['is_restricted'])
 
-def set_cached_project(project_id, project_name, project_type_id, project_type_desc, data_collector_email, data_collector_role):
-  global __current_project
+def set_cached_op(op_id, op_name, op_type_id, op_type_desc, data_collector_email, data_collector_role):
+  global __current_op
   
-  if project_id == "(None)":
-    cached_project = local_storage.get('project')
-    if cached_project is None:
-      __current_project["project_id"] = "(None)"
-      __current_project["project_name"] = "(None)"
-      __current_project["project_type_id"] = "(None)"
-      __current_project["project_type_desc"] = "(None)"
-      __current_project["data_collector_email"] = "(None)"
-      __current_project["data_collector_role"] = "(None)"
+  if op_id == "(None)":
+    cached_op = local_storage.get('operation')
+    if cached_op is None:
+      __current_op["op_id"] = "(None)"
+      __current_op["op_name"] = "(None)"
+      __current_op["op_type_id"] = "(None)"
+      __current_op["op_type_desc"] = "(None)"
+      __current_op["data_collector_email"] = "(None)"
+      __current_op["data_collector_role"] = "(None)"
       return(False)
     else:
-      __current_project = cached_project
+      __current_op = cached_op
   else:
-    __current_project["project_id"] = project_id
-    __current_project["project_name"] = project_name
-    __current_project["project_type_id"] = project_type_id
-    __current_project["project_type_desc"] = project_type_desc
-    __current_project["data_collector_email"] = data_collector_email
-    __current_project["data_collector_role"] = data_collector_role
-    local_storage.store('project', __current_project)
+    __current_op["op_id"] = op_id
+    __current_op["op_name"] = op_name
+    __current_op["op_type_id"] = op_type_id
+    __current_op["op_type_desc"] = op_type_desc
+    __current_op["data_collector_email"] = data_collector_email
+    __current_op["data_collector_role"] = data_collector_role
+    local_storage.store('operation', __current_op)
     # print(__current_project)
   return(True)
 
-def get_current_project_id():
-  global __current_projec
+def get_current_op_id():
+  global __current_op
 
-  return(__current_project['project_id'])
+  return(__current_op['op_id'])
 
-def get_current_project_name():
-  global __current_project
+def get_current_op_name():
+  global __current_op
 
-  return(__current_project['project_name'])
+  return(__current_op['op_name'])
 
-def get_current_project_type_id():
-  global __current_project
+def get_current_op_type_id():
+  global __current_op
 
-  return(__current_project['project_type_id'])
+  return(__current_op['op_type_id'])
 
-def get_current_project_type_desc():
-  global __current_project
+def get_current_op_type_desc():
+  global __current_op
 
-  return(__current_project['project_type_desc'])
+  return(__current_op['op_type_desc'])
 
 def get_current_data_collector_email():
-  global __current_project
+  global __current_op
 
-  return(__current_project['data_collector_email'])
+  return(__current_op['data_collector_email'])
 
 def get_current_data_collector_role():
-  global __current_project
+  global __current_op
 
-  return(__current_project['data_collector_role'])
+  return(__current_op['data_collector_role'])
 
 def setNums(num1, num2, num3):
   global __num1
@@ -433,7 +433,7 @@ def require_logged_in_online():
     alert("Initialization And User Login Operations Are Disabled While App In Maintenance Mode")
     return False
   else:
-    if not is_offline_mode():
+    if is_offline_mode():
       conn = alert(content="Does This Device Currently Have A Stable Internet Connection Or Mobile Data Connection?",
                    title="Preparing To Go Online",
                    large=True,
