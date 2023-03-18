@@ -57,6 +57,17 @@ runtime_options: {version: 2, client_version: '3', server_version: python3-sandb
 metadata: {description: CERCS Charcoal Operations and Data Collection App, logo_img: 'asset:CT300px.png',
   title: CERCS CharTrac}
 db_schema:
+  userduties:
+    title: UserDuties
+    client: none
+    server: full
+    columns:
+    - name: DutyID
+      admin_ui: {width: 200}
+      type: string
+    - name: DutyTitle
+      admin_ui: {width: 200}
+      type: string
   locationtypes:
     title: LocationTypes
     client: search
@@ -177,7 +188,7 @@ db_schema:
     - name: LocationType
       admin_ui: {width: 145}
       type: string
-    - name: Project
+    - name: Operation
       admin_ui: {width: 200}
       type: link_single
       target: operations
@@ -245,17 +256,6 @@ db_schema:
       admin_ui: {width: 200}
       type: string
     - name: Abbreviation
-      admin_ui: {width: 200}
-      type: string
-  usertasks:
-    title: UserTasks
-    client: none
-    server: full
-    columns:
-    - name: DutyID
-      admin_ui: {width: 200}
-      type: string
-    - name: DutyTitle
       admin_ui: {width: 200}
       type: string
   assetcategories:
