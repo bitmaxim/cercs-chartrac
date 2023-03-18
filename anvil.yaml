@@ -415,12 +415,6 @@ db_schema:
     - name: Hierarchy
       admin_ui: {width: 200}
       type: number
-    - name: ProjectRole
-      admin_ui: {width: 200}
-      type: bool
-    - name: BusinessRole
-      admin_ui: {width: 200}
-      type: bool
     - name: DDOrder
       admin_ui: {width: 200}
       type: number
@@ -588,7 +582,7 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: operationowners
-    - name: OperationTitle
+    - name: OpTitle
       admin_ui: {width: 233}
       type: string
     - name: OpDesc
@@ -615,7 +609,7 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: counties
-    - name: State
+    - name: OpState
       admin_ui: {width: 200}
       type: link_single
       target: statesprovinces
@@ -623,4 +617,7 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: countries
+    - name: OpEndDate
+      admin_ui: {order: 12, width: 200}
+      type: date
 renamed: true
