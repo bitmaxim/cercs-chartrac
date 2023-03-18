@@ -57,41 +57,6 @@ runtime_options: {version: 2, client_version: '3', server_version: python3-sandb
 metadata: {description: CERCS Charcoal Operations and Data Collection App, logo_img: 'asset:CT300px.png',
   title: CERCS CharTrac}
 db_schema:
-  preauthusers:
-    title: PreAuthUsers
-    client: none
-    server: full
-    columns:
-    - name: PreAuthDateTime
-      admin_ui: {width: 200}
-      type: datetime
-    - name: HoursPreAuthValid
-      admin_ui: {width: 200}
-      type: number
-    - name: CERCSInvCode
-      admin_ui: {width: 200}
-      type: string
-    - name: Grantor
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
-    - name: GranteeOp
-      admin_ui: {width: 200}
-      type: link_single
-      target: operations
-    - name: GranteeFN
-      admin_ui: {width: 200}
-      type: string
-    - name: GranteeLN
-      admin_ui: {width: 200}
-      type: string
-    - name: GranteeEmail
-      admin_ui: {width: 200}
-      type: string
-    - name: GranteeRole
-      admin_ui: {width: 200}
-      type: link_single
-      target: userroles
   locationtypes:
     title: LocationTypes
     client: search
@@ -260,7 +225,7 @@ db_schema:
       admin_ui: {width: 200}
       type: link_single
       target: users
-    - name: User_Email
+    - name: Assoc_ID
       admin_ui: {width: 200}
       type: string
     - name: Role
@@ -351,6 +316,41 @@ db_schema:
     - name: n_password_failures
       admin_ui: {width: 200}
       type: number
+  userspreauth:
+    title: UsersPreAuth
+    client: none
+    server: full
+    columns:
+    - name: PreAuthDateTime
+      admin_ui: {width: 200}
+      type: datetime
+    - name: HoursPreAuthValid
+      admin_ui: {width: 200}
+      type: number
+    - name: CERCSInvCode
+      admin_ui: {width: 200}
+      type: string
+    - name: Grantor
+      admin_ui: {width: 200}
+      type: link_single
+      target: users
+    - name: GranteeOp
+      admin_ui: {width: 200}
+      type: link_single
+      target: operations
+    - name: GranteeFN
+      admin_ui: {width: 200}
+      type: string
+    - name: GranteeLN
+      admin_ui: {width: 200}
+      type: string
+    - name: GranteeEmail
+      admin_ui: {width: 200}
+      type: string
+    - name: GranteeRole
+      admin_ui: {width: 200}
+      type: link_single
+      target: userroles
   countries:
     title: Countries
     client: search
