@@ -476,6 +476,9 @@ db_schema:
     - name: OOPhone
       admin_ui: {width: 200}
       type: string
+    - name: Community
+      admin_ui: {order: 13, width: 200}
+      type: string
   dataintegrity:
     title: DataIntegrity
     client: full
@@ -620,4 +623,7 @@ db_schema:
     - name: OpEndDate
       admin_ui: {order: 12, width: 200}
       type: date
+    - name: Community
+      admin_ui: {order: 13, width: 200}
+      type: string
 renamed: true
