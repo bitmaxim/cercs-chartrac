@@ -262,6 +262,7 @@ components:
         row: AQIAGR
         width_xs: 11
         col_xs: 1
+        width: 864.667
     - type: Label
       properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: TOOLS, font_size: null, font: '', spacing_above: small,

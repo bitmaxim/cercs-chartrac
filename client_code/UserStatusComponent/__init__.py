@@ -46,7 +46,7 @@ class UserStatusComponent(UserStatusComponentTemplate):
         self.lb_lb_opname.visible = True
         self.lb_opname.text = CTconfig.get_current_op_name()    # self.dd_projname.items[0][1]['Project']['ProjectTitle']
         self.lb_opname.visible = True
-        CTconfig.set_left_nav(self.lb_lb_opname.text)
+        CTconfig.set_left_nav(self.lb_opname.text)
         self.lb_op_type.text = CTconfig.get_current_op_type_desc()
         self.lb_op_id.text = CTconfig.get_current_op_id()   # self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
         fn = CTconfig.get_current_user_fn()
@@ -76,7 +76,11 @@ class UserStatusComponent(UserStatusComponentTemplate):
       return
     else:
       cached_user_email = CTconfig.get_current_user_email()
-      users_table_row = app_tables.users.search(email=cached_user_email)
+      users_table_row = app_tables.users.get(email=cached_user_email)
+      if users_table_row is None:
+        alert("Data Integrity Error - Cached User Not Registered")
+        navigat.go_splash()
+        return
       y = [(row['Operation']['OpTitle'], row) for row in app_tables.operationsusers.search(Email=users_table_row)]
       # SORT DD ITEMS BY PROJNAME
       y.sort()
