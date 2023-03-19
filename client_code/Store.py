@@ -26,9 +26,10 @@ def get_todos(cached=False):
         return local_storage.get('todos', [])
 
 def upload_cache():
-  # only upload and delete complete records; leave incomplete data records on the device
+  # only upload and delete complete records of current cached operation; leave incomplete data records on the device
   # incomplete records might exist if during a production cycle the device was borrowed and used by a data collector not associated with the originally cached project
-  pass
+  # delete cached key, operation
+  local_storage.pop('operation')
 
 def call_or_queue_save(to_save):
     """save todos in the server or store in local_storage['unsaved']"""

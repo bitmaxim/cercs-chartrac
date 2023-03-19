@@ -68,7 +68,8 @@ class UserStatusComponent(UserStatusComponentTemplate):
             return
           else: 
             alert("There may be a brief delay while cached data from another data collector using this device is uploaded.")
-            Store.upload_cache()
+            Store.upload_cache()   # this also deletes cached item, operation
+            op_cached = CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)")  # should return False
       
     if not CTconfig.is_offline_mode() and not CTconfig.require_logged_in_online():
       alert("User Must Login To Continue")
