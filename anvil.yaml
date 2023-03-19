@@ -383,7 +383,7 @@ db_schema:
     client: search
     server: full
     columns:
-    - name: TypeID
+    - name: OpTypeID
       admin_ui: {width: 200}
       type: string
     - name: OpTypeDesc
@@ -608,7 +608,7 @@ db_schema:
     - name: City
       admin_ui: {width: 200}
       type: string
-    - name: County
+    - name: OpCounty
       admin_ui: {width: 200}
       type: link_single
       target: counties
@@ -626,4 +626,7 @@ db_schema:
     - name: Community
       admin_ui: {order: 13, width: 200}
       type: string
+    - name: OpDBIntegrityIssue
+      admin_ui: {order: 14, width: 200}
+      type: bool
 renamed: true

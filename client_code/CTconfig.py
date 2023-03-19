@@ -11,7 +11,7 @@ import re as re
 
 __maintenance_mode = False
 __offline_mode = True   # The default state of the app is offline_mode = True (running local to the device with no Internet connection)
-__db_integrity_flag = False   # If True, a database integrity check with any needed repairs must be performed as soon as possible
+# __db_integrity_flag = False   # If True, a database integrity check with any needed repairs must be performed as soon as possible
 __regex_date = r"\d{4}\.\d\d\.\d\d"    # Regular expression for date format (example: 2023.03.15)
 __app_release_date = "2023.03.15"
 __cache_format_date = "2023.03.15"
@@ -72,15 +72,15 @@ def get_logged_in_user():
 
   return __logged_in_user
 
-def set_db_integrity_flag(db_integrity_flag):
-  global __db_integrity_flag
+# def set_db_integrity_flag(db_integrity_flag):
+#   global __db_integrity_flag
+#   
+#   __db_integrity_flag = db_integrity_flag
   
-  __db_integrity_flag = db_integrity_flag
-  
-def get_db_integrity_flag():
-  global __db_integrity_flag
-  
-  return __db_integrity_flag
+# def get_db_integrity_flag():
+#   global __db_integrity_flag
+#   
+#   return __db_integrity_flag
 
 def set_home_form(home_form):
   global __home_form
