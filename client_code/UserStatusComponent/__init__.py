@@ -76,7 +76,8 @@ class UserStatusComponent(UserStatusComponentTemplate):
       return
     else:
       cached_user_email = CTconfig.get_current_user_email()
-      y = [(row['Operation']['OperationTitle'], row) for row in app_tables.operationsusers.search(User_Email=cached_user_email)]
+      users_table_row = app_tables.users.search(email=cached_user_email)
+      y = [(row['Operation']['OpTitle'], row) for row in app_tables.operationsusers.search(Email=users_table_row)]
       # SORT DD ITEMS BY PROJNAME
       y.sort()
       self.dd_opname.items = y
