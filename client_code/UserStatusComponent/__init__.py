@@ -38,7 +38,7 @@ class UserStatusComponent(UserStatusComponentTemplate):
     # We know at this point that a cached user exists and the device is either offline or the currently cached user is logged in and the device is online
     op_cached = CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)")
     cached_op_dc_email = CTconfig.get_current_data_collector_email()
-    # if proj_cached is true, then check that the cached user is serving as the project's data collector
+    # if op_cached is true, then check that the cached user is serving as the project's data collector
     if op_cached:
       if cached_user_email == cached_op_dc_email:
         self.lb_dd_opname.visible = False
@@ -62,7 +62,7 @@ class UserStatusComponent(UserStatusComponentTemplate):
       else:  # User must log in to upload cached data from another collector
         if cached_op_dc_email != "(None)":
           if not CTconfig.require_logged_in_online():
-            s = "This device is locked until the cached data from " + cached_project_dc_email + " is uploaded to CERCS servers."
+            s = "This device is locked until the cached data from " + cached_op_dc_email + " is uploaded to CERCS servers."
             alert(s)
             navigat.go_splash()
             return
@@ -78,7 +78,7 @@ class UserStatusComponent(UserStatusComponentTemplate):
       cached_user_email = CTconfig.get_current_user_email()
       users_table_row = app_tables.users.get(email=cached_user_email)
       if users_table_row is None:
-        alert("Data Integrity Error - Cached User Not Registered")
+        alert("Data Integrity Error 707")
         navigat.go_splash()
         return
       y = [(row['Operation']['OpTitle'], row) for row in app_tables.operationsusers.search(Email=users_table_row)]
