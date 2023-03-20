@@ -71,7 +71,7 @@ class UserStatusComponent(UserStatusComponentTemplate):
             Store.upload_cache()   # this also deletes cached item, operation
             op_cached = CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)")  # should return False
       
-    if not CTconfig.is_offline_mode() and not CTconfig.require_logged_in_online():
+    if not CTconfig.require_logged_in_online():
       alert("User Must Login To Continue")
       navigat.go_splash()
       return
