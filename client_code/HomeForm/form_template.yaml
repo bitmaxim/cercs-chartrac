@@ -30,11 +30,10 @@ components:
     layout_properties: {}
     event_bindings: {click: click_register}
   - type: Link
-    properties: {role: null, url: '', align: left, tooltip: User Status, border: '',
-      foreground: black, visible: true, text: '', font_size: 14, wrap_on: mobile,
-      font: '', col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
-      spacing_below: small, italic: false, background: 'theme:White', bold: false,
-      underline: false, icon: 'fa:user'}
+    properties: {role: null, url: '', align: left, tooltip: Status, border: '', foreground: black,
+      visible: true, text: '', font_size: 14, wrap_on: mobile, font: '', col_spacing: medium,
+      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: small,
+      italic: false, background: 'theme:White', bold: false, underline: false, icon: 'fa:crosshairs'}
     name: link_user_status
     layout_properties: {slot: default}
     components: []
