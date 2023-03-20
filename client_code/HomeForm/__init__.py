@@ -27,8 +27,12 @@ class HomeForm(HomeFormTemplate):
     """This method is called when the form is shown on the screen"""
     if not CTconfig.is_maintenance_mode():
       if not CTconfig.set_cached_user(None):
-        if not CTconfig.require_logged_in_online():
+        if CTconfig.require_logged_in_online():
+          if not CTconfig.select_project():
+            alert("")
+        else:
           alert("Uninitialized Status - You Must Log In To Initialize The App")
+        
       # self.link_status.visible = True
 
   def click_user_status(self, **event_args):
