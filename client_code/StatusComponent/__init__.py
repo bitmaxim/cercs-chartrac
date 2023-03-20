@@ -1,4 +1,4 @@
-from ._anvil_designer import UserStatusComponentTemplate
+from ._anvil_designer import StatusComponentTemplate
 from anvil import *
 import plotly.graph_objects as go
 import anvil.server
@@ -18,7 +18,7 @@ from .. import navigat
 from .. import Store
 from anvil_extras.storage import local_storage
 
-class UserStatusComponent(UserStatusComponentTemplate):
+class StatusComponent(StatusComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)

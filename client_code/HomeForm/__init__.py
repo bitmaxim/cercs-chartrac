@@ -30,24 +30,41 @@ class HomeForm(HomeFormTemplate):
         if not CTconfig.require_logged_in_online():
           alert("Uninitialized Status - You Must Log In To Initialize The App")
         else:
-          navigat.go_user_status()
+          navigat.go_status()
         
       # self.link_status.visible = True
 
-  def click_user_status(self, **event_args):
+  def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
-      alert("User Status Settings Disabled During Maintenance Mode")
-    else:
-      navigat.go_user_status()
-
-  def link_op_click(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    if CTconfig.is_maintenance_mode():
-      alert("Projects Are Locked During Maintenance Mode")
+      alert("Status Settings Disabled During Maintenance Mode")
     else:
       navigat.go_status()
-  
+
+  def click_register(self, **event_args):
+    self.call_js('hideSidebarIfModal')
+    if CTconfig.is_maintenance_mode():
+      alert("Registrations Disabled During Maintenance Mode")
+    else:
+      navigat.go_registrations()
+
+  def click_tools(self, **event_args):
+    self.call_js('hideSidebarIfModal')
+    if CTconfig.is_maintenance_mode():
+      alert("Tools Disabled During Maintenance Mode")
+    else:
+      navigat.go_tools()
+      
+  def link_oo_click(self, **event_args):
+    self.call_js('hideSidebarIfModal')
+    if CTconfig.is_maintenance_mode():
+      alert("Operations Are Locked During Maintenance Mode")
+    else:
+      navigat.go_status()
+
+  def dd_sp_change(self, **event_args):
+    alert("Operation Phase Selections Will Be Available After Onboarding Tasks Are Completed")
+
   def click_charcoal_production(self, **event_args):
     self.call_js('hideSidebarIfModal')
     navigat.go_charcoal_production()
@@ -154,57 +171,6 @@ class HomeForm(HomeFormTemplate):
   #   """This method is called when the column panel is shown on the screen"""
   #   pass
 
-  def click_register(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    navigat.go_register()
-    user=data_access.the_user()
-    self.set_account_state(user)
-    # navigat.home_form = self
-    # navigat.go_home()
-
-  def link_connect_click(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    if CTconfig.is_maintenance_mode():
-      if self.link_connect.background == "theme:Gray 300":
-        alert("Connect Option Disabled During Maintenance Mode")
-      else:
-        self.link_connect.background = "theme:Gray 300"
-        self.link_connect.foreground = "theme:Gray 600"
-        CTconfig.set_offline_mode(True)
-      return
-    
-    if confirm("Does This Device Currently Have A Stable Internet Connection Or Mobile Data Connection?"):
-      if CTconfig.test_online_now():
-        CTconfig.set_offline_mode(False)
-        user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-        if CTconfig.set_cached_user(user):
-          CTconfig.set_offline_mode(False)
-          
-        else:
-           CTconfig.set_offline_mode(True)
-        if not (user is None):
-          if CTconfig.is_maintenance_mode() and not user['is_developer']:
-            alert("App is undergoing maintenance; please try again later.")
-            self.link_connect.visible = True
-            self.link_user_status.visible = True
-            ## self.link_logout.visible = False
-            ## self.link_login.visible = False
-            ## self.link_register.visible = False
-          else:
-            self.set_account_state(user) 
-            if not user['is_restricted']:
-              self.click_load_project()
-              self.link_load_project.visible = True
-              # self.spacer_1.visible = True
-              # self.link_register_location.visible = True
-              # self.link_register_asset.visible = True
-              # self.link_register_associate.visible = True
-              # self.link_biomass_configurator.visible = True
-              # self.link_gps.visible = True
-              # self.link_transmit.visible = True
-      else:
-        alert("Internet Connection Not Detected")
-
   def link_ds_0_click(self, **event_args):
     CTconfig.def_link_click(0)
 
@@ -235,10 +201,10 @@ class HomeForm(HomeFormTemplate):
   def link_ds_9_click(self, **event_args):
     CTconfig.def_link_click(9)
 
-  def dd_so_change(self, **event_args):
-    alert("Operations Will Be Available After Onboarding Tasks Are Completed")
+  
 
-  def dd_st_change(self, **event_args):
-    alert("Tasks Will Reopen After Database Integrity Is Re-Established")
+
+
+
 
 
