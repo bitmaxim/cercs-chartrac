@@ -124,11 +124,9 @@ class UserStatusComponent(UserStatusComponentTemplate):
         pass
       else:
         self.lb_opname.text = self.dd_opname.items[0][1]['Operation']['OpTitle']
-      self.lb_opname.visible = True
-      if op_cached:
-        pass
-      else:
+        self.lb_opname.visible = True
         self.lb_op_type_desc.text = self.dd_opname.items[0][1]['Operation']['OpType']['OpTypeDesc']
+        self.lb_op_id.text = self.dd_opname.items[0][1]['Operation']['OpID']
       fn = CTconfig.get_current_user_fn()
       ln = CTconfig.get_current_user_ln()
       if fn == "(None)" and ln == "None":
@@ -137,7 +135,7 @@ class UserStatusComponent(UserStatusComponentTemplate):
         self.lbl_name.text = fn + " " + ln
       self.lbl_email.text = CTconfig.get_current_user_email()
       self.lbl_role.text = self.dd_opname.items[0][1]['Role']['Role']
-      CTconfig.set_cached_project(self.lb_opname.text,
+      CTconfig.set_cached_op(self.lb_opname.text,
                                   self.dd_opname.items[0][1]['Operation']['OpType']['OpTypeID'],
                                   self.dd_opname.items[0][1]['Operation']['OpType']['OpTypeDesc'],
                                   self.dd_opname.items[0][1]['Role']['Role'])
