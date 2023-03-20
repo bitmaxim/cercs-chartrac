@@ -278,13 +278,43 @@ components:
         width: 946
     - type: Link
       properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: ' Show My Location', font_size: null, wrap_on: mobile,
+        visible: true, text: ' Change Project', font_size: null, wrap_on: mobile,
         font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '',
+        spacing_below: small, italic: false, background: '', bold: false, underline: false,
+        icon: 'fa:folder'}
+      name: link_sml_copy
+      layout_properties:
+        col_widths: {}
+        grid_position: EFPTXQ,YRKIQW
+        row: BRRSSS
+        width_xs: 11
+        col_xs: 1
+        width: 864.667
+    - type: Link
+      properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: ' Change User', font_size: null, wrap_on: mobile, font: '',
+        col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '',
+        spacing_below: small, italic: false, background: '', bold: false, underline: false,
+        icon: 'fa:user'}
+      name: link_sml_copy_2
+      layout_properties:
+        col_widths: {}
+        grid_position: ZNULVL,LHSGML
+        row: QUTQYT
+        width_xs: 11
+        col_xs: 1
+        width: 864.667
+      event_bindings: {click: link_sml_copy_2_click}
+    - type: Link
+      properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: ' Show My Location', font_size: null, wrap_on: mobile,
+        font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '{}',
         spacing_below: small, italic: false, background: '', bold: false, underline: false,
         icon: 'fa:map-marker'}
       name: link_sml
       layout_properties: {row: QJVQBS, width_xs: 11, col_xs: 1, width: 864.667}
       event_bindings: {click: link_sml_click}
+      components: []
     - type: Link
       properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: ' Erase All Cached Data On This Device', font_size: null,

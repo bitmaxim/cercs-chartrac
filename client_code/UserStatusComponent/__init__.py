@@ -55,7 +55,7 @@ class UserStatusComponent(UserStatusComponentTemplate):
           self.lb_dc_name.text = fn
         else:
           self.lb_dc_name.text = fn + " " + ln
-        self.lb_dc_email.text = cached_project_dc_email
+        self.lb_dc_email.text = cached_op_dc_email
         self.lb_dc_role.text = CTconfig.get_current_data_collector_role()    # self.dd_projname.items[0][1]['Role']['Role']
         self.toggle_activities(True, CTconfig.get_db_integrity_flag())
         return
@@ -79,7 +79,9 @@ class UserStatusComponent(UserStatusComponentTemplate):
       cached_user_email = CTconfig.get_current_user_email()
       users_table_row = app_tables.users.get(email=cached_user_email)
       if users_table_row is None:
-        alert("Data Integrity Error 707")
+        s = "User [ " + cached_user_email + " ] Not Registered (Error 707)"
+        alert(s)
+        local_storage.pop('user')
         navigat.go_splash()
         return
       y = [(row['Operation']['OpTitle'], row) for row in app_tables.operationsusers.search(Email=users_table_row)]
@@ -324,5 +326,10 @@ class UserStatusComponent(UserStatusComponentTemplate):
   def link_create_user_account_click(self, **event_args):
     """This method is called when the link is clicked"""
     pass
+
+  def link_sml_copy_2_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    pass
+
 
 
