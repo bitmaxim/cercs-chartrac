@@ -41,11 +41,11 @@ class StatusComponent(StatusComponentTemplate):
     # if op_cached is true, then check that the cached user is serving as the project's data collector
     if op_cached:
       if cached_user_email == cached_op_dc_email:
-        self.lb_dd_opname.visible = False
-        self.dd_opname.visible = False
-        self.lb_lb_opname.visible = True
+        # self.lb_dd_opname.visible = False
+        # self.dd_opname.visible = False
+        # self.lb_lb_opname.visible = True
         self.lb_opname.text = CTconfig.get_current_op_name()    # self.dd_projname.items[0][1]['Project']['ProjectTitle']
-        self.lb_opname.visible = True
+        # self.lb_opname.visible = True
         CTconfig.set_left_nav(self.lb_opname.text)
         self.lb_op_type.text = CTconfig.get_current_op_type_desc()
         self.lb_op_id.text = CTconfig.get_current_op_id()   # self.dd_projname.items[0][1]['Project']['ProjectType']['TypeDescription']
