@@ -135,7 +135,7 @@ class HomeForm(HomeFormTemplate):
     # self.link_transmit.role = 'selected' if state == 'transmit' else None
     # self.link_gps.role = 'selected' if state == 'gps' else None
     self.link_register.role = 'selected' if state == 'register' else None
-    self.link_user_status.role = 'selected' if state == 'status' else None
+    self.link_status.role = 'selected' if state == 'status' else None
 
   def load_component(self, cmpt):
     self.cp_content.clear()
