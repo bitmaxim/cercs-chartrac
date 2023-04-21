@@ -33,31 +33,24 @@ class HomeForm(HomeFormTemplate):
         
       # self.link_status.visible = True
 
-  def click_status(self, **event_args):
+  def click_home(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
-      alert("Status Settings Disabled During Maintenance Mode")
+      alert("All Features Locked During Maintenance Mode")
     else:
       navigat.go_status()
 
   def click_register(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
-      alert("Registrations Disabled During Maintenance Mode")
+      alert("All Features Locked During Maintenance Mode")
     else:
       navigat.go_registrations()
 
-  def click_tools(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    if CTconfig.is_maintenance_mode():
-      alert("Tools Disabled During Maintenance Mode")
-    else:
-      navigat.go_tools()
-      
   def link_oo_click(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
-      alert("Operations Are Locked During Maintenance Mode")
+      alert("All Features Locked During Maintenance Mode")
     else:
       navigat.go_status()
 
@@ -106,6 +99,11 @@ class HomeForm(HomeFormTemplate):
     self.link_register_asset.visible = show_open
     self.link_register_associate.visible = show_open
     self.link_biomass_configurator.visible = show_open
+
+  def click_login_logout(self, **event_args):
+    self.call_js('hideSidebarIfModal')
+    if CTconfig.is_maintenance_mode():
+      alert("All Features Locked During Maintenance Mode")
 
   def click_login(self, **event_args):
     self.call_js('hideSidebarIfModal')
