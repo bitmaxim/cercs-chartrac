@@ -202,7 +202,7 @@ def set_title(text):
   form = CTconfig.get_home_form()
   base_title = form.base_title
   if text:
-    form.label_title.text = base_title + " >> " + text
+    form.lb_title.text = base_title + " >> " + text
   else:
-    form.label_title.text = base_title
+    form.lb_title.text = base_title
 

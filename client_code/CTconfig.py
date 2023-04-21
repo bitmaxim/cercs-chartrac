@@ -9,12 +9,12 @@ from anvil import alert
 from anvil_extras.storage import local_storage
 import re as re
 
-__maintenance_mode = False
-__offline_mode = True   # The default state of the app is offline_mode = True (running local to the device with no Internet connection)
-# __db_integrity_flag = False   # If True, a database integrity check with any needed repairs must be performed as soon as possible
+__maintenance_mode = True   # False is normal setting
+__offline_mode = True   # Default state of app is offline_mode = True (running local to the device with no Internet connection)
+
 __regex_date = r"\d{4}\.\d\d\.\d\d"    # Regular expression for date format (example: 2023.03.15)
-__app_release_date = "2023.04.03"
-__cache_format_date = "2023.04.03"
+__app_release_date = "2023.04.21"
+__cache_format_date = "2023.04.21"
 
 __home_form = None
 __allow_exceptions = False   # If True, temporarily allow one or more expected Python exceptions to occur without user notification

@@ -14,13 +14,12 @@ from .. import CTconfig
 # from ..RegisterLocationComponent import RegisterLocationComponent
 
 class HomeForm(HomeFormTemplate):
-  def __init__(self, init_offline_mode, **properties):
+  def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     
-    CTconfig.set_offline_mode(init_offline_mode)
     CTconfig.set_home_form(self)
-    self.base_title = self.label_title.text
+    self.base_title = self.lb_title.text
     navigat.go_splash()
 
   def form_show(self, **event_args):
@@ -108,13 +107,15 @@ class HomeForm(HomeFormTemplate):
     self.link_register_associate.visible = show_open
     self.link_biomass_configurator.visible = show_open
 
-
   def click_login(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-    CTconfig.set_cached_user(user)
-    self.set_account_state(user)
-    navigat.go_splash()
+    if CTconfig.is_maintenance_mode():
+      alert("Login Disabled During Maintenance Mode")
+    else:
+      user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+      CTconfig.set_cached_user(user)
+      self.set_account_state(user)
+      navigat.go_splash()
 
   def click_logout(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -140,28 +141,20 @@ class HomeForm(HomeFormTemplate):
   def load_component(self, cmpt):
     self.cp_content.clear()
     self.cp_content.add_component(cmpt)
-    # if cmpt == RegisterLocationComponent:
-    #   self.column_panel_content.cp_gps.add_component(GPSComponent)
 
   def set_account_state(self, user):
     if CTconfig.is_offline_mode():
-      # TO DO HERE -- fetch __current_user dictionary from cache
       if not CTconfig.is_maintenance_mode() and not CTconfig.set_cached_user(None):
         alert("You must connect and login.")
-      # self.link_connect.visible = True
-      # self.link_status.visible = False
-      ## self.link_logout.visible = False
-      ## self.link_login.visible = False
-      ## self.link_register.visible = True
     else:
       if not CTconfig.set_cached_user(user):
-        self.link_connect.visible = False
+        self.link_tools.visible = False
         # self.link_status.visible = False
         ## self.link_logout.visible = False
         ## self.link_login.visible = True
         ## self.link_register.visible = True
       else:
-        self.link_connect.visible = False
+        self.link_tools.visible = False
         # self.link_status.visible = True
         ## self.link_logout.visible = True
         ## self.link_login.visible = False
@@ -200,11 +193,3 @@ class HomeForm(HomeFormTemplate):
 
   def link_ds_9_click(self, **event_args):
     CTconfig.def_link_click(9)
-
-  
-
-
-
-
-
-
