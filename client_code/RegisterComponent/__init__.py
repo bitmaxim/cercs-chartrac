@@ -16,108 +16,57 @@ class RegisterComponent(RegisterComponentTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
-    self.label_cicq.visible = True
+    self.lb_cicq.visible = True
     self.rb_cic_yes.visible = True
     self.rb_cic_no.visible = True
     self.btn_cancel_cq.visible = True
-    self.tb_dev_key.text = ""
-    self.tb_dev_key.visible = False
-    self.label_coe.text = ""
-    self.label_coe.visible = False
-    self.tb_coe.text = ""
-    self.tb_coe.visible = False
-    self.label_coe_submit_msg.text = ""
-    self.label_coe_submit_msg.visible = False
-    # self.label_prole.visible = False
-    self.rb_ipb.visible = False
-    # self.rb_bpp.visible = False
-    # self.rb_ocepp.visible = False
-    # self.rb_acepp.visible = False
-    # self.rb_irpp.visible = False
-    # self.cb_oodc.visible = False
     self.rb_cic_yes.selected = False
     self.rb_cic_no.selected = False
-    self.dd_country.items = [(row['CountryName'], row) for row in app_tables.countries.search(tables.order_by("CountryName"))]
-    self.dd_state.items = [(row['StateProvinceName'], row) for row in app_tables.statesprovinces.search(tables.order_by('StateProvinceName'))]
-    self.dd_county.items = [(row['CountyName'], row) for row in app_tables.counties.search(tables.order_by('CountyName'))]
-
-
-  def tb_dev_key_pressed_enter(self, **event_args):
-    devKey = self.tb_dev_key.text
-    self.tb_dev_key.text = ""
-    if devKey.strip() == "uu":
-      inv_email_address = "azsunjss@hotmail.com"
-      anvil.server.call('send_email', inv_email_address)
-
+    
+    self.lb_cic.text = ""
+    self.lb_cic.visible = False
+    self.tb_cic.text = ""
+    self.tb_cic.visible = False
+    self.lb_cic_submit_msg.text = ""
+    self.lb_cic_submit_msg.visible = False
+    
+    # self.dd_country.items = [(row['CountryName'], row) for row in app_tables.countries.search(tables.order_by("CountryName"))]
+    # self.dd_state.items = [(row['StateProvinceName'], row) for row in app_tables.statesprovinces.search(tables.order_by('StateProvinceName'))]
+    # self.dd_county.items = [(row['CountyName'], row) for row in app_tables.counties.search(tables.order_by('CountyName'))]
 
   def rb_cic_yes_clicked(self, **event_args):
     if self.rb_cic_yes.selected == True:
-      self.lb_dev.visible = False
-      self.lb_loc_heading.visible = False
-      self.lb_country.visible = False
-      self.dd_country.visible = False
-      self.btn_cancel_cq.visible = False
-      self.btn_cancel_country.visible = False
-      self.label_coe.text = "Enter Your CERCS Invitation Code Below"
-      self.label_coe.visible = True
-      self.tb_coe.text = " "
-      self.tb_coe.visible = True
-      self.btn_submit_coe.visible = True
-      self.btn_cancel_coe.visible = True
-      self.label_cicq.visible = False
+      self.lb_cic.text = "Enter Your CERCS Invitation Code Below"
+      self.lb_cic.visible = True
+      self.tb_cic.text = " "
+      self.tb_cic.visible = True
+      self.btn_submit_cic.visible = True
+      self.btn_cancel_cic.visible = True
+      self.lb_cicq.visible = False
       self.rb_cic_yes.visible = False
       self.rb_cic_no.visible = False
       self.btn_cancel_cq.visible = False
-      # self.label_coe_submit_msg.text = ""
-      # self.label_coe_submit_msg.visible = False
-      # self.label_authorized_eam.text = ""
-      # self.label_authorized_eam.visible = False
-      # self.label_prole.visible = False
-      # self.rb_ipb.visible = False
-      # self.rb_bpp.visible = False
-      # self.rb_ocepp.visible = False
-      # self.rb_acepp.visible = False
-      # self.rb_irpp.visible = False
-      # self.btn_cancel_cq.visible = False
 
   def rb_cic_no_clicked(self, **event_args):
     if self.rb_cic_no.selected == True:
       self.lb_dev.visible = True
-      # self.label_coe.text = "Invitation-Only Registrations At This Time"
-      # self.label_coe.foreground = '#F00'
-      # self.label_coe.visible = False
-      # self.tb_coe.text = ""
-      # self.tb_coe.visible = False
-      # self.btn_submit_coe.visible = False
-      # self.btn_cancel_coe.visible = False
-      # self.label_coe_submit_msg.text = ""
-      # self.label_coe_submit_msg.visible = False
-      # self.lb_loc_heading.visible = True
-      # self.lb_country.visible = True
-      # self.dd_country.visible = True
-      # self.btn_cancel_cq.visible = False
-      # self.btn_cancel_country.visible = True
-      # self.label_cicq.visible = False
-      # self.rb_cic_yes.visible = False
-      # self.rb_cic_no.visible = False
-      # self.btn_cancel_cq.visible = False
 
   def btn_submit_coe_click(self, **event_args):
-      self.label_coe_submit_msg.text = ""
-      self.label_coe_submit_msg.visible = False
-      coe = self.tb_coe.text.strip()
-      coe_Is_Email = self.rb_cic_yes.selected == False
-      if coe_Is_Email:
-        if data_access.checkValidEmail(coe) == False:
-          self.label_coe_submit_msg.text = "Invalid Email Address"
-          self.label_coe_submit_msg.visible = True
+      self.lb_cic_submit_msg.text = ""
+      self.lb_cic_submit_msg.visible = False
+      cic = self.tb_cic.text.strip()
+      cic_Is_Email = self.rb_cic_yes.selected == False
+      if cic_Is_Email:
+        if data_access.checkValidEmail(cic) == False:
+          self.lb_cic_submit_msg.text = "Invalid Email Address"
+          self.lb_cic_submit_msg.visible = True
           return
-        elif anvil.server.call('lookup_accountemail', coe) != None:
-          self.label_coe_submit_msg.text = "Email Address Already Registered To An Existing Account"
-          self.label_coe_submit_msg.visible = True
+        elif anvil.server.call('lookup_accountemail', cic) != None:
+          self.lb_cic_submit_msg.text = "Email Address Already Registered To An Existing Account"
+          self.lb_cic_submit_msg.visible = True
           return
         else:
-          self.label_cicq.visible = False
+          self.lb_cicq.visible = False
           self.rb_cic_yes.visible = False
           self.rb_cic_no.visible = False
           self.label_coe.text = ""
@@ -507,14 +456,6 @@ class RegisterComponent(RegisterComponentTemplate):
     #  self.btn_cancel_state.visible = True
     self.tb_city.text = ""
     #  self.btn_cancel_loc
-
-  def dd_county_change(self, **event_args):
-    """This method is called when an item is selected"""
-    pass
-
-  def btn_cancel_county_click(self, **event_args):
-    """This method is called when the button is clicked"""
-    pass
 
 
 
