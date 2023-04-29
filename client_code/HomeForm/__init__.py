@@ -28,10 +28,11 @@ class HomeForm(HomeFormTemplate):
     if not CTconfig.is_maintenance_mode():
       self.link_login_logout.visible = True
       self.link_status.visible = True
+      self.dd_sp.items = CTconfig.get_op_phases()
       if not CTconfig.set_cached_user(None) or not CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)"):
         if not CTconfig.require_logged_in_online():
           alert("Uninitialized Status - You Must Log In To Initialize The App")
-      time.sleep(7)
+      time.sleep(5)
       navigat.go_status()
     else:
       alert("All Features Locked During Maintenance Mode")

@@ -18,7 +18,7 @@ __cache_format_date = "2023.04.21"
 
 __home_form = None
 __allow_exceptions = False   # If True, temporarily allow one or more expected Python exceptions to occur without user notification
-
+__op_phases = [("Charcoal Production", 0), ("Charcoal Storage", 1), ("Biochar Activation", 2), ("Biochar Siting", 3)]
 __logged_in_user = None   # This is set to a single row of the Anvil Users table
 __current_user = { "first_name" : "(None)", "last_name" : "(None)", "email" : "(None)", "is_developer" : False, "is_restricted" : True }
 __current_op = { "op_id" : "(None)", "op_name" : "(None)", "op_type_id" : "(None)", "op_type_desc" : "(None)", "data_collector_email" : "(None)", "data_collector_role" : "(None)" }
@@ -30,6 +30,9 @@ __CPC = None
 __num1 = 0
 __num2 = 0
 __num3 = 0
+
+def get_op_phases():
+  return __op_phases
 
 def get_app_release_date():
   global __app_release_date

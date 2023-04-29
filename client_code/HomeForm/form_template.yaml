@@ -68,7 +68,7 @@ components:
       border: ''
       enabled: true
       foreground: ''
-      items: [Charcoal Production, Charcoal Storage, Biochar Activation, Biochar Siting]
+      items: ['']
       visible: false
       font_size: null
       font: ''
