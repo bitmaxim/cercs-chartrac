@@ -12,6 +12,7 @@ from .. import navigat
 from .. import data_access
 from .. import CTconfig
 # from ..RegisterLocationComponent import RegisterLocationComponent
+import time
 
 class HomeForm(HomeFormTemplate):
   def __init__(self, **properties):
@@ -28,15 +29,16 @@ class HomeForm(HomeFormTemplate):
       if not CTconfig.set_cached_user(None) or not CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)"):
         if not CTconfig.require_logged_in_online():
           alert("Uninitialized Status - You Must Log In To Initialize The App")
-        else:
-          navigat.go_status()
-        
-      # self.link_status.visible = True
+        # else:
+        #   navigat.go_status()
+    # else:
+      time.sleep(7)
+      navigat.go_status()
 
   def click_home(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
-      alert("All Features Locked During Maintenance Mode")
+      alert("Home Features Locked During Maintenance Mode")
     else:
       navigat.go_status()
 
@@ -50,7 +52,7 @@ class HomeForm(HomeFormTemplate):
   def link_oo_click(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
-      alert("All Features Locked During Maintenance Mode")
+      alert("Operations Features Locked During Maintenance Mode")
     else:
       navigat.go_status()
 
@@ -103,7 +105,7 @@ class HomeForm(HomeFormTemplate):
   def click_login_logout(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
-      alert("All Features Locked During Maintenance Mode")
+      alert("Account Login/Logout Features Disabled During Maintenance Mode")
 
   def click_login(self, **event_args):
     self.call_js('hideSidebarIfModal')
