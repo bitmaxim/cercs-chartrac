@@ -43,13 +43,6 @@ class HomeForm(HomeFormTemplate):
     else:
       navigat.go_status()
 
-  def click_register(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    if CTconfig.is_maintenance_mode():
-      alert("All Features Locked During Maintenance Mode")
-    else:
-      navigat.go_registrations()
-
   def link_oo_click(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
@@ -75,33 +68,6 @@ class HomeForm(HomeFormTemplate):
   def click_biochar_siting(self, **event_args):
     self.call_js('hideSidebarIfModal')
     navigat.go_biochar_siting()
-  
-  def click_register_location(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    navigat.go_register_location()
-
-  def click_register_asset(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    navigat.go_register_asset()
-
-  def click_register_associate(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    navigat.go_register_associate()
-
-  def click_biomass_configurator(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    navigat.go_biomass_configurator()
-
-  def toggle_activities(self, show_open):
-    self.link_charcoal_production.visible = show_open
-    self.link_charcoal_storage.visible = show_open
-    self.link_biochar_activation.visible = show_open
-    self.link_biochar_siting.visible = show_open
-    self.spacer_1.visible = show_open
-    self.link_register_location.visible = show_open
-    self.link_register_asset.visible = show_open
-    self.link_register_associate.visible = show_open
-    self.link_biomass_configurator.visible = show_open
 
   def click_login_logout(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -144,26 +110,23 @@ class HomeForm(HomeFormTemplate):
     self.cp_content.add_component(cmpt)
 
   def set_account_state(self, user):
+    self.link_login_logout.visible = True
     if CTconfig.is_offline_mode():
-      if not CTconfig.is_maintenance_mode() and not CTconfig.set_cached_user(None):
-        alert("You must connect and login.")
+      if not CTconfig.is_maintenance_mode():
+        if not CTconfig.set_cached_user(None):
+          self.link_login_logout.icon = "fa:sign-in"
+          self.link_login_logout.tooltip = "Login"
+          alert("You must connect and login.")
+        else:
+          self.link_login_logout.icon = "fa:sign-out"
+          self.link_login_logout.tooltip = "Logout"
     else:
       if not CTconfig.set_cached_user(user):
-        self.link_tools.visible = False
-        # self.link_status.visible = False
-        ## self.link_logout.visible = False
-        ## self.link_login.visible = True
-        ## self.link_register.visible = True
+        self.link_login_logout.icon = "fa:sign-in"
+        self.link_login_logout.tooltip = "Login"
       else:
-        self.link_tools.visible = False
-        # self.link_status.visible = True
-        ## self.link_logout.visible = True
-        ## self.link_login.visible = False
-        ## self.link_register.visible = False
-
-  # def column_panel_1_show(self, **event_args):
-  #   """This method is called when the column panel is shown on the screen"""
-  #   pass
+        self.link_login_logout.icon = "fa:sign-out"
+        self.link_login_logout.tooltip = "Logout"
 
   def link_ds_0_click(self, **event_args):
     CTconfig.def_link_click(0)
