@@ -34,7 +34,7 @@ class SplashComponent(SplashComponentTemplate):
   def dd_views_change(self, **event_args):
     """This method is called when an item is selected"""
     if self.dd_views.selected_value == "Data Collector (Associate)":
-      pass
+      navigat.go_char_collector()
     elif self.dd_views.selected_value == "Dashboard Component":
       pass
     elif self.dd_views.selected_value == "Manager":

@@ -35,11 +35,11 @@ components:
       layout_properties: {row: PIQXXU, width_xs: 6, col_xs: 6}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: Route / HH, font_size: null, font: '', spacing_above: small,
+        visible: true, text: 'Route / HH:', font_size: null, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_5
-      layout_properties: {row: XBWPOU, width_xs: 2, col_xs: 0, width: 132.667}
+      layout_properties: {row: XBWPOU, width_xs: 6, col_xs: 0, width: 458}
     - type: Label
       properties: {}
       name: lb_route_hh
@@ -50,7 +50,7 @@ components:
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_7
-      layout_properties: {row: RDLSVW, width_xs: 2, col_xs: 0, width: 132.667}
+      layout_properties: {row: RDLSVW, width_xs: 6, col_xs: 0, width: 132.667}
     - type: DropDown
       properties:
         role: null
@@ -60,7 +60,8 @@ components:
         border: ''
         enabled: true
         foreground: ''
-        items: []
+        items: [Split Hardwood, Split Softwood, Factory Broom Handle Wood, Found Wood (HH-collected),
+          Other Fuel]
         visible: true
         font_size: null
         font: ''
@@ -75,9 +76,9 @@ components:
       layout_properties: {row: RDLSVW, width_xs: 6, col_xs: 6, width: 458}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Collection Weight (kg):', font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: ''}
+        visible: true, text: 'Collected Char (kg):', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
       name: label_6
       layout_properties: {row: ECRITQ, width_xs: 6, col_xs: 0, width: 458}
     - type: TextBox
@@ -87,6 +88,48 @@ components:
         background: '', bold: false, underline: false}
       name: tb_collection_weight
       layout_properties: {row: ECRITQ, width_xs: 6, col_xs: 6, width: 458}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: red,
+        visible: false, text: '', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: 'fa:exclamation-triangle'}
+      name: lb_cc_message
+      layout_properties: {row: NSPFCU, width_xs: 12, col_xs: 0, width: 946}
+    - type: Button
+      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: COLLECT, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: button_3
+      layout_properties: {row: AFSLIS, width_xs: 4, col_xs: 0, width: 295.333}
+    - type: Button
+      properties: {role: secondary-color, align: center, tooltip: '', border: '',
+        enabled: true, foreground: '', visible: true, text: SKIP, font_size: null,
+        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: ''}
+      name: button_2
+      layout_properties: {row: AFSLIS, width_xs: 4, col_xs: 6, width: 295.333}
+    - type: Button
+      properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: SUBMIT, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: button_1
+      layout_properties: {row: QHDMMB, width_xs: 4, col_xs: 0, width: 295.333}
+    - type: Button
+      properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: NEXT, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: button_5
+      layout_properties: {row: LNTKTO, width_xs: 4, col_xs: 0, width: 295.333}
+    - type: Button
+      properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
+        foreground: 'theme:White', visible: true, text: PICKUP, font_size: null, font: '',
+        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: 'theme:Gray 600', bold: false, underline: false, icon: ''}
+      name: button_4
+      layout_properties: {row: LNTKTO, width_xs: 4, col_xs: 6, width: 295.333}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
         visible: false, text: 'Latitude:', font_size: null, font: '', spacing_above: small,

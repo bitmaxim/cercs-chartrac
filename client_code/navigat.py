@@ -8,6 +8,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import data_access
 from . import CTconfig
+from CharCollectorComponent import CharCollectorComponent
 from CharcoalProductionComponent import CharcoalProductionComponent
 from CharcoalStorageComponent import CharcoalStorageComponent
 from BiocharActivationComponent import BiocharActivationComponent
@@ -40,6 +41,22 @@ def go_charcoal_production():
     else:
       form = CTconfig.get_home_form()
       form.load_component(CharcoalProductionComponent())
+
+def go_char_collector():
+    
+    set_title("Charcoal Collection")
+    set_active_nav('charcoalcollection')
+    
+    # user = CTconfig.require_account()
+    # if not user:
+    #   go_splash()
+    #   return
+    # elif user['is_restricted'] == True:
+    #   form = CTconfig.get_home_form()
+    #   form.load_component(RestrictedAccessComponent())
+    # else:
+    form = CTconfig.get_home_form()
+    form.load_component(CharCollectorComponent())
 
 def go_charcoal_storage():
     
