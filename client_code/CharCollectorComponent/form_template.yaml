@@ -24,7 +24,72 @@ components:
       layout_properties: {row: RUKELE, width_xs: 12, col_xs: 0, width: 946}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Latitude:', font_size: null, font: '', spacing_above: small,
+        visible: true, text: 'Charcoal Collector:', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_4
+      layout_properties: {row: PIQXXU, width_xs: 6, col_xs: 0, width: 458}
+    - type: Label
+      properties: {}
+      name: lb_cc_name
+      layout_properties: {row: PIQXXU, width_xs: 6, col_xs: 6}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: Route / HH, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_5
+      layout_properties: {row: XBWPOU, width_xs: 2, col_xs: 0, width: 132.667}
+    - type: Label
+      properties: {}
+      name: lb_route_hh
+      layout_properties: {row: XBWPOU, width_xs: 6, col_xs: 6}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'Biomass (Fuel) Type:', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_7
+      layout_properties: {row: RDLSVW, width_xs: 2, col_xs: 0, width: 132.667}
+    - type: DropDown
+      properties:
+        role: null
+        align: full
+        tooltip: ''
+        placeholder: (Select)
+        border: ''
+        enabled: true
+        foreground: ''
+        items: []
+        visible: true
+        font_size: null
+        font: ''
+        spacing_above: small
+        spacing_below: small
+        italic: false
+        background: ''
+        bold: false
+        underline: false
+        include_placeholder: true
+      name: drop_down_1
+      layout_properties: {row: RDLSVW, width_xs: 6, col_xs: 6, width: 458}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'Collection Weight (kg):', font_size: null, font: '',
+        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: ''}
+      name: label_6
+      layout_properties: {row: ECRITQ, width_xs: 6, col_xs: 0, width: 458}
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+        font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
+      name: tb_collection_weight
+      layout_properties: {row: ECRITQ, width_xs: 6, col_xs: 6, width: 458}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: false, text: 'Latitude:', font_size: null, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_2
@@ -32,7 +97,7 @@ components:
         col_xs: 0, width: 458}
     - type: TextBox
       properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: '', enabled: false, foreground: '', visible: true, text: '', font_size: null,
+        border: '', enabled: false, foreground: '', visible: false, text: '', font_size: null,
         font: '', spacing_above: small, type: text, spacing_below: none, italic: false,
         background: '', bold: false, underline: false}
       name: lat
@@ -41,7 +106,7 @@ components:
       event_bindings: {change: lat_change}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Longitude:
+        visible: false, text: 'Longitude:
 
           ', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: none,
         italic: false, background: '', bold: false, underline: false, icon: ''}
@@ -50,7 +115,7 @@ components:
         col_xs: 0, width: 458}
     - type: TextBox
       properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: '', enabled: false, foreground: '', visible: true, text: '', font_size: null,
+        border: '', enabled: false, foreground: '', visible: false, text: '', font_size: null,
         font: '', spacing_above: small, type: text, spacing_below: none, italic: false,
         background: '', bold: false, underline: false}
       name: lng
@@ -59,7 +124,7 @@ components:
       event_bindings: {change: lng_change}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Logged Date (UTC):', font_size: null, font: '', spacing_above: small,
+        visible: false, text: 'Logged Date (UTC):', font_size: null, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: log_date
@@ -67,7 +132,7 @@ components:
         col_xs: 0, width: 458}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: '', font_size: null, font: '', spacing_above: small,
+        visible: false, text: '', font_size: null, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: logged_date
@@ -75,7 +140,7 @@ components:
         col_xs: 6, width: 458}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Logged Time (UTC):', font_size: null, font: '', spacing_above: small,
+        visible: false, text: 'Logged Time (UTC):', font_size: null, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: log_time
@@ -83,7 +148,7 @@ components:
         col_xs: 0, width: 458}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: '', font_size: null, font: '', spacing_above: small,
+        visible: false, text: '', font_size: null, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: logged_time
