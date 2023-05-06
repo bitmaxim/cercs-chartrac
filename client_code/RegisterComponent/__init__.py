@@ -112,7 +112,7 @@ class RegisterComponent(RegisterComponentTemplate):
         self.tb_email.text = cic_row['GranteeEmail']
         # self.label_authorized_po.visible = True
         self.tb_oo.text = cic_row['GranteeOp']['OpOwner']['OOName']
-        self.tb_opname.text = cic_row['GranteeOp']['OperationTitle']
+        self.tb_opname.text = cic_row['GranteeOp']['OpTitle']
         # self.label_authorized_role.visible = True
         self.tb_role.text = cic_row['GranteeRole']['Role']
         self.gp_verify_account_info.visible = True
