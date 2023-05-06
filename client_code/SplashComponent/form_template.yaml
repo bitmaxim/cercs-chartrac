@@ -45,8 +45,9 @@ components:
   layout_properties: {grid_position: 'SEOWGO,BYFTOV'}
   event_bindings: {pressed_enter: tb_unlock_mm_pressed_enter}
 - type: GridPanel
-  properties: {}
-  name: grid_panel_1
+  properties: {spacing_above: small, spacing_below: small, background: '', foreground: '',
+    border: '', visible: false, role: null, tooltip: ''}
+  name: grid_panel_view_options
   layout_properties: {grid_position: 'SCALBW,KKYYSI'}
   components:
   - type: DropDown
@@ -54,16 +55,16 @@ components:
       role: null
       align: full
       tooltip: ''
-      placeholder: Select View
+      placeholder: Select Demo View
       border: ''
       enabled: true
       foreground: ''
       items: [Data Collector (Associate), Dashboard Component, Manager, Supervisor,
         Register Account (New User)]
-      visible: false
+      visible: true
       font_size: null
       font: ''
-      spacing_above: small
+      spacing_above: large
       spacing_below: small
       italic: false
       background: ''
@@ -73,4 +74,5 @@ components:
     name: dd_views
     layout_properties: {grid_position: 'LGHZOG,ZNZEAP', row: GSGKVO, width_xs: 6,
       col_xs: 3, width: 470}
+    event_bindings: {change: dd_views_change}
 is_package: true
