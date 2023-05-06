@@ -73,10 +73,10 @@ def get_curr_user():
 
 @anvil.server.callable
 def check_unlock_mm(s):
-  return s == "jss333"
+  return s == "atmosfairdemo"
 
 @anvil.server.callable
-def my_projects (my_email):
+def my_projects(my_email):
   myprojres = app_tables.projectsusers.search(User_Email=my_email)
   myproj = []
   for proj in myprojres:
