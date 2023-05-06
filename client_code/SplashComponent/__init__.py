@@ -9,6 +9,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 from .. import CTconfig
+from .. import navigat
 
 class SplashComponent(SplashComponentTemplate):
   def __init__(self, **properties):
@@ -25,5 +26,6 @@ class SplashComponent(SplashComponentTemplate):
       self.rt_mm.visible = False
       self.tb_unlock_mm.visible = False
       self.tb_unlock_mm.enabled = False
-      home_form = CTconfig.get_home_form()
-      home_form.form_show()
+      # home_form = CTconfig.get_home_form()
+      # home_form.form_show()
+      navigat.go_register()

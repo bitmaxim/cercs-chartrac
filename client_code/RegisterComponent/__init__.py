@@ -51,7 +51,7 @@ class RegisterComponent(RegisterComponentTemplate):
     if self.rb_cic_no.selected == True:
       self.lb_dev.visible = True
 
-  def btn_submit_coe_click(self, **event_args):
+  def btn_submit_cic_click(self, **event_args):
       self.lb_cic_submit_msg.text = ""
       self.lb_cic_submit_msg.visible = False
       cic = self.tb_cic.text.strip()
@@ -79,10 +79,10 @@ class RegisterComponent(RegisterComponentTemplate):
           self.label_authorized_eam.text = "Please enter your account details below:"
           self.label_authorized_eam.visible = True
       else:
-        if len(coe.strip()) == 0:
+        if len(cic.strip()) == 0:
           cic_row = None
         else:
-          cic_row = anvil.server.call('lookup_cic',coe)
+          cic_row = anvil.server.call('lookup_cic',cic)
         if cic_row != None:
           self.label_cicq.visible = False
           self.rb_cic_yes.visible = False
@@ -92,15 +92,15 @@ class RegisterComponent(RegisterComponentTemplate):
           self.tb_coe.visible = False
           self.btn_submit_coe.visible = False
           self.btn_cancel_coe.visible = False
-          self.label_coe_submit_msg.text = "Code Verified"
-          self.label_coe_submit_msg.visible = True
+          self.lb_cic_submit_msg.text = "Code Verified"
+          self.lb_cic_submit_msg.visible = True
           self.label_authorized_eam.text = "The following account details have been pre-authorized by an operations principal:"
           self.label_authorized_eam.visible = True    
         else:
-          self.label_coe_submit_msg.text = "Invalid CERCS Invitation Code"
-          self.label_coe_submit_msg.visible = True
+          self.lb_cic_submit_msg.text = "Invalid CERCS Invitation Code"
+          self.lb_cic_submit_msg.visible = True
           return
-      if coe_Is_Email:
+      if cic_Is_Email:
         self.tb_fname.text = ''
         self.tb_lname.text = ''
         self.tb_email.text = coe
