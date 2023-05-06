@@ -28,4 +28,5 @@ class SplashComponent(SplashComponentTemplate):
       self.tb_unlock_mm.enabled = False
       # home_form = CTconfig.get_home_form()
       # home_form.form_show()
-      navigat.go_register()
+      self.dd_views.visible = True
+      # navigat.go_register()
