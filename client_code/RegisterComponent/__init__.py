@@ -84,14 +84,16 @@ class RegisterComponent(RegisterComponentTemplate):
         else:
           cic_row = anvil.server.call('lookup_cic',cic)
         if cic_row != None:
-          self.label_cicq.visible = False
+          self.lb_cicq.visible = False
+          self.lb_dev.visible = False
+          
           self.rb_cic_yes.visible = False
           self.rb_cic_no.visible = False
-          self.label_coe.text = ""
-          self.label_coe.visible = False
-          self.tb_coe.visible = False
-          self.btn_submit_coe.visible = False
-          self.btn_cancel_coe.visible = False
+          self.lb_cic.text = ""
+          self.lb_cic.visible = False
+          self.tb_cic.visible = False
+          self.btn_submit_cic.visible = False
+          self.btn_cancel_cic.visible = False
           self.lb_cic_submit_msg.text = "Code Verified"
           self.lb_cic_submit_msg.visible = True
           self.label_authorized_eam.text = "The following account details have been pre-authorized by an operations principal:"
@@ -103,13 +105,13 @@ class RegisterComponent(RegisterComponentTemplate):
       if cic_Is_Email:
         self.tb_fname.text = ''
         self.tb_lname.text = ''
-        self.tb_email.text = coe
+        self.tb_email.text = cic
       else:
         self.tb_fn.text = cic_row['GranteeFN']
         self.tb_ln.text = cic_row['GranteeLN']
         self.tb_email.text = cic_row['GranteeEmail']
         # self.label_authorized_po.visible = True
-        self.tb_oo.text = cic_row['GranteeOp']['IOBEApplicant']['OBName']
+        self.tb_oo.text = cic_row['GranteeOp']['OpOwner']['OOName']
         self.tb_opname.text = cic_row['GranteeOp']['OperationTitle']
         # self.label_authorized_role.visible = True
         self.tb_role.text = cic_row['GranteeRole']['Role']

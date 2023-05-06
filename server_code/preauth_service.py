@@ -27,7 +27,7 @@ import anvil.email
 def lookup_cic(cic):
   
   try:
-    cic_row = app_tables.preauthusers.get(CERCSInvCode=cic)
+    cic_row = app_tables.userspreauth.get(CERCSInvCode=cic)
   except:
     cic_row = None
   
