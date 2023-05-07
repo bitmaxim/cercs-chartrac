@@ -258,6 +258,38 @@ db_schema:
     - name: Abbreviation
       admin_ui: {width: 200}
       type: string
+  charcoalcollection:
+    client: none
+    server: full
+    columns:
+    - name: txt_date
+      admin_ui: {order: 0, width: 200}
+      type: string
+    - name: txt_time
+      admin_ui: {order: 1, width: 200}
+      type: string
+    - name: txt_route
+      admin_ui: {order: 2, width: 200}
+      type: string
+    - name: txt_hh
+      admin_ui: {order: 3, width: 200}
+      type: string
+    - name: txt_lat
+      admin_ui: {order: 4, width: 200}
+      type: string
+    - name: txt_lon
+      admin_ui: {order: 5, width: 200}
+      type: string
+    - name: char_weight
+      admin_ui: {order: 6, width: 200}
+      type: number
+    - name: fn_char_collector
+      admin_ui: {order: 7, width: 200}
+      type: string
+    - name: ln_char_collector
+      admin_ui: {order: 8, width: 200}
+      type: string
+    title: CharcoalCollection
   assetcategories:
     title: AssetCategories
     client: search
@@ -479,6 +511,26 @@ db_schema:
     - name: Community
       admin_ui: {order: 13, width: 200}
       type: string
+  charcoalcollectors:
+    client: none
+    server: full
+    columns:
+    - name: CC_ID
+      admin_ui: {order: 0, width: 200}
+      type: number
+    - name: fn
+      admin_ui: {order: 1, width: 200}
+      type: string
+    - name: ln
+      admin_ui: {order: 2, width: 200}
+      type: string
+    - name: email
+      admin_ui: {order: 3, width: 200}
+      type: string
+    - name: available
+      admin_ui: {order: 4, width: 200}
+      type: bool
+    title: CharcoalCollectors
   dataintegrity:
     title: DataIntegrity
     client: full
