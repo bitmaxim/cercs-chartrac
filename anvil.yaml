@@ -289,6 +289,9 @@ db_schema:
     - name: ln_char_collector
       admin_ui: {order: 8, width: 200}
       type: string
+    - name: hash
+      admin_ui: {order: 9, width: 200}
+      type: string
     title: CharcoalCollection
   assetcategories:
     title: AssetCategories
