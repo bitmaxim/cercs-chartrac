@@ -59,8 +59,8 @@ components:
       border: ''
       enabled: true
       foreground: ''
-      items: [Data Collector (Associate), Dashboard Component, Manager, Supervisor,
-        Register Account (New User)]
+      items: ['Data Collector (Associate ID: 0006)', 'Data Collector (Associate ID:
+          0013)', Dashboard Component, Manager, Supervisor, Register Account (New User)]
       visible: true
       font_size: null
       font: ''

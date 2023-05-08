@@ -15,6 +15,7 @@ from .. import CTconfig
 import time
 
 class HomeForm(HomeFormTemplate):
+  idt=""
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
@@ -110,6 +111,9 @@ class HomeForm(HomeFormTemplate):
   def load_component(self, cmpt):
     self.cp_content.clear()
     self.cp_content.add_component(cmpt)
+
+  def set_id(self, id):
+    self.idt = id
 
   def set_account_state(self, user):
     self.link_login_logout.visible = True

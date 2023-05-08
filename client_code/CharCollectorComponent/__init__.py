@@ -9,6 +9,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 from datetime import datetime, timezone
+from .. import CTconfig
 
 class CharCollectorComponent(CharCollectorComponentTemplate):
   def __init__(self, **properties):
@@ -17,6 +18,12 @@ class CharCollectorComponent(CharCollectorComponentTemplate):
 
     # Any code you write here will run when the form opens.
     self.me_marker = None
+    home_form = CTconfig.get_home_form()
+    alert(home_form.idt)
+    if home_form.idt == "6":
+      self.lb_cc_name.text = "Dalton Schmidt"
+    elif home_form.idt == "13":
+      self.lb_cc_name.text = "Leonie Hawkins"
 
   def geolocator_1_update_location (self, lat, lng, **event_args):
     # This method is called when the user's location is updated

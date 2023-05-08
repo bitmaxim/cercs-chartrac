@@ -42,7 +42,7 @@ def go_charcoal_production():
       form = CTconfig.get_home_form()
       form.load_component(CharcoalProductionComponent())
 
-def go_char_collector():
+def go_char_collector(id):
     
     set_title("Charcoal Collection")
     set_active_nav('charcoalcollection')
@@ -56,7 +56,8 @@ def go_char_collector():
     #   form.load_component(RestrictedAccessComponent())
     # else:
     form = CTconfig.get_home_form()
-    form.load_component(CharCollectorComponent())
+    form.set_id(id)
+    form.load_component(CharCollectorComponent())  
 
 def go_charcoal_storage():
     
