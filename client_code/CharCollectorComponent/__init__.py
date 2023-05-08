@@ -21,7 +21,7 @@ class CharCollectorComponent(CharCollectorComponentTemplate):
     home_form = CTconfig.get_home_form()
     alert(home_form.idt)
     if home_form.idt == "6":
-      self.lb_cc_name.text = "Dalton Schmidt"
+      pass
     elif home_form.idt == "13":
       self.lb_cc_name.text = "Leonie Hawkins"
 
