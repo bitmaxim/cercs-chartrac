@@ -31,6 +31,9 @@ class HomeForm(HomeFormTemplate):
       self.link_status.visible = True
       self.dd_sp.items = CTconfig.get_op_phases()
       if not CTconfig.set_cached_user(None) or not CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)"):
+        if CTconfig.get_current_user_email() != "(None)":
+          home_form.link_login_logout.icon = "fa:sign-out"
+          home_form.link_login_logout.tooltip = "Logout"
         if not CTconfig.require_logged_in_online():
           alert("Uninitialized Status - You Must Log In To Initialize The App")
       time.sleep(5)
@@ -75,22 +78,16 @@ class HomeForm(HomeFormTemplate):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
       alert("Account Login/Logout Features Disabled During Maintenance Mode")
-    if self.link_login_logout.icon == "fa:sign-out":
+    elif self.link_login_logout.icon == "fa:sign-out":
       alert("Attempting to sign out")
       CTconfig.logout_current_user()
-      self.link_login_logout.icon = "fa:sign-in"
-      self.link_login_logout.tooltip = "Login"
-  
-  def click_login(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    if CTconfig.is_maintenance_mode():
-      alert("Login Disabled During Maintenance Mode")
+      self.set_account_state(None)
     else:
       user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
       CTconfig.set_cached_user(user)
       self.set_account_state(user)
-      navigat.go_splash()
-
+      # navigat.go_status()
+  
   def click_logout(self, **event_args):
     self.call_js('hideSidebarIfModal')
     anvil.users.logout()
