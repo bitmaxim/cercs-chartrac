@@ -44,35 +44,4 @@ components:
   name: tb_unlock_mm
   layout_properties: {grid_position: 'SEOWGO,BYFTOV'}
   event_bindings: {pressed_enter: tb_unlock_mm_pressed_enter}
-- type: GridPanel
-  properties: {spacing_above: small, spacing_below: small, background: '', foreground: '',
-    border: '', visible: false, role: null, tooltip: ''}
-  name: grid_panel_view_options
-  layout_properties: {grid_position: 'SCALBW,KKYYSI'}
-  components:
-  - type: DropDown
-    properties:
-      role: null
-      align: full
-      tooltip: ''
-      placeholder: Select Demo View
-      border: ''
-      enabled: true
-      foreground: ''
-      items: ['Data Collector (Associate ID: 0006)', 'Data Collector (Associate ID:
-          0013)', Dashboard Component, Manager, Supervisor, Register Account (New User)]
-      visible: true
-      font_size: null
-      font: ''
-      spacing_above: large
-      spacing_below: small
-      italic: false
-      background: ''
-      bold: false
-      underline: false
-      include_placeholder: true
-    name: dd_views
-    layout_properties: {grid_position: 'LGHZOG,ZNZEAP', row: GSGKVO, width_xs: 6,
-      col_xs: 3, width: 470}
-    event_bindings: {change: dd_views_change}
 is_package: true

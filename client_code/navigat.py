@@ -217,10 +217,10 @@ def set_active_nav(state):
   form.set_active_nav(state)
 
 def set_title(text):
-  form = CTconfig.get_home_form()
-  base_title = form.base_title
-  if text:
-    form.lb_title.text = base_title + " >> " + text
-  else:
-    form.lb_title.text = base_title
-
+  # form = CTconfig.get_home_form()
+  # base_title = form.base_title
+  # if text:
+  #   form.lb_title.text = base_title + " >> " + text
+  # else:
+  #   form.lb_title.text = base_title
+  pass
