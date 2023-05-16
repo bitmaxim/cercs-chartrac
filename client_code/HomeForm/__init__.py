@@ -75,7 +75,12 @@ class HomeForm(HomeFormTemplate):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
       alert("Account Login/Logout Features Disabled During Maintenance Mode")
-
+    if self.link_login_logout.icon == "fa:sign-out":
+      alert("Attempting to sign out")
+      CTconfig.logout_current_user()
+      self.link_login_logout.icon = "fa:sign-in"
+      self.link_login_logout.tooltip = "Login"
+  
   def click_login(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():

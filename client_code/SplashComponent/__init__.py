@@ -32,6 +32,9 @@ class SplashComponent(SplashComponentTemplate):
       home_form.link_status.visible = True
       home_form.dd_sp.items = CTconfig.get_op_phases()
       if not CTconfig.set_cached_user(None) or not CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)"):
+        if CTconfig.get_current_user_email() != "(None)":
+          home_form.link_login_logout.icon = "fa:sign-out"
+          home_form.link_login_logout.tooltip = "Logout"
         if not CTconfig.require_logged_in_online():
           alert("Uninitialized Status - You Must Log In To Initialize The App")
       time.sleep(3)

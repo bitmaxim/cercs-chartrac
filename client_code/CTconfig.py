@@ -167,6 +167,17 @@ def is_maintenance_mode():
   
   return __maintenance_mode
 
+def logout_current_user():
+  global __logged_in_user
+  global __current_user
+  global __current_op
+  
+  local_storage.pop('user')
+  local_storage.pop('operation')
+  __logged_in_user = None   # This is set to a single row of the Anvil Users table
+  __current_user = { "first_name" : "(None)", "last_name" : "(None)", "email" : "(None)", "is_developer" : False, "is_restricted" : True }
+  __current_op = { "op_id" : "(None)", "op_name" : "(None)", "op_type_id" : "(None)", "op_type_desc" : "(None)", "data_collector_email" : "(None)", "data_collector_role" : "(None)" }
+
 def set_cached_user(anvil_user):
   global __current_user
   
