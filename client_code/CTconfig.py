@@ -172,20 +172,22 @@ def logout_current_user():
   global __current_user
   global __current_op
 
-  verify = alert(content="Are you sure you want to log out?",
+  if not test_online_now():
+    alert("Device Must Have Active Internet (Data) Connection To Log Out")
+  else:
+    verify = alert(content="Are you sure you want to log out?",
                    title="Preparing To Log Out",
                    large=True,
                    buttons=[
                        ("Yes", "YES"),
                        ("No", "NO")
                    ])
-  if verify == "YES":
-    local_storage.pop('user')
-    local_storage.pop('operation')
-    __logged_in_user = None   # This is set to a single row of the Anvil Users table
-    __current_user = { "first_name" : "(None)", "last_name" : "(None)", "email" : "(None)", "is_developer" : False, "is_restricted" : True }
-    __current_op = { "op_id" : "(None)", "op_name" : "(None)", "op_type_id" : "(None)", "op_type_desc" : "(None)", "data_collector_email" : "(None)", "data_collector_role" : "(None)" }
-    if test_online_now():
+    if verify == "YES":
+      local_storage.pop('user')
+      local_storage.pop('operation')
+      __logged_in_user = None   # This is set to a single row of the Anvil Users table
+      __current_user = { "first_name" : "(None)", "last_name" : "(None)", "email" : "(None)", "is_developer" : False, "is_restricted" : True }
+      __current_op = { "op_id" : "(None)", "op_name" : "(None)", "op_type_id" : "(None)", "op_type_desc" : "(None)", "data_collector_email" : "(None)", "data_collector_role" : "(None)" }
       anvil.users.logout()
 
 def set_cached_user(anvil_user):
