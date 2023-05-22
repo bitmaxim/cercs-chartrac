@@ -121,6 +121,7 @@ components:
         background: '', bold: false, underline: false, icon: ''}
       name: btn_clearsig
       layout_properties: {row: AJDAEQ, width_xs: 2, col_xs: 7, width: 132.667}
+      event_bindings: {click: btn_clearsig_click}
     - type: Button
       properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
         foreground: '', visible: true, text: COLLECT, font_size: null, font: '', spacing_above: small,

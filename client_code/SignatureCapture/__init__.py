@@ -53,6 +53,11 @@ class SignatureCapture(SignatureCaptureTemplate):
   def clear(self):
     self.canvas_1.clear_rect(0, 0, self.canvas_1.get_width(), self.canvas_1.get_height())
 
+  def canvas_1_mouse_enter(self, x, y, **event_args):
+    """This method is called when the mouse cursor enters this component"""
+    pass
+
+
 
 
 

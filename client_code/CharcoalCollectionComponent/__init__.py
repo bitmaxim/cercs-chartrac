@@ -1,4 +1,4 @@
-from ._anvil_designer import CharCollectorComponentTemplate
+from ._anvil_designer import CharcoalCollectionComponentTemplate
 from anvil import *
 import anvil.server
 import anvil.facebook.auth
@@ -11,19 +11,19 @@ from anvil.tables import app_tables
 from datetime import datetime, timezone
 from .. import CTconfig
 
-class CharCollectorComponent(CharCollectorComponentTemplate):
+class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
-    self.me_marker = None
-    home_form = CTconfig.get_home_form()
-    alert(home_form.idt)
-    if home_form.idt == "6":
-      pass
-    elif home_form.idt == "13":
-      self.lb_cc_name.text = "Leonie Hawkins"
+    # self.me_marker = None
+    # home_form = CTconfig.get_home_form()
+    # alert(home_form.idt)
+    # if home_form.idt == "6":
+    #   pass
+    # elif home_form.idt == "13":
+    #   self.lb_cc_name.text = "Leonie Hawkins"
 
   def geolocator_1_update_location (self, lat, lng, **event_args):
     # This method is called when the user's location is updated
@@ -51,3 +51,5 @@ class CharCollectorComponent(CharCollectorComponentTemplate):
     # self.name_box.text = ""
     # self.autograph_rpt.items = app_tables.autographs.search()
 
+  def btn_clearsig_click(self, **event_args):
+    self.signature_capture_1.clear()
