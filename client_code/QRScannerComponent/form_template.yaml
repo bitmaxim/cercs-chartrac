@@ -1,0 +1,30 @@
+container:
+  type: HtmlTemplate
+  properties: {tooltip: '', background: '', foreground: '', border: '', visible: true,
+    role: null, html: "<center>\n<div class=\"row\">\n  <div class=\"col\">\n    <div\
+      \ id=\"reader\" width=\"600px\"></div>\n  </div>\n</div>\n</center>\n\n<script\
+      \ src=\"https://unpkg.com/html5-qrcode\" type=\"text/javascript\"></script>\n\
+      <script type=\"text/javascript\">\n  \nconst scanner = new Html5Qrcode(\"reader\"\
+      );\nconst config = { fps: 10, qrbox: { width: 200, height: 200 } };\nlet readerElement\
+      \ = document.getElementById(\"reader\");\nlet cameraId;\n\nfunction scanQrCodeHtml5()\
+      \ {\n  Html5Qrcode.getCameras().then(getCamSuccess).catch(getCamErr);\n}\n \
+      \ \nfunction getCamSuccess(cameras) {\n  if (cameras.length > 0) {\n    cameraId\
+      \ = cameras[cameras.length-1].id;\n    scanner.start({deviceId: {exact: cameraId}},\
+      \ config, onScanSuccess_js);\n  } else {\n    alert('No cameras found.');\n\
+      \  }    \n}\nfunction getCamErr(e) {\n  alert(e);\n}\n  \nfunction onScanSuccess_js(content)\
+      \ {\n  //console.log(content);\n  //alert(content);\n  scanner.stop().then(onStop).catch(onStopErr);\
+      \ \n  anvil.call(readerElement, 'onScanSuccess_py', content); \n}\nfunction\
+      \ onStop(ignore) {\n  // do nothing\n}\nfunction onStopErr(errMsg) {\n  alert('Err\
+      \ when stopping: ' + errMsg);\n}\n</script>"}
+  event_bindings: {show: form_show}
+components:
+- type: ColumnPanel
+  properties: {}
+  name: column_panel_1
+  layout_properties: {slot: default}
+- type: Button
+  properties: {text: button_1}
+  name: button_1
+  layout_properties: {slot: default}
+is_package: true
+custom_component: true

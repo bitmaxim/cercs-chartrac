@@ -25,7 +25,7 @@ from PilesComponent import PilesComponent
 from TransmitComponent import TransmitComponent
 from .RestrictedAccessComponent import RestrictedAccessComponent
 from .RegisterComponent import RegisterComponent
-
+from QRScannerComponent import QRScannerComponent
 
 def go_charcoal_production():
     
@@ -58,6 +58,12 @@ def go_charcoal_collection():
     form = CTconfig.get_home_form()
     # form.set_id(id)
     form.load_component(CharcoalCollectionComponent())  
+
+def go_qr_scan():
+  set_title("Scan Barcode")
+  set_active_nav('scanbarcode')
+  form = CTconfig.get_home_form()
+  form.load_component(QRScannerComponent())
 
 def go_charcoal_storage():
     

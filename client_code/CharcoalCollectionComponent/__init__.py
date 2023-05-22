@@ -10,6 +10,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 from datetime import datetime, timezone
 from .. import CTconfig
+from ..QRScannerComponent import QRScannerComponent
 
 class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   def __init__(self, **properties):
@@ -53,3 +54,6 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
 
   def btn_clearsig_click(self, **event_args):
     self.signature_capture_1.clear()
+
+  def btn_scan_qr_code_click(self, **event_args):
+     self.card_1.add_component(QRScannerComponent())
