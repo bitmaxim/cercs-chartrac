@@ -26,6 +26,7 @@ from TransmitComponent import TransmitComponent
 from .RestrictedAccessComponent import RestrictedAccessComponent
 from .RegisterComponent import RegisterComponent
 from QRScannerComponent import QRScannerComponent
+from RegisterHHComponent import RegisterHHComponent
 
 def go_charcoal_production():
     
@@ -64,6 +65,12 @@ def go_qr_scan():
   set_active_nav('scanbarcode')
   form = CTconfig.get_home_form()
   form.load_component(QRScannerComponent())
+
+def go_register_hh():
+  set_title("Register HH")
+  set_active_nav('registerhh')
+  form = CTconfig.get_home_form()
+  form.load_component(RegisterHHComponent())
 
 def go_charcoal_storage():
     

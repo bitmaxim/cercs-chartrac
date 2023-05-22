@@ -338,6 +338,12 @@ class StatusComponent(StatusComponentTemplate):
     """This method is called when the button is clicked"""
     navigat.go_charcoal_collection()
 
+  def button_1_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    navigat.go_register_hh()
 
 
 
+
+
+ 

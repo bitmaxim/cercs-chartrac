@@ -14,10 +14,12 @@ class QRScannerComponent(QRScannerComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
+    self.code = ""
 
   def onScanSuccess_py(self, result):
     alert('FabStove ' + result)
     # to add code here to return to Home
+    self.code = result
     
   def onScanError(self, errMsg):
     alert('Py ' + errMsg)
