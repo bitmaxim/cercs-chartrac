@@ -43,3 +43,11 @@ class CharCollectorComponent(CharCollectorComponentTemplate):
 
   def lng_change(self, **event_args):
     self.geolocator_1_update_location(self.lat.text,self.lng.text)
+
+  def btn_savesig_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    anvil.server.call('add_signature', self.lb_cc_name.text, self.signature_capture_1.get_image())
+    self.signature_capture_1.clear()
+    # self.name_box.text = ""
+    # self.autograph_rpt.items = app_tables.autographs.search()
+
