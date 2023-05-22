@@ -6,11 +6,71 @@ container:
   event_bindings: {show: form_show}
 components:
 - type: ColumnPanel
+  properties: {role: card, col_widths: '{}'}
+  name: card_2
+  layout_properties: {grid_position: 'GOIPRT,HFFYGB'}
+  components:
+  - type: GridPanel
+    properties: {}
+    name: grid_panel_4
+    layout_properties: {grid_position: 'UGVVGZ,BSPUQH'}
+    components:
+    - type: Label
+      properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
+        visible: true, text: ATMOSFAIR DEMONSTRATION PANEL, font_size: 16, font: '',
+        spacing_above: none, icon_align: left, spacing_below: none, italic: false,
+        background: yellow, bold: true, underline: false, icon: ''}
+      name: label_1_copy_3
+      layout_properties:
+        col_widths: {}
+        grid_position: XPUDVR,VQIPUK
+        row: ZWKSAL
+        width_xs: 12
+        col_xs: 0
+        width: 946
+    - type: DropDown
+      properties:
+        role: null
+        align: full
+        tooltip: ''
+        placeholder: (Select Administrative Task)
+        border: ''
+        enabled: true
+        foreground: ''
+        items: [View/Edit Associates, View/Edit Locations, View/Edit Routes]
+        visible: true
+        font_size: null
+        font: ''
+        spacing_above: small
+        spacing_below: small
+        italic: false
+        background: ''
+        bold: false
+        underline: false
+        include_placeholder: true
+      name: drop_down_1
+      layout_properties: {row: YJHDLG, width_xs: 8, col_xs: 2, width: 620.667}
+    - type: Button
+      properties: {role: secondary-color, align: left, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: REGISTER HOUSEHOLD, font_size: null,
+        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: ''}
+      name: button_1
+      layout_properties: {row: SCMNRN, width_xs: 8, col_xs: 2, width: 620.667}
+    - type: Button
+      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: CHARCOAL COLLECTOR, font_size: null,
+        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: ''}
+      name: button_2
+      layout_properties: {row: JICPWX, width_xs: 8, col_xs: 2, width: 620.667}
+      event_bindings: {click: button_2_click}
+- type: ColumnPanel
   properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
     wrap_on: mobile, col_spacing: medium, spacing_above: none, col_widths: '{}', spacing_below: none,
     background: ''}
   name: card_main
-  layout_properties: {grid_position: 'AXJWND,ZTDPVK'}
+  layout_properties: {grid_position: 'XQBGUN,LMFKDE'}
   components:
   - type: GridPanel
     properties: {spacing_above: none, spacing_below: none, background: '', foreground: '',
@@ -342,7 +402,9 @@ components:
       col_widths: {}
       grid_position: MWYOJC,XZUNFY
 - type: ColumnPanel
-  properties: {role: card, col_widths: '{}'}
+  properties: {role: card, tooltip: '', border: '', foreground: '', visible: false,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+    spacing_below: small, background: ''}
   name: card_1
   layout_properties: {grid_position: 'JBRFQG,INBUXZ'}
   components:
@@ -351,6 +413,54 @@ components:
     name: grid_panel_3
     layout_properties: {grid_position: 'SVWFGX,LFMCJR'}
     components:
+    - type: ColumnPanel
+      properties: {role: card, col_widths: '{}'}
+      name: card_2_copy
+      layout_properties:
+        col_widths: {}
+        grid_position: ILXEOQ,QSKAYQ
+        row: NCRHTC
+        width_xs: 12
+        col_xs: 0
+      components:
+      - type: GridPanel
+        properties: {}
+        name: grid_panel_4_copy
+        layout_properties: {grid_position: 'UGVVGZ,BSPUQH'}
+        components:
+        - type: Label
+          properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
+            visible: true, text: STATUS, font_size: 16, font: '', spacing_above: none,
+            icon_align: left, spacing_below: none, italic: false, background: yellow,
+            bold: true, underline: false, icon: ''}
+          name: label_1_copy_4
+          layout_properties:
+            col_widths: {}
+            grid_position: XPUDVR,VQIPUK
+            row: ZWKSAL
+            width_xs: 12
+            col_xs: 0
+        - type: Label
+          properties: {role: null, align: center, tooltip: '', border: '', foreground: '#b71a1a',
+            visible: true, text: ATMOSFAIR DEMONSTRATION MODE, font_size: null, font: '',
+            spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+            background: '', bold: true, underline: false, icon: ''}
+          name: label_2_copy
+          layout_properties: {row: XZPRPW, width_xs: 12, col_xs: 0, width: 946}
+        - type: Button
+          properties: {role: primary-color, align: left, tooltip: '', border: '',
+            enabled: true, foreground: '', visible: true, text: ADMIN PANEL, font_size: null,
+            font: '', spacing_above: small, icon_align: left, spacing_below: small,
+            italic: false, background: '', bold: false, underline: false, icon: 'fa:crosshairs'}
+          name: button_1_copy
+          layout_properties: {row: OYEVQR, width_xs: 6, col_xs: 3, width: 458}
+        - type: Button
+          properties: {role: primary-color, align: left, tooltip: '', border: '',
+            enabled: true, foreground: '', visible: true, text: CHARCOAL COLLECTOR,
+            font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+            italic: false, background: '', bold: false, underline: false, icon: 'fa:home'}
+          name: button_2_copy
+          layout_properties: {row: JICPWX, width_xs: 6, col_xs: 3, width: 458}
     - type: Label
       properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
         visible: true, text: ' REGISTER', font_size: 16, font: '', spacing_above: none,

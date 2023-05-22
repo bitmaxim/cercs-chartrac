@@ -146,7 +146,7 @@ class RegisterLocationComponent(RegisterLocationComponentTemplate):
       self.toggle_gp_loc_name_desc(False, True, True)
       self.gp_buttons.visible = False
     else:
-      CERCS_CharTrac.navigat.go_home()
+      CERCS_CharTrac.navigat.go_status()()
 
   def rb_gps_yes_clicked(self, **event_args):
     self.toggle_gps_question(False)

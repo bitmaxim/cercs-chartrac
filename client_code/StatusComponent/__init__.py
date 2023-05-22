@@ -27,7 +27,7 @@ class StatusComponent(StatusComponentTemplate):
     # self.lb_project_loaded.visible = False
     # user = data_access.the_user()
     
-    navigat.go_charcoal_collection()
+    
     # navigat.go_qr_scan()
     return
     cached_user_email = CTconfig.get_current_user_email()
@@ -333,6 +333,11 @@ class StatusComponent(StatusComponentTemplate):
   def link_sml_copy_2_click(self, **event_args):
     """This method is called when the link is clicked"""
     pass
+
+  def button_2_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    navigat.go_charcoal_collection()
+
 
 
 
