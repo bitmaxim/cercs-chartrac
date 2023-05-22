@@ -25,3 +25,6 @@ class QRScannerComponent(QRScannerComponentTemplate):
   def form_show(self, **event_args):
     """This method is called when the HTML panel is shown on the screen"""
     self.call_js('scanQrCodeHtml5')
+
+  def button_1_click(self, **event_args):
+    self.call_js('scanQrCodeHtml5')

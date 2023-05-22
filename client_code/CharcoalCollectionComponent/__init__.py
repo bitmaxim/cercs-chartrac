@@ -56,4 +56,5 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
     self.signature_capture_1.clear()
 
   def btn_scan_qr_code_click(self, **event_args):
-     self.card_1.add_component(QRScannerComponent())
+    self.column_panel_1.clear()
+    self.column_panel_1.add_component(QRScannerComponent())

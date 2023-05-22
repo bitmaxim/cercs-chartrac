@@ -23,8 +23,12 @@ components:
   name: column_panel_1
   layout_properties: {slot: default}
 - type: Button
-  properties: {text: button_1}
+  properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+    foreground: '', visible: true, text: SCAN, font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
   name: button_1
   layout_properties: {slot: default}
+  event_bindings: {click: button_1_click}
 is_package: true
 custom_component: true
