@@ -55,13 +55,20 @@ class RegisterHHComponent(RegisterHHComponentTemplate):
   def btn_clearsig_click(self, **event_args):
     self.signature_capture_1.clear()
 
-  def btn_scan_qr_code_click(self, **event_args):
-    self.column_panel_1.clear()
-    self.column_panel_1.add_component(QRScannerComponent())
+  def tb_hh_id_focus(self, **event_args):
+    self.tb_hh_id.text = self.q_rscanner_component_1.rcode
 
-  def text_box_1_focus(self, **event_args):
-    """This method is called when the TextBox gets focus"""
-    self.text_box_1.text = self.q_rscanner_component_1.rcode
+  def tb_cs_id_focus(self, **event_args):
+    self.tb_cs_id.text = self.q_rscanner_component_1.rcode
+
+  def tb_op_id_focus(self, **event_args):
+    self.tb_op_id.text = self.q_rscanner_component_1.rcode
+
+
+  
+
+
+
 
 
   

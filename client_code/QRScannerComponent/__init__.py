@@ -15,20 +15,21 @@ class QRScannerComponent(QRScannerComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    # self.fform = CTconfig.get_home_form()
-    # self.fform.rcode = ""
+    self.rcode = ""
 
   def onScanSuccess_py(self, result):
-    alert('FabStove ' + result)
+    # alert('FabStove ' + result)
     # to add code here to return to Home
-    # self.fform.rcode = result
-    
+    self.rcode = result
+
   def onScanError(self, errMsg):
     alert('Py ' + errMsg)
 
   def form_show(self, **event_args):
     """This method is called when the HTML panel is shown on the screen"""
+    # self.call_js('scanQrCodeHtml5')
+    pass
+
+  def btn_scan_click(self, **event_args):
     self.call_js('scanQrCodeHtml5')
 
-  def button_1_click(self, **event_args):
-    self.call_js('scanQrCodeHtml5')

@@ -15,14 +15,13 @@ from .. import CTconfig
 import time
 
 class HomeForm(HomeFormTemplate):
-  idt=""
+  # idt=""
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     
     CTconfig.set_home_form(self)
     self.base_title = self.lb_title.text
-    self.rcode = ""
     navigat.go_splash()
 
   def form_show(self, **event_args):

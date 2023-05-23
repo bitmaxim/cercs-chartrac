@@ -24,42 +24,35 @@ components:
       layout_properties: {row: RUKELE, width_xs: 12, col_xs: 0, width: 946}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'HH ID:', font_size: 16, font: '', spacing_above: small,
+        visible: true, text: 'HOUSEHOLD:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_5
       layout_properties: {row: XBWPOU, width_xs: 6, col_xs: 0, width: 458}
+    - type: TextBox
+      properties: {}
+      name: tb_hh_id
+      layout_properties: {row: XBWPOU, width_xs: 6, col_xs: 6}
+      event_bindings: {focus: tb_hh_id_focus}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: AAA206, font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_route_hh
-      layout_properties: {row: XBWPOU, width_xs: 6, col_xs: 6, width: 458}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Cookstove:', font_size: 16, font: '', spacing_above: small,
+        visible: true, text: 'COOKSTOVE:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_4
       layout_properties: {row: GUUNEB, width_xs: 6, col_xs: 0, width: 458}
     - type: TextBox
       properties: {}
-      name: text_box_1
+      name: tb_cs_id
       layout_properties: {row: GUUNEB, width_xs: 6, col_xs: 6}
-      event_bindings: {focus: text_box_1_focus}
-    - type: form:QRScannerComponent
-      properties: {}
-      name: q_rscanner_component_1
-      layout_properties: {row: XXMRAV, width_xs: 12, col_xs: 0}
-      data_bindings: []
+      event_bindings: {pressed_enter: tb_cs_id_pressed_enter, focus: tb_cs_id_focus}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Biomass (Fuel) Type:', font_size: 16, font: '', spacing_above: small,
+        visible: true, text: 'BIOMASS (FUEL) TYPE:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_7
-      layout_properties: {row: RDLSVW, width_xs: 6, col_xs: 0, width: 458}
+      layout_properties: {row: NMOXQF, width_xs: 6, col_xs: 0, width: 458}
     - type: DropDown
       properties:
         role: null
@@ -82,10 +75,22 @@ components:
         underline: false
         include_placeholder: true
       name: drop_down_1
-      layout_properties: {row: RDLSVW, width_xs: 6, col_xs: 6, width: 458}
+      layout_properties: {row: NMOXQF, width_xs: 6, col_xs: 6, width: 458}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Operator''s First Name:', font_size: 16, font: '', spacing_above: small,
+        visible: true, text: 'OPERATOR:', font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_9
+      layout_properties: {row: POOXUZ, width_xs: 6, col_xs: 0, width: 458}
+    - type: TextBox
+      properties: {}
+      name: tb_op_id
+      layout_properties: {row: POOXUZ, width_xs: 6, col_xs: 6}
+      event_bindings: {focus: tb_op_id_focus}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'FIRST NAME (OPERATOR):', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_6
@@ -95,19 +100,24 @@ components:
         border: '', enabled: true, foreground: '', visible: true, text: '', font_size: 16,
         font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
         background: '', bold: false, underline: false}
-      name: tb_collection_weight
+      name: tb_op_fn
       layout_properties: {row: ECRITQ, width_xs: 6, col_xs: 6, width: 458}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Operator''s Last Name:', font_size: 16, font: '', spacing_above: small,
+        visible: true, text: 'LAST NAME (OPERATOR):', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_8
       layout_properties: {row: UCHWZR, width_xs: 6, col_xs: 0, width: 458}
     - type: TextBox
       properties: {}
-      name: text_box_2
+      name: tb_op_ln
       layout_properties: {row: UCHWZR, width_xs: 6, col_xs: 6}
+    - type: form:QRScannerComponent
+      properties: {}
+      name: q_rscanner_component_1
+      layout_properties: {row: WGWRFX, width_xs: 12, col_xs: 0}
+      data_bindings: []
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: red,
         visible: false, text: '', font_size: null, font: '', spacing_above: small,
