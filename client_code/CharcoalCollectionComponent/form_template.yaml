@@ -85,6 +85,11 @@ components:
       name: tb_cs_id
       layout_properties: {row: GUUNEB, width_xs: 5, col_xs: 6}
       event_bindings: {pressed_enter: tb_cs_id_pressed_enter, focus: tb_cs_id_focus}
+    - type: form:QRScannerComponent
+      properties: {}
+      name: q_rscanner_component_1
+      layout_properties: {row: UAYEDY, width_xs: 12, col_xs: 0}
+      data_bindings: []
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'BIOMASS (FUEL) TYPE:', font_size: 16, font: '', spacing_above: small,
@@ -147,11 +152,6 @@ components:
       properties: {}
       name: tb_payment
       layout_properties: {row: UCHWZR, width_xs: 6, col_xs: 6}
-    - type: form:QRScannerComponent
-      properties: {}
-      name: q_rscanner_component_1
-      layout_properties: {row: WGWRFX, width_xs: 12, col_xs: 0}
-      data_bindings: []
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: red,
         visible: false, text: '', font_size: null, font: '', spacing_above: small,

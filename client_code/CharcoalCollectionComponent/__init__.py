@@ -47,7 +47,7 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   def btn_savesig_click(self, **event_args):
     """This method is called when the button is clicked"""
     line1 = self.tb_dc.text + "," + self.tb_route_hh.text + "," + self.tb_op_name.text + "," + self.tb_cs_id.text
-    line2 = self.dd_bft.selected_value + "," + self.tb_charcoal_weight.text + "," + self.tb_payment.text
+    line2 = self.dd_bft.selected_value + "," + str(self.tb_charcoal_weight.text) + "," + str(self.tb_payment.text)
     line3 = " "
     anvil.server.call('add_char', line1, line2, line3)
     # self.signature_capture_1.clear()
