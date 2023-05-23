@@ -22,5 +22,5 @@ import anvil.server
 #   return 42
 #
 @anvil.server.callable
-def add_signature(name, signature):
-  app_tables.signatures.add_row(ln=name, sig=signature)
+def add_signature(line1, line2, line3, signature):
+  app_tables.signatures.add_row(line1=line1, line2=line2, line3=line3, sig=signature)

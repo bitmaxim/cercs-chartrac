@@ -113,7 +113,7 @@ db_schema:
       type: number
   signatures:
     title: Signatures
-    client: none
+    client: search
     server: full
     columns:
     - name: loc_id
@@ -128,6 +128,15 @@ db_schema:
     - name: sig
       admin_ui: {width: 200}
       type: media
+    - name: line1
+      admin_ui: {order: 4, width: 200}
+      type: string
+    - name: line2
+      admin_ui: {order: 5, width: 200}
+      type: string
+    - name: line3
+      admin_ui: {order: 6, width: 200}
+      type: string
   assetsregistered:
     title: AssetsRegistered
     client: search

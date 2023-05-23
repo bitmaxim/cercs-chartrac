@@ -74,7 +74,7 @@ components:
         bold: false
         underline: false
         include_placeholder: true
-      name: drop_down_1
+      name: dd_bft
       layout_properties: {row: NMOXQF, width_xs: 6, col_xs: 6, width: 458}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
@@ -266,4 +266,22 @@ components:
   name: geolocator_1
   layout_properties: {grid_position: 'HJZCXS,CQQDJP'}
   event_bindings: {update_location: geolocator_1_update_location}
+- type: Label
+  properties: {role: subheading, align: center, tooltip: '', border: '', foreground: white,
+    visible: true, text: CACHED DATA, font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: blue, bold: true,
+    underline: false, icon: ''}
+  name: label_10
+  layout_properties: {grid_position: 'XNXPMB,IRNOVA'}
+- type: ColumnPanel
+  properties: {col_widths: '{}'}
+  name: column_panel_2
+  layout_properties: {grid_position: 'UDCTVG,KNQWSN'}
+  components:
+  - type: RepeatingPanel
+    properties: {role: null, tooltip: '', border: '', foreground: '', items: null,
+      visible: true, spacing_above: small, spacing_below: small, item_template: RegisterHHComponent.ItemTemplate4,
+      background: lightyellow}
+    name: repeating_panel_1
+    layout_properties: {grid_position: 'PSVBAX,PZHTOR'}
 is_package: true
