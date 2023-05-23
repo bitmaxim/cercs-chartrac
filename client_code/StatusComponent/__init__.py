@@ -334,13 +334,13 @@ class StatusComponent(StatusComponentTemplate):
     """This method is called when the link is clicked"""
     pass
 
-  def button_2_click(self, **event_args):
-    """This method is called when the button is clicked"""
+  def btn_cc_click(self, **event_args):
     navigat.go_charcoal_collection()
 
-  def button_1_click(self, **event_args):
-    """This method is called when the button is clicked"""
+  def btn_register_hh_click(self, **event_args):
     navigat.go_register_hh()
+
+
 
 
 

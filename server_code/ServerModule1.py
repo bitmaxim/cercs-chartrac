@@ -24,3 +24,7 @@ import anvil.server
 @anvil.server.callable
 def add_signature(line1, line2, line3, signature):
   app_tables.signatures.add_row(line1=line1, line2=line2, line3=line3, sig=signature)
+
+@anvil.server.callable
+def add_char(line1, line2, line3):
+  app_tables.signatures.add_row(line1=line1, line2=line2, line3=line3)

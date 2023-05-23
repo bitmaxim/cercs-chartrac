@@ -1,4 +1,4 @@
-from ._anvil_designer import RegisterHHComponent_copyTemplate
+from ._anvil_designer import CharOldCollectionComponentTemplate
 from anvil import *
 import anvil.server
 import anvil.facebook.auth
@@ -12,11 +12,11 @@ from datetime import datetime, timezone
 from .. import CTconfig
 from ..QRScannerComponent import QRScannerComponent
 
-class RegisterHHComponent_copy(RegisterHHComponent_copyTemplate):
+class CharOldCollectionComponent(CharOldCollectionComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    self.repeating_panel_1.items = app_tables.signatures.search()
+
     # Any code you write here will run when the form opens.
     # self.me_marker = None
     # home_form = CTconfig.get_home_form()
@@ -41,32 +41,20 @@ class RegisterHHComponent_copy(RegisterHHComponent_copyTemplate):
   def lat_change(self, **event_args):
     self.geolocator_1_update_location(self.lat.text,self.lng.text)
 
+
   def lng_change(self, **event_args):
     self.geolocator_1_update_location(self.lat.text,self.lng.text)
 
   def btn_savesig_click(self, **event_args):
     """This method is called when the button is clicked"""
-    line1 = self.tb_hh_id.text + "," + self.tb_cs_id.text + "," + self.dd_bft.selected_value
-    line2 = self.tb_op_id.text + "," + self.tb_op_fn.text + "," + self.tb_op_ln.text
-    line3 = self.lat.text + "," + self.lng.text + "," + self.logged_date.text + "," + self.logged_time.text
-    anvil.server.call('add_signature', line1, line2, line3, self.signature_capture_1.get_image())
+    anvil.server.call('add_signature', self.lb_cc_name.text, self.signature_capture_1.get_image())
     self.signature_capture_1.clear()
-    self.tb_hh_id.text = ""
-    self.tb_cs_id.text = ""
-    self.tb_op_id.text = ""
-    self.tb_op_fn.text = ""
-    self.tb_op_ln.text = ""
     # self.name_box.text = ""
-    self.repeating_panel_1.items = app_tables.signatures.search()
+    # self.autograph_rpt.items = app_tables.autographs.search()
 
   def btn_clearsig_click(self, **event_args):
     self.signature_capture_1.clear()
 
-  def tb_hh_id_focus(self, **event_args):
-    self.tb_hh_id.text = self.q_rscanner_component_1.rcode
-
-  def tb_cs_id_focus(self, **event_args):
-    self.tb_cs_id.text = self.q_rscanner_component_1.rcode
-
-  def tb_op_id_focus(self, **event_args):
-    self.tb_op_id.text = self.q_rscanner_component_1.rcode
+  def btn_scan_qr_code_click(self, **event_args):
+    self.column_panel_1.clear()
+    self.column_panel_1.add_component(QRScannerComponent())

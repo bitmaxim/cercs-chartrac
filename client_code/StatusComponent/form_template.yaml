@@ -55,17 +55,17 @@ components:
         foreground: '', visible: true, text: REGISTER HOUSEHOLD, font_size: null,
         font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
         background: '', bold: false, underline: false, icon: ''}
-      name: button_1
+      name: btn_register_hh
       layout_properties: {row: SCMNRN, width_xs: 8, col_xs: 2, width: 620.667}
-      event_bindings: {click: button_1_click}
+      event_bindings: {click: btn_register_hh_click}
     - type: Button
       properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
         foreground: '', visible: true, text: CHARCOAL COLLECTOR, font_size: null,
         font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
         background: '', bold: false, underline: false, icon: ''}
-      name: button_2
+      name: btn_cc
       layout_properties: {row: JICPWX, width_xs: 8, col_xs: 2, width: 620.667}
-      event_bindings: {click: button_2_click}
+      event_bindings: {click: btn_cc_click}
 - type: ColumnPanel
   properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
     wrap_on: mobile, col_spacing: medium, spacing_above: none, col_widths: '{}', spacing_below: none,
