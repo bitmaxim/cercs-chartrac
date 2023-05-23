@@ -9,17 +9,19 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.js
+from .. import CTconfig
 
 class QRScannerComponent(QRScannerComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    self.code = ""
+    # self.fform = CTconfig.get_home_form()
+    # self.fform.rcode = ""
 
   def onScanSuccess_py(self, result):
     alert('FabStove ' + result)
     # to add code here to return to Home
-    self.code = result
+    # self.fform.rcode = result
     
   def onScanError(self, errMsg):
     alert('Py ' + errMsg)

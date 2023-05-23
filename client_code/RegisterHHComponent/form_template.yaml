@@ -13,7 +13,7 @@ components:
     properties: {spacing_above: none, spacing_below: none, background: '', foreground: '',
       border: '', visible: true, role: null, tooltip: ''}
     name: grid_panel_1
-    layout_properties: {grid_position: 'YSWOWU,OWWFTX'}
+    layout_properties: {grid_position: 'YSWOWU,APAHPD'}
     components:
     - type: Label
       properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
@@ -47,11 +47,12 @@ components:
       properties: {}
       name: text_box_1
       layout_properties: {row: GUUNEB, width_xs: 6, col_xs: 6}
+      event_bindings: {focus: text_box_1_focus}
     - type: form:QRScannerComponent
       properties: {}
       name: q_rscanner_component_1
-      layout_properties: {grid_position: 'VDMRMX,RKYTSY', row: MDKUGM, width_xs: 12,
-        col_xs: 0}
+      layout_properties: {row: XXMRAV, width_xs: 12, col_xs: 0}
+      data_bindings: []
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'Biomass (Fuel) Type:', font_size: 16, font: '', spacing_above: small,

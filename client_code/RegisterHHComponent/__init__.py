@@ -58,3 +58,11 @@ class RegisterHHComponent(RegisterHHComponentTemplate):
   def btn_scan_qr_code_click(self, **event_args):
     self.column_panel_1.clear()
     self.column_panel_1.add_component(QRScannerComponent())
+
+  def text_box_1_focus(self, **event_args):
+    """This method is called when the TextBox gets focus"""
+    self.text_box_1.text = self.q_rscanner_component_1.rcode
+
+
+  
+

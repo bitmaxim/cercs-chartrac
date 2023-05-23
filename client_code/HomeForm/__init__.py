@@ -22,6 +22,7 @@ class HomeForm(HomeFormTemplate):
     
     CTconfig.set_home_form(self)
     self.base_title = self.lb_title.text
+    self.rcode = ""
     navigat.go_splash()
 
   def form_show(self, **event_args):
