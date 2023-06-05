@@ -24,7 +24,7 @@ components:
       layout_properties: {row: RUKELE, width_xs: 12, col_xs: 0, width: 946}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'HOUSEHOLD:', font_size: 16, font: '', spacing_above: small,
+        visible: true, text: 'HOUSEHOLD ID:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_5
@@ -36,7 +36,7 @@ components:
       event_bindings: {focus: tb_hh_id_focus}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'COOKSTOVE:', font_size: 16, font: '', spacing_above: small,
+        visible: true, text: 'COOKSTOVE ID:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_4
@@ -62,8 +62,8 @@ components:
         border: ''
         enabled: true
         foreground: ''
-        items: [Split Hardwood, Split Softwood, Factory Broom Handle Wood, Found Wood (HH-collected),
-          Other Fuel]
+        items: [Coconut Shell Pieces, Palm Kernel Shells, Split Hardwood, Split Softwood,
+          Factory Broom Handle Wood, Found Wood (HH-collected), Other Fuel]
         visible: true
         font_size: null
         font: ''
@@ -78,7 +78,7 @@ components:
       layout_properties: {row: NMOXQF, width_xs: 6, col_xs: 6, width: 458}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'OPERATOR:', font_size: 16, font: '', spacing_above: small,
+        visible: true, text: 'COOKSTOVE OPERATOR ID:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_9

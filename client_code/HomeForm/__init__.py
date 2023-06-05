@@ -26,7 +26,9 @@ class HomeForm(HomeFormTemplate):
 
   def form_show(self, **event_args):
     """This method is called when the form is shown on the screen"""
-    if not CTconfig.is_maintenance_mode():
+    if CTconfig.is_maintenance_mode():
+      alert("All Features Locked During Maintenance Mode")
+    else:
       self.link_login_logout.visible = True
       self.link_status.visible = True
       self.dd_sp.items = CTconfig.get_op_phases()
@@ -38,9 +40,7 @@ class HomeForm(HomeFormTemplate):
           alert("Uninitialized Status - You Must Log In To Initialize The App")
       time.sleep(5)
       navigat.go_status()
-    else:
-      alert("All Features Locked During Maintenance Mode")
-      
+  
   def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():

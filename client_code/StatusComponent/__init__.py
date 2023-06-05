@@ -26,8 +26,6 @@ class StatusComponent(StatusComponentTemplate):
   def form_show(self, **event_args):
     # self.lb_project_loaded.visible = False
     # user = data_access.the_user()
-    
-    
     # navigat.go_qr_scan()
     return
     cached_user_email = CTconfig.get_current_user_email()
