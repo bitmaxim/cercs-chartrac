@@ -1,6 +1,6 @@
 container:
   type: HtmlTemplate
-  properties: {tooltip: '', background: '', foreground: '', border: '', visible: true,
+  properties: {tooltip: '', background: '', foreground: '', border: '', visible: false,
     role: null, html: "<center>\n<div class=\"row\">\n  <div class=\"col\">\n    <div\
       \ id=\"reader\" width=\"600px\"></div>\n  </div>\n</div>\n</center>\n\n<script\
       \ src=\"https://unpkg.com/html5-qrcode\" type=\"text/javascript\"></script>\n\
