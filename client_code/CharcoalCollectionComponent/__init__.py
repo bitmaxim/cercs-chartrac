@@ -97,7 +97,8 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   def btn_upload_click(self, **event_args):
     """This method is called when the button is clicked"""
     data_access.add_ven(self.dd_rt_hh.selected_value, self.save_lat, self.save_lon, self.dd_dc.selected_value, self.lb_on.text, self.tb_cs_id.text, self.dd_bft.selected_value, self.tb_cw.text, self.image_1.source, self.fn, self.save_date, self.save_time)
-
+    self.btn_upload.enabled = False
+  
   def btn_collect_click(self, **event_args):
     """This method is called when the button is clicked"""
     self.dd_rt_hh.enabled = False
