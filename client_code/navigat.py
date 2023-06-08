@@ -58,13 +58,19 @@ def go_charcoal_collection():
     # else:
     form = CTconfig.get_home_form()
     # form.set_id(id)
-    form.load_component(CharcoalCollectionComponent())  
+    CTconfig.set_ord("1")
+    form.load_component(CharcoalCollectionComponent(), 1)  
+    CTconfig.set_ord("2")
+    form.load_component(CharcoalCollectionComponent(), 2)
+    CTconfig.set_ord("3")
+    form.load_component(CharcoalCollectionComponent(), 3)
+    CTconfig.set_ord("1")
 
 def go_qr_scan():
   set_title("Scan Barcode")
   set_active_nav('scanbarcode')
   form = CTconfig.get_home_form()
-  form.load_component(QRScannerComponent())
+  form.load_component(QRScannerComponent(), 1)
 
 def go_register_hh():
   set_title("Register HH")
@@ -208,13 +214,13 @@ def go_piles():
 def go_splash():
   set_title(None)
   form = CTconfig.get_home_form()
-  form.load_component(SplashComponent())
+  form.load_component(SplashComponent(), 0)
 
 def go_status():
   set_title("Status")
   # set_active_nav('status')
   form = CTconfig.get_home_form()
-  form.load_component(StatusComponent())
+  form.load_component(StatusComponent(), 0)
 
 def go_register():
   set_title("Register Account")

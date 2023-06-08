@@ -7,15 +7,33 @@ from anvil.google.drive import app_files
 import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
+from .. import data_access
 from anvil.tables import app_tables
 from datetime import datetime, timezone
 from .. import CTconfig
 from ..QRScannerComponent import QRScannerComponent
 
 class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
+  fn = ""
+  save_lat = ""
+  save_lon = ""
+  save_date = ""
+  save_time = ""
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
+    self.dd_dc.selected_value = "Daniel Velásquez"
+    ord = CTconfig.get_ord()
+    CTconfig.set_ord_cmpt(ord, self)
+    if ord != "1":
+      self.card_1.visible = False
+    home_form = CTconfig.get_home_form()
+    if ord == "1":
+      self.lb_on.text = home_form.link_ds_0.text
+    elif ord == "2":
+      self.lb_on.text = home_form.link_ds_1.text
+    elif ord == "3":
+      self.lb_on.text = home_form.link_ds_2.text
     # self.repeating_panel_1.items = app_tables.signatures.search()
     # Any code you write here will run when the form opens.
     # self.me_marker = None
@@ -30,7 +48,8 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
     # This method is called when the user's location is updated
     now = datetime.now(timezone.utc)
     # now = datetime.datetime.now()
-
+    if self.btn_upload.enabled:
+      return
     # self.curr_user.text = anvil.server.call('get_curr_user')
     self.logged_date.text = now.strftime("%Y-%m-%d")
     self.logged_time.text = now.strftime("%H:%M:%S")
@@ -62,11 +81,11 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   def btn_clearsig_click(self, **event_args):
     self.signature_capture_1.clear()
 
-  def tb_hh_id_focus(self, **event_args):
-    self.tb_hh_id.text = self.q_rscanner_component_1.rcode
+  # def tb_hh_id_focus(self, **event_args):
+  #   self.tb_hh_id.text = self.q_rscanner_component_1.rcode
 
-  def tb_cs_id_focus(self, **event_args):
-    self.tb_cs_id.text = self.q_rscanner_component_1.rcode
+  # def tb_cs_id_focus(self, **event_args):
+  #   self.tb_cs_id.text = self.q_rscanner_component_1.rcode
 
   def tb_op_id_focus(self, **event_args):
     self.tb_op_id.text = self.q_rscanner_component_1.rcode
@@ -74,4 +93,45 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   def tb_charcoal_weight_change(self, **event_args):
     """This method is called when the text in this text box is edited"""
     self.tb_payment.text = str(float(self.tb_charcoal_weight.text) * 9)
+
+  def btn_upload_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    data_access.add_ven(self.dd_rt_hh.selected_value, self.save_lat, self.save_lon, self.dd_dc.selected_value, self.lb_on.text, self.tb_cs_id.text, self.dd_bft.selected_value, self.tb_cw.text, self.image_1.source, self.fn, self.save_date, self.save_time)
+
+  def btn_collect_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    self.dd_rt_hh.enabled = False
+    self.dd_dc.enabled = False
+    self.tb_cs_id.enabled = False
+    self.dd_bft.enabled = False
+    self.save_date = self.logged_date.text
+    self.save_time = self.logged_time.text
+    self.save_lat = self.lat.text
+    self.save_lon = self.lng.text
+    self.tb_cw.enabled = False
+    self.file_loader_1.enabled = False
+    self.log_date.visible = True 
+    self.log_time.visible = True 
+    self.logged_date.visible = True 
+    self.logged_time.visible = True 
+    self.btn_savesig.enabled = False
+    self.btn_upload.enabled = True 
+
+  def file_loader_1_change(self, file, **event_args):
+    """This method is called when a new file is loaded into this FileLoader"""
+    if file:
+      self.fn = file.name
+      trimmed_img = anvil.image.generate_thumbnail(file, 800)
+      self.image_1.visible = True
+      self.image_1.source = trimmed_img
+      # self.item['ImageName'] = fn
+      # self.item['Image'] = trimmed_img
+
+  def tb_cs_id_change(self, **event_args):
+    """This method is called when the text in this text box is edited"""
+    pass
+
+
+
+
 

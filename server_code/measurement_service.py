@@ -31,6 +31,11 @@ def add_measurement(record_date, weight_in_pounds, run_weight, x):
   return True
 
 @anvil.server.callable
+def add_ven(rt_hh, lat, lon, dc, opname, csid, bft, cw, img, imgfn, dt, tm):
+  app_tables.vendata.add_row(RouteHH=rt_hh, Latitude=lat, Longitude=lon,  DataCollector=dc, OperatorName=opname, CookstoveID=csid, BiomassFuelType=bft, Weight=cw, Image=img, ImageFN=imgfn, DateCC=dt, TimeCC=tm)
+  return True
+
+@anvil.server.callable
 def add_location(loctype, project, locshortname, locdesc, loclat, loclon, regdate, photo1, photo2, namephoto1, namephoto2):
   # created_date = datetime.datetime.now()
   user = anvil.users.get_user()

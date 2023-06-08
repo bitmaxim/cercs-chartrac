@@ -31,12 +31,15 @@ class SplashComponent(SplashComponentTemplate):
       # home_form.link_login_logout.visible = True
       # home_form.link_status.visible = True
       home_form.dd_sp.items = CTconfig.get_op_phases()
+      home_form.link_oo.text = "Senderos FabStoves 2022 La Mucuy"
+      home_form.link_oo.icon = "fa:folder-open"
       home_form.link_ds_0.text = "Lucimar Pérez"
       home_form.link_ds_0.visible = True
       home_form.link_ds_1.text = "Zenovia Toro"
       home_form.link_ds_1.visible = True
       home_form.link_ds_2.text = "Nereida Cardoza"
       home_form.link_ds_2.visible = True
+      
       # if not CTconfig.set_cached_user(None) or not CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)"):
       #   if CTconfig.get_current_user_email() != "(None)":
       #     home_form.link_login_logout.icon = "fa:sign-out"

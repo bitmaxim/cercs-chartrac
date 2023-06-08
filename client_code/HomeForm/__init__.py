@@ -53,7 +53,8 @@ class HomeForm(HomeFormTemplate):
     if CTconfig.is_maintenance_mode():
       alert("All Features Locked During Maintenance Mode")
     else:
-      navigat.go_status()
+      pass
+      # navigat.go_status()
 
   def dd_sp_change(self, **event_args):
     alert("Operation Phase Selections Will Be Available After Onboarding Tasks Are Completed")
@@ -110,8 +111,9 @@ class HomeForm(HomeFormTemplate):
     # self.link_status.role = 'selected' if state == 'status' else None
     pass
 
-  def load_component(self, cmpt):
-    self.cp_content.clear()
+  def load_component(self, cmpt, ord):
+    if ord < 2:
+      self.cp_content.clear()
     self.cp_content.add_component(cmpt)
 
   def set_id(self, id):
@@ -137,13 +139,31 @@ class HomeForm(HomeFormTemplate):
         self.link_login_logout.tooltip = "Logout"
 
   def link_ds_0_click(self, **event_args):
-    CTconfig.def_link_click(0)
+    # CTconfig.def_link_click(0)
+    x = CTconfig.get_ord()
+    y = CTconfig.get_ord_cmpt(x)
+    y.card_1.visible = False 
+    CTconfig.set_ord("1")
+    x = CTconfig.get_ord_cmpt("1")
+    x.card_1.visible = True
 
   def link_ds_1_click(self, **event_args):
-    CTconfig.def_link_click(1)
+    # CTconfig.def_link_click(1)
+    x = CTconfig.get_ord()
+    y = CTconfig.get_ord_cmpt(x)
+    y.card_1.visible = False 
+    CTconfig.set_ord("2")
+    x = CTconfig.get_ord_cmpt("2")
+    x.card_1.visible = True
  
   def link_ds_2_click(self, **event_args):
-    CTconfig.def_link_click(2)
+    # CTconfig.def_link_click(2
+    x = CTconfig.get_ord()
+    y = CTconfig.get_ord_cmpt(x)
+    y.card_1.visible = False 
+    CTconfig.set_ord("3")
+    x = CTconfig.get_ord_cmpt("3")
+    x.card_1.visible = True
 
   def link_ds_3_click(self, **event_args):
     CTconfig.def_link_click(3)

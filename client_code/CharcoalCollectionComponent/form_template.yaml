@@ -147,12 +147,7 @@ components:
         italic: false, background: '', bold: false, underline: false}
       name: tb_cs_id
       layout_properties: {row: GUUNEB, width_xs: 6, col_xs: 6, width: 376.667}
-      event_bindings: {pressed_enter: tb_cs_id_pressed_enter, focus: tb_cs_id_focus}
-    - type: form:QRScannerComponent
-      properties: {}
-      name: q_rscanner_component_1
-      layout_properties: {row: UAYEDY, width_xs: 12, col_xs: 0}
-      data_bindings: []
+      event_bindings: {pressed_enter: tb_cs_id_pressed_enter}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'BIOMASS (FUEL) TYPE:', font_size: 16, font: '', spacing_above: small,
@@ -196,7 +191,7 @@ components:
         italic: false, background: '', bold: false, underline: false}
       name: tb_cw
       layout_properties: {row: ECRITQ, width_xs: 6, col_xs: 6, width: 458}
-      event_bindings: {change: tb_charcoal_weight_change}
+      event_bindings: {}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
         visible: false, text: 'PAYMENT (₨):', font_size: 16, font: '', spacing_above: small,
@@ -232,6 +227,38 @@ components:
       name: btn_scan_qr_code
       layout_properties: {row: SPSDSP, width_xs: 2, col_xs: 4, width: 132.667}
       event_bindings: {click: btn_scan_qr_code_click}
+    - type: Image
+      properties: {height: 312}
+      name: image_1
+      layout_properties: {row: KVDUJF, width_xs: 12, col_xs: 0}
+    - type: FileLoader
+      properties:
+        role: null
+        show_state: true
+        align: center
+        tooltip: ''
+        border: ''
+        file_types: null
+        enabled: true
+        files: []
+        foreground: ''
+        visible: true
+        text: TAKE PHOTO
+        font_size: null
+        font: ''
+        spacing_above: small
+        icon_align: left
+        spacing_below: small
+        italic: false
+        file: null
+        background: ''
+        bold: false
+        underline: false
+        multiple: false
+        icon: fa:camera
+      name: file_loader_1
+      layout_properties: {row: UQIWYV, width_xs: 12, col_xs: 0, width: 946}
+      event_bindings: {change: file_loader_1_change}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
         visible: false, text: 'Logged Date (UTC):', font_size: null, font: '', spacing_above: small,
@@ -271,15 +298,15 @@ components:
         underline: false, icon: ''}
       name: btn_savesig
       layout_properties: {row: UNVEXA, width_xs: 5, col_xs: 0, width: 376.667}
-      event_bindings: {click: btn_savesig_click}
+      event_bindings: {click: btn_collect_click}
     - type: Button
       properties: {role: secondary-color, align: center, tooltip: '', border: '',
-        enabled: true, foreground: '', visible: true, text: SKIP, font_size: null,
+        enabled: false, foreground: '', visible: true, text: UPLOAD, font_size: null,
         font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
         background: '', bold: false, underline: false, icon: ''}
-      name: btn_clearsig
+      name: btn_upload
       layout_properties: {row: UNVEXA, width_xs: 5, col_xs: 7, width: 376.667}
-      event_bindings: {click: btn_clearsig_click}
+      event_bindings: {click: btn_upload_click}
     - type: ColumnPanel
       properties: {col_widths: '{}'}
       name: column_panel_1
@@ -327,7 +354,7 @@ components:
   event_bindings: {update_location: geolocator_1_update_location}
 - type: Label
   properties: {role: subheading, align: center, tooltip: '', border: '', foreground: white,
-    visible: true, text: CACHED DATA, font_size: null, font: '', spacing_above: small,
+    visible: false, text: CACHED DATA, font_size: null, font: '', spacing_above: small,
     icon_align: left, spacing_below: small, italic: false, background: blue, bold: true,
     underline: false, icon: ''}
   name: label_10
@@ -339,7 +366,7 @@ components:
   components:
   - type: RepeatingPanel
     properties: {role: null, tooltip: '', border: '', foreground: '', items: null,
-      visible: true, spacing_above: small, spacing_below: small, item_template: RegisterHHComponent.ItemTemplate4,
+      visible: false, spacing_above: small, spacing_below: small, item_template: RegisterHHComponent.ItemTemplate4,
       background: lightyellow}
     name: repeating_panel_1
     layout_properties: {grid_position: 'PSVBAX,PZHTOR'}

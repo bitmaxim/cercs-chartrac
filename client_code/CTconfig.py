@@ -25,11 +25,51 @@ __current_op = { "op_id" : "(None)", "op_name" : "(None)", "op_type_id" : "(None
 
 __def_list = []
 __current_card = -1
+__ord = "1"
+__ord_cmpt_1 = None
+__ord_cmpt_2 = None
+__ord_cmpt_3 = None
 
 __CPC = None
 __num1 = 0
 __num2 = 0
 __num3 = 0
+
+def set_ord(x):
+  global __ord
+
+  __ord = x
+
+def get_ord():
+  global __ord
+
+  return __ord
+
+def set_ord_cmpt(ord, x):
+  global __ord_cmpt_1
+  global __ord_cmpt_2
+  global __ord_cmpt_3
+  
+  if ord == "1":
+    __ord_cmpt_1 = x
+  elif ord == "2":
+    __ord_cmpt_2 = x
+  elif ord == "3":
+    __ord_cmpt_3 = x
+
+def get_ord_cmpt(ord):
+  global __ord_cmpt_1
+  global __ord_cmpt_2
+  global __ord_cmpt_3
+  
+  if ord == "1":
+    return __ord_cmpt_1
+  elif ord == "2":
+    return __ord_cmpt_2
+  elif ord == "3":
+    return __ord_cmpt_3
+  else:
+    return None
 
 def get_op_phases():
   return __op_phases

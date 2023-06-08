@@ -485,6 +485,47 @@ db_schema:
     - name: DDOrder
       admin_ui: {width: 200}
       type: number
+  vendata:
+    client: none
+    server: full
+    columns:
+    - name: RouteHH
+      admin_ui: {order: 0, width: 200}
+      type: string
+    - name: Latitude
+      admin_ui: {order: 1, width: 200}
+      type: string
+    - name: Longitude
+      admin_ui: {order: 2, width: 200}
+      type: string
+    - name: DataCollector
+      admin_ui: {order: 3, width: 200}
+      type: string
+    - name: OperatorName
+      admin_ui: {order: 4, width: 200}
+      type: string
+    - name: CookstoveID
+      admin_ui: {order: 5, width: 200}
+      type: string
+    - name: BiomassFuelType
+      admin_ui: {order: 6, width: 200}
+      type: string
+    - name: Weight
+      admin_ui: {order: 7, width: 200}
+      type: number
+    - name: Image
+      admin_ui: {order: 8, width: 200}
+      type: media
+    - name: ImageFN
+      admin_ui: {order: 9, width: 200}
+      type: string
+    - name: DateCC
+      admin_ui: {order: 10, width: 200}
+      type: string
+    - name: TimeCC
+      admin_ui: {order: 11, width: 200}
+      type: string
+    title: VenData
   biomassformtypes:
     title: BiomassFormTypes
     client: full

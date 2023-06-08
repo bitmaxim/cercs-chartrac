@@ -70,6 +70,8 @@ def my_projects():
     __user_projects = []
   return __user_projects
 
+def add_ven(rt_hh, lat, lon, dc, opname, csid, bft, cw, img, imgfn, dt, tm):
+  anvil.server.call('add_ven', rt_hh, lat, lon, dc, opname, csid, bft, cw, img, imgfn, dt, tm)
 
 def add_measurement(record_date, weight_in_pounds, resting_heart_rate, x):
   global __app_online
