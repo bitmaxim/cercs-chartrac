@@ -78,7 +78,7 @@ def get_curr_user():
 
 @anvil.server.callable
 def check_unlock_mm(s):
-  return s == "777"
+  return s == "7xeq"
 
 @anvil.server.callable
 def my_projects(my_email):
