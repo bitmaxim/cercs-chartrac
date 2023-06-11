@@ -24,6 +24,20 @@ components:
       layout_properties: {row: RUKELE, width_xs: 12, col_xs: 0, width: 946}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: ' OPERATOR:', font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_9
+      layout_properties: {row: QSHMGY, width_xs: 6, col_xs: 0, width: 458}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: '', font_size: 16, font: '', spacing_above: small, icon_align: left,
+        spacing_below: small, italic: false, background: '', bold: true, underline: false,
+        icon: ''}
+      name: lb_on
+      layout_properties: {row: QSHMGY, width_xs: 6, col_xs: 6, width: 458}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: ' COOKSTOVE ID:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
@@ -47,36 +61,7 @@ components:
       layout_properties: {row: OKBRPF, width_xs: 2, col_xs: 10, width: 51.3333}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: ' OPERATOR NAME:', font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: label_9
-      layout_properties: {row: AODSHE, width_xs: 6, col_xs: 0, width: 458}
-    - type: DropDown
-      properties:
-        role: null
-        align: full
-        tooltip: ''
-        placeholder: (Select)
-        border: solid red 2px
-        enabled: true
-        foreground: ''
-        items: [Lucimar Pérez, Zenovia Toro, Nereida Cardoza]
-        visible: true
-        font_size: null
-        font: ''
-        spacing_above: small
-        spacing_below: small
-        italic: false
-        background: ''
-        bold: false
-        underline: false
-        include_placeholder: true
-      name: dd_on
-      layout_properties: {row: AODSHE, width_xs: 6, col_xs: 6, width: 454}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: ' BIOMASS (FUEL) TYPE:', font_size: 16, font: '', spacing_above: small,
+        visible: true, text: ' BIOMASS TYPE:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_7
@@ -105,11 +90,11 @@ components:
       layout_properties: {row: TINDYM, width_xs: 6, col_xs: 6, width: 458}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: false, text: 'ROUTE / HH:', font_size: 16, font: '', spacing_above: small,
+        visible: false, text: 'DATA COLLECTOR:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: label_6
-      layout_properties: {row: QKSMFB, width_xs: 6, col_xs: 0, width: 458}
+      name: label_5
+      layout_properties: {row: NAJSFK, width_xs: 6, col_xs: 0, width: 458}
     - type: DropDown
       properties:
         role: null
@@ -119,7 +104,7 @@ components:
         border: ''
         enabled: true
         foreground: ''
-        items: [R1 / H1, R1 / H2, R1 / H3, R1 / H4, R1 / H5, R1 / H6]
+        items: [Daniel Velásquez, Lucimar Pérez]
         visible: false
         font_size: null
         font: ''
@@ -130,8 +115,23 @@ components:
         bold: false
         underline: false
         include_placeholder: true
-      name: dd_rt_hh
-      layout_properties: {row: QKSMFB, width_xs: 4, col_xs: 6, width: 295.333}
+      name: dd_dc
+      layout_properties: {row: NAJSFK, width_xs: 6, col_xs: 6, width: 458}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: ' WEIGHT (kg):', font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_8
+      layout_properties: {row: BMRSHH, width_xs: 6, col_xs: 0, width: 458}
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+        border: solid red 2px, enabled: true, foreground: '', visible: true, text: '',
+        font_size: 16, font: '', spacing_above: small, type: number, spacing_below: small,
+        italic: false, background: '', bold: false, underline: false}
+      name: tb_cw
+      layout_properties: {row: BMRSHH, width_xs: 6, col_xs: 6, width: 458}
+      event_bindings: {}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
         visible: false, text: 'LATITUDE:', font_size: 16, font: '', spacing_above: small,
@@ -167,70 +167,6 @@ components:
       layout_properties: {grid_position: 'FWONQV,CXOWWK', row: JZCEVR, width_xs: 6,
         col_xs: 6, width: 458}
       event_bindings: {change: lng_change}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: false, text: 'DATA COLLECTOR:', font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: label_5
-      layout_properties: {row: XBWPOU, width_xs: 6, col_xs: 0, width: 458}
-    - type: DropDown
-      properties:
-        role: null
-        align: full
-        tooltip: ''
-        placeholder: (Select)
-        border: ''
-        enabled: true
-        foreground: ''
-        items: [Daniel Velásquez, Lucimar Pérez]
-        visible: false
-        font_size: null
-        font: ''
-        spacing_above: small
-        spacing_below: small
-        italic: false
-        background: ''
-        bold: false
-        underline: false
-        include_placeholder: true
-      name: dd_dc
-      layout_properties: {row: XBWPOU, width_xs: 6, col_xs: 6, width: 458}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: ' WEIGHT (kg):', font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: label_8
-      layout_properties: {row: ECRITQ, width_xs: 6, col_xs: 0, width: 458}
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: solid red 2px, enabled: true, foreground: '', visible: true, text: '',
-        font_size: 16, font: '', spacing_above: small, type: number, spacing_below: small,
-        italic: false, background: '', bold: false, underline: false}
-      name: tb_cw
-      layout_properties: {row: ECRITQ, width_xs: 6, col_xs: 6, width: 458}
-      event_bindings: {}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: false, text: 'PAYMENT (₨):', font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: label_8_copy
-      layout_properties:
-        col_widths: {}
-        grid_position: XDXJOE,RIKFTW
-        row: UCHWZR
-        width_xs: 6
-        col_xs: 0
-        width: 458
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-        font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false}
-      name: tb_payment
-      layout_properties: {row: UCHWZR, width_xs: 6, col_xs: 6, width: 458}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: red,
         visible: false, text: '', font_size: null, font: '', spacing_above: small,
@@ -328,6 +264,26 @@ components:
       name: btn_upload
       layout_properties: {row: UNVEXA, width_xs: 5, col_xs: 7, width: 376.667}
       event_bindings: {click: btn_upload_click}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: false, text: 'PAYMENT (₨):', font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_8_copy
+      layout_properties:
+        col_widths: {}
+        grid_position: XDXJOE,RIKFTW
+        row: PJXQOY
+        width_xs: 6
+        col_xs: 0
+        width: 458
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+        border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
+        font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false}
+      name: tb_payment
+      layout_properties: {row: PJXQOY, width_xs: 6, col_xs: 6, width: 458}
     - type: ColumnPanel
       properties: {col_widths: '{}'}
       name: column_panel_1
@@ -380,6 +336,35 @@ components:
     underline: false, icon: ''}
   name: label_10
   layout_properties: {grid_position: 'XNXPMB,IRNOVA'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: false,
+    text: 'ROUTE / HH:', font_size: 16, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_6
+  layout_properties: {row: QKSMFB, width_xs: 6, col_xs: 0, width: 458, grid_position: 'AZJGAY,LLBIRP'}
+- type: DropDown
+  properties:
+    role: null
+    align: full
+    tooltip: ''
+    placeholder: (Select)
+    border: ''
+    enabled: true
+    foreground: ''
+    items: [R1 / H1, R1 / H2, R1 / H3, R1 / H4, R1 / H5, R1 / H6]
+    visible: false
+    font_size: null
+    font: ''
+    spacing_above: small
+    spacing_below: small
+    italic: false
+    background: ''
+    bold: false
+    underline: false
+    include_placeholder: true
+  name: dd_rt_hh
+  layout_properties: {row: QKSMFB, width_xs: 4, col_xs: 6, width: 295.333, grid_position: 'AZJGAY,DRLJPC'}
 - type: ColumnPanel
   properties: {col_widths: '{}'}
   name: column_panel_2

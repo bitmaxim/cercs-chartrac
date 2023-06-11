@@ -37,11 +37,11 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
       self.card_1.visible = False
     home_form = CTconfig.get_home_form()
     if ord == "1":
-      self.dd_on.selected_value = home_form.link_ds_0.text
+      self.lb_on.text = home_form.link_ds_0.text
     elif ord == "2":
-      self.dd_on.selected_value = home_form.link_ds_1.text
+      self.lb_on.text = home_form.link_ds_1.text
     elif ord == "3":
-      self.dd_on.selected_value = home_form.link_ds_2.text
+      self.lb_on.text = home_form.link_ds_2.text
     # self.repeating_panel_1.items = app_tables.signatures.search()
     # Any code you write here will run when the form opens.
     # self.me_marker = None
@@ -105,7 +105,7 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
 
   def btn_upload_click(self, **event_args):
     """This method is called when the button is clicked"""
-    data_access.add_ven("RT / HH", self.save_lat, self.save_lon, self.dd_dc.selected_value, self.dd_on.selected_value, self.tb_cs_id.text, self.dd_bft.selected_value, self.tb_cw.text, self.image_1.source, self.fn, self.save_date, self.save_time)
+    data_access.add_ven("RT / HH", self.save_lat, self.save_lon, self.dd_dc.selected_value, self.lb_on.text, self.tb_cs_id.text, self.dd_bft.selected_value, self.tb_cw.text, self.image_1.source, self.fn, self.save_date, self.save_time)
     self.btn_upload.enabled = False
   
   def btn_collect_click(self, **event_args):

@@ -108,7 +108,7 @@ class HomeForm(HomeFormTemplate):
       navigat.go_splash()
     else:
       cached_user_email = CTconfig.get_current_user_email()
-      alert(cached_user_email)
+      # alert(cached_user_email)
       # if there is no cached user, then the device user must log in to select/initialize a project for offline data collection
       if cached_user_email == "(None)":
         if not CTconfig.require_logged_in_online():
