@@ -127,10 +127,29 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
       self.image_1.source = trimmed_img
       # self.item['ImageName'] = fn
       # self.item['Image'] = trimmed_img
+    # s = f"The file's name is: {file.name}"
+    # local_storage['jss'] = s
+    # alert(s)
+    # print(f"{local_storage['jss']}")
+    # indexed_db['pic'] = file.get_bytes()
+    # print(f"The number of bytes in the file is: {file.length}")
+    # print(f"The file's content type is: {file.content_type}")
+    # print(f"The file's contents are: '{file.get_bytes()}'")
+    # self.image_1.source = self.file_loader_1.file
 
   def tb_cs_id_change(self, **event_args):
     """This method is called when the text in this text box is edited"""
     pass
+
+  def tb_cs_id_lost_focus(self, **event_args):
+    """This method is called when the TextBox loses focus"""
+    pass
+
+  def tb_cs_id_pressed_enter(self, **event_args):
+    """This method is called when the user presses Enter in this text box"""
+    pass
+
+
 
 
 

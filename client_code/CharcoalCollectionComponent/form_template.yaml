@@ -24,6 +24,62 @@ components:
       layout_properties: {row: RUKELE, width_xs: 12, col_xs: 0, width: 946}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'COOKSTOVE ID:', font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_4
+      layout_properties: {row: OKBRPF, width_xs: 6, col_xs: 0, width: 458}
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+        border: solid red 2px, enabled: true, foreground: '', visible: true, text: '',
+        font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
+        italic: false, background: '', bold: false, underline: false}
+      name: tb_cs_id
+      layout_properties: {row: OKBRPF, width_xs: 6, col_xs: 6, width: 454}
+      event_bindings: {pressed_enter: tb_cs_id_pressed_enter, change: tb_cs_id_change,
+        lost_focus: tb_cs_id_lost_focus}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'OPERATOR NAME:', font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_9
+      layout_properties: {row: HGUDLN, width_xs: 6, col_xs: 0, width: 458}
+    - type: Label
+      properties: {}
+      name: lb_on
+      layout_properties: {row: HGUDLN, width_xs: 6, col_xs: 6}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'BIOMASS (FUEL) TYPE:', font_size: 16, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_7
+      layout_properties: {row: TINDYM, width_xs: 6, col_xs: 0, width: 458}
+    - type: DropDown
+      properties:
+        role: null
+        align: full
+        tooltip: ''
+        placeholder: (Select)
+        border: ''
+        enabled: true
+        foreground: ''
+        items: [Coconut Shell Pieces, Palm Kernel Shells (PKS), Other Fuel]
+        visible: true
+        font_size: null
+        font: ''
+        spacing_above: small
+        spacing_below: small
+        italic: false
+        background: ''
+        bold: false
+        underline: false
+        include_placeholder: true
+      name: dd_bft
+      layout_properties: {row: TINDYM, width_xs: 6, col_xs: 6, width: 458}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'ROUTE / HH:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
@@ -95,7 +151,7 @@ components:
       event_bindings: {change: lng_change}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'DATA COLLECTOR:', font_size: 16, font: '', spacing_above: small,
+        visible: false, text: 'DATA COLLECTOR:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_5
@@ -110,7 +166,7 @@ components:
         enabled: true
         foreground: ''
         items: [Daniel Velásquez, Lucimar Pérez]
-        visible: true
+        visible: false
         font_size: null
         font: ''
         spacing_above: small
@@ -122,61 +178,6 @@ components:
         include_placeholder: true
       name: dd_dc
       layout_properties: {row: XBWPOU, width_xs: 6, col_xs: 6, width: 458}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'OPERATOR NAME:', font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: label_9
-      layout_properties: {row: FVLDVD, width_xs: 6, col_xs: 0, width: 458}
-    - type: Label
-      properties: {}
-      name: lb_on
-      layout_properties: {row: FVLDVD, width_xs: 6, col_xs: 6}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'COOKSTOVE ID:', font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: label_4
-      layout_properties: {row: GUUNEB, width_xs: 6, col_xs: 0, width: 458}
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: solid red 2px, enabled: true, foreground: '', visible: true, text: '',
-        font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
-        italic: false, background: '', bold: false, underline: false}
-      name: tb_cs_id
-      layout_properties: {row: GUUNEB, width_xs: 6, col_xs: 6, width: 376.667}
-      event_bindings: {pressed_enter: tb_cs_id_pressed_enter}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'BIOMASS (FUEL) TYPE:', font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: label_7
-      layout_properties: {row: NMOXQF, width_xs: 6, col_xs: 0, width: 458}
-    - type: DropDown
-      properties:
-        role: null
-        align: full
-        tooltip: ''
-        placeholder: (Select)
-        border: ''
-        enabled: true
-        foreground: ''
-        items: [Coconut Shell Pieces, Palm Kernel Shells (PKS), Other Fuel]
-        visible: true
-        font_size: null
-        font: ''
-        spacing_above: small
-        spacing_below: small
-        italic: false
-        background: ''
-        bold: false
-        underline: false
-        include_placeholder: true
-      name: dd_bft
-      layout_properties: {row: NMOXQF, width_xs: 6, col_xs: 6, width: 458}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: 'WEIGHT (kg):', font_size: 16, font: '', spacing_above: small,
