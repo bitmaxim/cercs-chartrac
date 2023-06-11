@@ -13,8 +13,8 @@ __maintenance_mode = True   # False is normal setting
 __offline_mode = True   # Default state of app is offline_mode = True (running local to the device with no Internet connection)
 
 __regex_date = r"\d{4}\.\d\d\.\d\d"    # Regular expression for date format (example: 2023.03.15)
-__app_release_date = "2023.05.16"
-__cache_format_date = "2023.05.16"
+__app_release_date = "2023.06.11"
+__cache_format_date = "2023.06.11"
 
 __home_form = None
 __allow_exceptions = False   # If True, temporarily allow one or more expected Python exceptions to occur without user notification

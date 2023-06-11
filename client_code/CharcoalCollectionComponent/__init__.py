@@ -52,6 +52,7 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
     # elif home_form.idt == "13":
     #   self.lb_cc_name.text = "Leonie Hawkins"
 
+
   def geolocator_1_update_location (self, lat, lng, **event_args):
     # This method is called when the user's location is updated
     now = datetime.now(timezone.utc)

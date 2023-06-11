@@ -39,6 +39,7 @@ class SplashComponent(SplashComponentTemplate):
       home_form.link_ds_1.visible = True
       home_form.link_ds_2.text = "Nereida Cardoza"
       home_form.link_ds_2.visible = True
+      home_form.link_login_logout.visible = True
       
       # if not CTconfig.set_cached_user(None) or not CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)"):
       #   if CTconfig.get_current_user_email() != "(None)":
@@ -47,4 +48,4 @@ class SplashComponent(SplashComponentTemplate):
       #   if not CTconfig.require_logged_in_online():
       #     alert("Uninitialized Status - You Must Log In To Initialize The App")
       # time.sleep(3)
-      navigat.go_charcoal_collection()
+      # navigat.go_charcoal_collection()

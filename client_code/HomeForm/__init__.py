@@ -84,9 +84,26 @@ class HomeForm(HomeFormTemplate):
       CTconfig.logout_current_user()
       self.set_account_state(None)
     else:
-      user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
-      CTconfig.set_cached_user(user)
-      self.set_account_state(user)
+      cached_user_email = CTconfig.get_current_user_email()
+      alert(cached_user_email)
+      # if there is no cached user, then the device user must log in to select/initialize a project for offline data collection
+      if cached_user_email == "(None)":
+        if not CTconfig.require_logged_in_online():
+          navigat.go_splash()
+          return
+        else:
+          cached_user_email = CTconfig.get_current_user_email()
+          alert(cached_user_email)
+          self.link_login_logout.icon = "fa:sign-out"
+          navigat.go_charcoal_collection()
+      else:
+        alert(cached_user_email)
+        self.link_login_logout.icon = "fa:sign-out"
+        navigat.go_charcoal_collection()
+      # We know at this point that a cached user exists and the device is either offline or the currently cached user is logged in and the device is online
+      # user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
+      # CTconfig.set_cached_user(user)
+      # self.set_account_state(user)
       # navigat.go_status()
   
   def click_logout(self, **event_args):
