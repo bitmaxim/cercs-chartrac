@@ -12,6 +12,9 @@ from anvil.tables import app_tables
 from datetime import datetime, timezone
 from .. import CTconfig
 from ..QRScannerComponent import QRScannerComponent
+from anvil_extras.storage import local_storage
+from anvil_extras.storage import indexed_db
+import re as re
 
 class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   fn = ""
