@@ -24,7 +24,7 @@ components:
       layout_properties: {row: RUKELE, width_xs: 12, col_xs: 0, width: 946}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'COOKSTOVE ID:', font_size: 16, font: '', spacing_above: small,
+        visible: true, text: ' COOKSTOVE ID:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_4
@@ -35,23 +35,48 @@ components:
         font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
         italic: false, background: '', bold: false, underline: false}
       name: tb_cs_id
-      layout_properties: {row: OKBRPF, width_xs: 6, col_xs: 6, width: 454}
+      layout_properties: {row: OKBRPF, width_xs: 4, col_xs: 6, width: 454}
       event_bindings: {pressed_enter: tb_cs_id_pressed_enter, change: tb_cs_id_change,
         lost_focus: tb_cs_id_lost_focus}
     - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: red,
+        visible: true, text: '', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: 'fa:circle'}
+      name: lb_gps_proximity
+      layout_properties: {row: OKBRPF, width_xs: 2, col_xs: 10, width: 51.3333}
+    - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'OPERATOR NAME:', font_size: 16, font: '', spacing_above: small,
+        visible: true, text: ' OPERATOR NAME:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_9
-      layout_properties: {row: HGUDLN, width_xs: 6, col_xs: 0, width: 458}
-    - type: Label
-      properties: {}
-      name: lb_on
-      layout_properties: {row: HGUDLN, width_xs: 6, col_xs: 6}
+      layout_properties: {row: AODSHE, width_xs: 6, col_xs: 0, width: 458}
+    - type: DropDown
+      properties:
+        role: null
+        align: full
+        tooltip: ''
+        placeholder: (Select)
+        border: solid red 2px
+        enabled: true
+        foreground: ''
+        items: [Lucimar Pérez, Zenovia Toro, Nereida Cardoza]
+        visible: true
+        font_size: null
+        font: ''
+        spacing_above: small
+        spacing_below: small
+        italic: false
+        background: ''
+        bold: false
+        underline: false
+        include_placeholder: true
+      name: dd_on
+      layout_properties: {row: AODSHE, width_xs: 6, col_xs: 6, width: 454}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'BIOMASS (FUEL) TYPE:', font_size: 16, font: '', spacing_above: small,
+        visible: true, text: ' BIOMASS (FUEL) TYPE:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_7
@@ -62,7 +87,7 @@ components:
         align: full
         tooltip: ''
         placeholder: (Select)
-        border: ''
+        border: solid red 2px
         enabled: true
         foreground: ''
         items: [Coconut Shell Pieces, Palm Kernel Shells (PKS), Other Fuel]
@@ -80,7 +105,7 @@ components:
       layout_properties: {row: TINDYM, width_xs: 6, col_xs: 6, width: 458}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'ROUTE / HH:', font_size: 16, font: '', spacing_above: small,
+        visible: false, text: 'ROUTE / HH:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_6
@@ -95,7 +120,7 @@ components:
         enabled: true
         foreground: ''
         items: [R1 / H1, R1 / H2, R1 / H3, R1 / H4, R1 / H5, R1 / H6]
-        visible: true
+        visible: false
         font_size: null
         font: ''
         spacing_above: small
@@ -108,15 +133,8 @@ components:
       name: dd_rt_hh
       layout_properties: {row: QKSMFB, width_xs: 4, col_xs: 6, width: 295.333}
     - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: red,
-        visible: true, text: '', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: 'fa:circle'}
-      name: label_11
-      layout_properties: {row: QKSMFB, width_xs: 2, col_xs: 10, width: 51.3333}
-    - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'LATITUDE:', font_size: 16, font: '', spacing_above: small,
+        visible: false, text: 'LATITUDE:', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_2
@@ -124,7 +142,7 @@ components:
         col_xs: 0, width: 458}
     - type: TextBox
       properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+        border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
         font: '', spacing_above: small, type: text, spacing_below: none, italic: false,
         background: '', bold: false, underline: false}
       name: lat
@@ -133,7 +151,7 @@ components:
       event_bindings: {change: lat_change}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'LONGITUDE:
+        visible: false, text: 'LONGITUDE:
 
           ', font_size: 16, font: '', spacing_above: small, icon_align: left, spacing_below: none,
         italic: false, background: '', bold: false, underline: false, icon: ''}
@@ -142,7 +160,7 @@ components:
         col_xs: 0, width: 458}
     - type: TextBox
       properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+        border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
         font: '', spacing_above: small, type: text, spacing_below: none, italic: false,
         background: '', bold: false, underline: false}
       name: lng
@@ -180,7 +198,7 @@ components:
       layout_properties: {row: XBWPOU, width_xs: 6, col_xs: 6, width: 458}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'WEIGHT (kg):', font_size: 16, font: '', spacing_above: small,
+        visible: true, text: ' WEIGHT (kg):', font_size: 16, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
       name: label_8
@@ -228,10 +246,6 @@ components:
       name: btn_scan_qr_code
       layout_properties: {row: SPSDSP, width_xs: 2, col_xs: 4, width: 132.667}
       event_bindings: {click: btn_scan_qr_code_click}
-    - type: Image
-      properties: {height: 312}
-      name: image_1
-      layout_properties: {row: KVDUJF, width_xs: 12, col_xs: 0}
     - type: FileLoader
       properties:
         role: null
@@ -242,7 +256,7 @@ components:
         file_types: null
         enabled: true
         files: []
-        foreground: ''
+        foreground: white
         visible: true
         text: TAKE PHOTO
         font_size: null
@@ -252,14 +266,20 @@ components:
         spacing_below: small
         italic: false
         file: null
-        background: ''
+        background: theme:Primary 500
         bold: false
         underline: false
         multiple: false
         icon: fa:camera
       name: file_loader_1
-      layout_properties: {row: UQIWYV, width_xs: 12, col_xs: 0, width: 946}
+      layout_properties: {row: MVJHCH, width_xs: 12, col_xs: 0, width: 946}
       event_bindings: {change: file_loader_1_change}
+    - type: Image
+      properties: {role: null, vertical_align: center, height: 312, tooltip: '', border: solid red 2px,
+        foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
+        source: '', spacing_below: small, background: '', horizontal_align: center}
+      name: image_1
+      layout_properties: {row: KVDUJF, width_xs: 12, col_xs: 0, width: 942}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
         visible: false, text: 'Logged Date (UTC):', font_size: null, font: '', spacing_above: small,
@@ -297,7 +317,7 @@ components:
         foreground: '', visible: true, text: COLLECT, font_size: null, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: btn_savesig
+      name: btn_collect
       layout_properties: {row: UNVEXA, width_xs: 5, col_xs: 0, width: 376.667}
       event_bindings: {click: btn_collect_click}
     - type: Button

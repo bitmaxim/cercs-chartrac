@@ -46,5 +46,5 @@ class SplashComponent(SplashComponentTemplate):
       #     home_form.link_login_logout.tooltip = "Logout"
       #   if not CTconfig.require_logged_in_online():
       #     alert("Uninitialized Status - You Must Log In To Initialize The App")
-      time.sleep(3)
+      # time.sleep(3)
       navigat.go_charcoal_collection()

@@ -16,6 +16,8 @@ from anvil_extras.storage import local_storage
 from anvil_extras.storage import indexed_db
 import re as re
 
+cc_store = indexed_db.create_store('ccdata')
+
 class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   fn = ""
   save_lat = ""
@@ -27,16 +29,19 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
     self.init_components(**properties)
     self.dd_dc.selected_value = "Daniel Velásquez"
     ord = CTconfig.get_ord()
+    if ord in local_storage:
+      cs_id = local_storage[ord]
+      self.load_saved_data(self, cs_id)
     CTconfig.set_ord_cmpt(ord, self)
     if ord != "1":
       self.card_1.visible = False
     home_form = CTconfig.get_home_form()
     if ord == "1":
-      self.lb_on.text = home_form.link_ds_0.text
+      self.dd_on.selected_value = home_form.link_ds_0.text
     elif ord == "2":
-      self.lb_on.text = home_form.link_ds_1.text
+      self.dd_on.selected_value = home_form.link_ds_1.text
     elif ord == "3":
-      self.lb_on.text = home_form.link_ds_2.text
+      self.dd_on.selected_value = home_form.link_ds_2.text
     # self.repeating_panel_1.items = app_tables.signatures.search()
     # Any code you write here will run when the form opens.
     # self.me_marker = None
@@ -99,7 +104,7 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
 
   def btn_upload_click(self, **event_args):
     """This method is called when the button is clicked"""
-    data_access.add_ven(self.dd_rt_hh.selected_value, self.save_lat, self.save_lon, self.dd_dc.selected_value, self.lb_on.text, self.tb_cs_id.text, self.dd_bft.selected_value, self.tb_cw.text, self.image_1.source, self.fn, self.save_date, self.save_time)
+    data_access.add_ven("RT / HH", self.save_lat, self.save_lon, self.dd_dc.selected_value, self.dd_on.selected_value, self.tb_cs_id.text, self.dd_bft.selected_value, self.tb_cw.text, self.image_1.source, self.fn, self.save_date, self.save_time)
     self.btn_upload.enabled = False
   
   def btn_collect_click(self, **event_args):
@@ -140,6 +145,26 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
     # print(f"The file's contents are: '{file.get_bytes()}'")
     # self.image_1.source = self.file_loader_1.file
 
+  def load_saved_data(self, cs_id):
+    if cs_id in cc_store:
+      x = cc_store[cs_id]
+      if x["opname"] != "(None)":
+        self.dd_on.selected_value = x["opname"]
+      if x["bft"] != "(None)":
+        self.dd_bft.selected_value = x["bft"]
+      if x["weight"] != "(None)":
+        self.tb_cw.text = x["weight"]
+      if x["lat"] != "(None)":
+        self.save_lat = x["lat"]
+      if x["lon"] != "(None)":
+        self.save_lon = x["lon"]
+      if x["date"] != "(None)":
+        self.save_date = x["date"]
+      if x["time"] != "(None)":
+        self.save_date = x["date"]
+      self.btn_collect.enabled = False
+      self.btn_upload.enabled = True
+      
   def tb_cs_id_change(self, **event_args):
     """This method is called when the text in this text box is edited"""
     pass
