@@ -123,7 +123,7 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
     self.log_time.visible = True 
     self.logged_date.visible = True 
     self.logged_time.visible = True 
-    self.btn_savesig.enabled = False
+    self.btn_collect.enabled = False
     self.btn_upload.enabled = True 
 
   def file_loader_1_change(self, file, **event_args):
