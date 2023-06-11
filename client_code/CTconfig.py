@@ -9,7 +9,7 @@ from anvil import alert
 from anvil_extras.storage import local_storage
 import re as re
 
-__maintenance_mode = True   # False is normal setting
+__maintenance_mode = False   # False is normal setting
 __offline_mode = True   # Default state of app is offline_mode = True (running local to the device with no Internet connection)
 
 __regex_date = r"\d{4}\.\d\d\.\d\d"    # Regular expression for date format (example: 2023.03.15)

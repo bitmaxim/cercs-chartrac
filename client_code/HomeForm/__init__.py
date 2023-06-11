@@ -30,16 +30,16 @@ class HomeForm(HomeFormTemplate):
       alert("All Features Locked During Maintenance Mode")
     else:
       self.link_login_logout.visible = True
-      self.link_status.visible = True
+      # self.link_status.visible = True
       self.dd_sp.items = CTconfig.get_op_phases()
-      if not CTconfig.set_cached_user(None) or not CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)"):
-        if CTconfig.get_current_user_email() != "(None)":
-          home_form.link_login_logout.icon = "fa:sign-out"
-          home_form.link_login_logout.tooltip = "Logout"
-        if not CTconfig.require_logged_in_online():
-          alert("Uninitialized Status - You Must Log In To Initialize The App")
-      time.sleep(5)
-      navigat.go_status()
+      # if not CTconfig.set_cached_user(None) or not CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)"):
+      #   if CTconfig.get_current_user_email() != "(None)":
+      #     home_form.link_login_logout.icon = "fa:sign-out"
+      #     home_form.link_login_logout.tooltip = "Logout"
+      #   if not CTconfig.require_logged_in_online():
+      #     alert("Uninitialized Status - You Must Log In To Initialize The App")
+      # time.sleep(5)
+      # navigat.go_status()
   
   def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -75,6 +75,18 @@ class HomeForm(HomeFormTemplate):
     self.call_js('hideSidebarIfModal')
     navigat.go_biochar_siting()
 
+  def setup_ven(self):
+    self.link_oo.text = "Senderos FabStoves 2022 La Mucuy"
+    self.link_oo.icon = "fa:folder-open"
+    self.link_ds_0.text = "Lucimar Pérez"
+    self.link_ds_0.visible = True
+    self.link_ds_1.text = "Zenovia Toro"
+    self.link_ds_1.visible = True
+    self.link_ds_2.text = "Nereida Cardoza"
+    self.link_ds_2.visible = True
+    self.link_login_logout.visible = True
+    navigat.go_charcoal_collection()
+
   def click_login_logout(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
@@ -83,6 +95,17 @@ class HomeForm(HomeFormTemplate):
       alert("Attempting to sign out")
       CTconfig.logout_current_user()
       self.set_account_state(None)
+      self.link_login_logout.icon = "fa:sign-in"
+      self.cp_content.clear()
+      self.link_oo.text = "Open Operation"
+      self.link_oo.icon = "fa:folder"
+      self.link_ds_0.text = "(Blank)"
+      self.link_ds_0.visible = False
+      self.link_ds_1.text = "(Blank)"
+      self.link_ds_1.visible = False
+      self.link_ds_2.text = "(Blank)"
+      self.link_ds_2.visible = False
+      navigat.go_splash()
     else:
       cached_user_email = CTconfig.get_current_user_email()
       alert(cached_user_email)
@@ -95,11 +118,13 @@ class HomeForm(HomeFormTemplate):
           cached_user_email = CTconfig.get_current_user_email()
           alert(cached_user_email)
           self.link_login_logout.icon = "fa:sign-out"
-          navigat.go_charcoal_collection()
+          self.setup_ven()
+          # navigat.go_charcoal_collection()
       else:
         alert(cached_user_email)
         self.link_login_logout.icon = "fa:sign-out"
-        navigat.go_charcoal_collection()
+        self.setup_ven()
+        # navigat.go_charcoal_collection()
       # We know at this point that a cached user exists and the device is either offline or the currently cached user is logged in and the device is online
       # user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
       # CTconfig.set_cached_user(user)
