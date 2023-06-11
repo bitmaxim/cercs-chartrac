@@ -15,8 +15,8 @@ from ..QRScannerComponent import QRScannerComponent
 
 class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   fn = ""
-  save_lat = "8"
-  save_lon = "8"
+  save_lat = ""
+  save_lon = ""
   save_date = ""
   save_time = ""
   def __init__(self, **properties):
