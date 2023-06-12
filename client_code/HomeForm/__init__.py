@@ -46,6 +46,8 @@ class HomeForm(HomeFormTemplate):
     if CTconfig.is_maintenance_mode():
       alert("All Features Locked During Maintenance Mode")
     else:
+      alert("CERCS™ CharTrac Account Holders Must Be Logged In Before Accessing App Status Options")
+      return
       navigat.go_status()
 
   def link_oo_click(self, **event_args):
@@ -53,7 +55,8 @@ class HomeForm(HomeFormTemplate):
     if CTconfig.is_maintenance_mode():
       alert("All Features Locked During Maintenance Mode")
     else:
-      pass
+      if self.link_oo.icon == "fa:folder":
+        alert("CERCS™ CharTrac Account Holders Must Be Logged In Before Opening An Operation")
       # navigat.go_status()
 
   def dd_sp_change(self, **event_args):
@@ -89,6 +92,8 @@ class HomeForm(HomeFormTemplate):
 
   def click_login_logout(self, **event_args):
     self.call_js('hideSidebarIfModal')
+    alert("Access To CERCS™ CharTrac Is Unavailable Until Late Monday Afternoon (12 June 2023)")
+    return
     if CTconfig.is_maintenance_mode():
       alert("Account Login/Logout Features Disabled During Maintenance Mode")
     elif self.link_login_logout.icon == "fa:sign-out":
