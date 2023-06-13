@@ -47,6 +47,7 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
       elif ord == "3":
         self.lb_on.text = home_form.link_ds_2.text
         self.lb_cs_id.text = "A273"
+      self.dd_bft.selected_value = "Coconut Shell Pieces"
     CTconfig.set_ord_cmpt(ord, self)
     if ord != "1":
       self.card_1.visible = False

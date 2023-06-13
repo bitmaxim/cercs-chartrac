@@ -92,8 +92,8 @@ class HomeForm(HomeFormTemplate):
 
   def click_login_logout(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    alert("Access To CERCS™ CharTrac Is Unavailable Until Tuesday (13 June 2023)")
-    return
+    # alert("Access To CERCS™ CharTrac Is Unavailable Until Tuesday (13 June 2023)")
+    # return
     if CTconfig.is_maintenance_mode():
       alert("Account Login/Logout Features Disabled During Maintenance Mode")
     elif self.link_login_logout.icon == "fa:sign-out":
