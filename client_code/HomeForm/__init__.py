@@ -46,7 +46,7 @@ class HomeForm(HomeFormTemplate):
     if CTconfig.is_maintenance_mode():
       alert("All Features Locked During Maintenance Mode")
     else:
-      alert("CERCS™ CharTrac Account Holders Must Be Logged In Before Accessing App Status Options")
+      alert("This feature is not available at this time.")
       return
       navigat.go_status()
 
@@ -112,6 +112,8 @@ class HomeForm(HomeFormTemplate):
       self.link_ds_2.visible = False
       navigat.go_splash()
     else:
+      if not CTconfig.set_cached_user(None):
+        alert("No user in cache")
       cached_user_email = CTconfig.get_current_user_email()
       # alert(cached_user_email)
       # if there is no cached user, then the device user must log in to select/initialize a project for offline data collection
@@ -121,12 +123,12 @@ class HomeForm(HomeFormTemplate):
           return
         else:
           cached_user_email = CTconfig.get_current_user_email()
-          alert(cached_user_email)
+          # alert(cached_user_email)
           self.link_login_logout.icon = "fa:sign-out"
           self.setup_ven()
           # navigat.go_charcoal_collection()
       else:
-        alert(cached_user_email)
+        # alert(cached_user_email)
         self.link_login_logout.icon = "fa:sign-out"
         self.setup_ven()
         # navigat.go_charcoal_collection()
