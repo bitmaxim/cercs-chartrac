@@ -23,6 +23,7 @@ import re as re
 cc_store = indexed_db.create_store('ccdata')
 
 class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
+  save_fn = ""
   save_cc = "Daniel Velásquez"
   save_lat = ""
   save_lon = ""
@@ -33,21 +34,22 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
     self.init_components(**properties)
     
     ord = CTconfig.get_ord()
-    if ord in local_storage:
-      cs_id = local_storage[ord]
-      self.load_saved_data(self, cs_id)
-    else:
-      home_form = CTconfig.get_home_form()
-      if ord == "1":
-        self.lb_on.text = home_form.link_ds_0.text
-        self.lb_cs_id.text = "A087"
-      elif ord == "2":
-        self.lb_on.text = home_form.link_ds_1.text
-        self.lb_cs_id.text = "A285"
-      elif ord == "3":
-        self.lb_on.text = home_form.link_ds_2.text
-        self.lb_cs_id.text = "A273"
-      self.dd_bft.selected_value = "Coconut Shell Pieces"
+    # if ord in local_storage:
+    #   cs_id = local_storage[ord]
+    cs_id = "A000"
+    self.load_saved_data(cs_id)
+    # else:
+    home_form = CTconfig.get_home_form()
+    if ord == "1":
+      self.lb_on.text = home_form.link_ds_0.text
+      self.lb_cs_id.text = "A087"
+    elif ord == "2":
+      self.lb_on.text = home_form.link_ds_1.text
+      self.lb_cs_id.text = "A285"
+    elif ord == "3":
+      self.lb_on.text = home_form.link_ds_2.text
+      self.lb_cs_id.text = "A273"
+    # self.dd_bft.selected_value = "Coconut Shell Pieces"
     CTconfig.set_ord_cmpt(ord, self)
     if ord != "1":
       self.card_1.visible = False
@@ -115,19 +117,60 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
 
   def btn_upload_click(self, **event_args):
     """This method is called when the button is clicked"""
-    data_access.add_ven("RT / HH", self.save_lat, self.save_lon, self.dd_dc.selected_value, self.lb_on.text, self.tb_cs_id.text, self.dd_bft.selected_value, self.tb_cw.text, self.image_1.source, self.fn, self.save_date, self.save_time)
+    data_access.add_ven("RT / HH", self.save_lat, self.save_lon, self.save_cc, self.lb_on.text, self.lb_cs_id.text, self.dd_bft.selected_value, self.tb_cw.text, self.image_1.source, self.save_fn, self.save_date, self.save_time)
+    ord = CTconfig.get_ord()
+    if ord == "1":
+      del local_storage['date1']
+      del local_storage['time1']
+      del local_storage['lat1']
+      del local_storage['lon1']
+      del local_storage['bft1']
+      del local_storage['cw1']
+      del cc_store['pic1']
+    elif ord == "2":
+      del local_storage['date2']
+      del local_storage['time2']
+      del local_storage['lat2']
+      del local_storage['lon2']
+      del local_storage['bft2']
+      del local_storage['cw2']
+      del cc_store['pic2']
+    elif ord == "3":
+      del local_storage['date3']
+      del local_storage['time3']
+      del local_storage['lat3']
+      del local_storage['lon3']
+      del local_storage['bft3']
+      del local_storage['cw3']
+      del cc_store['pic3']
     self.btn_upload.enabled = False
   
   def btn_collect_click(self, **event_args):
     """This method is called when the button is clicked"""
-    self.dd_rt_hh.enabled = False
-    self.dd_dc.enabled = False
-    self.tb_cs_id.enabled = False
+    # self.dd_rt_hh.enabled = False
+    # self.dd_dc.enabled = False
+    # self.tb_cs_id.enabled = False
     self.dd_bft.enabled = False
     self.save_date = self.logged_date.text
     self.save_time = self.logged_time.text
     self.save_lat = self.lat.text
     self.save_lon = self.lng.text
+    ord = CTconfig.get_ord()
+    if ord == "1":
+      local_storage['date1'] = self.save_date
+      local_storage['time1'] = self.save_time
+      local_storage['lat1'] = self.save_lat
+      local_storage['lon1'] = self.save_lon
+    elif ord == "2":
+      local_storage['date2'] = self.save_date
+      local_storage['time2'] = self.save_time
+      local_storage['lat2'] = self.save_lat
+      local_storage['lon2'] = self.save_lon
+    elif ord == "3":
+      local_storage['date3'] = self.save_date
+      local_storage['time3'] = self.save_time
+      local_storage['lat3'] = self.save_lat
+      local_storage['lon3'] = self.save_lon
     self.tb_cw.enabled = False
     self.file_loader_1.enabled = False
     self.log_date.visible = True 
@@ -140,10 +183,17 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   def file_loader_1_change(self, file, **event_args):
     """This method is called when a new file is loaded into this FileLoader"""
     if file:
-      self.fn = file.name
+      self.save_fn = file.name
       trimmed_img = anvil.image.generate_thumbnail(file, 800)
       self.image_1.visible = True
       self.image_1.source = trimmed_img
+      ord = CTconfig.get_ord()
+      if ord  == "1":
+        cc_store['pic1'] = trimmed_img.get_bytes()
+      elif ord == "2":
+        cc_store['pic2'] = trimmed_img.get_bytes()
+      elif ord == "3":
+        cc_store['pic3'] = trimmed_img.get_bytes()
       # self.item['ImageName'] = fn
       # self.item['Image'] = trimmed_img
     # s = f"The file's name is: {file.name}"
@@ -157,24 +207,81 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
     # self.image_1.source = self.file_loader_1.file
 
   def load_saved_data(self, cs_id):
-    if cs_id in cc_store:
-      x = cc_store[cs_id]
-      if x["opname"] != "(None)":
-        self.dd_on.selected_value = x["opname"]
-      if x["bft"] != "(None)":
-        self.dd_bft.selected_value = x["bft"]
-      if x["weight"] != "(None)":
-        self.tb_cw.text = x["weight"]
-      if x["lat"] != "(None)":
-        self.save_lat = x["lat"]
-      if x["lon"] != "(None)":
-        self.save_lon = x["lon"]
-      if x["date"] != "(None)":
-        self.save_date = x["date"]
-      if x["time"] != "(None)":
-        self.save_date = x["date"]
-      self.btn_collect.enabled = False
-      self.btn_upload.enabled = True
+    # if cs_id in cc_store:
+    #   x = cc_store[cs_id]
+    #   if x["opname"] != "(None)":
+    #     self.dd_on.selected_value = x["opname"]
+    #   if x["bft"] != "(None)":
+    #     self.dd_bft.selected_value = x["bft"]
+    #   if x["weight"] != "(None)":
+    #     self.tb_cw.text = x["weight"]
+    #   if x["lat"] != "(None)":
+    #     self.save_lat = x["lat"]
+    #   if x["lon"] != "(None)":
+    #     self.save_lon = x["lon"]
+    #   if x["date"] != "(None)":
+    #     self.save_date = x["date"]
+    #   if x["time"] != "(None)":
+    #     self.save_date = x["date"]
+    ord = CTconfig.get_ord()
+    if ord == "1":
+      if "date1" in local_storage:
+        self.save_date = local_storage['date1']
+        self.btn_collect.enabled = False
+        self.btn_upload.enabled = True
+      if "time1" in local_storage:
+        self.save_time = local_storage['time1']
+      if "lat1" in local_storage:
+        self.save_lat = local_storage['lat1']
+      if "lon1" in local_storage:
+        self.save_lon = local_storage['lon1']
+      if "bft1" in local_storage:
+        self.dd_bft.selected_value = local_storage['bft1']
+      if "cw1" in local_storage:
+        self.tb_cw.text = local_storage['cw1']
+      if "pic1" in cc_store:
+        file_contents = cc_store['pic1']
+        pic_media = anvil.BlobMedia(content_type="image/jpg", content=file_contents, name="pic1.jpg")
+        self.image_1.source = pic_media
+    elif ord == "2":
+      if "date2" in local_storage:
+        self.save_date = local_storage['date2']
+        self.btn_collect.enabled = False
+        self.btn_upload.enabled = True
+      if "time2" in local_storage:
+        self.save_time = local_storage['time2']
+      if "lat2" in local_storage:
+        self.save_lat = local_storage['lat2']
+      if "lon2" in local_storage:
+        self.save_lon = local_storage['lon2']
+      if "bft2" in local_storage:
+        self.dd_bft.selected_value = local_storage['bft2']
+      if "cw2" in local_storage:
+        self.tb_cw.text = local_storage['cw2']
+      if "pic2" in cc_store:
+        file_contents = cc_store['pic2']
+        pic_media = anvil.BlobMedia(content_type="image/jpg", content=file_contents, name="pic2.jpg")
+        self.image_1.source = pic_media
+    elif ord == "3":
+      if "date3" in local_storage:
+        self.save_date = local_storage['date3']
+        self.btn_collect.enabled = False
+        self.btn_upload.enabled = True
+      if "time3" in local_storage:
+        self.save_time = local_storage['time3']
+      if "lat3" in local_storage:
+        self.save_lat = local_storage['lat3']
+      if "lon3" in local_storage:
+        self.save_lon = local_storage['lon3']
+      if "bft3" in local_storage:
+        self.dd_bft.selected_value = local_storage['bft3']
+      if "cw3" in local_storage:
+        self.tb_cw.text = local_storage['cw3']
+      if "pic3" in cc_store:
+        file_contents = cc_store['pic3']
+        pic_media = anvil.BlobMedia(content_type="image/jpg", content=file_contents, name="pic3.jpg")
+        self.image_1.source = pic_media
+    
       
   def tb_cs_id_change(self, **event_args):
     """This method is called when the text in this text box is edited"""
@@ -187,6 +294,39 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   def tb_cs_id_pressed_enter(self, **event_args):
     """This method is called when the user presses Enter in this text box"""
     pass
+
+  def dd_bft_change(self, **event_args):
+    ord = CTconfig.get_ord()
+    if ord == "1":
+      local_storage['bft1'] = self.dd_bft.selected_value
+    elif ord == "2":
+      local_storage['bft2'] = self.dd_bft.selected_value
+    elif ord == "3":
+      local_storage['bft3'] = self.dd_bft.selected_value
+
+  def tb_cw_lost_focus(self, **event_args):
+    ord = CTconfig.get_ord()
+    # alert("Weight Box Lost Focus; Storing for Ord = {ord} Weight = {self.tb_cw.text}")
+    if ord == "1":
+      local_storage['cw1'] = self.tb_cw.text
+    elif ord == "2":
+      local_storage['cw2'] = self.tb_cw.text
+    elif ord == "3":
+      local_storage['cw3'] = self.tb_cw.text
+
+  def tb_cw_pressed_enter(self, **event_args):
+    ord = CTconfig.get_ord()
+    # alert("Weight Box Pressed Enter; Storing for Ord = {ord} Weight = {self.tb_cw.text}")
+    if ord == "1":
+      local_storage['cw1'] = self.tb_cw.text
+    elif ord == "2":
+      local_storage['cw2'] = self.tb_cw.text
+    elif ord == "3":
+      local_storage['cw3'] = self.tb_cw.text
+
+      
+
+
 
 
 

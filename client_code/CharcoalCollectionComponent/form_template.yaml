@@ -85,6 +85,7 @@ components:
         include_placeholder: true
       name: dd_bft
       layout_properties: {row: TINDYM, width_xs: 8, col_xs: 2, width: 616.667}
+      event_bindings: {change: dd_bft_change}
     - type: TextBox
       properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: Enter Scale Reading (kg),
         border: solid red 2px, enabled: true, foreground: '', visible: true, text: '',
@@ -92,7 +93,7 @@ components:
         italic: false, background: '', bold: false, underline: false}
       name: tb_cw
       layout_properties: {row: BMRSHH, width_xs: 8, col_xs: 2, width: 616.667}
-      event_bindings: {}
+      event_bindings: {lost_focus: tb_cw_lost_focus, change: tb_cw_change, pressed_enter: tb_cw_pressed_enter}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: red,
         visible: false, text: '', font_size: null, font: '', spacing_above: small,
@@ -136,9 +137,9 @@ components:
       layout_properties: {row: KVDUJF, width_xs: 10, col_xs: 1, width: 942}
     - type: Button
       properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: false, text: COLLECT, font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: ''}
+        foreground: '', visible: true, text: COLLECT, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
       name: btn_collect
       layout_properties: {row: JYYPPV, width_xs: 6, col_xs: 3, width: 458}
       event_bindings: {click: btn_collect_click}
