@@ -16,10 +16,14 @@ from anvil_extras.storage import local_storage
 from anvil_extras.storage import indexed_db
 import re as re
 
+# create_store() is a classmethod that takes a store_name
+# it will create another store object inside the browsers IndexedDB
+# or return the store object if it already exists
+# the cc_store acts as dictionary like object
 cc_store = indexed_db.create_store('ccdata')
 
 class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
-  fn = ""
+  save_cc = "Daniel Velásquez"
   save_lat = ""
   save_lon = ""
   save_date = ""
@@ -27,21 +31,26 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    self.dd_dc.selected_value = "Daniel Velásquez"
+    
     ord = CTconfig.get_ord()
     if ord in local_storage:
       cs_id = local_storage[ord]
       self.load_saved_data(self, cs_id)
+    else:
+      home_form = CTconfig.get_home_form()
+      if ord == "1":
+        self.lb_on.text = home_form.link_ds_0.text
+        self.lb_cs_id.text = "A087"
+      elif ord == "2":
+        self.lb_on.text = home_form.link_ds_1.text
+        self.lb_cs_id.text = "A285"
+      elif ord == "3":
+        self.lb_on.text = home_form.link_ds_2.text
+        self.lb_cs_id.text = "A273"
     CTconfig.set_ord_cmpt(ord, self)
     if ord != "1":
       self.card_1.visible = False
-    home_form = CTconfig.get_home_form()
-    if ord == "1":
-      self.lb_on.text = home_form.link_ds_0.text
-    elif ord == "2":
-      self.lb_on.text = home_form.link_ds_1.text
-    elif ord == "3":
-      self.lb_on.text = home_form.link_ds_2.text
+    
     # self.repeating_panel_1.items = app_tables.signatures.search()
     # Any code you write here will run when the form opens.
     # self.me_marker = None
