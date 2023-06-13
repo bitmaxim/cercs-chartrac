@@ -81,11 +81,11 @@ class HomeForm(HomeFormTemplate):
   def setup_ven(self):
     self.link_oo.text = "Senderos FabStoves 2022 La Mucuy"
     self.link_oo.icon = "fa:folder-open"
-    self.link_ds_0.text = "Lucimar Pérez"
+    self.link_ds_0.text = "Lucymar Pérez"
     self.link_ds_0.visible = True
     self.link_ds_1.text = "Zenovia Toro"
     self.link_ds_1.visible = True
-    self.link_ds_2.text = "Nereida Cardoza"
+    self.link_ds_2.text = "Nereyda Barrios"
     self.link_ds_2.visible = True
     self.link_login_logout.visible = True
     navigat.go_charcoal_collection()
