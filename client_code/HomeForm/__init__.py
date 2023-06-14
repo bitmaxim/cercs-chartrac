@@ -46,7 +46,7 @@ class HomeForm(HomeFormTemplate):
     if CTconfig.is_maintenance_mode():
       alert("All Features Locked During Maintenance Mode")
     else:
-      alert("This feature is not available at this time.")
+      alert("Access To CERCS™ CharTrac Is Unavailable During Upgrade Operations")
       return
       navigat.go_status()
 
@@ -92,8 +92,8 @@ class HomeForm(HomeFormTemplate):
 
   def click_login_logout(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    # alert("Access To CERCS™ CharTrac Is Unavailable Until Wednesday (14 June 2023)")
-    # return
+    alert("Access To CERCS™ CharTrac Is Unavailable During Upgrade Operations")
+    return
     if CTconfig.is_maintenance_mode():
       alert("Account Login/Logout Features Disabled During Maintenance Mode")
     elif self.link_login_logout.icon == "fa:sign-out":
