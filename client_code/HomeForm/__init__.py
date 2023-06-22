@@ -110,6 +110,7 @@ class HomeForm(HomeFormTemplate):
       self.link_ds_1.visible = False
       self.link_ds_2.text = "(Blank)"
       self.link_ds_2.visible = False
+      # data_access.logout()
       navigat.go_splash()
     else:
       if not CTconfig.set_cached_user(None):
@@ -137,13 +138,6 @@ class HomeForm(HomeFormTemplate):
       # CTconfig.set_cached_user(user)
       # self.set_account_state(user)
       # navigat.go_status()
-  
-  def click_logout(self, **event_args):
-    self.call_js('hideSidebarIfModal')
-    anvil.users.logout()
-    self.set_account_state(None)
-    data_access.logout()
-    navigat.go_splash()
     
   def set_active_nav(self, state):
     # self.link_charcoal_production.role = 'selected' if state == 'charcoalproduction' else None

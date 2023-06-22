@@ -29,9 +29,8 @@ from QRScannerComponent import QRScannerComponent
 from RegisterHHComponent import RegisterHHComponent
 
 def go_charcoal_production():
-    
-    set_title("Charcoal Productiom")
-    set_active_nav('charcoalproduction')
+    # set_title("Charcoal Productiom")
+    # set_active_nav('charcoalproduction')
     user = CTconfig.require_account()
     if not user:
       go_splash()
@@ -44,9 +43,8 @@ def go_charcoal_production():
       form.load_component(CharcoalProductionComponent())
 
 def go_charcoal_collection():
-    
-    set_title("Charcoal Collection")
-    set_active_nav('charcoalcollection')
+    # set_title("Charcoal Collection")
+    # set_active_nav('charcoalcollection')
     
     # user = CTconfig.require_account()
     # if not user:
@@ -67,38 +65,34 @@ def go_charcoal_collection():
     CTconfig.set_ord("1")
 
 def go_qr_scan():
-  set_title("Scan Barcode")
-  set_active_nav('scanbarcode')
+  # set_title("Scan Barcode")
+  # set_active_nav('scanbarcode')
   form = CTconfig.get_home_form()
   form.load_component(QRScannerComponent(), 1)
 
 def go_register_hh():
-  set_title("Register HH")
-  set_active_nav('registerhh')
+  # set_title("Register HH")
+  # set_active_nav('registerhh')
   form = CTconfig.get_home_form()
   form.load_component(RegisterHHComponent())
 
-def go_charcoal_storage():
-    
-    set_title("Charcoal Storage")
-    set_active_nav('charcoalstorage')
-    
-    user = CTconfig.require_account()
-    if not user:
-      go_splash()
-      return
-    elif user['is_restricted'] == True:
-      form = CTconfig.get_home_form()
-      form.load_component(RestrictedAccessComponent())
-    else:
-      form = CTconfig.get_home_form()
-      form.load_component(CharcoalStorageComponent())
+def go_charcoal_storage(): 
+  # set_title("Charcoal Storage")
+  # set_active_nav('charcoalstorage')
+  user = CTconfig.require_account()
+  if not user:
+    go_splash()
+    return
+  elif user['is_restricted'] == True:
+    form = CTconfig.get_home_form()
+    form.load_component(RestrictedAccessComponent())
+  else:
+    form = CTconfig.get_home_form()
+    form.load_component(CharcoalStorageComponent())
 
 def go_biochar_activation():
-    
-    set_title("Biochar Activation")
-    set_active_nav('biocharactivation')
-    
+    # set_title("Biochar Activation")
+    # set_active_nav('biocharactivation')
     user = CTconfig.require_account()
     if not user:
       go_splash()
