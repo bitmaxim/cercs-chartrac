@@ -27,7 +27,9 @@ class StatusComponent(StatusComponentTemplate):
     # self.lb_project_loaded.visible = False
     # user = data_access.the_user()
     # navigat.go_qr_scan()
-    return
+    pass
+
+  def continue_show():
     cached_user_email = CTconfig.get_current_user_email()
     # if there is no cached user, then the device user must log in to select/initialize a project for offline data collection
     if cached_user_email == "(None)":
@@ -310,11 +312,11 @@ class StatusComponent(StatusComponentTemplate):
 
   def link_sml_click(self, **event_args):
     if self.link_sml.role == "selected":
-      self.link_sml.text = " Show My Location"
+      self.link_sml.text = " SHOW MY LOCATION"
       self.link_sml.role = "default"
       self.gps.remove_from_parent()
     else:
-      self.link_sml.text = " Close My Location"
+      self.link_sml.text = " CLOSE MY LOCATION"
       self.link_sml.role = "selected"
       self.gps = GPSComponent()
       self.add_component(self.gps)
@@ -337,6 +339,11 @@ class StatusComponent(StatusComponentTemplate):
 
   def btn_register_hh_click(self, **event_args):
     navigat.go_register_hh()
+
+  def link_demo_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    alert("Demonstration Mode Available Soon")
+
 
 
 

@@ -46,8 +46,8 @@ class HomeForm(HomeFormTemplate):
     if CTconfig.is_maintenance_mode():
       alert("All Features Locked During Maintenance Mode")
     else:
-      alert("Access To CERCS™ CharTrac Is Unavailable During Upgrade Operations")
-      return
+      # alert("Access To CERCS™ CharTrac Is Unavailable During Upgrade Operations")
+      # return
       navigat.go_status()
 
   def link_oo_click(self, **event_args):
