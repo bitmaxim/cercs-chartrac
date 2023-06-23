@@ -1,6 +1,7 @@
 container:
   type: ColumnPanel
   properties: {col_widths: '{}'}
+  data_bindings: []
 components:
 - type: ColumnPanel
   properties: {role: card, col_widths: '{}'}
@@ -14,6 +15,14 @@ components:
       underline: false, icon: ''}
     name: label_1
     layout_properties: {grid_position: 'DDLFOT,JAAEFG'}
+  - type: Button
+    properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: SCAN, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: button_1
+    layout_properties: {grid_position: 'TBRSMJ,DTFHGT'}
+    event_bindings: {click: button_1_click}
   - type: TextBox
     properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Scan ID,
       border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
