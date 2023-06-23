@@ -56,7 +56,10 @@ class HomeForm(HomeFormTemplate):
       alert("All Features Locked During Maintenance Mode")
     else:
       if self.link_oo.icon == "fa:folder":
-        alert("Account Holders Must Be Logged In Before Opening An Operation")
+        if not CTconfig.is_current_user_restricted():
+          alert("Projects Momentarily Locked During App Upgrade")
+        else:
+          alert("Account Holders Must Be Logged In Before Opening An Operation")
       # navigat.go_status()
 
   def dd_sp_change(self, **event_args):
@@ -126,12 +129,12 @@ class HomeForm(HomeFormTemplate):
           cached_user_email = CTconfig.get_current_user_email()
           # alert(cached_user_email)
           self.link_login_logout.icon = "fa:sign-out"
-          self.setup_ven()
+          # self.setup_ven()
           # navigat.go_charcoal_collection()
       else:
         # alert(cached_user_email)
         self.link_login_logout.icon = "fa:sign-out"
-        self.setup_ven()
+        # self.setup_ven()
         # navigat.go_charcoal_collection()
       # We know at this point that a cached user exists and the device is either offline or the currently cached user is logged in and the device is online
       # user = anvil.users.login_with_form(show_signup_option=False,allow_cancel=True)
