@@ -56,11 +56,14 @@ class HomeForm(HomeFormTemplate):
       alert("All Features Locked During Maintenance Mode")
     else:
       if self.link_oo.icon == "fa:folder":
-        if not CTconfig.is_current_user_restricted():
-          alert("Projects Momentarily Locked During App Upgrade")
-        else:
+        cached_user_email = CTconfig.get_current_user_email()
+        if cached_user_email == "(None)":
           alert("Account Holders Must Be Logged In Before Opening An Operation")
-      # navigat.go_status()
+        else:
+          if CTconfig.is_current_user_restricted():
+            alert("Projects Momentarily Locked During App Upgrade")
+          else:
+            navigat.go_status()
 
   def dd_sp_change(self, **event_args):
     alert("Operation Phase Selections Will Be Available After Onboarding Tasks Are Completed")
@@ -126,7 +129,7 @@ class HomeForm(HomeFormTemplate):
           navigat.go_splash()
           return
         else:
-          cached_user_email = CTconfig.get_current_user_email()
+          # cached_user_email = CTconfig.get_current_user_email()
           # alert(cached_user_email)
           self.link_login_logout.icon = "fa:sign-out"
           # self.setup_ven()
