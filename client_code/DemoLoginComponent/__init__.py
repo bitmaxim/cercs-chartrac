@@ -37,3 +37,13 @@ class DemoLoginComponent(DemoLoginComponentTemplate):
   def button_1_click(self, x):
     """This method is called when the button is clicked"""
     self.text_box_1.text = x
+    self.btn_scan_cc_id.text = x
+    self.btn_scan_cc_id.icon = "fa:check"
+    self.btn_scan_cc_id.foreground = "green"
+    self.btn_scan_cc_id.background = "white"
+    # self.btn_scan_cc_id.enabled = False
+
+  def btn_scan_cc_id_click(self, **event_args):
+    self.q_rscanner_component_1.btn_scan_click(self.button_1_click)
+    # self.text_box_1.visible = True
+
