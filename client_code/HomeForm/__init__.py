@@ -56,7 +56,7 @@ class HomeForm(HomeFormTemplate):
       alert("All Features Locked During Maintenance Mode")
     else:
       if self.link_oo.icon == "fa:folder":
-        alert("CERCS™ CharTrac Account Holders Must Be Logged In Before Opening An Operation")
+        alert("Account Holders Must Be Logged In Before Opening An Operation")
       # navigat.go_status()
 
   def dd_sp_change(self, **event_args):
@@ -92,8 +92,8 @@ class HomeForm(HomeFormTemplate):
 
   def click_login_logout(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    alert("Access To CERCS™ CharTrac Is Unavailable During Upgrade Operations")
-    return
+    # alert("Access To CERCS™ CharTrac Is Unavailable During Upgrade Operations")
+    # return
     if CTconfig.is_maintenance_mode():
       alert("Account Login/Logout Features Disabled During Maintenance Mode")
     elif self.link_login_logout.icon == "fa:sign-out":
