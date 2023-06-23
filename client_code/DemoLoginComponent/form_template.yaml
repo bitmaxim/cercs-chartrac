@@ -22,4 +22,8 @@ components:
     name: text_box_1
     layout_properties: {grid_position: 'IWFMTK,GTMZUI'}
     event_bindings: {focus: text_box_1_focus}
+- type: form:QRScannerComponent
+  properties: {}
+  name: q_rscanner_component_1
+  layout_properties: {grid_position: 'WMIXPW,ZEGCPU'}
 is_package: true
