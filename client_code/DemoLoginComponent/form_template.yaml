@@ -23,46 +23,74 @@ components:
     - type: Button
       properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
         foreground: '', visible: true, text: SCAN CC ID, font_size: null, font: '20',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        spacing_above: small, icon_align: left, spacing_below: none, italic: false,
         background: '', bold: true, underline: false, icon: ''}
       name: btn_scan_cc_id
-      layout_properties: {row: LSKGJJ, width_xs: 6, col_xs: 3, width: 428}
+      layout_properties: {row: LSKGJJ, width_xs: 8, col_xs: 2, width: 580.667}
       event_bindings: {click: btn_scan_cc_id_click}
     - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ENTER CC ID,
-        border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-        font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false}
-      name: text_box_1
-      layout_properties: {grid_position: 'IWFMTK,GTMZUI', row: FVTPWL, width_xs: 6,
-        col_xs: 3, width: 428}
-      event_bindings: {focus: text_box_1_focus}
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' VALIDATION
+          CODE', border: solid red 2px, enabled: true, foreground: '', visible: false,
+        text: '', font_size: null, font: '', spacing_above: none, type: text, spacing_below: none,
+        italic: false, background: '', bold: false, underline: false}
+      name: tb_vc
+      layout_properties: {grid_position: 'IWFMTK,GTMZUI', row: FVTPWL, width_xs: 10,
+        col_xs: 1, width: 729.333}
+      event_bindings: {change: tb_vc_change}
     - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ENTER FIRST NAME,
-        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-        font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false}
-      name: text_box_1_copy
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' ENTER
+          FIRST NAME', border: '', enabled: true, foreground: '', visible: false,
+        text: '', font_size: null, font: '', spacing_above: none, type: text, spacing_below: none,
+        italic: false, background: '', bold: false, underline: false}
+      name: tb_fn
       layout_properties:
         col_widths: {}
         grid_position: LROLJB,CEBLPG
         row: ZEHMGG
-        width_xs: 8
-        col_xs: 2
-        width: 428
+        width_xs: 12
+        col_xs: 0
+        width: 886
     - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ENTER LAST NAME,
-        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-        font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false}
-      name: text_box_1_copy_2
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' ENTER
+          LAST NAME', border: '', enabled: true, foreground: '', visible: false, text: '',
+        font_size: null, font: '', spacing_above: none, type: text, spacing_below: none,
+        italic: false, background: '', bold: false, underline: false}
+      name: tb_ln
       layout_properties:
         col_widths: {}
         grid_position: DXZQPK,KWJBVI
         row: NTTNOD
-        width_xs: 8
-        col_xs: 2
-        width: 580.667
+        width_xs: 12
+        col_xs: 0
+        width: 886
+    - type: TextBox
+      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' ENTER
+          EMAIL ADDRESS', border: '', enabled: true, foreground: '', visible: false,
+        text: '', font_size: null, font: '', spacing_above: none, type: email, spacing_below: none,
+        italic: false, background: '', bold: false, underline: false}
+      name: tb_ea
+      layout_properties:
+        col_widths: {}
+        grid_position: XIKRQF,MCRCOZ
+        row: CUPPEW
+        width_xs: 12
+        col_xs: 0
+        width: 886
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: red,
+        visible: false, text: '', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: 'fa:exclamation-triangle'}
+      name: lbl_submit
+      layout_properties: {row: YUFQIP, width_xs: 12, col_xs: 0, width: 886}
+    - type: Button
+      properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: false, text: SUBMIT, font_size: null, font: '', spacing_above: none,
+        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: btn_submit
+      layout_properties: {row: QWYUWV, width_xs: 6, col_xs: 3, width: 428}
+      event_bindings: {click: btn_submit_click}
 - type: form:QRScannerComponent
   properties: {}
   name: q_rscanner_component_1
