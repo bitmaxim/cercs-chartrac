@@ -19,8 +19,9 @@ class DemoLoginComponent(DemoLoginComponentTemplate):
     # Any code you write here will run before the form opens.
 
   def text_box_1_focus(self, **event_args):
-    # self.q_rscanner_component_1.btn_scan_click()
-    self.text_box_1.text = self.q_rscanner_component_1.rcode
+    self.q_rscanner_component_1.btn_scan_click(self.button_1_click)
+    # self.q_rscanner_component_1.btn_scan.visible = True
+    # self.text_box_1.text = self.q_rscanner_component_1.rcode
 
   def onScanSuccess_py(self, result):
     alert('Py ' + result)
@@ -33,6 +34,6 @@ class DemoLoginComponent(DemoLoginComponentTemplate):
 #    """This method is called when the HTML panel is shown on the screen"""
 #   self.cal
 
-  def button_1_click(self, **event_args):
+  def button_1_click(self, x):
     """This method is called when the button is clicked"""
-    self.text_box_1.text = self.q_rscanner_component_1.rcode
+    self.text_box_1.text = x
