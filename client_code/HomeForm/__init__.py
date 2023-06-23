@@ -162,8 +162,10 @@ class HomeForm(HomeFormTemplate):
 
   def load_component(self, cmpt, ord):
     if ord < 2:
-      self.cp_content.clear()
-    self.cp_content.add_component(cmpt)
+      # self.cp_content.clear()
+      self.content_panel.clear()
+    # self.cp_content.add_component(cmpt)
+    self.content_panel.add_component(cmpt)
 
   def set_id(self, id):
     self.idt = id

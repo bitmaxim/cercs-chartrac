@@ -29,7 +29,7 @@ class StatusComponent(StatusComponentTemplate):
     # navigat.go_qr_scan()
     pass
 
-  def continue_show():
+  def continue_show(self):
     cached_user_email = CTconfig.get_current_user_email()
     # if there is no cached user, then the device user must log in to select/initialize a project for offline data collection
     if cached_user_email == "(None)":
@@ -343,6 +343,9 @@ class StatusComponent(StatusComponentTemplate):
   def link_demo_click(self, **event_args):
     """This method is called when the link is clicked"""
     # alert("Demonstration Mode Available Soon")
+    home_form = CTconfig.get_home_form()
+    home_form.link_status.visible = False
+    home_form.link_login_logout.visible = False
     navigat.go_demo_login()
 
 

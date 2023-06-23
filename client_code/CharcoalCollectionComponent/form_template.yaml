@@ -7,13 +7,13 @@ components:
     wrap_on: mobile, col_spacing: medium, spacing_above: none, col_widths: '{}', spacing_below: none,
     background: ''}
   name: card_1
-  layout_properties: {grid_position: 'KAAEXB,NDNZGX'}
+  layout_properties: {grid_position: 'KAAEXB,NDNZGX', full_width_row: true}
   components:
   - type: GridPanel
     properties: {spacing_above: none, spacing_below: none, background: '', foreground: '',
       border: '', visible: true, role: null, tooltip: ''}
     name: grid_panel_1
-    layout_properties: {grid_position: 'BOITRG,AONCAM'}
+    layout_properties: {grid_position: 'BOITRG,AONCAM', full_width_row: true}
     components:
     - type: Label
       properties: {role: text, align: center, tooltip: '', border: '', foreground: 'theme:White',
@@ -55,14 +55,14 @@ components:
         spacing_below: none, italic: false, background: '', bold: true, underline: false,
         icon: ''}
       name: lb_on
-      layout_properties: {row: QSHMGY, width_xs: 6, col_xs: 3, width: 458}
+      layout_properties: {row: QSHMGY, width_xs: 8, col_xs: 2, width: 458}
     - type: Label
       properties: {role: text, align: center, tooltip: '', border: '', foreground: black,
         visible: true, text: '', font_size: 18, font: '', spacing_above: none, icon_align: left,
         spacing_below: small, italic: false, background: yellow, bold: true, underline: false,
         icon: ''}
       name: lb_cs_id
-      layout_properties: {row: KOJMFX, width_xs: 4, col_xs: 4, width: 295.333}
+      layout_properties: {row: KOJMFX, width_xs: 6, col_xs: 3, width: 295.333}
     - type: DropDown
       properties:
         role: null
@@ -84,7 +84,7 @@ components:
         underline: false
         include_placeholder: true
       name: dd_bft
-      layout_properties: {row: TINDYM, width_xs: 8, col_xs: 2, width: 616.667}
+      layout_properties: {row: TINDYM, width_xs: 10, col_xs: 1, width: 616.667}
       event_bindings: {change: dd_bft_change}
     - type: TextBox
       properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: Enter Scale Reading (kg),
@@ -92,7 +92,7 @@ components:
         font_size: 16, font: '', spacing_above: medium, type: number, spacing_below: small,
         italic: false, background: '', bold: false, underline: false}
       name: tb_cw
-      layout_properties: {row: BMRSHH, width_xs: 8, col_xs: 2, width: 616.667}
+      layout_properties: {row: BMRSHH, width_xs: 10, col_xs: 1, width: 616.667}
       event_bindings: {lost_focus: tb_cw_lost_focus, change: tb_cw_change, pressed_enter: tb_cw_pressed_enter}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: red,
@@ -282,7 +282,7 @@ components:
 - type: form:FOKWWK77MH3NQR7W:Geolocator
   properties: {}
   name: geolocator_1
-  layout_properties: {grid_position: 'HJZCXS,CQQDJP'}
+  layout_properties: {grid_position: 'HJZCXS,CQQDJP', full_width_row: true}
   event_bindings: {update_location: geolocator_1_update_location}
 - type: Label
   properties: {role: subheading, align: center, tooltip: '', border: '', foreground: white,
@@ -290,7 +290,7 @@ components:
     icon_align: left, spacing_below: small, italic: false, background: blue, bold: true,
     underline: false, icon: ''}
   name: label_10
-  layout_properties: {grid_position: 'XNXPMB,IRNOVA'}
+  layout_properties: {grid_position: 'XNXPMB,IRNOVA', full_width_row: true}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: false,
     text: 'ROUTE / HH:', font_size: 16, font: '', spacing_above: small, icon_align: left,
@@ -321,9 +321,11 @@ components:
   name: dd_rt_hh
   layout_properties: {row: QKSMFB, width_xs: 4, col_xs: 6, width: 295.333, grid_position: 'AZJGAY,DRLJPC'}
 - type: ColumnPanel
-  properties: {col_widths: '{}'}
+  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+    spacing_below: small, background: ''}
   name: column_panel_2
-  layout_properties: {grid_position: 'UDCTVG,KNQWSN'}
+  layout_properties: {grid_position: 'UDCTVG,KNQWSN', full_width_row: true}
   components:
   - type: RepeatingPanel
     properties: {role: null, tooltip: '', border: '', foreground: '', items: null,

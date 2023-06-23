@@ -11,7 +11,9 @@ from anvil.tables import app_tables
 from ..QRScannerComponent import QRScannerComponent
 import anvil.js
 import time
+from .. import CTconfig
 from .. import data_access
+from .. import navigat
 
 class DemoLoginComponent(DemoLoginComponentTemplate):
   def __init__(self, **properties):
@@ -32,6 +34,20 @@ class DemoLoginComponent(DemoLoginComponentTemplate):
     
   def onScanError(self, errMsg):
     alert('Py ' + errMsg)
+  
+  def setup_ven(self):
+    home_form = CTconfig.get_home_form()
+    home_form.link_oo.text = "Senderos FabStoves 2022 La Mucuy"
+    home_form.link_oo.icon = "fa:folder-open"
+    home_form.link_ds_0.text = "Lucymar Pérez"
+    home_form.link_ds_0.visible = True
+    home_form.link_ds_1.text = "Zenovia Toro"
+    home_form.link_ds_1.visible = True
+    home_form.link_ds_2.text = "Nereyda Barrios"
+    home_form.link_ds_2.visible = True
+    home_form.link_login_logout.visible = True
+    
+    navigat.go_charcoal_collection()
 
 # def form_show(self, **event_args):
 #    """This method is called when the HTML panel is shown on the screen"""
@@ -110,6 +126,7 @@ class DemoLoginComponent(DemoLoginComponentTemplate):
       self.lbl_submit.visible = True
       self.tb_ea.border = ""
       self.btn_submit.visible = False
-      
+      time.sleep(3)
+      self.setup_ven()
 
 
