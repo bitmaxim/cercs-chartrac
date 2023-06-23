@@ -17,6 +17,17 @@ class DemoLoginComponent(DemoLoginComponentTemplate):
 
     # Any code you write here will run before the form opens.
 
-  def text_box_1_focus(self, **event_args):
-    self.text_box_1.text = self.q_rscanner_component_1.rcode
+def text_box_1_focus(self, **event_args):
+  self.call_js('scanQrCodeHtml5')
+  self.text_box_1.text = self.q_rscanner_component_1.rcode
 
+def onScanSuccess_py(self, result):
+    alert('Py ' + result)
+    # to add code here to return to Home
+    
+def onScanError(self, errMsg):
+    alert('Py ' + errMsg)
+
+# def form_show(self, **event_args):
+#    """This method is called when the HTML panel is shown on the screen"""
+#   self.cal
