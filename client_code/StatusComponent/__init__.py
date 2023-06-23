@@ -342,8 +342,8 @@ class StatusComponent(StatusComponentTemplate):
 
   def link_demo_click(self, **event_args):
     """This method is called when the link is clicked"""
-    alert("Demonstration Mode Available Soon")
-
+    # alert("Demonstration Mode Available Soon")
+    navigat.go_demo_login()
 
 
 

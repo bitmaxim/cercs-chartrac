@@ -27,6 +27,7 @@ from .RestrictedAccessComponent import RestrictedAccessComponent
 from .RegisterComponent import RegisterComponent
 from QRScannerComponent import QRScannerComponent
 from RegisterHHComponent import RegisterHHComponent
+from DemoLoginComponent import DemoLoginComponent
 
 def go_charcoal_production():
     # set_title("Charcoal Productiom")
@@ -74,7 +75,11 @@ def go_register_hh():
   # set_title("Register HH")
   # set_active_nav('registerhh')
   form = CTconfig.get_home_form()
-  form.load_component(RegisterHHComponent())
+  form.load_component(RegisterHHComponent(), 1)
+
+def go_demo_login():
+  form = CTconfig.get_home_form()
+  form.load_component(DemoLoginComponent(), 1)
 
 def go_charcoal_storage(): 
   # set_title("Charcoal Storage")
