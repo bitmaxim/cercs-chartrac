@@ -50,7 +50,7 @@ class DemoLoginComponent(DemoLoginComponentTemplate):
     home_form.link_ds_1.visible = True
     home_form.link_ds_2.text = "Amélie Sauveterre"
     home_form.link_ds_2.visible = True
-    home_form.link_login_logout.visible = True
+    # home_form.link_login_logout.visible = True
     
     navigat.go_charcoal_collection()
 

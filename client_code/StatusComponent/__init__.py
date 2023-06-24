@@ -17,6 +17,8 @@ from .. import CTconfig
 from .. import navigat
 from .. import Store
 from anvil_extras.storage import local_storage
+from anvil_extras.storage import indexed_db
+
 
 class StatusComponent(StatusComponentTemplate):
   def __init__(self, **properties):
@@ -27,7 +29,8 @@ class StatusComponent(StatusComponentTemplate):
     # self.lb_project_loaded.visible = False
     # user = data_access.the_user()
     # navigat.go_qr_scan()
-    pass
+    if not CTconfig.show_demo_option():
+      self.link_demo.visible = False
 
   def continue_show(self):
     cached_user_email = CTconfig.get_current_user_email()
@@ -325,6 +328,7 @@ class StatusComponent(StatusComponentTemplate):
     result = alert(content = "WARNING: THIS DELETES ALL CERCS CHARTRAC DATA ON THIS DEVICE - PROCEED WITH DELETION?", title="", large=True, buttons=[("Yes",True), ("No",False)])
     if result:
       local_storage.clear()
+      indexed_db.clear()
 
   def link_create_user_account_click(self, **event_args):
     """This method is called when the link is clicked"""

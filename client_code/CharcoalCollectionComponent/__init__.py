@@ -33,9 +33,9 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-
+    
     self.save_cc = CTconfig.get_demo_user_fn() + " " + CTconfig.get_demo_user_ln() + " (" + CTconfig.get_demo_user_ea() + ") [" + CTconfig.get_demo_user_cc_id() +"]"
-    alert(self.save_cc)
+    # alert(self.save_cc)
     ord = CTconfig.get_ord()
     # if ord in local_storage:
     #   cs_id = local_storage[ord]
@@ -46,12 +46,24 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
     if ord == "1":
       self.lb_on.text = home_form.link_ds_0.text
       self.lb_cs_id.text = "CU90707"
+      if "ul1" in local_storage:
+        self.dd_bft.visible = False
+        self.btn_check.visible = True
+        self.btn_check.enabled = False
     elif ord == "2":
       self.lb_on.text = home_form.link_ds_1.text
       self.lb_cs_id.text = "CU90709"
+      if "ul2" in local_storage:
+        self.dd_bft.visible = False
+        self.btn_check.visible = True
+        self.btn_check.enabled = False
     elif ord == "3":
       self.lb_on.text = home_form.link_ds_2.text
       self.lb_cs_id.text = "CU90713"
+      if "ul3" in local_storage:
+        self.dd_bft.visible = False
+        self.btn_check.visible = True
+        self.btn_check.enabled = False
     # self.dd_bft.selected_value = "Coconut Shell Pieces"
     CTconfig.set_ord_cmpt(ord, self)
     if ord != "1":
@@ -130,6 +142,7 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
       del local_storage['bft1']
       del local_storage['cw1']
       del cc_store['pic1']
+      local_storage['ul1'] = "True"
     elif ord == "2":
       del local_storage['date2']
       del local_storage['time2']
@@ -138,6 +151,7 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
       del local_storage['bft2']
       del local_storage['cw2']
       del cc_store['pic2']
+      local_storage['ul2'] = "True"
     elif ord == "3":
       del local_storage['date3']
       del local_storage['time3']
@@ -146,7 +160,13 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
       del local_storage['bft3']
       del local_storage['cw3']
       del cc_store['pic3']
+      local_storage['ul3'] = "True"
     self.btn_upload.enabled = False
+    self.dd_bft.visible = False 
+    self.tb_cw.visible = False
+    self.file_loader_1.visible = False
+    self.image_1.visible = False
+    self.btn_upload.visible = False
   
   def btn_collect_click(self, **event_args):
     """This method is called when the button is clicked"""
@@ -197,6 +217,7 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
         cc_store['pic2'] = trimmed_img.get_bytes()
       elif ord == "3":
         cc_store['pic3'] = trimmed_img.get_bytes()
+      self.btn_collect_click()
       # self.item['ImageName'] = fn
       # self.item['Image'] = trimmed_img
     # s = f"The file's name is: {file.name}"
@@ -240,12 +261,16 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
         self.save_lon = local_storage['lon1']
       if "bft1" in local_storage:
         self.dd_bft.selected_value = local_storage['bft1']
+        self.tb_cw.visible = True
       if "cw1" in local_storage:
         self.tb_cw.text = local_storage['cw1']
+        self.file_loader_1.visible = True
+        self.image_1.visible = True
       if "pic1" in cc_store:
         file_contents = cc_store['pic1']
         pic_media = anvil.BlobMedia(content_type="image/jpg", content=file_contents, name="pic1.jpg")
         self.image_1.source = pic_media
+        # self.image_1.visible = True
     elif ord == "2":
       if "date2" in local_storage:
         self.save_date = local_storage['date2']
@@ -259,8 +284,11 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
         self.save_lon = local_storage['lon2']
       if "bft2" in local_storage:
         self.dd_bft.selected_value = local_storage['bft2']
+        self.tb_cw.visible = True
       if "cw2" in local_storage:
         self.tb_cw.text = local_storage['cw2']
+        self.file_loader_1.visible = True
+        self.image_1.visible = True
       if "pic2" in cc_store:
         file_contents = cc_store['pic2']
         pic_media = anvil.BlobMedia(content_type="image/jpg", content=file_contents, name="pic2.jpg")
@@ -278,8 +306,11 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
         self.save_lon = local_storage['lon3']
       if "bft3" in local_storage:
         self.dd_bft.selected_value = local_storage['bft3']
+        self.tb_cw.visible = True
       if "cw3" in local_storage:
         self.tb_cw.text = local_storage['cw3']
+        self.file_loader_1.visible = True
+        self.image_1.visible = True
       if "pic3" in cc_store:
         file_contents = cc_store['pic3']
         pic_media = anvil.BlobMedia(content_type="image/jpg", content=file_contents, name="pic3.jpg")
@@ -306,17 +337,9 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
       local_storage['bft2'] = self.dd_bft.selected_value
     elif ord == "3":
       local_storage['bft3'] = self.dd_bft.selected_value
-
-  def tb_cw_lost_focus(self, **event_args):
-    ord = CTconfig.get_ord()
-    # alert("Weight Box Lost Focus; Storing for Ord = {ord} Weight = {self.tb_cw.text}")
-    if ord == "1":
-      local_storage['cw1'] = self.tb_cw.text
-    elif ord == "2":
-      local_storage['cw2'] = self.tb_cw.text
-    elif ord == "3":
-      local_storage['cw3'] = self.tb_cw.text
-
+    self.tb_cw.visible = True
+  
+  
   def tb_cw_pressed_enter(self, **event_args):
     ord = CTconfig.get_ord()
     # alert("Weight Box Pressed Enter; Storing for Ord = {ord} Weight = {self.tb_cw.text}")
@@ -326,7 +349,24 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
       local_storage['cw2'] = self.tb_cw.text
     elif ord == "3":
       local_storage['cw3'] = self.tb_cw.text
+    self.file_loader_1.visible = True 
+    self.image_1.visible = True 
 
+  def tb_cw_focus(self, **event_args):
+    """This method is called when the TextBox gets focus"""
+    self.btn_check.visible = True 
+
+  def btn_check_click(self, **event_args):
+    ord = CTconfig.get_ord()
+    # alert("Weight Box Lost Focus; Storing for Ord = {ord} Weight = {self.tb_cw.text}")
+    if ord == "1":
+      local_storage['cw1'] = self.tb_cw.text
+    elif ord == "2":
+      local_storage['cw2'] = self.tb_cw.text
+    elif ord == "3":
+      local_storage['cw3'] = self.tb_cw.text
+    self.file_loader_1.visible = True 
+    self.image_1.visible = True 
       
 
 

@@ -88,12 +88,20 @@ components:
       event_bindings: {change: dd_bft_change}
     - type: TextBox
       properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: Enter Scale Reading (kg),
-        border: solid red 2px, enabled: true, foreground: '', visible: true, text: '',
+        border: solid red 2px, enabled: true, foreground: '', visible: false, text: '',
         font_size: 16, font: '', spacing_above: medium, type: number, spacing_below: small,
         italic: false, background: '', bold: false, underline: false}
       name: tb_cw
-      layout_properties: {row: BMRSHH, width_xs: 10, col_xs: 1, width: 616.667}
-      event_bindings: {lost_focus: tb_cw_lost_focus, change: tb_cw_change, pressed_enter: tb_cw_pressed_enter}
+      layout_properties: {row: BMRSHH, width_xs: 10, col_xs: 1, width: 1007.67}
+      event_bindings: {change: tb_cw_change, pressed_enter: tb_cw_pressed_enter, focus: tb_cw_focus}
+    - type: Button
+      properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
+        foreground: green, visible: false, text: '', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: 'fa:check'}
+      name: btn_check
+      layout_properties: {row: NSPFCU, width_xs: 4, col_xs: 4, width: 386.656}
+      event_bindings: {click: btn_check_click}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: red,
         visible: false, text: '', font_size: null, font: '', spacing_above: small,
@@ -112,7 +120,7 @@ components:
         enabled: true
         files: []
         foreground: white
-        visible: true
+        visible: false
         text: TAKE PHOTO
         font_size: null
         font: ''
@@ -127,21 +135,21 @@ components:
         multiple: false
         icon: fa:camera
       name: file_loader_1
-      layout_properties: {row: HSAQQM, width_xs: 12, col_xs: 0, width: 946}
+      layout_properties: {row: HSAQQM, width_xs: 12, col_xs: 0, width: 1601.33}
       event_bindings: {change: file_loader_1_change}
     - type: Image
       properties: {role: null, vertical_align: center, height: 312, tooltip: '', border: solid red 2px,
-        foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
+        foreground: '', visible: false, display_mode: shrink_to_fit, spacing_above: small,
         source: '', spacing_below: small, background: '', horizontal_align: center}
       name: image_1
-      layout_properties: {row: KVDUJF, width_xs: 10, col_xs: 1, width: 942}
+      layout_properties: {row: KVDUJF, width_xs: 10, col_xs: 1, width: 1325.44}
     - type: Button
       properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: COLLECT, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+        foreground: '', visible: false, text: COLLECT, font_size: null, font: '',
+        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: ''}
       name: btn_collect
-      layout_properties: {row: JYYPPV, width_xs: 6, col_xs: 3, width: 458}
+      layout_properties: {row: JYYPPV, width_xs: 6, col_xs: 3, width: 785.667}
       event_bindings: {click: btn_collect_click}
     - type: Button
       properties: {role: secondary-color, align: center, tooltip: '', border: '',
