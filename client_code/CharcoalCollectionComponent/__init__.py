@@ -33,7 +33,8 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    
+
+    x = CTconfig.check_demo_user()
     self.save_cc = CTconfig.get_demo_user_fn() + " " + CTconfig.get_demo_user_ln() + " (" + CTconfig.get_demo_user_ea() + ") [" + CTconfig.get_demo_user_cc_id() +"]"
     # alert(self.save_cc)
     ord = CTconfig.get_ord()
@@ -166,6 +167,9 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
     self.tb_cw.visible = False
     self.file_loader_1.visible = False
     self.image_1.visible = False
+    self.btn_upload.visible = False
+    self.btn_check.enabled = False
+    self.btn_check.visible = True 
     self.btn_upload.visible = False
   
   def btn_collect_click(self, **event_args):
