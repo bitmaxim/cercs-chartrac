@@ -14,13 +14,18 @@ import time
 from .. import CTconfig
 from .. import data_access
 from .. import navigat
+from anvil_extras.storage import local_storage
+from datetime import datetime, timezone
 
 class DemoLoginComponent(DemoLoginComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-
     self.valid_ids = ["CC90501", "CC90503", "CC90505", "CC90507", "CC90509", "CC90513", "CC90515", "CC90517", "CC90519", "CC90701"]
+
+  def form_show(self, **event_args):
+    if CTconfig.check_demo_user():
+      self.setup_ven()
 
   def text_box_1_focus(self, **event_args):
     # self.q_rscanner_component_1.btn_scan_click(self.set_cc_id)
@@ -37,13 +42,13 @@ class DemoLoginComponent(DemoLoginComponentTemplate):
   
   def setup_ven(self):
     home_form = CTconfig.get_home_form()
-    home_form.link_oo.text = "Senderos FabStoves 2022 La Mucuy"
+    home_form.link_oo.text = "Demonstration"
     home_form.link_oo.icon = "fa:folder-open"
-    home_form.link_ds_0.text = "Lucymar Pérez"
+    home_form.link_ds_0.text = "Maria Pérez"
     home_form.link_ds_0.visible = True
-    home_form.link_ds_1.text = "Zenovia Toro"
+    home_form.link_ds_1.text = "Christine Cole"
     home_form.link_ds_1.visible = True
-    home_form.link_ds_2.text = "Nereyda Barrios"
+    home_form.link_ds_2.text = "Amélie Sauveterre"
     home_form.link_ds_2.visible = True
     home_form.link_login_logout.visible = True
     
@@ -126,6 +131,18 @@ class DemoLoginComponent(DemoLoginComponentTemplate):
       self.lbl_submit.visible = True
       self.tb_ea.border = ""
       self.btn_submit.visible = False
+      now = datetime.now(timezone.utc)
+      txtdate = now.strftime("%Y-%m-%d")
+      txttime = now.strftime("%H:%M:%S")
+      self.demo_user = {}
+      self.demo_user["last_login_date"] = txtdate
+      self.demo_user['last_login_time'] = txttime
+      self.demo_user["user_fn"] = self.tb_fn.text
+      self.demo_user["user_ln"] = self.tb_ln.text
+      self.demo_user["user_ea"] = self.tb_ea.text
+      self.demo_user["cc_id"] = self.btn_scan_cc_id.text
+      # alert(self.demo_user)
+      local_storage["demouser"] = self.demo_user
       time.sleep(3)
       self.setup_ven()
 

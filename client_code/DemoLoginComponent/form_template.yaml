@@ -2,6 +2,7 @@ container:
   type: ColumnPanel
   properties: {col_widths: '{}'}
   data_bindings: []
+  event_bindings: {show: form_show}
 components:
 - type: ColumnPanel
   properties: {role: card, col_widths: '{}'}

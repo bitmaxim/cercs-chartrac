@@ -25,6 +25,7 @@ cc_store = indexed_db.create_store('ccdata')
 class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   save_fn = ""
   save_cc = "Daniel Velásquez"
+  
   save_lat = ""
   save_lon = ""
   save_date = ""
@@ -32,7 +33,9 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    
+
+    self.save_cc = CTconfig.get_demo_user_fn() + " " + CTconfig.get_demo_user_ln() + " (" + CTconfig.get_demo_user_ea() + ") [" + CTconfig.get_demo_user_cc_id() +"]"
+    alert(self.save_cc)
     ord = CTconfig.get_ord()
     # if ord in local_storage:
     #   cs_id = local_storage[ord]
@@ -42,13 +45,13 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
     home_form = CTconfig.get_home_form()
     if ord == "1":
       self.lb_on.text = home_form.link_ds_0.text
-      self.lb_cs_id.text = "A087"
+      self.lb_cs_id.text = "CU90707"
     elif ord == "2":
       self.lb_on.text = home_form.link_ds_1.text
-      self.lb_cs_id.text = "A285"
+      self.lb_cs_id.text = "CU90709"
     elif ord == "3":
       self.lb_on.text = home_form.link_ds_2.text
-      self.lb_cs_id.text = "A273"
+      self.lb_cs_id.text = "CU90713"
     # self.dd_bft.selected_value = "Coconut Shell Pieces"
     CTconfig.set_ord_cmpt(ord, self)
     if ord != "1":

@@ -22,6 +22,7 @@ __op_phases = [("Charcoal Production", 0), ("Charcoal Storage", 1), ("Biochar Ac
 __logged_in_user = None   # This is set to a single row of the Anvil Users table
 __current_user = { "first_name" : "(None)", "last_name" : "(None)", "email" : "(None)", "is_developer" : False, "is_restricted" : True }
 __current_op = { "op_id" : "(None)", "op_name" : "(None)", "op_type_id" : "(None)", "op_type_desc" : "(None)", "data_collector_email" : "(None)", "data_collector_role" : "(None)" }
+__demo_user = {}
 
 __def_list = []
 __current_card = -1
@@ -229,6 +230,49 @@ def logout_current_user():
       __current_user = { "first_name" : "(None)", "last_name" : "(None)", "email" : "(None)", "is_developer" : False, "is_restricted" : True }
       __current_op = { "op_id" : "(None)", "op_name" : "(None)", "op_type_id" : "(None)", "op_type_desc" : "(None)", "data_collector_email" : "(None)", "data_collector_role" : "(None)" }
       anvil.users.logout()
+
+def check_demo_user():
+  global __demo_user
+  
+  if "demouser" in local_storage:
+    __demo_user = local_storage["demouser"]
+    alert(__demo_user)
+    return True
+  else:
+    # alert("none")
+    return False
+
+def get_demo_user_fn():
+  global __demo_user
+
+  if "user_fn" in __demo_user:
+    return(__demo_user["user_fn"])
+  else:
+    return("(None)")
+
+def get_demo_user_ln():
+  global __demo_user
+
+  if "user_ln" in __demo_user:
+    return(__demo_user["user_ln"])
+  else:
+    return("(None)")
+
+def get_demo_user_ea():
+  global __demo_user
+
+  if "user_ea" in __demo_user:
+    return(__demo_user["user_ea"])
+  else:
+    return("(None)")
+
+def get_demo_user_cc_id():
+  global __demo_user
+
+  if "cc_id" in __demo_user:
+    return(__demo_user["cc_id"])
+  else:
+    return("(None)")
 
 def set_cached_user(anvil_user):
   global __current_user
