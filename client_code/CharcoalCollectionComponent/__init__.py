@@ -133,7 +133,7 @@ class CharcoalCollectionComponent(CharcoalCollectionComponentTemplate):
 
   def btn_upload_click(self, **event_args):
     """This method is called when the button is clicked"""
-    data_access.add_ven("RT / HH", self.save_lat, self.save_lon, self.save_cc, self.lb_on.text, self.lb_cs_id.text, self.dd_bft.selected_value, self.tb_cw.text, self.image_1.source, self.save_fn, self.save_date, self.save_time)
+    data_access.add_ven("DEMO", self.save_lat, self.save_lon, self.save_cc, self.lb_on.text, self.lb_cs_id.text, self.dd_bft.selected_value, self.tb_cw.text, self.image_1.source, self.save_fn, self.save_date, self.save_time)
     ord = CTconfig.get_ord()
     if ord == "1":
       del local_storage['date1']
