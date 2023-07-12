@@ -334,23 +334,12 @@ class StatusComponent(StatusComponentTemplate):
     """This method is called when the link is clicked"""
     pass
 
-  def link_sml_copy_2_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    pass
-
   def btn_cc_click(self, **event_args):
     navigat.go_charcoal_collection()
 
   def btn_register_hh_click(self, **event_args):
     navigat.go_register_hh()
 
-  def link_demo_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    # alert("Demonstration Mode Available Soon")
-    home_form = CTconfig.get_home_form()
-    home_form.link_status.visible = False
-    home_form.link_login_logout.visible = False
-    navigat.go_demo_login()
 
 
 

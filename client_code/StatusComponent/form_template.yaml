@@ -243,20 +243,6 @@ components:
         width: 946
     - type: Link
       properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-        visible: false, text: ' REGISTER', font_size: null, wrap_on: mobile, font: '',
-        col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-        spacing_below: none, italic: false, background: '', bold: false, underline: false,
-        icon: 'fa:pencil'}
-      name: link_1_copy_2
-      layout_properties:
-        col_widths: {}
-        grid_position: SJQMXG,NKSSHI
-        row: PUJAJP
-        width_xs: 11
-        col_xs: 1
-        width: 809.667
-    - type: Link
-      properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: ' SHOW MY LOCATION', font_size: null, wrap_on: mobile,
         font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '{}',
         spacing_below: small, italic: false, background: '', bold: false, underline: false,
@@ -282,19 +268,18 @@ components:
       event_bindings: {click: link_ecd_click}
     - type: Link
       properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: ' ENTER DEMO MODE', font_size: null, wrap_on: mobile,
-        font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '',
-        spacing_below: small, italic: false, background: '', bold: false, underline: false,
-        icon: 'fa:star'}
-      name: link_demo
+        visible: false, text: ' REGISTER', font_size: null, wrap_on: mobile, font: '',
+        col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
+        spacing_below: none, italic: false, background: '', bold: false, underline: false,
+        icon: 'fa:pencil'}
+      name: link_1_copy_2
       layout_properties:
         col_widths: {}
-        grid_position: MWXWQB,KYRCUJ
-        row: EYYFMO
+        grid_position: SJQMXG,NKSSHI
+        row: EVSNYH
         width_xs: 11
         col_xs: 1
         width: 809.667
-      event_bindings: {click: link_demo_click}
 - type: ColumnPanel
   properties: {role: card, tooltip: '', border: '', foreground: '', visible: false,
     wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
