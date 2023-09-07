@@ -701,6 +701,10 @@ db_schema:
     - name: PFORM6
       admin_ui: {width: 200}
       type: number
+    - name: OPNAME
+      admin_ui: {order: -1, width: 200}
+      type: link_single
+      target: operations
   operations:
     title: Operations
     client: search
