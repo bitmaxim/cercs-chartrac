@@ -29,17 +29,17 @@ class HomeForm(HomeFormTemplate):
     if CTconfig.is_maintenance_mode():
       alert("All Features Locked During Maintenance Mode")
     else:
-      self.link_login_logout.visible = True
+      # self.link_login_logout.visible = True
       # self.link_status.visible = True
       self.dd_sp.items = CTconfig.get_op_phases()
-      # if not CTconfig.set_cached_user(None) or not CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)"):
-      #   if CTconfig.get_current_user_email() != "(None)":
-      #     home_form.link_login_logout.icon = "fa:sign-out"
-      #     home_form.link_login_logout.tooltip = "Logout"
-      #   if not CTconfig.require_logged_in_online():
-      #     alert("Uninitialized Status - You Must Log In To Initialize The App")
-      # time.sleep(5)
-      # navigat.go_status()
+      if not CTconfig.set_cached_user(None) or not CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)"):
+        if CTconfig.get_current_user_email() != "(None)":
+          self.link_login_logout.icon = "fa:sign-out"
+          self.link_login_logout.tooltip = "Logout"
+        if not CTconfig.require_logged_in_online():
+          alert("Uninitialized Status - You Must Log In To Initialize The App")
+      time.sleep(5)
+      navigat.go_status()
   
   def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
