@@ -26,14 +26,6 @@ class StatusComponent(StatusComponentTemplate):
     self.init_components(**properties)
 
   def form_show(self, **event_args):
-    # self.lb_project_loaded.visible = False
-    # user = data_access.the_user()
-    # navigat.go_qr_scan()
-    
-    if not CTconfig.show_demo_option():
-      self.link_demo.visible = False
-
-  def continue_show(self):
     cached_user_email = CTconfig.get_current_user_email()
     # if there is no cached user, then the device user must log in to select/initialize a project for offline data collection
     if cached_user_email == "(None)":
@@ -84,7 +76,7 @@ class StatusComponent(StatusComponentTemplate):
       return
     else:
       cached_user_email = CTconfig.get_current_user_email()
-      users_table_row = app_tables.users.get(email=cached_user_email)
+      users_table_row = anvil.server.call("get_cached_user_row", cached_user_email)
       if users_table_row is None:
         s = "User [ " + cached_user_email + " ] Not Registered (Error 707)"
         alert(s)

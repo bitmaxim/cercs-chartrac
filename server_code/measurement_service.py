@@ -11,6 +11,10 @@ from anvil.tables import app_tables
 import anvil.server
 
 @anvil.server.callable
+def get_cached_user_row(cached_user_email):
+  return app_tables.users.get(email=cached_user_email)
+
+@anvil.server.callable
 def my_measurements(project):
   # user = anvil.users.get_user()
   if not project:

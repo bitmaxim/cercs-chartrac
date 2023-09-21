@@ -242,13 +242,6 @@ def check_demo_user():
     # alert("none")
     return False
 
-def show_demo_option():
-  if "ul1" in local_storage:
-    if "ul2" in local_storage:
-      if "ul3" in local_storage:
-        return False 
-  return True
-
 def get_demo_user_fn():
   global __demo_user
 
