@@ -61,12 +61,15 @@ class HomeForm(HomeFormTemplate):
           alert("Account Holders Must Be Logged In Before Opening An Operation")
         else:
           if CTconfig.is_current_user_restricted():
-            alert("Projects Momentarily Locked During App Upgrade")
+            alert("Your Account Is Presently Unathorized For This Action")
           else:
             navigat.go_status()
 
   def dd_sp_change(self, **event_args):
-    alert("Operation Phase Selections Will Be Available After Onboarding Tasks Are Completed")
+    op_phase = self.dd_sp.selected_value
+    if op_phase != 0:
+      alert("({CTconfig.__op_phases[op_phase]}) Operation Phase Currently Unavailable")
+      self.dd_sp.selected_value = CTconfig.__op_phases[0]
 
   def click_charcoal_production(self, **event_args):
     self.call_js('hideSidebarIfModal')
@@ -103,21 +106,22 @@ class HomeForm(HomeFormTemplate):
     if CTconfig.is_maintenance_mode():
       alert("Account Login/Logout Features Disabled During Maintenance Mode")
     elif self.link_login_logout.icon == "fa:sign-out":
-      alert("Attempting to sign out")
-      CTconfig.logout_current_user()
-      self.set_account_state(None)
-      self.link_login_logout.icon = "fa:sign-in"
-      self.cp_content.clear()
-      self.link_oo.text = "Open Operation"
-      self.link_oo.icon = "fa:folder"
-      self.link_ds_0.text = "(Blank)"
-      self.link_ds_0.visible = False
-      self.link_ds_1.text = "(Blank)"
-      self.link_ds_1.visible = False
-      self.link_ds_2.text = "(Blank)"
-      self.link_ds_2.visible = False
-      # data_access.logout()
-      navigat.go_splash()
+      c = confirm("Do you wish to log out?")
+      # c will be True if the user clicked 'Yes'CTconfig.logout_current_user()
+      if c is True:
+        self.set_account_state(None)
+        self.link_login_logout.icon = "fa:sign-in"
+        self.cp_content.clear()
+        self.link_oo.text = "Open Operation"
+        self.link_oo.icon = "fa:folder"
+        self.link_ds_0.text = "(Blank)"
+        self.link_ds_0.visible = False
+        self.link_ds_1.text = "(Blank)"
+        self.link_ds_1.visible = False
+        self.link_ds_2.text = "(Blank)"
+        self.link_ds_2.visible = False
+        # data_access.logout()
+        navigat.go_splash()
     else:
       if not CTconfig.set_cached_user(None):
         alert("No user in cache")
