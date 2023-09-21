@@ -45,6 +45,8 @@ class HomeForm(HomeFormTemplate):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
       alert("All Features Locked During Maintenance Mode")
+    elif CTconfig.is_current_user_restricted():
+      alert("Your account is not presently authorized to use this feature.")
     else:
       # alert("Access To CERCS™ CharTrac Is Unavailable During Upgrade Operations")
       # return

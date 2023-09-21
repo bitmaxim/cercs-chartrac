@@ -29,6 +29,7 @@ class StatusComponent(StatusComponentTemplate):
     # self.lb_project_loaded.visible = False
     # user = data_access.the_user()
     # navigat.go_qr_scan()
+    
     if not CTconfig.show_demo_option():
       self.link_demo.visible = False
 
