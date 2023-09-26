@@ -27,7 +27,7 @@ class HomeForm(HomeFormTemplate):
   def form_show(self, **event_args):
     """This method is called when the form is shown on the screen"""
     if CTconfig.is_maintenance_mode():
-      alert("All Features Locked During Maintenance Mode")
+      alert("All Features Locked Pending The New Release")
     else:
       # self.link_login_logout.visible = True
       # self.link_status.visible = True
@@ -44,7 +44,7 @@ class HomeForm(HomeFormTemplate):
   def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
-      alert("All Features Are Locked During Maintenance Mode")
+      alert("All Features Are Locked Momentarily")
     elif CTconfig.is_current_user_restricted():
       alert("Your account is not presently authorized to use this feature.")
     else:
@@ -104,7 +104,7 @@ class HomeForm(HomeFormTemplate):
     # alert("Access To CERCS™ CharTrac Is Unavailable During Upgrade Operations")
     # return
     if CTconfig.is_maintenance_mode():
-      alert("Account Login/Logout Features Disabled During Maintenance Mode")
+      alert("Account Login/Logout Features Disabled Momentarily")
     elif self.link_login_logout.icon == "fa:sign-out":
       c = confirm("Do you wish to log out?")
       # c will be True if the user clicked 'Yes'CTconfig.logout_current_user()
