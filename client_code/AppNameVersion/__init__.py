@@ -17,3 +17,9 @@ class AppNameVersion(AppNameVersionTemplate):
 
     # Any code you write here will run before the form opens.
     self.label_1.text = self.label_1.text + CTconfig.get_app_release_date()
+    if CTconfig.is_g_version():
+      self.label_1.text = self.label_1.text + " [LIMITED G VERSION]"
+      self.label_1.foreground = "red"
+    else:
+      alert("FALSE g version")
+      
