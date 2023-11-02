@@ -20,6 +20,5 @@ class AppNameVersion(AppNameVersionTemplate):
     if CTconfig.is_g_version():
       self.label_1.text = self.label_1.text + " [LIMITED G VERSION]"
       self.label_1.foreground = "red"
-    else:
-      alert("FALSE g version")
+
       
