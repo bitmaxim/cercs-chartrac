@@ -101,8 +101,6 @@ class HomeForm(HomeFormTemplate):
 
   def click_login_logout(self, **event_args):
     self.call_js('hideSidebarIfModal')
-    # alert("Access To CERCS™ CharTrac Is Unavailable During Upgrade Operations")
-    # return
     if CTconfig.is_maintenance_mode():
       alert("Account Login/Logout Features Disabled Momentarily")
     elif self.link_login_logout.icon == "fa:sign-out":
