@@ -34,6 +34,10 @@ class StatusComponent(StatusComponentTemplate):
         return
       else:
         cached_user_email = CTconfig.get_current_user_email()
+    if CTconfig.is_current_user_restricted():
+      alert("Your account is not presently authorized to use this feature.")
+      navigat.go_splash()
+      return
     # We know at this point that a cached user exists and the device is either offline or the currently cached user is logged in and the device is online
     op_cached = CTconfig.set_cached_op("(None)", "(None)", "(None)", "(None)", "(None)", "(None)")
     cached_op_dc_email = CTconfig.get_current_data_collector_email()
@@ -83,7 +87,7 @@ class StatusComponent(StatusComponentTemplate):
         local_storage.pop('user')
         navigat.go_splash()
         return
-      y = [(row['Operation']['OpTitle'], row) for row in app_tables.operationsusers.search(Email=users_table_row)]
+      y = [(row['Operation']['OpTitle'], row) for row in app_tables.operationsusers.search(User=users_table_row)]
       # SORT DD ITEMS BY PROJNAME
       y.sort()
       self.dd_opname.items = y
@@ -332,6 +336,10 @@ class StatusComponent(StatusComponentTemplate):
 
   def btn_register_hh_click(self, **event_args):
     navigat.go_register_hh()
+
+  def link_op_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    pass
 
 
 

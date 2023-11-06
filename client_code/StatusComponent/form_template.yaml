@@ -1,285 +1,218 @@
 container:
   type: ColumnPanel
   properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: never, col_spacing: medium, spacing_above: small, col_widths: '{}', spacing_below: small,
-    background: ''}
+    wrap_on: never, col_spacing: medium, spacing_above: small, col_widths: '{"LMFKDE":2}',
+    spacing_below: small, background: ''}
   event_bindings: {show: form_show}
 components:
+- type: Label
+  properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
+    visible: true, text: STATUS, font_size: 16, font: '', spacing_above: none, icon_align: left,
+    spacing_below: none, italic: false, background: yellow, bold: true, underline: false,
+    icon: ''}
+  name: label_1
+  layout_properties: {grid_position: 'YPGKVK,OBFMOP', full_width_row: true}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: 'Operation: ', font_size: 14, font: '', spacing_above: none, icon_align: left,
+    spacing_below: none, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: lb_lb_opname
+  layout_properties: {grid_position: 'NXIRAR,BTJRXE'}
+- type: GridPanel
+  properties: {spacing_above: none, spacing_below: none, background: '', foreground: '',
+    border: '', visible: true, role: null, tooltip: ''}
+  name: grid_panel_1
+  layout_properties: {grid_position: 'WEUOFD,PGICXA'}
+  components:
+  - name: dd_opname
+    properties: {include_placeholder: true, placeholder: (Select)}
+    type: DropDown
+    layout_properties: {row: RBFVZD, width_xs: 8, col_xs: 4}
+  - type: Label
+    properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: 'Type: ', font_size: 14, font: '', spacing_above: small,
+      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: lb_lb_op_type
+    layout_properties: {row: SADQTA, width_xs: 4, col_xs: 1}
+  - type: Label
+    properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: (None), font_size: 14, font: '', spacing_above: small,
+      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: lb_op_type
+    layout_properties: {row: SADQTA, width_xs: 7, col_xs: 5}
+  - type: Label
+    properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: 'ID:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: lb_lb_op_id
+    layout_properties: {row: TREUDD, width_xs: 4, col_xs: 1}
+  - type: Label
+    properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: (None), font_size: 14, font: '', spacing_above: small,
+      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: lb_op_id
+    layout_properties: {row: TREUDD, width_xs: 7, col_xs: 4}
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: 'Data Collector: ', font_size: 14, font: '', spacing_above: none,
+      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: lb_lb_dc_name
+    layout_properties: {row: YRSILF, width_xs: 4, col_xs: 0}
+  - type: Label
+    properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: (None), font_size: 14, font: '', spacing_above: none, icon_align: left,
+      spacing_below: none, italic: false, background: '', bold: false, underline: false,
+      icon: ''}
+    name: lb_dc_name
+    layout_properties: {row: YRSILF, width_xs: 8, col_xs: 4}
+  - type: Label
+    properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: 'Email: ', font_size: 14, font: '', spacing_above: small,
+      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: lb_lb_dc_email
+    layout_properties: {row: NAIRBM, width_xs: 4, col_xs: 1}
+  - type: Label
+    properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: (None), font_size: 14, font: '', spacing_above: small,
+      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: lb_dc_email
+    layout_properties:
+      col_widths: {}
+      grid_position: GKINDP,FYGIGX
+      row: NAIRBM
+      width_xs: 7
+      col_xs: 5
+      width: 539.333
+  - type: Label
+    properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: 'Role: ', font_size: 14, font: '', spacing_above: small,
+      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: lb_lb_dc_role
+    layout_properties:
+      col_widths: {}
+      grid_position: WTSOGO,XRXZOZ
+      row: AORNKL
+      width_xs: 4
+      col_xs: 1
+      width: 295.333
+  - type: Label
+    properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: (None), font_size: 14, font: '', spacing_above: small,
+      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: lb_dc_role
+    layout_properties: {grid_position: 'WTSOGO,XMBDEY', row: AORNKL, width_xs: 7,
+      col_xs: 5, width: 539.333}
+  - type: Label
+    properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: ALERTS, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: none, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
+    name: label_2_copy_2
+    layout_properties:
+      col_widths: {}
+      grid_position: HSLARL,GECBVL
+      row: IKVBWT
+      width_xs: 12
+      col_xs: 0
+      width: 946
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: white,
+      visible: false, text: ' Upload Offline Data to CERCS', font_size: null, wrap_on: mobile,
+      font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '{}',
+      spacing_below: small, italic: false, background: green, bold: false, underline: false,
+      icon: 'fa:database'}
+    name: link_sdl_copy_3
+    layout_properties:
+      col_widths: {}
+      grid_position: PGALAX,SCCHDW
+      row: HTJBMH
+      width_xs: 11
+      col_xs: 1
+      width: 864.667
+    components: []
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: white,
+      visible: false, text: ' Resolve Data Issues', font_size: null, wrap_on: mobile,
+      font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '',
+      spacing_below: small, italic: false, background: red, bold: false, underline: false,
+      icon: 'fa:database'}
+    name: link_sdl_copy_4
+    layout_properties:
+      col_widths: {}
+      grid_position: KFZNWR,WDIGQT
+      row: AQIAGR
+      width_xs: 11
+      col_xs: 1
+      width: 864.667
+  - type: Label
+    properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: TOOLS, font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: none, italic: false, background: '', bold: true,
+      underline: false, icon: ''}
+    name: label_2_copy_3
+    layout_properties:
+      col_widths: {}
+      grid_position: SACJXM,VGAGTK
+      row: OERIJW
+      width_xs: 12
+      col_xs: 0
+      width: 946
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: ' SHOW MY LOCATION', font_size: null, wrap_on: mobile,
+      font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '{}',
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:map-marker'}
+    name: link_sml
+    layout_properties: {row: QJVQBS, width_xs: 11, col_xs: 1, width: 864.667}
+    event_bindings: {click: link_sml_click}
+    components: []
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: ' ERASE CACHED DATA', font_size: null, wrap_on: mobile,
+      font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '',
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:eraser'}
+    name: link_ecd
+    layout_properties:
+      col_widths: {}
+      grid_position: CKHOII,CWNLUS
+      row: NSJQYT
+      width_xs: 11
+      col_xs: 1
+      width: 809.667
+    event_bindings: {click: link_ecd_click}
+  - type: Link
+    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+      visible: false, text: ' REGISTER', font_size: null, wrap_on: mobile, font: '',
+      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
+      spacing_below: none, italic: false, background: '', bold: false, underline: false,
+      icon: 'fa:pencil'}
+    name: link_1_copy_2
+    layout_properties:
+      col_widths: {}
+      grid_position: SJQMXG,NKSSHI
+      row: EVSNYH
+      width_xs: 11
+      col_xs: 1
+      width: 809.667
 - type: ColumnPanel
-  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
     wrap_on: mobile, col_spacing: medium, spacing_above: none, col_widths: '{}', spacing_below: none,
     background: ''}
   name: card_main
-  layout_properties: {grid_position: 'XQBGUN,LMFKDE'}
-  components:
-  - type: GridPanel
-    properties: {spacing_above: none, spacing_below: none, background: '', foreground: '',
-      border: '', visible: true, role: null, tooltip: ''}
-    name: grid_panel_1
-    layout_properties: {grid_position: 'MPIZUO,SPNQCK'}
-    components:
-    - type: Label
-      properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
-        visible: true, text: STATUS, font_size: 16, font: '', spacing_above: none,
-        icon_align: left, spacing_below: none, italic: false, background: yellow,
-        bold: true, underline: false, icon: ''}
-      name: label_1
-      layout_properties:
-        col_widths: {}
-        grid_position: HUMQEM,DUGLLM
-        row: XOSRDO
-        width_xs: 12
-        col_xs: 0
-        width: 946
-    - type: Link
-      properties: {role: text, url: '', align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: ' OPERATION', font_size: null, wrap_on: mobile, font: '',
-        col_spacing: none, spacing_above: small, icon_align: right, col_widths: '',
-        spacing_below: none, italic: false, background: '', bold: false, underline: false,
-        icon: 'fa:pencil'}
-      name: link_1
-      layout_properties: {row: NXHFTQ, width_xs: 12, col_xs: 0, width: 946}
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Name: ', font_size: 14, font: '', spacing_above: none,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_lb_opname
-      layout_properties:
-        col_widths: {}
-        grid_position: FUAUBV,ELJOEJ
-        row: BZRZBX
-        width_xs: 4
-        col_xs: 1
-        width: 295.333
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: (None), font_size: 14, font: '', spacing_above: none,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_opname
-      layout_properties: {grid_position: 'FUAUBV,XFWDTV', row: BZRZBX, width_xs: 7,
-        col_xs: 5, width: 539.333}
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Type: ', font_size: 14, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_lb_op_type
-      layout_properties:
-        col_widths: {}
-        grid_position: LZMYAU,WDMWXS
-        row: NAZFEM
-        width_xs: 4
-        col_xs: 1
-        width: 295.333
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: (None), font_size: 14, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_op_type
-      layout_properties: {row: NAZFEM, width_xs: 7, col_xs: 5, width: 539.333}
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'ID:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_lb_op_id
-      layout_properties: {row: TREUDD, width_xs: 4, col_xs: 1, width: 132.667}
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: (None), font_size: 14, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_op_id
-      layout_properties:
-        col_widths: {}
-        grid_position: CBIJRK,QGFXRP
-        row: TREUDD
-        width_xs: 7
-        col_xs: 5
-    - type: Link
-      properties: {role: text, url: '', align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: ' DATA COLLECTOR', font_size: null, wrap_on: mobile,
-        font: '', col_spacing: none, spacing_above: small, icon_align: right, col_widths: '',
-        spacing_below: none, italic: false, background: '', bold: false, underline: false,
-        icon: 'fa:pencil'}
-      name: link_1_copy
-      layout_properties:
-        col_widths: {}
-        grid_position: CMQWWN,LNUYKT
-        row: DMWMUS
-        width_xs: 12
-        col_xs: 0
-        width: 946
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Name: ', font_size: 14, font: '', spacing_above: none,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_lb_dc_name
-      layout_properties:
-        col_widths: {}
-        grid_position: ULOBEZ,ANSMQG
-        row: YRSILF
-        width_xs: 4
-        col_xs: 1
-        width: 295.333
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: (None), font_size: 14, font: '', spacing_above: none,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_dc_name
-      layout_properties:
-        col_widths: {}
-        grid_position: WIKODY,JQGZKJ
-        row: YRSILF
-        width_xs: 7
-        col_xs: 5
-        width: 539.333
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Email: ', font_size: 14, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_lb_dc_email
-      layout_properties:
-        col_widths: {}
-        grid_position: IUAVLC,WZTXZL
-        row: NAIRBM
-        width_xs: 4
-        col_xs: 1
-        width: 295.333
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: (None), font_size: 14, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_dc_email
-      layout_properties:
-        col_widths: {}
-        grid_position: GKINDP,FYGIGX
-        row: NAIRBM
-        width_xs: 7
-        col_xs: 5
-        width: 539.333
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Role: ', font_size: 14, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_lb_dc_role
-      layout_properties:
-        col_widths: {}
-        grid_position: WTSOGO,XRXZOZ
-        row: AORNKL
-        width_xs: 4
-        col_xs: 1
-        width: 295.333
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: (None), font_size: 14, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_dc_role
-      layout_properties: {grid_position: 'WTSOGO,XMBDEY', row: AORNKL, width_xs: 7,
-        col_xs: 5, width: 539.333}
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: false, text: ALERTS, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: label_2_copy_2
-      layout_properties:
-        col_widths: {}
-        grid_position: HSLARL,GECBVL
-        row: IKVBWT
-        width_xs: 12
-        col_xs: 0
-        width: 946
-    - type: Link
-      properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: white,
-        visible: false, text: ' Upload Offline Data to CERCS', font_size: null, wrap_on: mobile,
-        font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '{}',
-        spacing_below: small, italic: false, background: green, bold: false, underline: false,
-        icon: 'fa:database'}
-      name: link_sdl_copy_3
-      layout_properties:
-        col_widths: {}
-        grid_position: PGALAX,SCCHDW
-        row: HTJBMH
-        width_xs: 11
-        col_xs: 1
-        width: 864.667
-      components: []
-    - type: Link
-      properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: white,
-        visible: false, text: ' Resolve Data Issues', font_size: null, wrap_on: mobile,
-        font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '',
-        spacing_below: small, italic: false, background: red, bold: false, underline: false,
-        icon: 'fa:database'}
-      name: link_sdl_copy_4
-      layout_properties:
-        col_widths: {}
-        grid_position: KFZNWR,WDIGQT
-        row: AQIAGR
-        width_xs: 11
-        col_xs: 1
-        width: 864.667
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: TOOLS, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: label_2_copy_3
-      layout_properties:
-        col_widths: {}
-        grid_position: SACJXM,VGAGTK
-        row: OERIJW
-        width_xs: 12
-        col_xs: 0
-        width: 946
-    - type: Link
-      properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: ' SHOW MY LOCATION', font_size: null, wrap_on: mobile,
-        font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '{}',
-        spacing_below: small, italic: false, background: '', bold: false, underline: false,
-        icon: 'fa:map-marker'}
-      name: link_sml
-      layout_properties: {row: QJVQBS, width_xs: 11, col_xs: 1, width: 864.667}
-      event_bindings: {click: link_sml_click}
-      components: []
-    - type: Link
-      properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: ' ERASE CACHED DATA', font_size: null, wrap_on: mobile,
-        font: '', col_spacing: medium, spacing_above: none, icon_align: left, col_widths: '',
-        spacing_below: small, italic: false, background: '', bold: false, underline: false,
-        icon: 'fa:eraser'}
-      name: link_ecd
-      layout_properties:
-        col_widths: {}
-        grid_position: CKHOII,CWNLUS
-        row: NSJQYT
-        width_xs: 11
-        col_xs: 1
-        width: 809.667
-      event_bindings: {click: link_ecd_click}
-    - type: Link
-      properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-        visible: false, text: ' REGISTER', font_size: null, wrap_on: mobile, font: '',
-        col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-        spacing_below: none, italic: false, background: '', bold: false, underline: false,
-        icon: 'fa:pencil'}
-      name: link_1_copy_2
-      layout_properties:
-        col_widths: {}
-        grid_position: SJQMXG,NKSSHI
-        row: EVSNYH
-        width_xs: 11
-        col_xs: 1
-        width: 809.667
+  layout_properties: {grid_position: 'XQBGUN,LMFKDE', full_width_row: true}
+  components: []
 - type: ColumnPanel
   properties: {role: card, tooltip: '', border: '', foreground: '', visible: false,
     wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',

@@ -38,8 +38,8 @@ class HomeForm(HomeFormTemplate):
           self.link_login_logout.tooltip = "Logout"
         if not CTconfig.require_logged_in_online():
           alert("Uninitialized Status - You Must Log In To Initialize The App")
-      time.sleep(5)
-      navigat.go_status()
+      # time.sleep(5)
+      # navigat.go_status()
   
   def click_status(self, **event_args):
     self.call_js('hideSidebarIfModal')
