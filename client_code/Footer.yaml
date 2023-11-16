@@ -1,8 +1,8 @@
 container:
   type: HtmlTemplate
   properties: {tooltip: '', background: '', foreground: '', border: '', visible: true,
-    role: null, html: "<center style=\"font-size: 0.9em; color:#888; margin: 3.8em\
+    role: null, html: "<center style=\"font-size: 0.9em; color:#888; margin: 3.2em\
       \ 2em 1em 2em;\">\n  &copy; 2021-2023 <a href=\"https://cercs.org\" target=\"\
-      _blank\">The CERCS Group</a><br>Champaign, Illinois USA\n</center>"}
+      _blank\">The CERCS Group</a><br>Champaign, Illinois, USA\n</center>"}
 components: []
 custom_component: true

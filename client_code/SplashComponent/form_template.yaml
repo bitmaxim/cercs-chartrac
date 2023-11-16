@@ -15,14 +15,14 @@ components:
   properties: {}
   name: app_name_version
   layout_properties: {grid_position: 'FZOCZP,HCRFUC'}
-- type: Spacer
-  properties: {height: 11}
-  name: spacer_1
-  layout_properties: {grid_position: 'KDEWOD,HXTCBE'}
-- type: form:VisitCERCSInfo
+- name: sign_up_info_1
   properties: {}
-  name: visit_cercs_info
-  layout_properties: {grid_position: 'XSPGLR,XZYUJG'}
+  type: form:SignUpInfo
+  layout_properties: {grid_position: 'ZBGJSS,XXIPYF'}
+- name: btn_log_in_out
+  properties: {text: LOG IN, role: raised, spacing_above: large, spacing_below: large}
+  type: Button
+  layout_properties: {grid_position: 'DAHWGL,QIMUZL'}
 - type: form:Footer
   properties: {}
   name: footer

@@ -1,0 +1,14 @@
+container:
+  type: HtmlTemplate
+  properties: {tooltip: '', background: '', foreground: '', border: '', visible: true,
+    role: null, html: '<center style="font-size: 0.9em; color: #888; margin: 1.5em
+      2em 0 2em;">
+
+      This web application is built for<br>biochar and charcoal producers.<br><br>Producers
+      who own or manage<br>a project or commercial operation may<br>visit <a href="https://cercs.app#chartrac"
+      target="_blank">https://cercs.app</a> to sign up and start<br>using CERCS CharTrac
+      today.
+
+      </center>'}
+components: []
+custom_component: true

@@ -1,6 +1,6 @@
 import anvil.server
-import anvil.google.auth, anvil.google.drive
-from anvil.google.drive import app_files
+# import anvil.google.auth, anvil.google.drive
+# from anvil.google.drive import app_files
 import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
@@ -13,10 +13,9 @@ __maintenance_mode = False   # False is normal setting
 __offline_mode = True   # Default state of app is offline_mode = True (running local to the device with no Internet connection)
 
 __regex_date = r"\d{4}\.\d\d\.\d\d"    # Regular expression for date format (example: 2023.03.15)
-__app_g_version = False
-__app_full_version = "2023.11.01"
-__app_release_date = "2023.11.01"
-__cache_format_date = "2023.11.01"
+__app_version = "2.1 (BETA RELEASE)"
+__app_release_date = "2023.11.16"
+__cache_format_date = "2023.11.16"
 
 __home_form = None
 __allow_exceptions = False   # If True, temporarily allow one or more expected Python exceptions to occur without user notification
@@ -37,23 +36,6 @@ __CPC = None
 __num1 = 0
 __num2 = 0
 __num3 = 0
-
-def set_g_version(mode):
-  global __app_g_version
-  global __app_release_date
-  global __app_full_version
-  
-  if mode:
-    __app_g_version = True
-    __app_release_date = "2023.11.04"
-  else:
-    __app_g_version = False
-    __app_release_date = _app_full_version
-
-def is_g_version():
-  global __app_g_version
-
-  return __app_g_version
 
 def set_ord(x):
   global __ord
@@ -94,6 +76,11 @@ def get_ord_cmpt(ord):
 def get_op_phases():
   return __op_phases
 
+def get_app_version():
+  global __app_version
+
+  return __app_version
+
 def get_app_release_date():
   global __app_release_date
 
@@ -112,10 +99,12 @@ def upgrade_cache(devcfdate):
     return True
   
 def check_cache():
+  global __app_version
   global __app_release_date
   global __cache_format_date
   
   cfdate = local_storage.get('cacheformatdate')
+  local_storage.store('appversion', __app_version)
   local_storage.store('appreldate', __app_release_date)
   local_storage.store('cacheformatdate', __cache_format_date)
   if cfdate:

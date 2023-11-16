@@ -1,4 +1,4 @@
-from ._anvil_designer import VisitCERCSInfoTemplate
+from ._anvil_designer import SignUpInfoTemplate
 from anvil import *
 import anvil.server
 import anvil.facebook.auth
@@ -9,7 +9,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 
-class VisitCERCSInfo(VisitCERCSInfoTemplate):
+class SignUpInfo(SignUpInfoTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)

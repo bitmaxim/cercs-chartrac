@@ -1,7 +1,7 @@
 container:
   type: HtmlTemplate
   properties: {tooltip: '', background: '', foreground: '', border: '', visible: true,
-    role: null, html: '<center style="margin: 0.5em 3em 0.5em 3em">
+    role: null, html: '<center style="margin: 0.5em 3em 2.5em 3em">
 
       <span style="font-size: 16px; font-weight: bold;">CERCS&trade; CharTrac</span><br>
 
@@ -11,8 +11,8 @@ container:
   data_bindings: []
 components:
 - type: Label
-  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: 'Release: ', font_size: 12, font: '', spacing_above: none,
+  properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'VERSION: ', font_size: 10, font: '', spacing_above: small,
     icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
     underline: false, icon: ''}
   name: label_1
