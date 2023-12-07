@@ -10,7 +10,7 @@ services:
 - source: /runtime/services/anvil/users.yml
   client_config: {email_from_address: accounts@cercs.io, require_secure_passwords: true,
     share_login_status: true, use_email: true, allow_remember_me: true, allow_signup: true,
-    enable_automatically: false, confirm_email: true, remember_me_days: 30, use_google: false,
+    enable_automatically: false, confirm_email: true, remember_me_days: 365, use_google: false,
     use_facebook: false}
   server_config:
     user_table: users
@@ -36,6 +36,7 @@ services:
 
 
           <p>This link will expire in ten minutes.', subject: Reset your CERCS CharTrac account password}
+    email_from_address: accounts@chartrac.com
 - source: /runtime/services/google.yml
   client_config: {}
   server_config: {}
@@ -52,10 +53,9 @@ startup: {type: module, module: StartUp}
 package_name: CERCS_CharTrac
 allow_embedding: true
 name: CERCS CharTrac
-runtime_options: {version: 2, client_version: '3', server_version: python3-sandbox,
-  server_spec: null}
-metadata: {description: CERCS Charcoal Operations and Data Collection App, logo_img: 'asset:CT300px.png',
-  title: CERCS CharTrac}
+runtime_options: {version: 2, client_version: '3', server_version: python3-full, server_spec: null}
+metadata: {description: CERCS™ Charcoal Operations and Data Collection App, logo_img: 'asset:CT300px.png',
+  title: CERCS™ CharTrac}
 db_schema:
   userduties:
     title: UserDuties
