@@ -23,7 +23,7 @@ class HomeForm(HomeFormTemplate):
   def form_show(self, **event_args):
     """This method is called when the form is shown on the screen"""
     if CTconfig.is_maintenance_mode():
-      alert("All Features Locked Pending The New Release")
+      alert("All Features Locked Pending The Conclusion Of System Maintenance")
     else:
       # self.link_login_logout.visible = True
       # self.link_status.visible = True
