@@ -11,6 +11,7 @@ import re as re
 
 __maintenance_mode = True   # False is normal setting
 __offline_mode = True   # Default state of app is offline_mode = True (running local to the device with no Internet connection)
+__demo_mode = False
 
 __regex_date = r"\d{4}\.\d\d\.\d\d"    # Regular expression for date format (example: 2023.03.15)
 __app_version = "2.1 (BETA RELEASE)"
@@ -36,6 +37,16 @@ __CPC = None
 __num1 = 0
 __num2 = 0
 __num3 = 0
+
+def set_demo_mode(tfvalue):
+  global __demo_mode
+
+  __demo_mode = tfvalue
+
+def is_demo_mode():
+  global __demo_mode
+
+  return __demo_mode
 
 def set_ord(x):
   global __ord

@@ -7,5 +7,8 @@ if __name__ == "__main__":
   CTconfig.check_cache()
   approach = get_url_hash()
   if approach is not None and approach != "":
-    alert(f"Unknown URL Hash: {approach}")
+    if approach == "demo":
+      CTconfig.set_demo_mode(True)
+    else:
+      alert(f"Unknown URL Hash: {approach}")
   open_form('HomeForm')
