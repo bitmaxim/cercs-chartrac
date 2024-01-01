@@ -2,7 +2,7 @@ import anvil.users
 import anvil.server
 from anvil_extras.storage import local_storage
 from datetime import datetime, timezone
-import anvil.facebook.auth
+# import anvil.facebook.auth
 import anvil.google.auth, anvil.google.drive
 from anvil.google.drive import app_files
 import anvil.tables as tables
