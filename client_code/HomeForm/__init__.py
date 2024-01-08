@@ -25,7 +25,7 @@ class HomeForm(HomeFormTemplate):
     if CTconfig.is_demo_mode():
       alert("Demo Mode Active")
     if CTconfig.is_maintenance_mode():
-      alert("All Features Locked Pending The Conclusion Of System Maintenance")
+      # alert("All Features Locked Pending The Conclusion Of System Maintenance")
       self.link_status.visible = False
     else:
       # self.link_login_logout.visible = True
@@ -52,7 +52,7 @@ class HomeForm(HomeFormTemplate):
   def link_oo_click(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
-      alert("All Features Locked During Maintenance Mode")
+      alert("Operation Features Temporarily Suspended - Please Try Again Later")
     else:
       if self.link_oo.icon == "fa:folder":
         cached_user_email = CTconfig.get_current_user_email()
@@ -101,7 +101,7 @@ class HomeForm(HomeFormTemplate):
   def click_login_logout(self, **event_args):
     self.call_js('hideSidebarIfModal')
     if CTconfig.is_maintenance_mode():
-      alert("Account Login/Logout Features Disabled Momentarily")
+      alert("Account Login/Logout Features Temporarily Suspended - Please Try Again Later")
     elif self.link_login_logout.icon == "fa:sign-out":
       c = confirm("Do you wish to log out?")
       # c will be True if the user clicked 'Yes'CTconfig.logout_current_user()

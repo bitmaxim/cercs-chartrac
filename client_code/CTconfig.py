@@ -15,7 +15,7 @@ __demo_mode = False
 
 __regex_date = r"\d{4}\.\d\d\.\d\d"    # Regular expression for date format (example: 2023.03.15)
 __app_version = "2.1 (BETA RELEASE)"
-__app_release_date = "2023.12.15"
+__app_release_date = "2024.01.05"
 __cache_format_date = "2023.12.15"
 
 __home_form = None

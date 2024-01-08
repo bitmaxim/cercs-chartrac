@@ -8,8 +8,8 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
-import CERCS_CharTrac.navigat
-import CERCS_CharTrac.data_access
+# import CERCS_CharTrac.navigat
+# import CERCS_CharTrac.data_access
 from datetime import date, datetime, timezone
 from anvil_extras.storage import local_storage
 from anvil_extras.storage import indexed_db

@@ -53,12 +53,12 @@ services:
   client_config: {}
   server_config: {file_table: files}
 startup: {type: module, module: StartUp}
-package_name: CERCS_CharTrac
+package_name: CharTrac
 allow_embedding: true
-name: CERCS CharTrac
+name: CharTrac
 runtime_options: {version: 2, client_version: '3', server_version: python3-full, server_spec: null}
-metadata: {description: CERCS™ Charcoal Operations and Data Collection App, logo_img: 'asset:CT300px.png',
-  title: CERCS™ CharTrac}
+metadata: {description: An progressive web application for charcoal operations and data collection.,
+  logo_img: 'asset:CT300px.png', title: CharTrac}
 db_schema:
   userduties:
     title: UserDuties

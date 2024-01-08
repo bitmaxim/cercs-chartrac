@@ -9,8 +9,10 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
-import CERCS_CharTrac.navigat
-import CERCS_CharTrac.data_access
+# import CERCS_CharTrac.navigat
+from .. import navigat
+# import CERCS_CharTrac.data_access
+from .. import data_access
 from datetime import date, datetime, timezone
 from ..DEF_CP import DEF_CP
 from .. import CTconfig
