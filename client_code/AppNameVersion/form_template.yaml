@@ -3,7 +3,7 @@ container:
   properties: {tooltip: '', background: '', foreground: '', border: '', visible: true,
     role: null, html: '<center style="margin: 0.5em 3em 2em 3em">
 
-      <span style="font-size: 16px; font-weight: bold;">CharTrac&trade;</span><br>
+      <span style="font-size: 16px; font-weight: bold;">CERCS&trade; CharTrac</span><br>
 
       <span anvil-slot-repeat="default" style="font-size: 12px;"></span>
 
