@@ -11,4 +11,7 @@ if __name__ == "__main__":
       CTconfig.set_demo_mode(True)
     else:
       alert(f"Unknown URL Hash: {approach}")
-  open_form('HomeForm')
+  else:
+    alert("System Update Operations Are Underway. Please Try Again Later.")
+
+  # open_form('HomeForm')
