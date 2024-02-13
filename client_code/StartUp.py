@@ -12,6 +12,5 @@ if __name__ == "__main__":
     else:
       alert(f"Unknown URL Hash: {approach}")
   else:
-    alert("System Update Operations Are Underway. Please Try Again Later.")
-
-  # open_form('HomeForm')
+    open_form('HomeForm')
+    # alert("System Update Operations Are Underway. Please Try Again Later.")
