@@ -1,334 +1,255 @@
-container:
-  type: ColumnPanel
-  properties: {col_widths: '{}'}
 components:
-- type: ColumnPanel
-  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: mobile, col_spacing: medium, spacing_above: none, col_widths: '{}', spacing_below: none,
-    background: ''}
-  name: card_1
-  layout_properties: {grid_position: 'KAAEXB,NDNZGX'}
-  components:
-  - type: GridPanel
-    properties: {spacing_above: none, spacing_below: none, background: '', foreground: '',
-      border: '', visible: true, role: null, tooltip: ''}
-    name: grid_panel_1
-    layout_properties: {grid_position: 'BOITRG,AONCAM'}
-    components:
-    - type: Label
-      properties: {role: text, align: center, tooltip: '', border: '', foreground: 'theme:White',
-        visible: true, text: CHARCOAL COLLECTION, font_size: 16, font: '', spacing_above: none,
-        icon_align: left, spacing_below: none, italic: false, background: 'theme:Primary
-          700', bold: true, underline: false, icon: ''}
+- components:
+  - components:
+    - layout_properties: {col_xs: 0, row: RUKELE, width: 946, width_xs: 12}
       name: label_1
-      layout_properties: {row: RUKELE, width_xs: 12, col_xs: 0, width: 946}
-    - type: Button
-      properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: none,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: 'fa:arrow-left'}
-      name: button_2_copy
-      layout_properties:
+      properties: {align: center, background: 'theme:Primary 700', bold: true, border: '', font: '', font_size: 16, foreground: 'theme:White', icon: '', icon_align: left, italic: false, role: text, spacing_above: none, spacing_below: none, text: CHARCOAL COLLECTION, tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: XHGQFE,HBSJGZ
         row: ACNVFM
-        width_xs: 5
-        col_xs: 0
         width: 376.667
-    - type: Label
-      properties: {role: text, align: center, tooltip: '', border: '', foreground: 'theme:Primary
-          500', visible: true, text: '', font_size: 20, font: '', spacing_above: none,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: 'fa:home'}
+        width_xs: 5
+      name: button_2_copy
+      properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: 'fa:arrow-left', icon_align: left, italic: false, role: raised, spacing_above: none, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+      type: Button
+    - layout_properties: {col_xs: 5, row: ACNVFM, width: 132.667, width_xs: 2}
       name: lb_gps_proximity
-      layout_properties: {row: ACNVFM, width_xs: 2, col_xs: 5, width: 132.667}
-    - type: Button
-      properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: '', font_size: null, font: '', spacing_above: none,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: 'fa:arrow-right'}
+      properties: {align: center, background: '', bold: false, border: '', font: '', font_size: 20, foreground: 'theme:Primary 500', icon: 'fa:home', icon_align: left, italic: false, role: text, spacing_above: none, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 7, row: ACNVFM, width: 376.667, width_xs: 5}
       name: button_2
-      layout_properties: {row: ACNVFM, width_xs: 5, col_xs: 7, width: 376.667}
-    - type: Label
-      properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
-        visible: true, text: '', font_size: 18, font: '', spacing_above: none, icon_align: left,
-        spacing_below: none, italic: false, background: '', bold: true, underline: false,
-        icon: ''}
+      properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: 'fa:arrow-right', icon_align: left, italic: false, role: raised, spacing_above: none, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+      type: Button
+    - layout_properties: {col_xs: 3, row: QSHMGY, width: 458, width_xs: 6}
       name: lb_on
-      layout_properties: {row: QSHMGY, width_xs: 6, col_xs: 3, width: 458}
-    - type: Label
-      properties: {role: text, align: center, tooltip: '', border: '', foreground: black,
-        visible: true, text: '', font_size: 18, font: '', spacing_above: none, icon_align: left,
-        spacing_below: small, italic: false, background: yellow, bold: true, underline: false,
-        icon: ''}
+      properties: {align: center, background: '', bold: true, border: '', font: '', font_size: 18, foreground: '', icon: '', icon_align: left, italic: false, role: text, spacing_above: none, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 4, row: KOJMFX, width: 295.333, width_xs: 4}
       name: lb_cs_id
-      layout_properties: {row: KOJMFX, width_xs: 4, col_xs: 4, width: 295.333}
-    - type: DropDown
+      properties: {align: center, background: yellow, bold: true, border: '', font: '', font_size: 18, foreground: black, icon: '', icon_align: left, italic: false, role: text, spacing_above: none, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+      type: Label
+    - event_bindings: {change: dd_bft_change}
+      layout_properties: {col_xs: 2, row: TINDYM, width: 616.667, width_xs: 8}
+      name: dd_bft
       properties:
-        role: null
         align: center
-        tooltip: ''
-        placeholder: (Select Biomass Type)
-        border: solid red 2px
-        enabled: true
-        foreground: ''
-        items: [Coconut Shell Pieces, Palm Kernel Shells (PKS), Other Fuel]
-        visible: true
-        font_size: 16
-        font: ''
-        spacing_above: small
-        spacing_below: medium
-        italic: false
         background: ''
         bold: false
-        underline: false
-        include_placeholder: true
-      name: dd_bft
-      layout_properties: {row: TINDYM, width_xs: 8, col_xs: 2, width: 616.667}
-      event_bindings: {change: dd_bft_change}
-    - type: TextBox
-      properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: Enter Scale Reading (kg),
-        border: solid red 2px, enabled: true, foreground: '', visible: true, text: '',
-        font_size: 16, font: '', spacing_above: medium, type: number, spacing_below: small,
-        italic: false, background: '', bold: false, underline: false}
-      name: tb_cw
-      layout_properties: {row: BMRSHH, width_xs: 8, col_xs: 2, width: 616.667}
-      event_bindings: {lost_focus: tb_cw_lost_focus, change: tb_cw_change, pressed_enter: tb_cw_pressed_enter}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: red,
-        visible: false, text: '', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: 'fa:exclamation-triangle'}
-      name: lb_cc_message
-      layout_properties: {row: NSPFCU, width_xs: 12, col_xs: 0, width: 946}
-    - type: FileLoader
-      properties:
-        role: null
-        show_state: true
-        align: center
-        tooltip: ''
-        border: ''
-        file_types: null
+        border: solid red 2px
         enabled: true
-        files: []
-        foreground: white
-        visible: true
-        text: TAKE PHOTO
-        font_size: null
         font: ''
-        spacing_above: small
-        icon_align: left
-        spacing_below: small
+        font_size: 16
+        foreground: ''
+        include_placeholder: true
         italic: false
-        file: null
+        items: [Coconut Shell Pieces, Palm Kernel Shells (PKS), Other Fuel]
+        placeholder: (Select Biomass Type)
+        role: null
+        spacing_above: small
+        spacing_below: medium
+        tooltip: ''
+        underline: false
+        visible: true
+      type: DropDown
+    - event_bindings: {change: tb_cw_change, lost_focus: tb_cw_lost_focus, pressed_enter: tb_cw_pressed_enter}
+      layout_properties: {col_xs: 2, row: BMRSHH, width: 616.667, width_xs: 8}
+      name: tb_cw
+      properties: {align: center, background: '', bold: false, border: solid red 2px, enabled: true, font: '', font_size: 16, foreground: '', hide_text: false, italic: false, placeholder: Enter Scale Reading (kg), role: null, spacing_above: medium, spacing_below: small, text: '', tooltip: '', type: number, underline: false, visible: true}
+      type: TextBox
+    - layout_properties: {col_xs: 0, row: NSPFCU, width: 946, width_xs: 12}
+      name: lb_cc_message
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: red, icon: 'fa:exclamation-triangle', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: false}
+      type: Label
+    - event_bindings: {change: file_loader_1_change}
+      layout_properties: {col_xs: 0, row: HSAQQM, width: 946, width_xs: 12}
+      name: file_loader_1
+      properties:
+        align: center
         background: theme:Primary 500
         bold: false
-        underline: false
-        multiple: false
+        border: ''
+        enabled: true
+        file: null
+        file_types: null
+        files: []
+        font: ''
+        font_size: null
+        foreground: white
         icon: fa:camera
-      name: file_loader_1
-      layout_properties: {row: HSAQQM, width_xs: 12, col_xs: 0, width: 946}
-      event_bindings: {change: file_loader_1_change}
-    - type: Image
-      properties: {role: null, vertical_align: center, height: 312, tooltip: '', border: solid red 2px,
-        foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
-        source: '', spacing_below: small, background: '', horizontal_align: center}
+        icon_align: left
+        italic: false
+        multiple: false
+        role: null
+        show_state: true
+        spacing_above: small
+        spacing_below: small
+        text: TAKE PHOTO
+        tooltip: ''
+        underline: false
+        visible: true
+      type: FileLoader
+    - layout_properties: {col_xs: 1, row: KVDUJF, width: 942, width_xs: 10}
       name: image_1
-      layout_properties: {row: KVDUJF, width_xs: 10, col_xs: 1, width: 942}
-    - type: Button
-      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: COLLECT, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {background: '', border: solid red 2px, display_mode: shrink_to_fit, foreground: '', height: 312, horizontal_align: center, role: null, source: '', spacing_above: small, spacing_below: small, tooltip: '', vertical_align: center, visible: true}
+      type: Image
+    - event_bindings: {click: btn_collect_click}
+      layout_properties: {col_xs: 3, row: JYYPPV, width: 458, width_xs: 6}
       name: btn_collect
-      layout_properties: {row: JYYPPV, width_xs: 6, col_xs: 3, width: 458}
-      event_bindings: {click: btn_collect_click}
-    - type: Button
-      properties: {role: secondary-color, align: center, tooltip: '', border: '',
-        enabled: false, foreground: '', visible: true, text: UPLOAD, font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: ''}
+      properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: COLLECT, tooltip: '', underline: false, visible: true}
+      type: Button
+    - event_bindings: {click: btn_upload_click}
+      layout_properties: {col_xs: 3, row: EYKIGS, width: 376.667, width_xs: 6}
       name: btn_upload
-      layout_properties: {row: EYKIGS, width_xs: 6, col_xs: 3, width: 376.667}
-      event_bindings: {click: btn_upload_click}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: false, text: 'Logged Date (UTC):', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {align: center, background: '', bold: false, border: '', enabled: false, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: secondary-color, spacing_above: small, spacing_below: small, text: UPLOAD, tooltip: '', underline: false, visible: true}
+      type: Button
+    - layout_properties: {col_xs: 0, grid_position: 'XWRVSQ,PQWPAG', row: NPPVVM, width: 458, width_xs: 6}
       name: log_date
-      layout_properties: {grid_position: 'XWRVSQ,PQWPAG', row: NPPVVM, width_xs: 6,
-        col_xs: 0, width: 458}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: false, text: '', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: 'Logged Date (UTC):', tooltip: '', underline: false, visible: false}
+      type: Label
+    - layout_properties: {col_xs: 6, grid_position: 'XWRVSQ,WJQNJL', row: NPPVVM, width: 458, width_xs: 6}
       name: logged_date
-      layout_properties: {grid_position: 'XWRVSQ,WJQNJL', row: NPPVVM, width_xs: 6,
-        col_xs: 6, width: 458}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: false, text: 'Logged Time (UTC):', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: '', tooltip: '', underline: false, visible: false}
+      type: Label
+    - layout_properties: {col_xs: 0, grid_position: 'BDEQAM,LHOFHO', row: SDXION, width: 458, width_xs: 6}
       name: log_time
-      layout_properties: {grid_position: 'BDEQAM,LHOFHO', row: SDXION, width_xs: 6,
-        col_xs: 0, width: 458}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: false, text: '', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: 'Logged Time (UTC):', tooltip: '', underline: false, visible: false}
+      type: Label
+    - layout_properties: {col_xs: 6, grid_position: 'IBJZQO,JWJKGF', row: SDXION, width: 458, width_xs: 6}
       name: logged_time
-      layout_properties: {grid_position: 'IBJZQO,JWJKGF', row: SDXION, width_xs: 6,
-        col_xs: 6, width: 458}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: false, text: 'LATITUDE:', font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: '', tooltip: '', underline: false, visible: false}
+      type: Label
+    - layout_properties: {col_xs: 0, grid_position: 'LVFVCA,XMOKQX', row: ORJLUT, width: 458, width_xs: 6}
       name: label_2
-      layout_properties: {grid_position: 'LVFVCA,XMOKQX', row: ORJLUT, width_xs: 6,
-        col_xs: 0, width: 458}
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-        font: '', spacing_above: small, type: text, spacing_below: none, italic: false,
-        background: '', bold: false, underline: false}
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: 16, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: 'LATITUDE:', tooltip: '', underline: false, visible: false}
+      type: Label
+    - event_bindings: {change: lat_change}
+      layout_properties: {col_xs: 6, grid_position: 'LVFVCA,UEVDPS', row: ORJLUT, width: 458, width_xs: 6}
       name: lat
-      layout_properties: {grid_position: 'LVFVCA,UEVDPS', row: ORJLUT, width_xs: 6,
-        col_xs: 6, width: 458}
-      event_bindings: {change: lat_change}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: false, text: 'LONGITUDE:
-
-          ', font_size: 16, font: '', spacing_above: small, icon_align: left, spacing_below: none,
-        italic: false, background: '', bold: false, underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: none, text: '', tooltip: '', type: text, underline: false, visible: false}
+      type: TextBox
+    - layout_properties: {col_xs: 0, grid_position: 'FWONQV,NIUFSD', row: JOSTTA, width: 458, width_xs: 6}
       name: label_3
-      layout_properties: {grid_position: 'FWONQV,NIUFSD', row: JOSTTA, width_xs: 6,
-        col_xs: 0, width: 458}
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-        font: '', spacing_above: small, type: text, spacing_below: none, italic: false,
-        background: '', bold: false, underline: false}
+      properties:
+        align: left
+        background: ''
+        bold: false
+        border: ''
+        font: ''
+        font_size: 16
+        foreground: ''
+        icon: ''
+        icon_align: left
+        italic: false
+        role: null
+        spacing_above: small
+        spacing_below: none
+        text: |
+          LONGITUDE:
+        tooltip: ''
+        underline: false
+        visible: false
+      type: Label
+    - event_bindings: {change: lng_change}
+      layout_properties: {col_xs: 6, grid_position: 'FWONQV,CXOWWK', row: JOSTTA, width: 458, width_xs: 6}
       name: lng
-      layout_properties: {grid_position: 'FWONQV,CXOWWK', row: JOSTTA, width_xs: 6,
-        col_xs: 6, width: 458}
-      event_bindings: {change: lng_change}
-    - type: Button
-      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: false, text: SCAN QR, font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: none, text: '', tooltip: '', type: text, underline: false, visible: false}
+      type: TextBox
+    - event_bindings: {click: btn_scan_qr_code_click}
+      layout_properties: {col_xs: 0, row: OJKHPV, width: 132.667, width_xs: 2}
       name: btn_scan_qr_code
-      layout_properties: {row: OJKHPV, width_xs: 2, col_xs: 0, width: 132.667}
-      event_bindings: {click: btn_scan_qr_code_click}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: false, text: 'PAYMENT (₨):', font_size: 16, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: label_8_copy
-      layout_properties:
+      properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: SCAN QR, tooltip: '', underline: false, visible: false}
+      type: Button
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: XDXJOE,RIKFTW
         row: PJXQOY
-        width_xs: 6
-        col_xs: 0
         width: 458
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-        font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false}
+        width_xs: 6
+      name: label_8_copy
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: 16, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: 'PAYMENT (₨):', tooltip: '', underline: false, visible: false}
+      type: Label
+    - layout_properties: {col_xs: 6, row: PJXQOY, width: 458, width_xs: 6}
       name: tb_payment
-      layout_properties: {row: PJXQOY, width_xs: 6, col_xs: 6, width: 458}
-    - type: ColumnPanel
-      properties: {col_widths: '{}'}
+      properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: false}
+      type: TextBox
+    - components: []
+      layout_properties: {col_xs: 0, row: TSCJVH, width_xs: 12}
       name: column_panel_1
-      layout_properties: {row: TSCJVH, width_xs: 12, col_xs: 0}
-      components: []
-    - type: Button
-      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: false, text: COLLECT, font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: ''}
+      properties: {col_widths: '{}'}
+      type: ColumnPanel
+    - layout_properties: {col_xs: 0, row: AFSLIS, width: 295.333, width_xs: 4}
       name: button_3
-      layout_properties: {row: AFSLIS, width_xs: 4, col_xs: 0, width: 295.333}
-    - type: Button
-      properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: false, text: SUBMIT, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: COLLECT, tooltip: '', underline: false, visible: false}
+      type: Button
+    - layout_properties: {col_xs: 0, row: QHDMMB, width: 295.333, width_xs: 4}
       name: button_1
-      layout_properties: {row: QHDMMB, width_xs: 4, col_xs: 0, width: 295.333}
-    - type: Button
-      properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: false, text: NEXT, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: SUBMIT, tooltip: '', underline: false, visible: false}
+      type: Button
+    - layout_properties: {col_xs: 0, row: LNTKTO, width: 295.333, width_xs: 4}
       name: button_5
-      layout_properties: {row: LNTKTO, width_xs: 4, col_xs: 0, width: 295.333}
-    - type: Button
-      properties: {role: null, align: center, tooltip: '', border: '', enabled: true,
-        foreground: 'theme:White', visible: false, text: PICKUP, font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: 'theme:Gray 600', bold: false, underline: false, icon: ''}
+      properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: NEXT, tooltip: '', underline: false, visible: false}
+      type: Button
+    - layout_properties: {col_xs: 6, row: LNTKTO, width: 295.333, width_xs: 4}
       name: button_4
-      layout_properties: {row: LNTKTO, width_xs: 4, col_xs: 6, width: 295.333}
-- type: form:FOKWWK77MH3NQR7W:Geolocator
-  properties: {}
-  name: geolocator_1
+      properties: {align: center, background: 'theme:Gray 600', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: 'theme:White', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: PICKUP, tooltip: '', underline: false, visible: false}
+      type: Button
+    layout_properties: {grid_position: 'BOITRG,AONCAM'}
+    name: grid_panel_1
+    properties: {background: '', border: '', foreground: '', role: null, spacing_above: none, spacing_below: none, tooltip: '', visible: true}
+    type: GridPanel
+  layout_properties: {grid_position: 'KAAEXB,NDNZGX'}
+  name: card_1
+  properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: none, spacing_below: none, tooltip: '', visible: true, wrap_on: mobile}
+  type: ColumnPanel
+- event_bindings: {update_location: geolocator_1_update_location}
   layout_properties: {grid_position: 'HJZCXS,CQQDJP'}
-  event_bindings: {update_location: geolocator_1_update_location}
-- type: Label
-  properties: {role: subheading, align: center, tooltip: '', border: '', foreground: white,
-    visible: false, text: CACHED DATA, font_size: null, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: blue, bold: true,
-    underline: false, icon: ''}
+  name: geolocator_1
+  properties: {}
+  type: form:FOKWWK77MH3NQR7W:Geolocator
+- layout_properties: {grid_position: 'XNXPMB,IRNOVA'}
   name: label_10
-  layout_properties: {grid_position: 'XNXPMB,IRNOVA'}
-- type: Label
-  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: false,
-    text: 'ROUTE / HH:', font_size: 16, font: '', spacing_above: small, icon_align: left,
-    spacing_below: small, italic: false, background: '', bold: false, underline: false,
-    icon: ''}
+  properties: {align: center, background: blue, bold: true, border: '', font: '', font_size: null, foreground: white, icon: '', icon_align: left, italic: false, role: subheading, spacing_above: small, spacing_below: small, text: CACHED DATA, tooltip: '', underline: false, visible: false}
+  type: Label
+- layout_properties: {col_xs: 0, grid_position: 'AZJGAY,LLBIRP', row: QKSMFB, width: 458, width_xs: 6}
   name: label_6
-  layout_properties: {row: QKSMFB, width_xs: 6, col_xs: 0, width: 458, grid_position: 'AZJGAY,LLBIRP'}
-- type: DropDown
+  properties: {align: left, background: '', bold: false, border: '', font: '', font_size: 16, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: 'ROUTE / HH:', tooltip: '', underline: false, visible: false}
+  type: Label
+- layout_properties: {col_xs: 6, grid_position: 'AZJGAY,DRLJPC', row: QKSMFB, width: 295.333, width_xs: 4}
+  name: dd_rt_hh
   properties:
-    role: null
     align: full
-    tooltip: ''
-    placeholder: (Select)
-    border: ''
-    enabled: true
-    foreground: ''
-    items: [R1 / H1, R1 / H2, R1 / H3, R1 / H4, R1 / H5, R1 / H6]
-    visible: false
-    font_size: null
-    font: ''
-    spacing_above: small
-    spacing_below: small
-    italic: false
     background: ''
     bold: false
-    underline: false
+    border: ''
+    enabled: true
+    font: ''
+    font_size: null
+    foreground: ''
     include_placeholder: true
-  name: dd_rt_hh
-  layout_properties: {row: QKSMFB, width_xs: 4, col_xs: 6, width: 295.333, grid_position: 'AZJGAY,DRLJPC'}
-- type: ColumnPanel
-  properties: {col_widths: '{}'}
-  name: column_panel_2
-  layout_properties: {grid_position: 'UDCTVG,KNQWSN'}
-  components:
-  - type: RepeatingPanel
-    properties: {role: null, tooltip: '', border: '', foreground: '', items: null,
-      visible: false, spacing_above: small, spacing_below: small, item_template: RegisterHHComponent.ItemTemplate4,
-      background: lightyellow}
+    italic: false
+    items: [R1 / H1, R1 / H2, R1 / H3, R1 / H4, R1 / H5, R1 / H6]
+    placeholder: (Select)
+    role: null
+    spacing_above: small
+    spacing_below: small
+    tooltip: ''
+    underline: false
+    visible: false
+  type: DropDown
+- components:
+  - layout_properties: {grid_position: 'PSVBAX,PZHTOR'}
     name: repeating_panel_1
-    layout_properties: {grid_position: 'PSVBAX,PZHTOR'}
+    properties: {background: lightyellow, border: '', foreground: '', item_template: RegisterHHComponent.ItemTemplate4, items: null, role: null, spacing_above: small, spacing_below: small, tooltip: '', visible: false}
+    type: RepeatingPanel
+  layout_properties: {grid_position: 'UDCTVG,KNQWSN'}
+  name: column_panel_2
+  properties: {col_widths: '{}'}
+  type: ColumnPanel
+container:
+  properties: {col_widths: '{}'}
+  type: ColumnPanel
 is_package: true

@@ -1,97 +1,76 @@
-container:
-  type: ColumnPanel
-  properties: {col_widths: '{}'}
 components:
-- type: ColumnPanel
-  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: mobile, col_spacing: medium, spacing_above: none, col_widths: '{}', spacing_below: none,
-    background: ''}
-  name: card_1
-  layout_properties: {grid_position: 'KAAEXB,NDNZGX'}
-  components:
-  - type: GridPanel
-    properties: {spacing_above: none, spacing_below: none, background: '', foreground: '',
-      border: '', visible: true, role: null, tooltip: ''}
-    name: grid_panel_1
-    layout_properties: {grid_position: 'YSWOWU,OWWFTX'}
-    components:
-    - type: Label
-      properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
-        visible: true, text: ' DEVICE LOCATION', font_size: 16, font: '', spacing_above: none,
-        icon_align: left, spacing_below: small, italic: false, background: yellow,
-        bold: true, underline: false, icon: 'fa:map-marker'}
+- components:
+  - components:
+    - layout_properties: {col_xs: 0, row: RUKELE, width: 946, width_xs: 12}
       name: label_1
-      layout_properties: {row: RUKELE, width_xs: 12, col_xs: 0, width: 946}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Latitude:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {align: center, background: yellow, bold: true, border: '', font: '', font_size: 16, foreground: '', icon: 'fa:map-marker', icon_align: left, italic: false, role: text, spacing_above: none, spacing_below: small, text: ' DEVICE LOCATION', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 0, grid_position: 'LVFVCA,XMOKQX', row: QRICFR, width: 458, width_xs: 6}
       name: label_2
-      layout_properties: {grid_position: 'LVFVCA,XMOKQX', row: QRICFR, width_xs: 6,
-        col_xs: 0, width: 458}
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: '', enabled: false, foreground: '', visible: true, text: '', font_size: null,
-        font: '', spacing_above: small, type: text, spacing_below: none, italic: false,
-        background: '', bold: false, underline: false}
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: 'Latitude:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - event_bindings: {change: lat_change}
+      layout_properties: {col_xs: 6, grid_position: 'LVFVCA,UEVDPS', row: QRICFR, width: 458, width_xs: 6}
       name: lat
-      layout_properties: {grid_position: 'LVFVCA,UEVDPS', row: QRICFR, width_xs: 6,
-        col_xs: 6, width: 458}
-      event_bindings: {change: lat_change}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Longitude:
-
-          ', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: none,
-        italic: false, background: '', bold: false, underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', enabled: false, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: none, text: '', tooltip: '', type: text, underline: false, visible: true}
+      type: TextBox
+    - layout_properties: {col_xs: 0, grid_position: 'FWONQV,NIUFSD', row: KLMLSG, width: 458, width_xs: 6}
       name: label_3
-      layout_properties: {grid_position: 'FWONQV,NIUFSD', row: KLMLSG, width_xs: 6,
-        col_xs: 0, width: 458}
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: '', enabled: false, foreground: '', visible: true, text: '', font_size: null,
-        font: '', spacing_above: small, type: text, spacing_below: none, italic: false,
-        background: '', bold: false, underline: false}
+      properties:
+        align: left
+        background: ''
+        bold: false
+        border: ''
+        font: ''
+        font_size: null
+        foreground: ''
+        icon: ''
+        icon_align: left
+        italic: false
+        role: null
+        spacing_above: small
+        spacing_below: none
+        text: |
+          Longitude:
+        tooltip: ''
+        underline: false
+        visible: true
+      type: Label
+    - event_bindings: {change: lng_change}
+      layout_properties: {col_xs: 6, grid_position: 'FWONQV,CXOWWK', row: KLMLSG, width: 458, width_xs: 6}
       name: lng
-      layout_properties: {grid_position: 'FWONQV,CXOWWK', row: KLMLSG, width_xs: 6,
-        col_xs: 6, width: 458}
-      event_bindings: {change: lng_change}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Logged Date (UTC):', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', enabled: false, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: none, text: '', tooltip: '', type: text, underline: false, visible: true}
+      type: TextBox
+    - layout_properties: {col_xs: 0, grid_position: 'XWRVSQ,PQWPAG', row: SXIKKE, width: 458, width_xs: 6}
       name: log_date
-      layout_properties: {grid_position: 'XWRVSQ,PQWPAG', row: SXIKKE, width_xs: 6,
-        col_xs: 0, width: 458}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: '', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: 'Logged Date (UTC):', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 6, grid_position: 'XWRVSQ,WJQNJL', row: SXIKKE, width: 458, width_xs: 6}
       name: logged_date
-      layout_properties: {grid_position: 'XWRVSQ,WJQNJL', row: SXIKKE, width_xs: 6,
-        col_xs: 6, width: 458}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Logged Time (UTC):', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 0, grid_position: 'IBJZQO,NGBDCJ', row: VRXYKP, width: 458, width_xs: 6}
       name: log_time
-      layout_properties: {grid_position: 'IBJZQO,NGBDCJ', row: VRXYKP, width_xs: 6,
-        col_xs: 0, width: 458}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: '', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: 'Logged Time (UTC):', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 6, grid_position: 'IBJZQO,JWJKGF', row: VRXYKP, width: 458, width_xs: 6}
       name: logged_time
-      layout_properties: {grid_position: 'IBJZQO,JWJKGF', row: VRXYKP, width_xs: 6,
-        col_xs: 6, width: 458}
-- type: form:FOKWWK77MH3NQR7W:Geolocator
-  properties: {}
-  name: geolocator_1
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+      type: Label
+    layout_properties: {grid_position: 'YSWOWU,OWWFTX'}
+    name: grid_panel_1
+    properties: {background: '', border: '', foreground: '', role: null, spacing_above: none, spacing_below: none, tooltip: '', visible: true}
+    type: GridPanel
+  layout_properties: {grid_position: 'KAAEXB,NDNZGX'}
+  name: card_1
+  properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: none, spacing_below: none, tooltip: '', visible: true, wrap_on: mobile}
+  type: ColumnPanel
+- event_bindings: {update_location: geolocator_1_update_location}
   layout_properties: {grid_position: 'HJZCXS,CQQDJP'}
-  event_bindings: {update_location: geolocator_1_update_location}
+  name: geolocator_1
+  properties: {}
+  type: form:FOKWWK77MH3NQR7W:Geolocator
+container:
+  properties: {col_widths: '{}'}
+  type: ColumnPanel
 is_package: true

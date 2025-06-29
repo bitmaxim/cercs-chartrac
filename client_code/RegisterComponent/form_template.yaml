@@ -1,371 +1,253 @@
-container:
-  type: ColumnPanel
-  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-    spacing_below: small, background: ''}
 components:
-- type: ColumnPanel
-  properties: {role: card, col_widths: '{"IQGKYK":10,"LHKZQY":50,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"YVAVDA":4,"SGDQKY":24}'}
-  name: card_1
-  layout_properties: {grid_position: 'NISOJR,QFLMBY'}
-  components:
-  - type: Label
-    properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
-      visible: true, text: CREATE ACCOUNT, font_size: 16, font: '', spacing_above: none,
-      icon_align: left, spacing_below: none, italic: false, background: yellow, bold: true,
-      underline: false, icon: ''}
-    name: lb_ctitle
-    layout_properties:
+- components:
+  - layout_properties:
       col_widths: {}
       grid_position: HIIDBB,NJRDXE
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'Do you have a CERCS Invitation Code?', font_size: null,
-      font: '', spacing_above: large, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: true, underline: false, icon: ''}
-    name: lb_cicq
-    layout_properties:
+    name: lb_ctitle
+    properties: {align: center, background: yellow, bold: true, border: '', font: '', font_size: 16, foreground: '', icon: '', icon_align: left, italic: false, role: text, spacing_above: none, spacing_below: none, text: CREATE ACCOUNT, tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties:
       col_widths: {}
       grid_position: KSRIGQ,CLWVKJ
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: 'Yes', font_size: null,
-      font: '', spacing_above: small, spacing_below: small, italic: false, background: '',
-      bold: true, group_name: rgcic1, underline: false}
-    name: rb_cic_yes
+    name: lb_cicq
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: subheading, spacing_above: large, spacing_below: small, text: 'Do you have a CERCS Invitation Code?', tooltip: '', underline: false, visible: true}
+    type: Label
+  - event_bindings: {clicked: rb_cic_yes_clicked}
     layout_properties: {grid_position: 'VFBPNT,QBAWGJ'}
-    event_bindings: {clicked: rb_cic_yes_clicked}
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: 'No, I wish to
-        register my project, program, or independent action', font_size: null, font: '',
-      spacing_above: none, spacing_below: medium, italic: false, background: '', bold: true,
-      group_name: rgcic1, underline: false}
-    name: rb_cic_no
+    name: rb_cic_yes
+    properties: {align: left, background: '', bold: true, border: '', enabled: true, font: '', font_size: null, foreground: '', group_name: rgcic1, italic: false, role: null, selected: false, spacing_above: small, spacing_below: small, text: 'Yes', tooltip: '', underline: false, value: '', visible: true}
+    type: RadioButton
+  - event_bindings: {clicked: rb_cic_no_clicked}
     layout_properties:
       col_widths: {}
       grid_position: FPSJHB,AQHSFO
-    event_bindings: {clicked: rb_cic_no_clicked}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: CANCEL, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_cancel_cq
+    name: rb_cic_no
+    properties: {align: left, background: '', bold: true, border: '', enabled: true, font: '', font_size: null, foreground: '', group_name: rgcic1, italic: false, role: null, selected: false, spacing_above: none, spacing_below: medium, text: 'No, I wish to register my project, program, or independent action', tooltip: '', underline: false, value: '', visible: true}
+    type: RadioButton
+  - event_bindings: {click: btn_cancel_cq_click}
     layout_properties: {grid_position: 'WBNSNO,DUGPJH'}
-    event_bindings: {click: btn_cancel_cq_click}
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#F00',
-      visible: false, text: Invitation-Only Registrations At This Time, font_size: null,
-      font: '', spacing_above: large, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: 'fa:exclamation-circle'}
+    name: btn_cancel_cq
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: CANCEL, tooltip: '', underline: false, visible: true}
+    type: Button
+  - layout_properties: {grid_position: 'MAJGCT,DJSXPS'}
     name: lb_dev
-    layout_properties: {grid_position: 'MAJGCT,DJSXPS'}
-  - type: Label
-    properties: {}
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '#F00', icon: 'fa:exclamation-circle', icon_align: left, italic: false, role: subheading, spacing_above: large, spacing_below: small, text: Invitation-Only Registrations At This Time, tooltip: '', underline: false, visible: false}
+    type: Label
+  - layout_properties: {grid_position: 'UORRUW,RMTITP'}
     name: lb_cic
-    layout_properties: {grid_position: 'UORRUW,RMTITP'}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: solid red 2px, enabled: true, foreground: '', visible: false, text: ' ',
-      font_size: null, font: '', spacing_above: none, type: text, spacing_below: medium,
-      italic: false, background: '', bold: false, underline: false}
-    name: tb_cic
+    properties: {}
+    type: Label
+  - event_bindings: {}
     layout_properties: {grid_position: 'GKXCYZ,JAVVXC'}
-    event_bindings: {}
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#F00',
-      visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:exclamation-circle'}
+    name: tb_cic
+    properties: {align: left, background: '', bold: false, border: solid red 2px, enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: none, spacing_below: medium, text: ' ', tooltip: '', type: text, underline: false, visible: false}
+    type: TextBox
+  - layout_properties: {grid_position: 'DKPTXH,BWFIGT'}
     name: lb_cic_submit_msg
-    layout_properties: {grid_position: 'DKPTXH,BWFIGT'}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: SUBMIT, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_submit_cic
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '#F00', icon: 'fa:exclamation-circle', icon_align: left, italic: false, role: subheading, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: false}
+    type: Label
+  - event_bindings: {click: btn_submit_cic_click}
     layout_properties: {grid_position: 'JWBFQP,YVAVDA'}
-    event_bindings: {click: btn_submit_cic_click}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_cancel_cic
+    name: btn_submit_cic
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: SUBMIT, tooltip: '', underline: false, visible: false}
+    type: Button
+  - event_bindings: {click: btn_cancel_cic_click}
     layout_properties:
       col_widths: {}
       grid_position: JWBFQP,SGDQKY
-    event_bindings: {click: btn_cancel_cic_click}
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: ''}
+    name: btn_cancel_cic
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: CANCEL, tooltip: '', underline: false, visible: false}
+    type: Button
+  - layout_properties: {grid_position: 'OWYETW,HBAHEM'}
     name: label_authorized_eam
-    layout_properties: {grid_position: 'OWYETW,HBAHEM'}
-  - type: GridPanel
-    properties: {spacing_above: small, spacing_below: small, background: '', foreground: '',
-      border: '', visible: false, role: null, tooltip: ''}
-    name: gp_verify_account_info
-    layout_properties: {grid_position: 'EVIHRS,UHDRSU'}
-    components:
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: Operation Name, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: label_authorized_po
-      layout_properties:
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: subheading, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: false}
+    type: Label
+  - components:
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: PEUEWZ,IHIFNM
         row: YVFAGU
-        width_xs: 3
-        col_xs: 0
         width: 214
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: solid black 2px, enabled: false, foreground: '', visible: true, text: '',
-        font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
-        italic: false, background: '', bold: false, underline: false}
-      name: tb_opname
-      layout_properties:
+        width_xs: 3
+      name: label_authorized_po
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Operation Name, tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties:
         col_widths: {}
+        col_xs: 3
         grid_position: PEUEWZ,JSHTKB
         row: YVFAGU
-        width_xs: 9
-        col_xs: 3
         width: 698
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Operation Owner:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: lbl_opowner
-      layout_properties:
+        width_xs: 9
+      name: tb_opname
+      properties: {align: left, background: '', bold: false, border: solid black 2px, enabled: false, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: true}
+      type: TextBox
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: QBTSKM,YGJARL
         row: FULOXK
-        width_xs: 3
-        col_xs: 0
         width: 214
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: solid black 2px, enabled: false, foreground: '', visible: true, text: '',
-        font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
-        italic: false, background: '', bold: false, underline: false}
-      name: tb_oo
-      layout_properties:
+        width_xs: 3
+      name: lbl_opowner
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: 'Operation Owner:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties:
         col_widths: {}
+        col_xs: 3
         grid_position: QBTSKM,ICTYWY
         row: FULOXK
-        width_xs: 9
-        col_xs: 3
         width: 698
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'First Name:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: lbl_fn
-      layout_properties:
+        width_xs: 9
+      name: tb_oo
+      properties: {align: left, background: '', bold: false, border: solid black 2px, enabled: false, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: true}
+      type: TextBox
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: GBHYKI,YPRBGP
         row: ZBHOKH
-        width_xs: 3
-        col_xs: 0
         width: 214
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: solid black 2px, enabled: true, foreground: '', visible: true, text: '',
-        font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
-        italic: false, background: '', bold: false, underline: false}
+        width_xs: 3
+      name: lbl_fn
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: 'First Name:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 3, grid_position: 'GBHYKI,SIGWRG', row: ZBHOKH, width: 698, width_xs: 9}
       name: tb_fn
-      layout_properties: {grid_position: 'GBHYKI,SIGWRG', row: ZBHOKH, width_xs: 9,
-        col_xs: 3, width: 698}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Last Name:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: lbl_ln
-      layout_properties:
+      properties: {align: left, background: '', bold: false, border: solid black 2px, enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: true}
+      type: TextBox
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: MSPBHI,ZZPFEV
         row: OTZYQW
-        width_xs: 3
-        col_xs: 0
         width: 214
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: solid black 2px, enabled: true, foreground: '', visible: true, text: '',
-        font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
-        italic: false, background: '', bold: false, underline: false}
+        width_xs: 3
+      name: lbl_ln
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: 'Last Name:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 3, grid_position: 'MSPBHI,IBBXVO', row: OTZYQW, width: 698, width_xs: 9}
       name: tb_ln
-      layout_properties: {grid_position: 'MSPBHI,IBBXVO', row: OTZYQW, width_xs: 9,
-        col_xs: 3, width: 698}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Role:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: label_authorized_role
-      layout_properties:
+      properties: {align: left, background: '', bold: false, border: solid black 2px, enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: true}
+      type: TextBox
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: TBLAMB,NJZEKB
         row: BQOSWB
-        width_xs: 3
-        col_xs: 0
         width: 214
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: solid black 2px, enabled: false, foreground: '', visible: true, text: '',
-        font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
-        italic: false, background: '', bold: false, underline: false}
-      name: tb_role
-      layout_properties:
+        width_xs: 3
+      name: label_authorized_role
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: 'Role:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties:
         col_widths: {}
+        col_xs: 3
         grid_position: TBLAMB,ZLVVGO
         row: BQOSWB
-        width_xs: 9
-        col_xs: 3
         width: 698
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Email Address:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: lbl_email
-      layout_properties:
+        width_xs: 9
+      name: tb_role
+      properties: {align: left, background: '', bold: false, border: solid black 2px, enabled: false, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: true}
+      type: TextBox
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: LNKKSQ,WKTNBN
         row: VBYGML
-        width_xs: 3
-        col_xs: 0
         width: 132.667
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: solid black 2px, enabled: false, foreground: '', visible: true, text: '',
-        font_size: null, font: '', spacing_above: small, type: email, spacing_below: small,
-        italic: false, background: '', bold: false, underline: false}
-      name: tb_email
-      layout_properties:
+        width_xs: 3
+      name: lbl_email
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: 'Email Address:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties:
         col_widths: {}
+        col_xs: 3
         grid_position: LNKKSQ,YBJYUT
         row: VBYGML
-        width_xs: 9
-        col_xs: 3
         width: 698
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Verify that your first name and last name are entered
-          correctly, then confirm below.', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: 'fa:pencil'}
+        width_xs: 9
+      name: tb_email
+      properties: {align: left, background: '', bold: false, border: solid black 2px, enabled: false, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: email, underline: false, visible: true}
+      type: TextBox
+    - layout_properties: {col_xs: 0, grid_position: 'HWIMWH,EUQHTK', row: CJFZWK, width: 946, width_xs: 12}
       name: label_accountq
-      layout_properties: {grid_position: 'HWIMWH,EUQHTK', row: CJFZWK, width_xs: 12,
-        col_xs: 0, width: 946}
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#F00',
-      visible: false, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:exclamation-circle'}
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: 'fa:pencil', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: 'Verify that your first name and last name are entered correctly, then confirm below.', tooltip: '', underline: false, visible: true}
+      type: Label
+    layout_properties: {grid_position: 'EVIHRS,UHDRSU'}
+    name: gp_verify_account_info
+    properties: {background: '', border: '', foreground: '', role: null, spacing_above: small, spacing_below: small, tooltip: '', visible: false}
+    type: GridPanel
+  - layout_properties: {grid_position: 'HADGMP,HKIZRL'}
     name: label_nm_err_msg
-    layout_properties: {grid_position: 'HADGMP,HKIZRL'}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: Confirm, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_confirm_ne
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '#F00', icon: 'fa:exclamation-circle', icon_align: left, italic: false, role: subheading, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: false}
+    type: Label
+  - event_bindings: {click: btn_confirm_ne_click}
     layout_properties: {grid_position: 'POQYYS,IQGKYK'}
-    event_bindings: {click: btn_confirm_ne_click}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: Cancel, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_cancel_ne
+    name: btn_confirm_ne
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: Confirm, tooltip: '', underline: false, visible: false}
+    type: Button
+  - event_bindings: {click: btn_cancel_ne_click}
     layout_properties:
       col_widths: {}
       grid_position: POQYYS,LHKZQY
-    event_bindings: {click: btn_cancel_ne_click}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Create and enter a secure password below.  Passwords
-        must be 8 or more characters in length, including 1 or more numerical digits,
-        1 or more uppercase letters, and 1 or more lowercase letters.', font_size: null,
-      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
+    name: btn_cancel_ne
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: Cancel, tooltip: '', underline: false, visible: false}
+    type: Button
+  - layout_properties: {grid_position: 'GFSENB,VHZGQI'}
     name: label_crpass
-    layout_properties: {grid_position: 'GFSENB,VHZGQI'}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Password:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
-    name: label_pw
-    layout_properties:
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: 'Create and enter a secure password below.  Passwords must be 8 or more characters in length, including 1 or more numerical digits, 1 or more uppercase letters, and 1 or more lowercase letters.', tooltip: '', underline: false, visible: false}
+    type: Label
+  - layout_properties:
       col_widths: {}
       grid_position: DDTLTG,NHOFQO
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' Enter
-        Password Here', border: solid black 2px, enabled: true, foreground: '', visible: false,
-      text: '', font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
-      italic: false, background: '', bold: false, underline: false}
+    name: label_pw
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: 'Password:', tooltip: '', underline: false, visible: false}
+    type: Label
+  - layout_properties: {grid_position: 'DDTLTG,IVXHGX'}
     name: tb_password
-    layout_properties: {grid_position: 'DDTLTG,IVXHGX'}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Re-Enter Password:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
-    name: label_pw_retyped
-    layout_properties:
+    properties: {align: left, background: '', bold: false, border: solid black 2px, enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: ' Enter Password Here', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: false}
+    type: TextBox
+  - layout_properties:
       col_widths: {}
       grid_position: LYLEJJ,AQJFKM
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: ' Re-Enter
-        Password Here', border: solid black 2px, enabled: true, foreground: '', visible: false,
-      text: '', font_size: null, font: '', spacing_above: small, type: text, spacing_below: small,
-      italic: false, background: '', bold: false, underline: false}
-    name: tb_password_retyped
-    layout_properties:
+    name: label_pw_retyped
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: 'Re-Enter Password:', tooltip: '', underline: false, visible: false}
+    type: Label
+  - layout_properties:
       col_widths: {}
       grid_position: LYLEJJ,RSWQHN
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: Submit, font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_submit_pw
+    name: tb_password_retyped
+    properties: {align: left, background: '', bold: false, border: solid black 2px, enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: ' Re-Enter Password Here', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: false}
+    type: TextBox
+  - event_bindings: {click: btn_submit_pw_click}
     layout_properties: {grid_position: 'ZXZWOK,JKIUUG'}
-    event_bindings: {click: btn_submit_pw_click}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: Cancel, font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_cancel_pw
+    name: btn_submit_pw
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: large, spacing_below: small, text: Submit, tooltip: '', underline: false, visible: false}
+    type: Button
+  - event_bindings: {click: btn_cancel_pw_click}
     layout_properties:
       col_widths: {}
       grid_position: ZXZWOK,TGGLMI
-    event_bindings: {click: btn_cancel_pw_click}
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#f00',
-      visible: false, text: Your account has been successfully created.  An activation link has been emailed to the account shown above.,
-      font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
-      italic: false, background: '', bold: true, underline: false, icon: ''}
+    name: btn_cancel_pw
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: large, spacing_below: small, text: Cancel, tooltip: '', underline: false, visible: false}
+    type: Button
+  - layout_properties: {grid_position: 'NIIBXO,TAMNYS'}
     name: label_check_alink
-    layout_properties: {grid_position: 'NIIBXO,TAMNYS'}
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#f00',
-      visible: false, text: You must click the activation link that has been sent to you to verify and finalize your CERCS registration.,
-      font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
-      italic: false, background: '', bold: true, underline: false, icon: ''}
-    name: label_check_alink2
-    layout_properties:
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '#f00', icon: '', icon_align: left, italic: false, role: subheading, spacing_above: small, spacing_below: small, text: Your account has been successfully created.  An activation link has been emailed to the account shown above., tooltip: '', underline: false, visible: false}
+    type: Label
+  - layout_properties:
       col_widths: {}
       grid_position: HLWHYL,HTYZTY
+    name: label_check_alink2
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '#f00', icon: '', icon_align: left, italic: false, role: subheading, spacing_above: small, spacing_below: small, text: You must click the activation link that has been sent to you to verify and finalize your CERCS registration., tooltip: '', underline: false, visible: false}
+    type: Label
+  layout_properties: {grid_position: 'NISOJR,QFLMBY'}
+  name: card_1
+  properties: {col_widths: '{"IQGKYK":10,"LHKZQY":50,"NHOFQO":10,"IVXHGX":50,"AQJFKM":8,"RSWQHN":44,"JKIUUG":10,"TGGLMI":50,"YVAVDA":4,"SGDQKY":24}', role: card}
+  type: ColumnPanel
+container:
+  properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: null, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+  type: ColumnPanel
 is_package: true

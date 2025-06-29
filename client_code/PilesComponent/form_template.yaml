@@ -1,263 +1,225 @@
-container:
-  type: ColumnPanel
-  properties: {col_widths: '{}'}
 components:
-- type: ColumnPanel
-  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: mobile, col_spacing: medium, spacing_above: none, col_widths: '{}', spacing_below: none,
-    background: ''}
-  name: card_1
-  layout_properties: {grid_position: 'LBDMXE,TWRNOY'}
-  components:
-  - type: Label
-    properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
-      visible: true, text: ' CHARCOAL PILES', font_size: 16, font: '', spacing_above: none,
-      icon_align: left, spacing_below: none, italic: false, background: yellow, bold: true,
-      underline: false, icon: 'fa:chevron-up'}
-    name: label_1
-    layout_properties:
+- components:
+  - layout_properties:
       col_widths: {}
       grid_position: MFIMZU,LPPCHH
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Select Filter, font_size: 14, font: '', spacing_above: medium,
-      icon_align: left, spacing_below: none, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
+    name: label_1
+    properties: {align: center, background: yellow, bold: true, border: '', font: '', font_size: 16, foreground: '', icon: 'fa:chevron-up', icon_align: left, italic: false, role: text, spacing_above: none, spacing_below: none, text: ' CHARCOAL PILES', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {grid_position: 'FCJISH,GANJZC'}
     name: label_3
-    layout_properties: {grid_position: 'FCJISH,GANJZC'}
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: false, foreground: '', value: '', visible: true, text: Filter By Location,
-      font_size: 14, font: '', spacing_above: none, spacing_below: none, italic: false,
-      background: '', bold: false, group_name: radioGroup1, underline: false}
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: 14, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: medium, spacing_below: none, text: Select Filter, tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {grid_position: 'FIYTXU,XJRKHD'}
     name: radio_button_1
-    layout_properties: {grid_position: 'FIYTXU,XJRKHD'}
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: false, foreground: '', value: '', visible: true, text: Filter By Pile ID (Stake Number),
-      font_size: 14, font: '', spacing_above: none, spacing_below: none, italic: false,
-      background: '', bold: false, group_name: radioGroup1, underline: false}
+    properties: {align: left, background: '', bold: false, border: '', enabled: false, font: '', font_size: 14, foreground: '', group_name: radioGroup1, italic: false, role: null, selected: false, spacing_above: none, spacing_below: none, text: Filter By Location, tooltip: '', underline: false, value: '', visible: true}
+    type: RadioButton
+  - layout_properties: {grid_position: 'NKSQGB,XUVLJT'}
     name: radio_button_2
-    layout_properties: {grid_position: 'NKSQGB,XUVLJT'}
-  - type: RadioButton
-    properties: {role: null, selected: true, align: left, tooltip: '', border: '',
-      enabled: false, foreground: '', value: '', visible: true, text: No Filter (View All Records),
-      font_size: 14, font: '', spacing_above: none, spacing_below: none, italic: false,
-      background: '', bold: false, group_name: radioGroup1, underline: false}
+    properties: {align: left, background: '', bold: false, border: '', enabled: false, font: '', font_size: 14, foreground: '', group_name: radioGroup1, italic: false, role: null, selected: false, spacing_above: none, spacing_below: none, text: Filter By Pile ID (Stake Number), tooltip: '', underline: false, value: '', visible: true}
+    type: RadioButton
+  - layout_properties: {grid_position: 'EHQAQM,MEFJHH'}
     name: radio_button_3
-    layout_properties: {grid_position: 'EHQAQM,MEFJHH'}
-  - type: DropDown
+    properties: {align: left, background: '', bold: false, border: '', enabled: false, font: '', font_size: 14, foreground: '', group_name: radioGroup1, italic: false, role: null, selected: true, spacing_above: none, spacing_below: none, text: No Filter (View All Records), tooltip: '', underline: false, value: '', visible: true}
+    type: RadioButton
+  - layout_properties: {grid_position: 'BCAHEF,ZXPBNP'}
+    name: drop_down_1
     properties:
-      role: null
       align: full
-      tooltip: ''
-      placeholder: (Choose Filter Option)
-      border: ''
-      enabled: false
-      foreground: ''
-      items: []
-      visible: true
-      font_size: null
-      font: ''
-      spacing_above: medium
-      spacing_below: large
-      italic: false
       background: ''
       bold: false
-      underline: false
+      border: ''
+      enabled: false
+      font: ''
+      font_size: null
+      foreground: ''
       include_placeholder: true
-    name: drop_down_1
-    layout_properties: {grid_position: 'BCAHEF,ZXPBNP'}
-  - type: RepeatingPanel
-    properties: {item_template: PilesComponent.PilesTemplate}
+      italic: false
+      items: []
+      placeholder: (Choose Filter Option)
+      role: null
+      spacing_above: medium
+      spacing_below: large
+      tooltip: ''
+      underline: false
+      visible: true
+    type: DropDown
+  - layout_properties: {grid_position: 'LXGDHH,JPDMUZ'}
     name: rp_piles
-    layout_properties: {grid_position: 'LXGDHH,JPDMUZ'}
-  - type: RepeatingPanel
-    properties: {role: null, tooltip: '', border: '', foreground: '', items: null,
-      visible: false, spacing_above: small, spacing_below: small, item_template: PilesComponent.ItemTemplate2,
-      background: ''}
+    properties: {item_template: PilesComponent.PilesTemplate}
+    type: RepeatingPanel
+  - layout_properties: {grid_position: 'QXIFCC,BZVAYV'}
     name: repeating_panel_1
-    layout_properties: {grid_position: 'QXIFCC,BZVAYV'}
-  - type: GridPanel
-    properties: {spacing_above: small, spacing_below: small, background: '', foreground: '',
-      border: solid black 2px, visible: false, role: null, tooltip: ''}
-    name: grid_panel_1
-    layout_properties: {grid_position: 'PPKGFK,VVUKQF'}
-    components:
-    - type: Label
-      properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-        visible: true, text: Agano Self-Help Group Farm, font_size: 16, font: '',
-        spacing_above: none, icon_align: left, spacing_below: none, italic: false,
-        background: '', bold: true, underline: false, icon: ''}
+    properties: {background: '', border: '', foreground: '', item_template: PilesComponent.ItemTemplate2, items: null, role: null, spacing_above: small, spacing_below: small, tooltip: '', visible: false}
+    type: RepeatingPanel
+  - components:
+    - layout_properties: {col_xs: 0, grid_position: 'VMDWOU,YKXAWX', row: GUPMPO, width: 942, width_xs: 12}
       name: label_2
-      layout_properties: {grid_position: 'VMDWOU,YKXAWX', row: GUPMPO, width_xs: 12,
-        col_xs: 0, width: 942}
-    - type: Image
-      properties: {role: null, vertical_align: center, height: '200', tooltip: '',
-        border: '', foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: none,
-        source: '', spacing_below: none, background: '', horizontal_align: center}
+      properties: {align: center, background: '', bold: true, border: '', font: '', font_size: 16, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: Agano Self-Help Group Farm, tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 0, grid_position: 'CHNNRU,QYLDDU', row: UZXQUC, width: 942, width_xs: 12}
       name: image_1
-      layout_properties: {grid_position: 'CHNNRU,QYLDDU', row: UZXQUC, width_xs: 12,
-        col_xs: 0, width: 942}
-    - type: FileLoader
-      properties:
-        role: null
-        show_state: true
-        align: center
-        tooltip: ''
-        border: solid red 2px
-        file_types: null
-        enabled: true
-        files: []
-        foreground: ''
-        visible: true
-        text: Upload Photo 1 (AGANO SELF-HELP)
-        font_size: null
-        font: ''
-        spacing_above: none
-        icon_align: left
-        spacing_below: small
-        italic: false
-        file: null
-        background: ''
-        bold: false
-        underline: false
-        multiple: false
-        icon: fa:upload
+      properties: {background: '', border: '', display_mode: shrink_to_fit, foreground: '', height: '200', horizontal_align: center, role: null, source: '', spacing_above: none, spacing_below: none, tooltip: '', vertical_align: center, visible: true}
+      type: Image
+    - event_bindings: {change: file_loader_1_change}
+      layout_properties: {col_xs: 0, grid_position: 'CHNNRU,APJMSK', row: LNNDCG, width: 942, width_xs: 12}
       name: file_loader_1
-      layout_properties: {grid_position: 'CHNNRU,APJMSK', row: LNNDCG, width_xs: 12,
-        col_xs: 0, width: 942}
-      event_bindings: {change: file_loader_1_change}
-    - type: Image
-      properties: {role: null, vertical_align: center, height: '200', tooltip: '',
-        border: '', foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
-        source: '', spacing_below: none, background: '', horizontal_align: center}
-      name: image_2
-      layout_properties: {row: OIZNOQ, width_xs: 12, col_xs: 0, width: 942}
-    - type: FileLoader
       properties:
-        role: null
-        show_state: true
         align: center
-        tooltip: ''
-        border: ''
-        file_types: null
-        enabled: true
-        files: []
-        foreground: ''
-        visible: true
-        text: UPLOAD PHOTO 2 (OPTIONAL)
-        font_size: null
-        font: ''
-        spacing_above: none
-        icon_align: left
-        spacing_below: small
-        italic: false
-        file: null
         background: ''
         bold: false
-        underline: false
-        multiple: false
+        border: solid red 2px
+        enabled: true
+        file: null
+        file_types: null
+        files: []
+        font: ''
+        font_size: null
+        foreground: ''
         icon: fa:upload
+        icon_align: left
+        italic: false
+        multiple: false
+        role: null
+        show_state: true
+        spacing_above: none
+        spacing_below: small
+        text: Upload Photo 1 (AGANO SELF-HELP)
+        tooltip: ''
+        underline: false
+        visible: true
+      type: FileLoader
+    - layout_properties: {col_xs: 0, row: OIZNOQ, width: 942, width_xs: 12}
+      name: image_2
+      properties: {background: '', border: '', display_mode: shrink_to_fit, foreground: '', height: '200', horizontal_align: center, role: null, source: '', spacing_above: small, spacing_below: none, tooltip: '', vertical_align: center, visible: true}
+      type: Image
+    - event_bindings: {change: file_loader_2_change}
+      layout_properties: {col_xs: 0, row: UMAMTE, width: 942, width_xs: 12}
       name: file_loader_2
-      layout_properties: {row: UMAMTE, width_xs: 12, col_xs: 0, width: 942}
-      event_bindings: {change: file_loader_2_change}
-  - type: GridPanel
-    properties: {spacing_above: small, spacing_below: small, background: '', foreground: '',
-      border: solid black 2px, visible: false, role: null, tooltip: ''}
-    name: grid_panel_2
-    layout_properties: {grid_position: 'EJCBUZ,BJKRAC'}
-    components:
-    - type: Label
-      properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-        visible: true, text: Alex Wafula & Others Group Farm, font_size: 16, font: '',
-        spacing_above: none, icon_align: left, spacing_below: none, italic: false,
-        background: '', bold: true, underline: false, icon: ''}
-      name: label_2_copy
-      layout_properties:
+      properties:
+        align: center
+        background: ''
+        bold: false
+        border: ''
+        enabled: true
+        file: null
+        file_types: null
+        files: []
+        font: ''
+        font_size: null
+        foreground: ''
+        icon: fa:upload
+        icon_align: left
+        italic: false
+        multiple: false
+        role: null
+        show_state: true
+        spacing_above: none
+        spacing_below: small
+        text: UPLOAD PHOTO 2 (OPTIONAL)
+        tooltip: ''
+        underline: false
+        visible: true
+      type: FileLoader
+    layout_properties: {grid_position: 'PPKGFK,VVUKQF'}
+    name: grid_panel_1
+    properties: {background: '', border: solid black 2px, foreground: '', role: null, spacing_above: small, spacing_below: small, tooltip: '', visible: false}
+    type: GridPanel
+  - components:
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: WMDYJL,KPDEVV
         row: HNYUHD
         width_xs: 12
-        col_xs: 0
-    - type: Image
-      properties: {role: null, vertical_align: center, height: '200', tooltip: '',
-        border: '', foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: none,
-        source: '', spacing_below: none, background: '', horizontal_align: center}
+      name: label_2_copy
+      properties: {align: center, background: '', bold: true, border: '', font: '', font_size: 16, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: Alex Wafula & Others Group Farm, tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 0, row: XDMGNF, width: 946, width_xs: 12}
       name: image_3
-      layout_properties: {row: XDMGNF, width_xs: 12, col_xs: 0, width: 946}
-    - type: FileLoader
-      properties:
-        role: null
-        show_state: true
-        align: center
-        tooltip: ''
-        border: solid red 2px
-        file_types: null
-        enabled: true
-        files: []
-        foreground: ''
-        visible: true
-        text: Upload Photo 1 (ALEX WAFULA)
-        font_size: null
-        font: ''
-        spacing_above: none
-        icon_align: left
-        spacing_below: small
-        italic: false
-        file: null
-        background: ''
-        bold: false
-        underline: false
-        multiple: false
-        icon: fa:upload
-      name: file_loader_3
+      properties: {background: '', border: '', display_mode: shrink_to_fit, foreground: '', height: '200', horizontal_align: center, role: null, source: '', spacing_above: none, spacing_below: none, tooltip: '', vertical_align: center, visible: true}
+      type: Image
+    - event_bindings: {change: file_loader_3_change}
       layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: HQPDTL,ZUQQYE
         row: WESGRJ
-        width_xs: 12
-        col_xs: 0
         width: 946
-      event_bindings: {change: file_loader_3_change}
-    - type: Image
-      properties: {role: null, vertical_align: center, height: '200', tooltip: '',
-        border: '', foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
-        source: '', spacing_below: none, background: '', horizontal_align: center}
-      name: image_4
-      layout_properties: {row: QINCKN, width_xs: 12, col_xs: 0, width: 946}
-    - type: FileLoader
+        width_xs: 12
+      name: file_loader_3
       properties:
-        role: null
-        show_state: true
         align: center
-        tooltip: ''
-        border: ''
-        file_types: null
-        enabled: true
-        files: []
-        foreground: ''
-        visible: true
-        text: UPLOAD PHOTO 2 (OPTIONAL)
-        font_size: null
-        font: ''
-        spacing_above: none
-        icon_align: left
-        spacing_below: small
-        italic: false
-        file: null
         background: ''
         bold: false
-        underline: false
-        multiple: false
+        border: solid red 2px
+        enabled: true
+        file: null
+        file_types: null
+        files: []
+        font: ''
+        font_size: null
+        foreground: ''
         icon: fa:upload
-      name: file_loader_4
+        icon_align: left
+        italic: false
+        multiple: false
+        role: null
+        show_state: true
+        spacing_above: none
+        spacing_below: small
+        text: Upload Photo 1 (ALEX WAFULA)
+        tooltip: ''
+        underline: false
+        visible: true
+      type: FileLoader
+    - layout_properties: {col_xs: 0, row: QINCKN, width: 946, width_xs: 12}
+      name: image_4
+      properties: {background: '', border: '', display_mode: shrink_to_fit, foreground: '', height: '200', horizontal_align: center, role: null, source: '', spacing_above: small, spacing_below: none, tooltip: '', vertical_align: center, visible: true}
+      type: Image
+    - event_bindings: {change: file_loader_4_change}
       layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: QLAHDU,XLANHG
         row: UYCUTG
-        width_xs: 12
-        col_xs: 0
         width: 946
-      event_bindings: {change: file_loader_4_change}
+        width_xs: 12
+      name: file_loader_4
+      properties:
+        align: center
+        background: ''
+        bold: false
+        border: ''
+        enabled: true
+        file: null
+        file_types: null
+        files: []
+        font: ''
+        font_size: null
+        foreground: ''
+        icon: fa:upload
+        icon_align: left
+        italic: false
+        multiple: false
+        role: null
+        show_state: true
+        spacing_above: none
+        spacing_below: small
+        text: UPLOAD PHOTO 2 (OPTIONAL)
+        tooltip: ''
+        underline: false
+        visible: true
+      type: FileLoader
+    layout_properties: {grid_position: 'EJCBUZ,BJKRAC'}
+    name: grid_panel_2
+    properties: {background: '', border: solid black 2px, foreground: '', role: null, spacing_above: small, spacing_below: small, tooltip: '', visible: false}
+    type: GridPanel
+  layout_properties: {grid_position: 'LBDMXE,TWRNOY'}
+  name: card_1
+  properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: none, spacing_below: none, tooltip: '', visible: true, wrap_on: mobile}
+  type: ColumnPanel
+container:
+  properties: {col_widths: '{}'}
+  type: ColumnPanel
 is_package: true

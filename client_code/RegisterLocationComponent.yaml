@@ -1,520 +1,374 @@
 components:
-- type: ColumnPanel
-  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: mobile, col_spacing: medium, spacing_above: none, col_widths: '{}', spacing_below: none,
-    background: ''}
-  name: card_main
-  layout_properties: {grid_position: 'LDUAMV,WXRKRW'}
-  components:
-  - type: Label
-    properties: {role: text, align: center, tooltip: '', border: '', foreground: '',
-      visible: true, text: ' REGISTER LOCATION', font_size: 16, font: '', spacing_above: none,
-      icon_align: left, spacing_below: none, italic: false, background: yellow, bold: true,
-      underline: false, icon: ''}
+- components:
+  - layout_properties: {col_xs: 0, grid_position: 'TNHEUR,SNFJMN', row: HGMFXD, width: 946, width_xs: 12}
     name: lb_banner_title
-    layout_properties: {grid_position: 'TNHEUR,SNFJMN', row: HGMFXD, width_xs: 12,
-      col_xs: 0, width: 946}
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'Select Action:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: none, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
+    properties: {align: center, background: yellow, bold: true, border: '', font: '', font_size: 16, foreground: '', icon: '', icon_align: left, italic: false, role: text, spacing_above: none, spacing_below: none, text: ' REGISTER LOCATION', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {grid_position: 'YCAWUR,CMORKF'}
     name: lb_select_action
-    layout_properties: {grid_position: 'YCAWUR,CMORKF'}
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: Register New Location,
-      font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
-      background: '', bold: true, group_name: rg_select_action, underline: false}
-    name: rb_register_new_loc
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: none, text: 'Select Action:', tooltip: '', underline: false, visible: true}
+    type: Label
+  - event_bindings: {clicked: rb_register_new_loc_clicked}
     layout_properties: {grid_position: 'QCMEIM,TCSJKV'}
-    event_bindings: {clicked: rb_register_new_loc_clicked}
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: View / Edit Registered Location,
-      font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
-      background: '', bold: true, group_name: rg_select_action, underline: false}
-    name: rb_view_edit_loc
+    name: rb_register_new_loc
+    properties: {align: left, background: '', bold: true, border: '', enabled: true, font: '', font_size: null, foreground: '', group_name: rg_select_action, italic: false, role: null, selected: false, spacing_above: none, spacing_below: none, text: Register New Location, tooltip: '', underline: false, value: '', visible: true}
+    type: RadioButton
+  - event_bindings: {clicked: rb_view_edit_loc_clicked}
     layout_properties: {grid_position: 'TOQVSS,DJMDVR'}
-    event_bindings: {clicked: rb_view_edit_loc_clicked}
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: Delete Registered Location,
-      font_size: null, font: '', spacing_above: none, spacing_below: large, italic: false,
-      background: '', bold: true, group_name: rg_select_action, underline: false}
-    name: rb_delete_loc
+    name: rb_view_edit_loc
+    properties: {align: left, background: '', bold: true, border: '', enabled: true, font: '', font_size: null, foreground: '', group_name: rg_select_action, italic: false, role: null, selected: false, spacing_above: none, spacing_below: none, text: View / Edit Registered Location, tooltip: '', underline: false, value: '', visible: true}
+    type: RadioButton
+  - event_bindings: {clicked: rb_delete_loc_clicked}
     layout_properties:
       col_widths: {}
       grid_position: VIILRR,PDDNKK
-    event_bindings: {clicked: rb_delete_loc_clicked}
-  - type: GridPanel
-    properties: {}
-    name: grid_panel_2
-    layout_properties: {grid_position: 'ZFFMRN,VRQPUS'}
-    components:
-    - type: DropDown
-      properties:
-        role: null
-        align: left
-        tooltip: ''
-        placeholder: (SELECT LOCATION TYPE)
-        border: ''
-        enabled: true
-        foreground: ''
-        items: ['']
-        visible: false
-        font_size: null
-        font: ''
-        spacing_above: none
-        spacing_below: none
-        italic: false
-        background: ''
-        bold: false
-        underline: false
-        include_placeholder: true
+    name: rb_delete_loc
+    properties: {align: left, background: '', bold: true, border: '', enabled: true, font: '', font_size: null, foreground: '', group_name: rg_select_action, italic: false, role: null, selected: false, spacing_above: none, spacing_below: large, text: Delete Registered Location, tooltip: '', underline: false, value: '', visible: true}
+    type: RadioButton
+  - components:
+    - event_bindings: {change: dd_loc_type_change}
+      layout_properties: {col_xs: 0, grid_position: 'MZVRPC,OCWVSC', row: ROGKWF, width: 946, width_xs: 12}
       name: dd_loc_type
-      layout_properties: {grid_position: 'MZVRPC,OCWVSC', row: ROGKWF, width_xs: 12,
-        col_xs: 0, width: 946}
-      event_bindings: {change: dd_loc_type_change}
-    - type: DropDown
       properties:
-        role: null
         align: left
-        tooltip: ''
-        placeholder: SELECT OPERATIONS LOCATION
-        border: ''
-        enabled: true
-        foreground: ''
-        items: []
-        visible: false
-        font_size: null
-        font: ''
-        spacing_above: none
-        spacing_below: none
-        italic: false
         background: ''
         bold: false
-        underline: false
+        border: ''
+        enabled: true
+        font: ''
+        font_size: null
+        foreground: ''
         include_placeholder: true
+        italic: false
+        items: ['']
+        placeholder: (SELECT LOCATION TYPE)
+        role: null
+        spacing_above: none
+        spacing_below: none
+        tooltip: ''
+        underline: false
+        visible: false
+      type: DropDown
+    - event_bindings: {change: dd_op_loc_change}
+      layout_properties: {col_xs: 0, row: LZCBZT, width: 946, width_xs: 12}
       name: dd_op_loc
-      layout_properties: {row: LZCBZT, width_xs: 12, col_xs: 0, width: 946}
-      event_bindings: {change: dd_op_loc_change}
-    - type: DropDown
       properties:
-        role: null
         align: left
-        tooltip: ''
-        placeholder: SELECT CHARCOAL PILE
-        border: ''
-        enabled: true
-        foreground: ''
-        items: []
-        visible: false
-        font_size: null
-        font: ''
-        spacing_above: none
-        spacing_below: none
-        italic: false
         background: ''
         bold: false
-        underline: false
+        border: ''
+        enabled: true
+        font: ''
+        font_size: null
+        foreground: ''
         include_placeholder: true
+        italic: false
+        items: []
+        placeholder: SELECT OPERATIONS LOCATION
+        role: null
+        spacing_above: none
+        spacing_below: none
+        tooltip: ''
+        underline: false
+        visible: false
+      type: DropDown
+    - layout_properties: {col_xs: 0, row: KZSMZT, width: 946, width_xs: 12}
       name: dd_cp
-      layout_properties: {row: KZSMZT, width_xs: 12, col_xs: 0, width: 946}
-    - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: CANCEL, font_size: null, font: '', spacing_above: none,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties:
+        align: left
+        background: ''
+        bold: false
+        border: ''
+        enabled: true
+        font: ''
+        font_size: null
+        foreground: ''
+        include_placeholder: true
+        italic: false
+        items: []
+        placeholder: SELECT CHARCOAL PILE
+        role: null
+        spacing_above: none
+        spacing_below: none
+        tooltip: ''
+        underline: false
+        visible: false
+      type: DropDown
+    - event_bindings: {click: btn_select_action_cancel_click}
+      layout_properties: {col_xs: 0, grid_position: 'KHQENA,TZOYSE', row: NQCTTW, width: 922, width_xs: 12}
       name: btn_select_action_cancel
-      layout_properties: {grid_position: 'KHQENA,TZOYSE', row: NQCTTW, width_xs: 12,
-        col_xs: 0, width: 922}
-      event_bindings: {click: btn_select_action_cancel_click}
-    - type: Label
-      properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#FF0000',
-        visible: false, text: This project currently has no registered locations.,
-        font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
-        italic: false, background: '', bold: true, underline: false, icon: 'fa:exclamation-circle'}
-      name: lb_no_reg_loc
-      layout_properties:
+      properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: none, spacing_below: none, text: CANCEL, tooltip: '', underline: false, visible: true}
+      type: Button
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: YWSVFY,OIHOJW
         row: BDOONZ
-        width_xs: 12
-        col_xs: 0
         width: 946
-- type: ColumnPanel
-  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: mobile, col_spacing: medium, spacing_above: none, col_widths: '{}', spacing_below: none,
-    background: ''}
-  name: card_op_loc
-  layout_properties: {grid_position: 'ASNFZE,PNPDHM'}
-  components:
-  - type: GridPanel
-    properties: {spacing_above: none, spacing_below: none, background: '', foreground: '',
-      border: '', visible: false, role: null, tooltip: ''}
-    name: gp_loc_name_desc
-    layout_properties: {grid_position: 'TPTUYX,GJINIP', row: KUHAEA, width_xs: 12,
-      col_xs: 0}
-    components:
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Location Name:', font_size: null, font: '', spacing_above: none,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
+        width_xs: 12
+      name: lb_no_reg_loc
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '#FF0000', icon: 'fa:exclamation-circle', icon_align: left, italic: false, role: subheading, spacing_above: small, spacing_below: small, text: This project currently has no registered locations., tooltip: '', underline: false, visible: false}
+      type: Label
+    layout_properties: {grid_position: 'ZFFMRN,VRQPUS'}
+    name: grid_panel_2
+    properties: {}
+    type: GridPanel
+  layout_properties: {grid_position: 'LDUAMV,WXRKRW'}
+  name: card_main
+  properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: none, spacing_below: none, tooltip: '', visible: true, wrap_on: mobile}
+  type: ColumnPanel
+- components:
+  - components:
+    - layout_properties: {col_xs: 0, full_width_row: false, grid_position: 'YSYHSE,LDUTGB', row: AVKEDT, width: 376.667, width_xs: 5}
       name: lb_loc_short_name
-      layout_properties: {grid_position: 'YSYHSE,LDUTGB', full_width_row: false, row: AVKEDT,
-        width_xs: 5, col_xs: 0, width: 376.667}
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Memorable Name,
-        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-        font: '', spacing_above: none, type: text, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false}
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: none, spacing_below: small, text: 'Location Name:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 5, full_width_row: false, grid_position: 'YSYHSE,FDXMJH', row: AVKEDT, width: 539.333, width_xs: 7}
       name: tb_loc_shortname
-      layout_properties: {grid_position: 'YSYHSE,FDXMJH', full_width_row: false, row: AVKEDT,
-        width_xs: 7, col_xs: 5, width: 539.333}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Description:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: Enter Memorable Name, role: null, spacing_above: none, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: true}
+      type: TextBox
+    - layout_properties: {col_xs: 0, full_width_row: false, grid_position: 'JQHKXM,VVQDSC', row: XQDPZI, width: 214, width_xs: 3}
       name: lb_loc_description
-      layout_properties: {grid_position: 'JQHKXM,VVQDSC', full_width_row: false, row: XQDPZI,
-        width_xs: 3, col_xs: 0, width: 214}
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Location Description,
-        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-        font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false}
-      name: tb_loc_desc
-      layout_properties:
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'Description:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties:
         col_widths: {}
-        grid_position: JQHKXM,IWCVOL
-        full_width_row: false
-        row: XQDPZI
-        width_xs: 7
         col_xs: 5
+        full_width_row: false
+        grid_position: JQHKXM,IWCVOL
+        row: XQDPZI
         width: 539.333
-    - type: Label
-      properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#FF0000',
-        visible: false, text: '', font_size: null, font: '', spacing_above: medium,
-        icon_align: left, spacing_below: medium, italic: false, background: '', bold: true,
-        underline: false, icon: 'fa:exclamation-circle'}
-      name: lb_rnl
-      layout_properties:
+        width_xs: 7
+      name: tb_loc_desc
+      properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: Enter Location Description, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: true}
+      type: TextBox
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: IWRQMY,AOLVIK
         row: KARCPV
-        width_xs: 12
-        col_xs: 0
         width: 946
-    - type: GridPanel
-      properties: {spacing_above: small, spacing_below: small, background: '', foreground: '',
-        border: '', visible: false, role: null, tooltip: ''}
-      name: gp_more_reg_new_loc
-      layout_properties: {grid_position: 'CMHBHC,FUHRMG', row: JNJTMI, width_xs: 12,
-        col_xs: 0}
-      components:
-      - type: Label
-        properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: 'Latitude: ', font_size: null, font: '', spacing_above: small,
-          icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-          underline: false, icon: ''}
+        width_xs: 12
+      name: lb_rnl
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '#FF0000', icon: 'fa:exclamation-circle', icon_align: left, italic: false, role: subheading, spacing_above: medium, spacing_below: medium, text: '', tooltip: '', underline: false, visible: false}
+      type: Label
+    - components:
+      - layout_properties: {col_xs: 0, grid_position: 'PFEHMO,BFMTGW', row: EZKCQS, width: 214, width_xs: 3}
         name: lb_latitude
-        layout_properties: {grid_position: 'PFEHMO,BFMTGW', row: EZKCQS, width_xs: 3,
-          col_xs: 0, width: 214}
-      - type: TextBox
-        properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-          border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-          font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-          background: '', bold: false, underline: false}
+        properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'Latitude: ', tooltip: '', underline: false, visible: true}
+        type: Label
+      - layout_properties: {col_xs: 5, grid_position: 'PFEHMO,FHPZAM', row: EZKCQS, width: 539, width_xs: 7}
         name: tb_latitude
-        layout_properties: {grid_position: 'PFEHMO,FHPZAM', row: EZKCQS, width_xs: 7,
-          col_xs: 5, width: 539}
-      - type: Label
-        properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: 'Longitude: ', font_size: null, font: '', spacing_above: small,
-          icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-          underline: false, icon: ''}
-        name: lb_longitude
-        layout_properties:
+        properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: true}
+        type: TextBox
+      - layout_properties:
           col_widths: {}
+          col_xs: 0
           grid_position: BODUGX,FYTKYF
           row: MHORZG
-          width_xs: 3
-          col_xs: 0
           width: 214
-      - type: TextBox
-        properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-          border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-          font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-          background: '', bold: false, underline: false}
+          width_xs: 3
+        name: lb_longitude
+        properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'Longitude: ', tooltip: '', underline: false, visible: true}
+        type: Label
+      - layout_properties: {col_xs: 5, grid_position: 'BODUGX,UCSQEE', row: MHORZG, width: 539, width_xs: 7}
         name: tb_longitude
-        layout_properties: {grid_position: 'BODUGX,UCSQEE', row: MHORZG, width_xs: 7,
-          col_xs: 5, width: 539}
-      - type: CheckBox
-        properties: {role: null, align: left, tooltip: '', border: '', enabled: true,
-          foreground: '#00F', allow_indeterminate: false, visible: false, text: Freeze GPS (Save Current Location),
-          font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-          background: '', bold: true, checked: false, underline: false}
+        properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: true}
+        type: TextBox
+      - layout_properties: {col_xs: 0, grid_position: 'QRBOBG,YNDITD', row: POZSVF, width: 946, width_xs: 12}
         name: cb_freezegps
-        layout_properties: {grid_position: 'QRBOBG,YNDITD', row: POZSVF, width_xs: 12,
-          col_xs: 0, width: 946}
-      - type: Label
-        properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: 'Logged Date (UTC):', font_size: null, font: '', spacing_above: none,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: true,
-          underline: false, icon: ''}
+        properties: {align: left, allow_indeterminate: false, background: '', bold: true, border: '', checked: false, enabled: true, font: '', font_size: null, foreground: '#00F', italic: false, role: null, spacing_above: small, spacing_below: small, text: Freeze GPS (Save Current Location), tooltip: '', underline: false, visible: false}
+        type: CheckBox
+      - layout_properties: {col_xs: 0, grid_position: 'RSSJQG,ETMZTN', row: CIHELK, width: 214, width_xs: 7}
         name: lb_ld
-        layout_properties: {grid_position: 'RSSJQG,ETMZTN', row: CIHELK, width_xs: 7,
-          col_xs: 0, width: 214}
-      - type: Label
-        properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: '', font_size: null, font: '', spacing_above: none,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-          underline: false, icon: ''}
+        properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: none, spacing_below: none, text: 'Logged Date (UTC):', tooltip: '', underline: false, visible: true}
+        type: Label
+      - layout_properties: {col_xs: 7, grid_position: 'RSSJQG,DWGCVW', row: CIHELK, width: 539, width_xs: 5}
         name: lb_logged_date
-        layout_properties: {grid_position: 'RSSJQG,DWGCVW', row: CIHELK, width_xs: 5,
-          col_xs: 7, width: 539}
-      - type: Label
-        properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: 'Logged Time (UTC):', font_size: null, font: '', spacing_above: none,
-          icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-          underline: false, icon: ''}
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: none, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+        type: Label
+      - layout_properties: {col_xs: 0, grid_position: 'GHGTVE,UGDNQR', row: OTKZYK, width: 214, width_xs: 7}
         name: lb_lt
-        layout_properties: {grid_position: 'GHGTVE,UGDNQR', row: OTKZYK, width_xs: 7,
-          col_xs: 0, width: 214}
-      - type: Label
-        properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: '', font_size: null, font: '', spacing_above: none,
-          icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-          underline: false, icon: ''}
+        properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: none, spacing_below: small, text: 'Logged Time (UTC):', tooltip: '', underline: false, visible: true}
+        type: Label
+      - layout_properties: {col_xs: 7, grid_position: 'GHGTVE,HUITOI', row: OTKZYK, width: 539, width_xs: 5}
         name: lb_logged_time
-        layout_properties: {grid_position: 'GHGTVE,HUITOI', row: OTKZYK, width_xs: 5,
-          col_xs: 7, width: 539}
-      - type: Button
-        properties: {role: primary-color, align: center, tooltip: '', border: '',
-          enabled: true, foreground: '', visible: true, text: SUBMIT REGISTRATION,
-          font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
-          italic: false, background: '', bold: false, underline: false, icon: ''}
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: none, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+        type: Label
+      - event_bindings: {click: btn_submit_click}
+        layout_properties: {col_xs: 0, row: KXOJXG, width: 783.333, width_xs: 6}
         name: btn_submit
-        layout_properties: {row: KXOJXG, width_xs: 6, col_xs: 0, width: 783.333}
-        event_bindings: {click: btn_submit_click}
-      - type: Button
-        properties: {role: primary-color, align: center, tooltip: '', border: '',
-          enabled: true, foreground: '', visible: true, text: CANCEL, font_size: null,
-          font: '', spacing_above: small, icon_align: left, spacing_below: small,
-          italic: false, background: '', bold: false, underline: false, icon: ''}
+        properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: SUBMIT REGISTRATION, tooltip: '', underline: false, visible: true}
+        type: Button
+      - event_bindings: {click: button_3_click}
+        layout_properties: {col_xs: 6, row: KXOJXG, width: 458, width_xs: 6}
         name: button_3
-        layout_properties: {row: KXOJXG, width_xs: 6, col_xs: 6, width: 458}
-        event_bindings: {click: button_3_click}
-      - type: Label
-        properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-          visible: false, text: 'Registration Date/Time: ', font_size: null, font: '',
-          spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-          background: '', bold: true, underline: false, icon: ''}
-        name: lb_reg_date_time
-        layout_properties:
+        properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: CANCEL, tooltip: '', underline: false, visible: true}
+        type: Button
+      - layout_properties:
           col_widths: {}
+          col_xs: 0
           grid_position: RRHLDM,YXRJLE
           row: BVRUYY
-          width_xs: 3
-          col_xs: 0
           width: 214
-      - type: DatePicker
-        properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
-          placeholder: Date Location Registered, border: '', enabled: true, foreground: '',
-          visible: false, font_size: null, font: '', spacing_above: small, spacing_below: small,
-          italic: false, date: '', min_date: '', background: '', bold: false, underline: false,
-          format: ''}
+          width_xs: 3
+        name: lb_reg_date_time
+        properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'Registration Date/Time: ', tooltip: '', underline: false, visible: false}
+        type: Label
+      - layout_properties: {col_xs: 5, grid_position: 'RRHLDM,BMCABQ', row: BVRUYY, width: 539.333, width_xs: 7}
         name: dp_reg_date_time
-        layout_properties: {grid_position: 'RRHLDM,BMCABQ', row: BVRUYY, width_xs: 7,
-          col_xs: 5, width: 539.333}
-      - type: Label
-        properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#FF0000',
-          visible: false, text: '', font_size: null, font: '', spacing_above: large,
-          icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-          underline: false, icon: 'fa:exclamation-circle'}
+        properties: {align: left, background: '', bold: false, border: '', date: '', enabled: true, font: '', font_size: null, foreground: '', format: '', italic: false, max_date: '', min_date: '', pick_time: true, placeholder: Date Location Registered, role: null, spacing_above: small, spacing_below: small, tooltip: '', underline: false, visible: false}
+        type: DatePicker
+      - layout_properties: {col_xs: 0, grid_position: 'WKHTBH,AFBVQN', row: CXIMFJ, width_xs: 12}
         name: lb_error_msg
-        layout_properties: {grid_position: 'WKHTBH,AFBVQN', row: CXIMFJ, width_xs: 12,
-          col_xs: 0}
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: false, text: 'Instructions: Take one or two photographs of this
-            location, and then click the SUBMIT button below.', font_size: null, font: '',
-          spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-          background: '', bold: false, underline: false, icon: ''}
+        properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '#FF0000', icon: 'fa:exclamation-circle', icon_align: left, italic: false, role: subheading, spacing_above: large, spacing_below: small, text: '', tooltip: '', underline: false, visible: false}
+        type: Label
+      - layout_properties: {col_xs: 0, grid_position: 'SSBSBE,FSNESV', row: VFAZRW, width: 946, width_xs: 12}
         name: lb_photo_instructions
-        layout_properties: {grid_position: 'SSBSBE,FSNESV', row: VFAZRW, width_xs: 12,
-          col_xs: 0, width: 946}
-      - type: FileLoader
-        properties:
-          role: raised
-          show_state: true
-          align: center
-          tooltip: ''
-          border: ''
-          file_types: null
-          enabled: true
-          files: []
-          foreground: ''
-          visible: false
-          text: UPLOAD IMAGE 1 OF 2
-          font_size: null
-          font: ''
-          spacing_above: small
-          icon_align: left
-          spacing_below: small
-          italic: false
-          file: null
-          background: ''
-          bold: false
-          underline: false
-          multiple: false
-          icon: fa:upload
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: 'Instructions: Take one or two photographs of this location, and then click the SUBMIT button below.', tooltip: '', underline: false, visible: false}
+        type: Label
+      - event_bindings: {change: file_loader_1_change}
+        layout_properties: {col_xs: 0, grid_position: 'EYNFGY,NEHFET RUNQJH,KRQZCH', row: ZCIFPH, width: 458, width_xs: 6}
         name: file_loader_1
-        layout_properties: {grid_position: 'EYNFGY,NEHFET RUNQJH,KRQZCH', row: ZCIFPH,
-          width_xs: 6, col_xs: 0, width: 458}
-        event_bindings: {change: file_loader_1_change}
-      - type: FileLoader
         properties:
-          role: raised
-          show_state: true
           align: center
-          tooltip: ''
-          border: ''
-          file_types: null
-          enabled: true
-          files: []
-          foreground: ''
-          visible: false
-          text: UPLOAD IMAGE 2 OF 2
-          font_size: null
-          font: ''
-          spacing_above: small
-          icon_align: left
-          spacing_below: small
-          italic: false
-          file: null
           background: ''
           bold: false
-          underline: false
-          multiple: false
+          border: ''
+          enabled: true
+          file: null
+          file_types: null
+          files: []
+          font: ''
+          font_size: null
+          foreground: ''
           icon: fa:upload
+          icon_align: left
+          italic: false
+          multiple: false
+          role: raised
+          show_state: true
+          spacing_above: small
+          spacing_below: small
+          text: UPLOAD IMAGE 1 OF 2
+          tooltip: ''
+          underline: false
+          visible: false
+        type: FileLoader
+      - event_bindings: {change: file_loader_2_change}
+        layout_properties: {col_xs: 6, grid_position: 'EYNFGY,BIYQKF DZFWFH,YOMZME', row: ZCIFPH, width: 458, width_xs: 6}
         name: file_loader_2
-        layout_properties: {grid_position: 'EYNFGY,BIYQKF DZFWFH,YOMZME', row: ZCIFPH,
-          width_xs: 6, col_xs: 6, width: 458}
-        event_bindings: {change: file_loader_2_change}
-      - type: Image
-        properties: {role: null, vertical_align: center, height: '200', tooltip: '',
-          border: '', foreground: '', visible: false, display_mode: shrink_to_fit,
-          spacing_above: small, source: '', spacing_below: small, background: 'theme:Gray
-            100', horizontal_align: center}
+        properties:
+          align: center
+          background: ''
+          bold: false
+          border: ''
+          enabled: true
+          file: null
+          file_types: null
+          files: []
+          font: ''
+          font_size: null
+          foreground: ''
+          icon: fa:upload
+          icon_align: left
+          italic: false
+          multiple: false
+          role: raised
+          show_state: true
+          spacing_above: small
+          spacing_below: small
+          text: UPLOAD IMAGE 2 OF 2
+          tooltip: ''
+          underline: false
+          visible: false
+        type: FileLoader
+      - layout_properties: {col_xs: 0, grid_position: 'EYNFGY,NEHFET', row: HBDZKX, width: 458, width_xs: 6}
         name: image_1
-        layout_properties: {grid_position: 'EYNFGY,NEHFET', row: HBDZKX, width_xs: 6,
-          col_xs: 0, width: 458}
-      - type: Image
-        properties: {role: null, vertical_align: center, height: '200', tooltip: '',
-          border: '', foreground: '', visible: false, display_mode: shrink_to_fit,
-          spacing_above: small, source: '', spacing_below: small, background: 'theme:Gray
-            100', horizontal_align: center}
+        properties: {background: 'theme:Gray 100', border: '', display_mode: shrink_to_fit, foreground: '', height: '200', horizontal_align: center, role: null, source: '', spacing_above: small, spacing_below: small, tooltip: '', vertical_align: center, visible: false}
+        type: Image
+      - layout_properties: {col_xs: 6, grid_position: 'EYNFGY,BIYQKF', row: HBDZKX, width: 458, width_xs: 6}
         name: image_2
-        layout_properties: {grid_position: 'EYNFGY,BIYQKF', row: HBDZKX, width_xs: 6,
-          col_xs: 6, width: 458}
-      - type: Button
-        properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-          foreground: '', visible: false, text: CANCEL, font_size: null, font: '',
-          spacing_above: large, icon_align: left, spacing_below: small, italic: false,
-          background: '', bold: false, underline: false, icon: ''}
-        name: btn_cancel_submit
+        properties: {background: 'theme:Gray 100', border: '', display_mode: shrink_to_fit, foreground: '', height: '200', horizontal_align: center, role: null, source: '', spacing_above: small, spacing_below: small, tooltip: '', vertical_align: center, visible: false}
+        type: Image
+      - event_bindings: {click: btn_cancel_submit_click}
         layout_properties:
           col_widths: {}
+          col_xs: 5
           grid_position: EYHNFA,NCTGVE
           row: HPBRTE
-          width_xs: 4
-          col_xs: 5
           width: 295.333
-        event_bindings: {click: btn_cancel_submit_click}
-  - type: GridPanel
-    properties: {spacing_above: small, spacing_below: none, background: '', foreground: '',
-      border: '', visible: false, role: null, tooltip: ''}
-    name: gp_buttons
-    layout_properties: {grid_position: 'ZADFEV,JHEMXB'}
-    components:
-    - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: CONTINUE, font_size: null, font: '',
-        spacing_above: none, icon_align: left, spacing_below: none, italic: false,
-        background: '', bold: false, underline: false, icon: ''}
+          width_xs: 4
+        name: btn_cancel_submit
+        properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: large, spacing_below: small, text: CANCEL, tooltip: '', underline: false, visible: false}
+        type: Button
+      layout_properties: {col_xs: 0, grid_position: 'CMHBHC,FUHRMG', row: JNJTMI, width_xs: 12}
+      name: gp_more_reg_new_loc
+      properties: {background: '', border: '', foreground: '', role: null, spacing_above: small, spacing_below: small, tooltip: '', visible: false}
+      type: GridPanel
+    layout_properties: {col_xs: 0, grid_position: 'TPTUYX,GJINIP', row: KUHAEA, width_xs: 12}
+    name: gp_loc_name_desc
+    properties: {background: '', border: '', foreground: '', role: null, spacing_above: none, spacing_below: none, tooltip: '', visible: false}
+    type: GridPanel
+  - components:
+    - event_bindings: {click: btn_continue_click}
+      layout_properties: {col_xs: 0, grid_position: 'MSJVWI,PVYQUR', row: KKKMBI, width: 377, width_xs: 5}
       name: btn_continue
-      layout_properties: {grid_position: 'MSJVWI,PVYQUR', row: KKKMBI, width_xs: 5,
-        col_xs: 0, width: 377}
-      event_bindings: {click: btn_continue_click}
-    - type: Button
-      properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: CANCEL, font_size: null, font: '', spacing_above: none,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: none, spacing_below: none, text: CONTINUE, tooltip: '', underline: false, visible: true}
+      type: Button
+    - event_bindings: {click: btn_continue_cancel_click}
+      layout_properties: {col_xs: 5, grid_position: 'MSJVWI,BPDKPV', row: KKKMBI, width: 377, width_xs: 5}
       name: btn_continue_cancel
-      layout_properties: {grid_position: 'MSJVWI,BPDKPV', row: KKKMBI, width_xs: 5,
-        col_xs: 5, width: 377}
-      event_bindings: {click: btn_continue_cancel_click}
-  - type: form:FOKWWK77MH3NQR7W:Geolocator
-    properties: {}
-    name: geolocator_1
+      properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: none, spacing_below: none, text: CANCEL, tooltip: '', underline: false, visible: true}
+      type: Button
+    layout_properties: {grid_position: 'ZADFEV,JHEMXB'}
+    name: gp_buttons
+    properties: {background: '', border: '', foreground: '', role: null, spacing_above: small, spacing_below: none, tooltip: '', visible: false}
+    type: GridPanel
+  - event_bindings: {update_location: geolocator_1_update_location}
     layout_properties: {grid_position: 'VHYNFP,ASKKPS'}
-    event_bindings: {update_location: geolocator_1_update_location}
-- type: ColumnPanel
-  properties: {role: card, tooltip: '', border: '', foreground: '', visible: false,
-    wrap_on: mobile, col_spacing: medium, spacing_above: none, col_widths: '{}', spacing_below: none,
-    background: ''}
-  name: card_char_pile
-  layout_properties: {grid_position: 'GJGQBI,PRHSZV'}
-  components:
-  - type: form:PileEditingComponent
+    name: geolocator_1
     properties: {}
+    type: form:FOKWWK77MH3NQR7W:Geolocator
+  layout_properties: {grid_position: 'ASNFZE,PNPDHM'}
+  name: card_op_loc
+  properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: none, spacing_below: none, tooltip: '', visible: true, wrap_on: mobile}
+  type: ColumnPanel
+- components:
+  - layout_properties: {grid_position: 'HBXLJR,XWHNIB'}
     name: custom_1
-    layout_properties: {grid_position: 'HBXLJR,XWHNIB'}
-- type: ColumnPanel
-  properties: {role: card, tooltip: '', border: '', foreground: '', visible: false,
-    wrap_on: mobile, col_spacing: medium, spacing_above: none, col_widths: '{}', spacing_below: none,
-    background: ''}
-  name: card_no_project
-  layout_properties: {grid_position: 'CPXBEM,SRLAJM'}
-  components:
-  - type: Label
-    properties: {role: input-prompt, align: center, tooltip: '', border: '', foreground: '#F00',
-      visible: true, text: '', font_size: 41, font: '', spacing_above: large, icon_align: left,
-      spacing_below: small, italic: false, background: '', bold: true, underline: false,
-      icon: 'fa:exclamation-triangle'}
-    name: label_1_copy_2
-    layout_properties:
+    properties: {}
+    type: form:PileEditingComponent
+  layout_properties: {grid_position: 'GJGQBI,PRHSZV'}
+  name: card_char_pile
+  properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: none, spacing_below: none, tooltip: '', visible: false, wrap_on: mobile}
+  type: ColumnPanel
+- components:
+  - layout_properties:
       col_widths: {}
       grid_position: IMSHCS,BZAEEA
-  - type: Label
-    properties: {role: input-prompt, align: center, tooltip: '', border: '', foreground: '#F00',
-      visible: true, text: You Have Not Selected A Project Or Program, font_size: null,
-      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: true, underline: false, icon: ''}
-    name: label_1_copy
-    layout_properties:
+    name: label_1_copy_2
+    properties: {align: center, background: '', bold: true, border: '', font: '', font_size: 41, foreground: '#F00', icon: 'fa:exclamation-triangle', icon_align: left, italic: false, role: input-prompt, spacing_above: large, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties:
       col_widths: {}
       grid_position: OHMFYE,BEXKZH
-  - type: Label
-    properties: {role: input-prompt, align: center, tooltip: '', border: '', foreground: '#F00',
-      visible: true, text: Make Selection On Home Screen, font_size: null, font: '',
-      spacing_above: small, icon_align: left, spacing_below: large, italic: false,
-      background: '', bold: true, underline: false, icon: ''}
+    name: label_1_copy
+    properties: {align: center, background: '', bold: true, border: '', font: '', font_size: null, foreground: '#F00', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: You Have Not Selected A Project Or Program, tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {grid_position: 'IUYSKU,OKECOC'}
     name: label_1
-    layout_properties: {grid_position: 'IUYSKU,OKECOC'}
-  - type: Button
-    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: RETURN TO HOME SCREEN, font_size: null,
-      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
-    name: btn_return_to_home
+    properties: {align: center, background: '', bold: true, border: '', font: '', font_size: null, foreground: '#F00', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: large, text: Make Selection On Home Screen, tooltip: '', underline: false, visible: true}
+    type: Label
+  - event_bindings: {click: btn_return_to_home_click}
     layout_properties: {grid_position: 'JKJIOH,KZJUSR'}
-    event_bindings: {click: btn_return_to_home_click}
-container:
+    name: btn_return_to_home
+    properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: RETURN TO HOME SCREEN, tooltip: '', underline: false, visible: true}
+    type: Button
+  layout_properties: {grid_position: 'CPXBEM,SRLAJM'}
+  name: card_no_project
+  properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: none, spacing_below: none, tooltip: '', visible: false, wrap_on: mobile}
   type: ColumnPanel
+container:
   properties: {col_widths: '{}'}
+  type: ColumnPanel

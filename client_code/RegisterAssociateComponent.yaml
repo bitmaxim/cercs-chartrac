@@ -1,228 +1,149 @@
 components:
-- type: Label
-  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: ' REGISTER ASSOCIATE', font_size: 28, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-    underline: false, icon: 'fa:user'}
+- layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
   name: label_1
-  layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
-- type: ColumnPanel
-  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"ESCVZG":10,"XNDDJW":50,"KXOYVT":10,"EVTRJS":50,"HDBKBG":10,"DQPMPG":47,"QJZKKO":10,"TWEWZY":50,"GHGZRY":10,"YBYYBL":50}',
-    spacing_below: small, background: ''}
-  name: card_1
-  layout_properties: {grid_position: 'OOJMKC,HEEXNN'}
-  components:
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'Select Action:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
+  properties: {align: center, background: '', bold: false, border: '', font: '', font_size: 28, foreground: '', icon: 'fa:user', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: ' REGISTER ASSOCIATE', tooltip: '', underline: false, visible: true}
+  type: Label
+- components:
+  - layout_properties: {grid_position: 'MBBICF,XJIFEX'}
     name: lb_select_action
-    layout_properties: {grid_position: 'MBBICF,XJIFEX'}
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: Register New Associate,
-      font_size: null, font: '', spacing_above: small, spacing_below: none, italic: false,
-      background: '', bold: true, group_name: radioGroup1, underline: false}
-    name: rb_register_new
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'Select Action:', tooltip: '', underline: false, visible: true}
+    type: Label
+  - event_bindings: {clicked: rb_register_new_clicked}
     layout_properties: {grid_position: 'FFCKTF,WDXRUF'}
-    event_bindings: {clicked: rb_register_new_clicked}
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: View/Edit Registered Associate,
-      font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
-      background: '', bold: true, group_name: radioGroup1, underline: false}
-    name: rb_view_edit
+    name: rb_register_new
+    properties: {align: left, background: '', bold: true, border: '', enabled: true, font: '', font_size: null, foreground: '', group_name: radioGroup1, italic: false, role: null, selected: false, spacing_above: small, spacing_below: none, text: Register New Associate, tooltip: '', underline: false, value: '', visible: true}
+    type: RadioButton
+  - event_bindings: {clicked: rb_view_edit_clicked}
     layout_properties: {grid_position: 'DDJCGO,OAGIBD'}
-    event_bindings: {clicked: rb_view_edit_clicked}
-  - type: RadioButton
-    properties: {role: null, selected: false, align: left, tooltip: '', border: '',
-      enabled: true, foreground: '', value: '', visible: true, text: Delete Registered Associate,
-      font_size: null, font: '', spacing_above: none, spacing_below: small, italic: false,
-      background: '', bold: true, group_name: radioGroup1, underline: false}
-    name: rb_delete
+    name: rb_view_edit
+    properties: {align: left, background: '', bold: true, border: '', enabled: true, font: '', font_size: null, foreground: '', group_name: radioGroup1, italic: false, role: null, selected: false, spacing_above: none, spacing_below: none, text: View/Edit Registered Associate, tooltip: '', underline: false, value: '', visible: true}
+    type: RadioButton
+  - event_bindings: {clicked: rb_delete_clicked}
     layout_properties:
       col_widths: {}
       grid_position: RXZMUJ,KZGHDF
-    event_bindings: {clicked: rb_delete_clicked}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: CANCEL, font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_sa_cancel
+    name: rb_delete
+    properties: {align: left, background: '', bold: true, border: '', enabled: true, font: '', font_size: null, foreground: '', group_name: radioGroup1, italic: false, role: null, selected: false, spacing_above: none, spacing_below: small, text: Delete Registered Associate, tooltip: '', underline: false, value: '', visible: true}
+    type: RadioButton
+  - event_bindings: {click: btn_sa_cancel_click}
     layout_properties: {grid_position: 'AABIZT,ZWIYAW'}
-    event_bindings: {click: btn_sa_cancel_click}
-  - type: DropDown
+    name: btn_sa_cancel
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: large, spacing_below: small, text: CANCEL, tooltip: '', underline: false, visible: true}
+    type: Button
+  - event_bindings: {change: dd_select_associate_change}
+    layout_properties: {grid_position: 'AGLVFF,ZSVBQB'}
+    name: dd_select_associate
     properties:
-      role: null
       align: full
-      tooltip: ''
-      placeholder: (Select Associate)
-      border: ''
-      enabled: true
-      foreground: ''
-      items: []
-      visible: false
-      font_size: null
-      font: ''
-      spacing_above: large
-      spacing_below: small
-      italic: false
       background: ''
       bold: false
-      underline: false
+      border: ''
+      enabled: true
+      font: ''
+      font_size: null
+      foreground: ''
       include_placeholder: true
-    name: dd_select_associate
-    layout_properties: {grid_position: 'AGLVFF,ZSVBQB'}
-    event_bindings: {change: dd_select_associate_change}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_so_cancel
+      italic: false
+      items: []
+      placeholder: (Select Associate)
+      role: null
+      spacing_above: large
+      spacing_below: small
+      tooltip: ''
+      underline: false
+      visible: false
+    type: DropDown
+  - event_bindings: {click: btn_so_cancel_click}
     layout_properties:
       col_widths: {}
       grid_position: WYAXXW,RLQTQV
-    event_bindings: {click: btn_so_cancel_click}
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: Register New Operator, font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
+    name: btn_so_cancel
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: large, spacing_below: small, text: CANCEL, tooltip: '', underline: false, visible: false}
+    type: Button
+  - layout_properties: {grid_position: 'BCCVVD,MNZMKY'}
     name: lb_rno_title
-    layout_properties: {grid_position: 'BCCVVD,MNZMKY'}
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'The CERCS CharTrac app logs data that include the identities
-        of operations personnel (associates) who physically participate in the operation
-        of cookstoves, kilns, weighing scales, storage tasks, data recording, and
-        more. To do this efficiently, the project manager or supervisor assigns to
-        each associate a unique alpha-numeric identifier.  A wallet card that displays
-        a first name, last name and associate ID is printed and carried by each associate.',
-      font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: ''}
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: Register New Operator, tooltip: '', underline: false, visible: false}
+    type: Label
+  - layout_properties: {grid_position: 'SSFVAH,RYXXUC'}
     name: lb_explanation
-    layout_properties: {grid_position: 'SSFVAH,RYXXUC'}
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'First Name:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: subheading, spacing_above: small, spacing_below: small, text: 'The CERCS CharTrac app logs data that include the identities of operations personnel (associates) who physically participate in the operation of cookstoves, kilns, weighing scales, storage tasks, data recording, and more. To do this efficiently, the project manager or supervisor assigns to each associate a unique alpha-numeric identifier.  A wallet card that displays a first name, last name and associate ID is printed and carried by each associate.', tooltip: '', underline: false, visible: false}
+    type: Label
+  - layout_properties: {grid_position: 'SDSHWK,ESCVZG'}
     name: lb_fn
-    layout_properties: {grid_position: 'SDSHWK,ESCVZG'}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter First Name of New Associate,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: none, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'First Name:', tooltip: '', underline: false, visible: false}
+    type: Label
+  - layout_properties: {grid_position: 'SDSHWK,XNDDJW'}
     name: tb_fn
-    layout_properties: {grid_position: 'SDSHWK,XNDDJW'}
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Last Name:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
-    name: lb_ln
-    layout_properties:
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: Enter First Name of New Associate, role: null, spacing_above: none, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: false}
+    type: TextBox
+  - layout_properties:
       col_widths: {}
       grid_position: PFBYVW,KXOYVT
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Last Name of New Associate,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: none, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    name: lb_ln
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'Last Name:', tooltip: '', underline: false, visible: false}
+    type: Label
+  - layout_properties: {grid_position: 'PFBYVW,EVTRJS'}
     name: tb_ln
-    layout_properties: {grid_position: 'PFBYVW,EVTRJS'}
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Associate ID:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: Enter Last Name of New Associate, role: null, spacing_above: none, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: false}
+    type: TextBox
+  - layout_properties: {grid_position: 'JSOBTI,GHGZRY'}
     name: lb_associate_id
-    layout_properties: {grid_position: 'JSOBTI,GHGZRY'}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Enter Unique ID of New Associate,
-      border: '', enabled: true, foreground: '', visible: false, text: '', font_size: null,
-      font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'Associate ID:', tooltip: '', underline: false, visible: false}
+    type: Label
+  - layout_properties: {grid_position: 'JSOBTI,YBYYBL'}
     name: tb_associate_id
-    layout_properties: {grid_position: 'JSOBTI,YBYYBL'}
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: 'Registration Date:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: Enter Unique ID of New Associate, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: false}
+    type: TextBox
+  - layout_properties: {grid_position: 'QEEHQW,QJZKKO'}
     name: lb_reg_date_time
-    layout_properties: {grid_position: 'QEEHQW,QJZKKO'}
-  - type: DatePicker
-    properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
-      placeholder: '', border: '', enabled: true, foreground: '', visible: false,
-      font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-      date: '', min_date: '', background: '', bold: false, underline: false, format: ''}
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'Registration Date:', tooltip: '', underline: false, visible: false}
+    type: Label
+  - layout_properties: {grid_position: 'QEEHQW,TWEWZY'}
     name: dp_reg_date_time
-    layout_properties: {grid_position: 'QEEHQW,TWEWZY'}
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '#F00',
-      visible: false, text: '', font_size: null, font: '', spacing_above: large, icon_align: left,
-      spacing_below: medium, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:exclamation-circle'}
+    properties: {align: left, background: '', bold: false, border: '', date: '', enabled: true, font: '', font_size: null, foreground: '', format: '', italic: false, max_date: '', min_date: '', pick_time: true, placeholder: '', role: null, spacing_above: small, spacing_below: small, tooltip: '', underline: false, visible: false}
+    type: DatePicker
+  - layout_properties: {grid_position: 'EKGLVE,PWSGLM'}
     name: lb_error_msg
-    layout_properties: {grid_position: 'EKGLVE,PWSGLM'}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: SUBMIT, font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_submit
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '#F00', icon: 'fa:exclamation-circle', icon_align: left, italic: false, role: subheading, spacing_above: large, spacing_below: medium, text: '', tooltip: '', underline: false, visible: false}
+    type: Label
+  - event_bindings: {click: btn_submit_click}
     layout_properties: {grid_position: 'UFBDPW,HDBKBG'}
-    event_bindings: {click: btn_submit_click}
-  - type: Button
-    properties: {role: primary-color, align: left, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: false, text: CANCEL, font_size: null, font: '', spacing_above: large,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: btn_cancel
+    name: btn_submit
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: large, spacing_below: small, text: SUBMIT, tooltip: '', underline: false, visible: false}
+    type: Button
+  - event_bindings: {click: btn_cancel_click}
     layout_properties: {grid_position: 'UFBDPW,DQPMPG'}
-    event_bindings: {click: btn_cancel_click}
-- type: ColumnPanel
-  properties: {role: card, col_widths: '{}'}
-  name: card_no_project
-  layout_properties: {grid_position: 'HJZOIU,HINNHC'}
-  components:
-  - type: Label
-    properties: {role: input-prompt, align: center, tooltip: '', border: '', foreground: '#F00',
-      visible: true, text: '', font_size: 41, font: '', spacing_above: large, icon_align: left,
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:exclamation-triangle'}
+    name: btn_cancel
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: large, spacing_below: small, text: CANCEL, tooltip: '', underline: false, visible: false}
+    type: Button
+  layout_properties: {grid_position: 'OOJMKC,HEEXNN'}
+  name: card_1
+  properties: {background: '', border: '', col_spacing: medium, col_widths: '{"ESCVZG":10,"XNDDJW":50,"KXOYVT":10,"EVTRJS":50,"HDBKBG":10,"DQPMPG":47,"QJZKKO":10,"TWEWZY":50,"GHGZRY":10,"YBYYBL":50}', foreground: '', role: card, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+  type: ColumnPanel
+- components:
+  - layout_properties: {grid_position: 'NRWTQF,XYSPWR'}
     name: label_2
-    layout_properties: {grid_position: 'NRWTQF,XYSPWR'}
-  - type: Label
-    properties: {role: input-prompt, align: center, tooltip: '', border: '', foreground: '#F00',
-      visible: true, text: You Have Not Selected A Project Or Enterprise, font_size: null,
-      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: true, underline: false, icon: ''}
+    properties: {align: center, background: '', bold: false, border: '', font: '', font_size: 41, foreground: '#F00', icon: 'fa:exclamation-triangle', icon_align: left, italic: false, role: input-prompt, spacing_above: large, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {grid_position: 'NYQUMP,MGEWLR'}
     name: label_3
-    layout_properties: {grid_position: 'NYQUMP,MGEWLR'}
-  - type: Label
-    properties: {role: input-prompt, align: center, tooltip: '', border: '', foreground: '#F00',
-      visible: true, text: Make Selection On Home Screen, font_size: null, font: '',
-      spacing_above: small, icon_align: left, spacing_below: large, italic: false,
-      background: '', bold: true, underline: false, icon: ''}
-    name: label_3_copy
-    layout_properties:
+    properties: {align: center, background: '', bold: true, border: '', font: '', font_size: null, foreground: '#F00', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: You Have Not Selected A Project Or Enterprise, tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties:
       col_widths: {}
       grid_position: FNJENN,QZIVVD
-  - type: Button
-    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-      foreground: '', visible: true, text: RETURN TO HOME SCREEN, font_size: null,
-      font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false, icon: ''}
-    name: btn_return_to_home
+    name: label_3_copy
+    properties: {align: center, background: '', bold: true, border: '', font: '', font_size: null, foreground: '#F00', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: large, text: Make Selection On Home Screen, tooltip: '', underline: false, visible: true}
+    type: Label
+  - event_bindings: {click: btn_return_to_home_click}
     layout_properties: {grid_position: 'VVDRNC,SNUXXV'}
-    event_bindings: {click: btn_return_to_home_click}
-container:
+    name: btn_return_to_home
+    properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: RETURN TO HOME SCREEN, tooltip: '', underline: false, visible: true}
+    type: Button
+  layout_properties: {grid_position: 'HJZOIU,HINNHC'}
+  name: card_no_project
+  properties: {col_widths: '{}', role: card}
   type: ColumnPanel
+container:
   properties: {col_widths: '{}'}
+  type: ColumnPanel

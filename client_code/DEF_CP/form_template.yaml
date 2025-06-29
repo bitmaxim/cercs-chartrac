@@ -1,595 +1,483 @@
-container:
-  type: ColumnPanel
-  properties: {col_widths: '{}'}
 components:
-- type: ColumnPanel
-  properties: {role: card, col_widths: '{}'}
-  name: card_1
-  layout_properties: {grid_position: 'YHVWVZ,KALZDF'}
-  components:
-  - type: form:C6ZZPAPN4YYF5NVJ:Tabs
+- components:
+  - event_bindings: {tab_click: tabs_1_tab_click}
+    layout_properties: {grid_position: 'JORRDM,VQXYXP'}
+    name: tabs_1
     properties:
-      role: null
-      align: left
-      tab_titles: [CONFIGURATION, MEASUREMENTS, NOTES / PHOTOS]
       active_tab_index: 0
-      foreground: null
-      visible: true
-      font_size: null
-      font: ''
-      spacing_above: none
-      spacing_below: none
-      italic: null
+      align: left
       background: null
       bold: null
-    name: tabs_1
-    layout_properties: {grid_position: 'JORRDM,VQXYXP'}
-    event_bindings: {tab_click: tabs_1_tab_click}
-  - type: GridPanel
-    properties: {}
-    name: grid_configuration
-    layout_properties: {grid_position: 'IJFOSK,TWVDEG'}
-    components:
-    - type: CheckBox
-      properties: {role: null, align: left, tooltip: '', border: '', enabled: false,
-        foreground: '', allow_indeterminate: false, visible: true, text: Tick Box If Data Source Is Paper Record Or Other Medium,
-        font_size: null, font: '', spacing_above: small, spacing_below: none, italic: false,
-        background: yellow, bold: true, checked: true, underline: false}
+      font: ''
+      font_size: null
+      foreground: null
+      italic: null
+      role: null
+      spacing_above: none
+      spacing_below: none
+      tab_titles: [CONFIGURATION, MEASUREMENTS, NOTES / PHOTOS]
+      visible: true
+    type: form:C6ZZPAPN4YYF5NVJ:Tabs
+  - components:
+    - event_bindings: {change: cb_paper_data_change}
+      layout_properties: {col_xs: 0, row: BXXWDI, width: 946, width_xs: 12}
       name: cb_paper_data
-      layout_properties: {row: BXXWDI, width_xs: 12, col_xs: 0, width: 946}
-      event_bindings: {change: cb_paper_data_change}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'DATE / TIME:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: lb_dt
-      layout_properties:
+      properties: {align: left, allow_indeterminate: false, background: yellow, bold: true, border: '', checked: true, enabled: false, font: '', font_size: null, foreground: '', italic: false, role: null, spacing_above: small, spacing_below: none, text: Tick Box If Data Source Is Paper Record Or Other Medium, tooltip: '', underline: false, visible: true}
+      type: CheckBox
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: BJXJNZ,LDVIYC
         row: HOWEYH
-        width_xs: 5
-        col_xs: 0
         width: 376.667
-    - type: DatePicker
-      properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
-        placeholder: '', border: '', enabled: true, foreground: '', visible: true,
-        font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
-        date: '', min_date: '', background: '', bold: false, underline: false, format: ''}
+        width_xs: 5
+      name: lb_dt
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'DATE / TIME:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 5, row: HOWEYH, width: 539.333, width_xs: 7}
       name: dp_dt
-      layout_properties: {row: HOWEYH, width_xs: 7, col_xs: 5, width: 539.333}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'PROJECT:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', date: '', enabled: true, font: '', font_size: null, foreground: '', format: '', italic: false, max_date: '', min_date: '', pick_time: true, placeholder: '', role: null, spacing_above: small, spacing_below: small, tooltip: '', underline: false, visible: true}
+      type: DatePicker
+    - layout_properties: {col_xs: 0, grid_position: 'QVTQES,AEBNZU', row: BHYOLV, width: 376.667, width_xs: 5}
       name: lb_project
-      layout_properties: {grid_position: 'QVTQES,AEBNZU', row: BHYOLV, width_xs: 5,
-        col_xs: 0, width: 376.667}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: (None), font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'PROJECT:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 5, row: BHYOLV, width: 539.333, width_xs: 7}
       name: lb_project_name
-      layout_properties: {row: BHYOLV, width_xs: 7, col_xs: 5, width: 539.333}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'LOCATION:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: (None), tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 0, row: JKHOOO, width: 376.667, width_xs: 5}
       name: lb_loc
-      layout_properties: {row: JKHOOO, width_xs: 5, col_xs: 0, width: 376.667}
-    - type: DropDown
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'LOCATION:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 5, row: JKHOOO, width: 539.333, width_xs: 7}
+      name: dd_loc
       properties:
-        role: null
         align: full
-        tooltip: ''
-        placeholder: (SELECT)
-        border: ''
-        enabled: true
-        foreground: ''
-        items: [VICTORIA BWIRE FARM, JOYCE WEKESA FARM, FRED NAMAZAKHE FARM, VIOLET MISANYA FARM,
-          ROSE NAMACHANJA FARM, AGANO SELF-HELP GROUP FARM, ALEX WAFULA & OTHERS GROUP FARM]
-        visible: true
-        font_size: null
-        font: ''
-        spacing_above: small
-        spacing_below: small
-        italic: false
         background: ''
         bold: false
-        underline: false
+        border: ''
+        enabled: true
+        font: ''
+        font_size: null
+        foreground: ''
         include_placeholder: true
-      name: dd_loc
-      layout_properties: {row: JKHOOO, width_xs: 7, col_xs: 5, width: 539.333}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'DATA COLLECTOR:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: lb_dc
-      layout_properties:
+        italic: false
+        items: [VICTORIA BWIRE FARM, JOYCE WEKESA FARM, FRED NAMAZAKHE FARM, VIOLET MISANYA FARM, ROSE NAMACHANJA FARM, AGANO SELF-HELP GROUP FARM, ALEX WAFULA & OTHERS GROUP FARM]
+        placeholder: (SELECT)
+        role: null
+        spacing_above: small
+        spacing_below: small
+        tooltip: ''
+        underline: false
+        visible: true
+      type: DropDown
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: UCJWAB,IJTNRG
         row: JWEDTC
-        width_xs: 5
-        col_xs: 0
         width: 376.667
-    - type: DropDown
+        width_xs: 5
+      name: lb_dc
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'DATA COLLECTOR:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 5, row: JWEDTC, width: 389.604, width_xs: 7}
+      name: dd_dc
       properties:
-        role: null
         align: full
-        tooltip: ''
-        placeholder: (SELECT)
-        border: ''
-        enabled: true
-        foreground: ''
-        items: [1 (GILBERT MWANGI), 3 (MOSES SHIRAVU), 4 (HARON MUKWAMBO)]
-        visible: true
-        font_size: null
-        font: ''
-        spacing_above: small
-        spacing_below: small
-        italic: false
         background: ''
         bold: false
-        underline: false
+        border: ''
+        enabled: true
+        font: ''
+        font_size: null
+        foreground: ''
         include_placeholder: true
-      name: dd_dc
-      layout_properties: {row: JWEDTC, width_xs: 7, col_xs: 5, width: 389.604}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'ARE YOU PRESENTLY AT THIS LOCATION?', font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: true, underline: false, icon: ''}
-      name: lb_ploc
-      layout_properties: {row: JODVJO, width_xs: 7, col_xs: 0, width: 539.333}
-    - type: DropDown
-      properties:
-        role: null
-        align: full
-        tooltip: ''
+        italic: false
+        items: [1 (GILBERT MWANGI), 3 (MOSES SHIRAVU), 4 (HARON MUKWAMBO)]
         placeholder: (SELECT)
+        role: null
+        spacing_above: small
+        spacing_below: small
+        tooltip: ''
+        underline: false
+        visible: true
+      type: DropDown
+    - layout_properties: {col_xs: 0, row: JODVJO, width: 539.333, width_xs: 7}
+      name: lb_ploc
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'ARE YOU PRESENTLY AT THIS LOCATION?', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 7, row: JODVJO, width: 376.667, width_xs: 5}
+      name: dd_at_location
+      properties:
+        align: full
+        background: ''
+        bold: false
         border: ''
         enabled: false
-        foreground: ''
-        items: ['YES', 'NO']
-        visible: true
-        font_size: null
         font: ''
+        font_size: null
+        foreground: ''
+        include_placeholder: true
+        italic: false
+        items: ['YES', 'NO']
+        placeholder: (SELECT)
+        role: null
         spacing_above: small
         spacing_below: small
-        italic: false
+        tooltip: ''
+        underline: false
+        visible: true
+      type: DropDown
+    - layout_properties: {col_xs: 0, row: JOQKVR, width: 376.667, width_xs: 5}
+      name: lb_ksn
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'KILN SERIAL NUMBER:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - event_bindings: {change: dd_ksn_change}
+      layout_properties: {col_xs: 5, row: JOQKVR, width: 389.604, width_xs: 7}
+      name: dd_ksn
+      properties:
+        align: full
         background: ''
         bold: false
-        underline: false
-        include_placeholder: true
-      name: dd_at_location
-      layout_properties: {row: JODVJO, width_xs: 5, col_xs: 7, width: 376.667}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'KILN SERIAL NUMBER:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: lb_ksn
-      layout_properties: {row: JOQKVR, width_xs: 5, col_xs: 0, width: 376.667}
-    - type: DropDown
-      properties:
-        role: null
-        align: full
-        tooltip: ''
-        placeholder: (SELECT)
         border: ''
         enabled: true
-        foreground: ''
-        items: [BP001 (RoCC 1B), BP002 (RoCC 1B), BP003 (RoCC 1B), BP004 (RoCC 2B),
-          BP005 (RoCC 1B), BP006 (RoCC 2B), BP007 (RoCC 2B), BP008 (RoCC 2B), BP009 (RoCC 2B)]
-        visible: true
-        font_size: null
         font: ''
+        font_size: null
+        foreground: ''
+        include_placeholder: true
+        italic: false
+        items: [BP001 (RoCC 1B), BP002 (RoCC 1B), BP003 (RoCC 1B), BP004 (RoCC 2B), BP005 (RoCC 1B), BP006 (RoCC 2B), BP007 (RoCC 2B), BP008 (RoCC 2B), BP009 (RoCC 2B)]
+        placeholder: (SELECT)
+        role: null
         spacing_above: small
         spacing_below: small
-        italic: false
-        background: ''
-        bold: false
+        tooltip: ''
         underline: false
-        include_placeholder: true
-      name: dd_ksn
-      layout_properties: {row: JOQKVR, width_xs: 7, col_xs: 5, width: 389.604}
-      event_bindings: {change: dd_ksn_change}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'KILN OPERATOR:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: lb_ko
-      layout_properties:
+        visible: true
+      type: DropDown
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: ATGPGG,NCBNNT
         row: RBCBSO
-        width_xs: 5
-        col_xs: 0
         width: 376.667
-    - type: DropDown
+        width_xs: 5
+      name: lb_ko
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'KILN OPERATOR:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - event_bindings: {change: dd_ko_change}
+      layout_properties: {col_xs: 5, row: RBCBSO, width: 389.604, width_xs: 7}
+      name: dd_ko
       properties:
-        role: null
         align: full
-        tooltip: ''
-        placeholder: (SELECT)
-        border: ''
-        enabled: true
-        foreground: ''
-        items: [1 (GILBERT MWANGI), 2 (FRED NAMAZAKHE), 3 (MOSES SHIRAVU), 4 (HARON MUKWAMBO),
-          5 (ANDREW MUKWAMBO), 6 (JOSEPH MASIKA), '7 (MICHAEL WAFULA) ']
-        visible: true
-        font_size: null
-        font: ''
-        spacing_above: small
-        spacing_below: small
-        italic: false
         background: ''
         bold: false
-        underline: false
+        border: ''
+        enabled: true
+        font: ''
+        font_size: null
+        foreground: ''
         include_placeholder: true
-      name: dd_ko
-      layout_properties: {row: RBCBSO, width_xs: 7, col_xs: 5, width: 389.604}
-      event_bindings: {change: dd_ko_change}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'GPS:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
+        italic: false
+        items: [1 (GILBERT MWANGI), 2 (FRED NAMAZAKHE), 3 (MOSES SHIRAVU), 4 (HARON MUKWAMBO), 5 (ANDREW MUKWAMBO), 6 (JOSEPH MASIKA), '7 (MICHAEL WAFULA) ']
+        placeholder: (SELECT)
+        role: null
+        spacing_above: small
+        spacing_below: small
+        tooltip: ''
+        underline: false
+        visible: true
+      type: DropDown
+    - layout_properties: {col_xs: 0, row: BKTIXT, width: 132.667, width_xs: 2}
       name: lb_gps
-      layout_properties: {row: BKTIXT, width_xs: 2, col_xs: 0, width: 132.667}
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: '', enabled: false, foreground: '', visible: true, text: '', font_size: null,
-        font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false}
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'GPS:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 5, row: BKTIXT, width: 539.333, width_xs: 7}
       name: tb_gps
-      layout_properties: {row: BKTIXT, width_xs: 7, col_xs: 5, width: 539.333}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'KILN AND OPERATOR ID CARD:', font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: true, underline: false, icon: ''}
+      properties: {align: left, background: '', bold: false, border: '', enabled: false, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: true}
+      type: TextBox
+    - layout_properties: {col_xs: 0, row: IMSNAU, width: 539.333, width_xs: 7}
       name: lb_phkoc
-      layout_properties: {row: IMSNAU, width_xs: 7, col_xs: 0, width: 539.333}
-    - type: FileLoader
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'KILN AND OPERATOR ID CARD:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 7, row: IMSNAU, width: 376.667, width_xs: 5}
+      name: fl_phkoc
       properties:
+        align: left
+        background: ''
+        bold: false
+        border: ''
+        enabled: true
+        file: null
+        file_types: null
+        files: []
+        font: ''
+        font_size: null
+        foreground: ''
+        icon: fa:upload
+        icon_align: left
+        italic: false
+        multiple: false
         role: null
         show_state: true
-        align: left
-        tooltip: ''
-        border: ''
-        file_types: null
-        enabled: true
-        files: []
-        foreground: ''
-        visible: true
+        spacing_above: small
+        spacing_below: small
         text: PHOTOGRAPH
-        font_size: null
-        font: ''
-        spacing_above: small
-        icon_align: left
-        spacing_below: small
-        italic: false
-        file: null
-        background: ''
-        bold: false
-        underline: false
-        multiple: false
-        icon: fa:upload
-      name: fl_phkoc
-      layout_properties: {row: IMSNAU, width_xs: 5, col_xs: 7, width: 376.667}
-  - type: GridPanel
-    properties: {spacing_above: small, spacing_below: small, background: '', foreground: '',
-      border: '', visible: false, role: null, tooltip: ''}
-    name: grid_measurements
-    layout_properties: {grid_position: 'PVDMOQ,ZBAZJG'}
-    components:
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'BIOMASS TYPE:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
-      name: lb_bt
-      layout_properties: {row: LPAHJF, width_xs: 5, col_xs: 0, width: 376.667}
-    - type: DropDown
-      properties:
-        role: null
-        align: full
         tooltip: ''
-        placeholder: (SELECT)
-        border: ''
-        enabled: true
-        foreground: ''
-        items: [SUGARCANE FIELD WASTE / TRASH, CORN / MAIZE PLANT, MIXED HEDGE TRIMS,
-          BEAN PLANT, BAGASSE (SUGARCANE), MEXICAN SUNFLOWER (WEED), BAMBOO PLANT,
-          BANANA PLANT / TREE, BIOMASS SORGHUM, CYPRESS TREE, RICE STRAW, GRASSES (CUT),
-          GREVILLEA TREE, EUCALYPTUS (BLUE GUM), EUCALYPTUS (NOT BLUE GUM), ACACIA BREVISPICA SHRUB / TREE]
-        visible: true
-        font_size: null
-        font: ''
-        spacing_above: small
-        spacing_below: small
-        italic: false
-        background: ''
-        bold: false
         underline: false
-        include_placeholder: true
-      name: dd_bt
-      layout_properties:
+        visible: true
+      type: FileLoader
+    layout_properties: {grid_position: 'IJFOSK,TWVDEG'}
+    name: grid_configuration
+    properties: {}
+    type: GridPanel
+  - components:
+    - layout_properties: {col_xs: 0, row: LPAHJF, width: 376.667, width_xs: 5}
+      name: lb_bt
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'BIOMASS TYPE:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties:
         col_widths: {}
+        col_xs: 5
         grid_position: YAZSHC,BURQVI
         row: LPAHJF
-        width_xs: 7
-        col_xs: 5
         width: 389.604
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'EMPTY WEIGHING CONTAINER WEIGHT*:', font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: none, italic: false,
-        background: '', bold: true, underline: false, icon: ''}
-      name: lb_ewcw
-      layout_properties: {row: UZQJFX, width_xs: 7, col_xs: 0, width: 539.333}
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-        font: '', spacing_above: small, type: number, spacing_below: none, italic: false,
-        background: '', bold: false, underline: false}
-      name: tb_ewcw
-      layout_properties: {row: UZQJFX, width_xs: 3, col_xs: 7, width: 214}
-      event_bindings: {change: tb_ewcw_change}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: kg, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_kg_pwcw
-      layout_properties: {row: UZQJFX, width_xs: 2, col_xs: 10, width: 132.667}
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: '* Includes Barrel, Lid, Collar Clamp, and Wire Handle',
-        font_size: null, font: '', spacing_above: none, icon_align: left, spacing_below: small,
-        italic: false, background: '', bold: false, underline: false, icon: ''}
-      name: lb_note_pwcw
-      layout_properties: {row: FFWGHZ, width_xs: 12, col_xs: 0, width: 946}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'CHARCOAL REMOVAL OPERATION:', font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: true, underline: false, icon: ''}
-      name: lb_cro
-      layout_properties: {row: KYSECM, width_xs: 7, col_xs: 0, width: 539.333}
-    - type: FileLoader
+        width_xs: 7
+      name: dd_bt
       properties:
-        role: null
-        show_state: true
-        align: left
-        tooltip: ''
-        border: ''
-        file_types: null
-        enabled: true
-        files: []
-        foreground: ''
-        visible: true
-        text: PHOTOGRAPH
-        font_size: null
-        font: ''
-        spacing_above: small
-        icon_align: left
-        spacing_below: small
-        italic: false
-        file: null
+        align: full
         background: ''
         bold: false
+        border: ''
+        enabled: true
+        font: ''
+        font_size: null
+        foreground: ''
+        include_placeholder: true
+        italic: false
+        items: [SUGARCANE FIELD WASTE / TRASH, CORN / MAIZE PLANT, MIXED HEDGE TRIMS, BEAN PLANT, BAGASSE (SUGARCANE), MEXICAN SUNFLOWER (WEED), BAMBOO PLANT, BANANA PLANT / TREE, BIOMASS SORGHUM, CYPRESS TREE, RICE STRAW, GRASSES (CUT), GREVILLEA TREE, EUCALYPTUS (BLUE GUM), EUCALYPTUS (NOT BLUE GUM), ACACIA BREVISPICA SHRUB / TREE]
+        placeholder: (SELECT)
+        role: null
+        spacing_above: small
+        spacing_below: small
+        tooltip: ''
         underline: false
-        multiple: false
-        icon: fa:upload
-      name: fl_photo_cro
-      layout_properties:
+        visible: true
+      type: DropDown
+    - layout_properties: {col_xs: 0, row: UZQJFX, width: 539.333, width_xs: 7}
+      name: lb_ewcw
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: none, text: 'EMPTY WEIGHING CONTAINER WEIGHT*:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - event_bindings: {change: tb_ewcw_change}
+      layout_properties: {col_xs: 7, row: UZQJFX, width: 214, width_xs: 3}
+      name: tb_ewcw
+      properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: none, text: '', tooltip: '', type: number, underline: false, visible: true}
+      type: TextBox
+    - layout_properties: {col_xs: 10, row: UZQJFX, width: 132.667, width_xs: 2}
+      name: lb_kg_pwcw
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: none, text: kg, tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 0, row: FFWGHZ, width: 946, width_xs: 12}
+      name: lb_note_pwcw
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: text, spacing_above: none, spacing_below: small, text: '* Includes Barrel, Lid, Collar Clamp, and Wire Handle', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 0, row: KYSECM, width: 539.333, width_xs: 7}
+      name: lb_cro
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'CHARCOAL REMOVAL OPERATION:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties:
         col_widths: {}
+        col_xs: 7
         grid_position: LCTJDX,MKTNSR
         row: KYSECM
-        width_xs: 5
-        col_xs: 7
         width: 376.667
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'LOADED WEIGHING CONTAINER ON SCALE:', font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: true, underline: false, icon: ''}
-      name: lb_wcos
-      layout_properties:
-        col_widths: {}
-        grid_position: QZLWUX,KQPTPW
-        row: RJFYJR
-        width_xs: 7
-        col_xs: 0
-        width: 539.333
-    - type: FileLoader
+        width_xs: 5
+      name: fl_photo_cro
       properties:
-        role: null
-        show_state: true
         align: left
-        tooltip: ''
-        border: ''
-        file_types: null
-        enabled: true
-        files: []
-        foreground: ''
-        visible: true
-        text: PHOTOGRAPH
-        font_size: null
-        font: ''
-        spacing_above: small
-        icon_align: left
-        spacing_below: small
-        italic: false
-        file: null
         background: ''
         bold: false
-        underline: false
-        multiple: false
+        border: ''
+        enabled: true
+        file: null
+        file_types: null
+        files: []
+        font: ''
+        font_size: null
+        foreground: ''
         icon: fa:upload
-      name: fl_photo_wcos
-      layout_properties:
+        icon_align: left
+        italic: false
+        multiple: false
+        role: null
+        show_state: true
+        spacing_above: small
+        spacing_below: small
+        text: PHOTOGRAPH
+        tooltip: ''
+        underline: false
+        visible: true
+      type: FileLoader
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
+        grid_position: QZLWUX,KQPTPW
+        row: RJFYJR
+        width: 539.333
+        width_xs: 7
+      name: lb_wcos
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'LOADED WEIGHING CONTAINER ON SCALE:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties:
+        col_widths: {}
+        col_xs: 7
         grid_position: NNGZQA,JHAPQA
         row: RJFYJR
-        width_xs: 5
-        col_xs: 7
         width: 376.667
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'LOADED WEIGHING CONTAINER WEIGHT*:', font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: none, italic: false,
-        background: '', bold: true, underline: false, icon: ''}
-      name: lb_lwcw
-      layout_properties:
+        width_xs: 5
+      name: fl_photo_wcos
+      properties:
+        align: left
+        background: ''
+        bold: false
+        border: ''
+        enabled: true
+        file: null
+        file_types: null
+        files: []
+        font: ''
+        font_size: null
+        foreground: ''
+        icon: fa:upload
+        icon_align: left
+        italic: false
+        multiple: false
+        role: null
+        show_state: true
+        spacing_above: small
+        spacing_below: small
+        text: PHOTOGRAPH
+        tooltip: ''
+        underline: false
+        visible: true
+      type: FileLoader
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: GUVOFV,KXXTKZ
         row: IIVOZI
-        width_xs: 7
-        col_xs: 0
         width: 539.333
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-        font: '', spacing_above: small, type: number, spacing_below: none, italic: false,
-        background: '', bold: false, underline: false}
-      name: tb_lwcw
+        width_xs: 7
+      name: lb_lwcw
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: none, text: 'LOADED WEIGHING CONTAINER WEIGHT*:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - event_bindings: {change: tb_lwcw_change}
       layout_properties:
         col_widths: {}
+        col_xs: 7
         grid_position: TDRXAT,NADGAN
         row: IIVOZI
-        width_xs: 3
-        col_xs: 7
         width: 214
-      event_bindings: {change: tb_lwcw_change}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: kg, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_kg_lwcw
-      layout_properties:
+        width_xs: 3
+      name: tb_lwcw
+      properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: none, text: '', tooltip: '', type: number, underline: false, visible: true}
+      type: TextBox
+    - layout_properties:
         col_widths: {}
+        col_xs: 10
         grid_position: INOKIK,ZTCTUB
         row: IIVOZI
-        width_xs: 2
-        col_xs: 10
         width: 132.667
-    - type: Label
-      properties: {role: text, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: '* Includes Barrel, Lid, Collar Clamp, and Wire Handle',
-        font_size: null, font: '', spacing_above: none, icon_align: left, spacing_below: small,
-        italic: false, background: '', bold: false, underline: false, icon: ''}
-      name: lb_note_lwcw
-      layout_properties:
+        width_xs: 2
+      name: lb_kg_lwcw
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: none, text: kg, tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: PJDTXZ,ZTKOEZ
         row: TOXZQW
-        width_xs: 12
-        col_xs: 0
         width: 946
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'NET CHARCOAL WEIGHT:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
+        width_xs: 12
+      name: lb_note_lwcw
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: text, spacing_above: none, spacing_below: small, text: '* Includes Barrel, Lid, Collar Clamp, and Wire Handle', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 0, row: EKUQDZ, width: 539.333, width_xs: 7}
       name: lb_ncw
-      layout_properties: {row: EKUQDZ, width_xs: 7, col_xs: 0, width: 539.333}
-    - type: TextBox
-      properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-        font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false}
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'NET CHARCOAL WEIGHT:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 7, row: EKUQDZ, width: 214, width_xs: 3}
       name: tb_ncw
-      layout_properties: {row: EKUQDZ, width_xs: 3, col_xs: 7, width: 214}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: kg, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: lb_kg_ncw
-      layout_properties:
+      properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: number, underline: false, visible: true}
+      type: TextBox
+    - layout_properties:
         col_widths: {}
+        col_xs: 10
         grid_position: PEKUIF,HZCINW
         row: EKUQDZ
-        width_xs: 2
-        col_xs: 10
         width: 132.667
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'DESTINATION PILE:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
+        width_xs: 2
+      name: lb_kg_ncw
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: none, text: kg, tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 0, row: PZJTUL, width: 539.333, width_xs: 7}
       name: label_1
-      layout_properties: {row: PZJTUL, width_xs: 7, col_xs: 0, width: 539.333}
-    - type: DropDown
-      properties: {}
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'DESTINATION PILE:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 7, row: PZJTUL, width_xs: 5}
       name: drop_down_1
-      layout_properties: {row: PZJTUL, width_xs: 5, col_xs: 7}
-  - type: GridPanel
-    properties: {spacing_above: small, spacing_below: small, background: '', foreground: '',
-      border: '', visible: false, role: null, tooltip: ''}
-    name: grid_photos
-    layout_properties: {row: GMPNWU, width_xs: 3, col_xs: 3, grid_position: 'XTOGCQ,NUQFLD'}
-    components:
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Private Notes for Data Reviewer (Optional):', font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: ''}
+      properties: {}
+      type: DropDown
+    layout_properties: {grid_position: 'PVDMOQ,ZBAZJG'}
+    name: grid_measurements
+    properties: {background: '', border: '', foreground: '', role: null, spacing_above: small, spacing_below: small, tooltip: '', visible: false}
+    type: GridPanel
+  - components:
+    - layout_properties: {col_xs: 0, grid_position: 'XTOGCQ,VCPJHZ', row: CPPMMM, width: 458, width_xs: 12}
       name: lb_private_notes
-      layout_properties: {grid_position: 'XTOGCQ,VCPJHZ', row: CPPMMM, width_xs: 12,
-        col_xs: 0, width: 458}
-    - type: TextArea
-      properties: {role: null, align: left, height: '', tooltip: '', placeholder: '',
-        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-        auto_expand: true, font: '', spacing_above: small, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false}
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'Private Notes for Data Reviewer (Optional):', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 0, row: OZPMOL, width: 928, width_xs: 12}
       name: ta_notes_private
-      layout_properties: {row: OZPMOL, width_xs: 12, col_xs: 0, width: 928}
-    - type: Label
-      properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Public Notes (Optional):', font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: ''}
-      name: lb_public_notes
-      layout_properties:
+      properties: {align: left, auto_expand: true, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', height: '', italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+      type: TextArea
+    - layout_properties:
         col_widths: {}
+        col_xs: 0
         grid_position: CRFGBF,HEPOIG
         row: GGJLTX
-        width_xs: 12
-        col_xs: 0
         width: 946
-    - type: TextArea
-      properties: {role: null, align: left, height: '', tooltip: '', placeholder: '',
-        border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-        auto_expand: true, font: '', spacing_above: small, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false}
+        width_xs: 12
+      name: lb_public_notes
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'Public Notes (Optional):', tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {col_xs: 0, row: UQEOVX, width: 928, width_xs: 12}
       name: ta_notes_public
-      layout_properties: {row: UQEOVX, width_xs: 12, col_xs: 0, width: 928}
-    - type: Image
-      properties: {role: null, vertical_align: center, height: '200', tooltip: '',
-        border: '', foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
-        source: '', spacing_below: small, background: '', horizontal_align: center}
+      properties: {align: left, auto_expand: true, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', height: '', italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+      type: TextArea
+    - layout_properties: {col_xs: 0, row: VGMNKA, width: 214, width_xs: 3}
       name: img_koic
-      layout_properties: {row: VGMNKA, width_xs: 3, col_xs: 0, width: 214}
-    - type: Image
-      properties: {role: null, vertical_align: center, height: '200', tooltip: '',
-        border: '', foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
-        source: '', spacing_below: small, background: '', horizontal_align: center}
+      properties: {background: '', border: '', display_mode: shrink_to_fit, foreground: '', height: '200', horizontal_align: center, role: null, source: '', spacing_above: small, spacing_below: small, tooltip: '', vertical_align: center, visible: true}
+      type: Image
+    - layout_properties: {col_xs: 0, row: RCCFCW, width: 214, width_xs: 3}
       name: img_cro
-      layout_properties: {row: RCCFCW, width_xs: 3, col_xs: 0, width: 214}
-    - type: Image
-      properties: {role: null, vertical_align: center, height: '200', tooltip: '',
-        border: '', foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
-        source: '', spacing_below: small, background: '', horizontal_align: center}
+      properties: {background: '', border: '', display_mode: shrink_to_fit, foreground: '', height: '200', horizontal_align: center, role: null, source: '', spacing_above: small, spacing_below: small, tooltip: '', vertical_align: center, visible: true}
+      type: Image
+    - layout_properties: {col_xs: 0, row: UWSIBZ, width: 214, width_xs: 3}
       name: img_lwcos
-      layout_properties: {row: UWSIBZ, width_xs: 3, col_xs: 0, width: 214}
+      properties: {background: '', border: '', display_mode: shrink_to_fit, foreground: '', height: '200', horizontal_align: center, role: null, source: '', spacing_above: small, spacing_below: small, tooltip: '', vertical_align: center, visible: true}
+      type: Image
+    layout_properties: {col_xs: 3, grid_position: 'XTOGCQ,NUQFLD', row: GMPNWU, width_xs: 3}
+    name: grid_photos
+    properties: {background: '', border: '', foreground: '', role: null, spacing_above: small, spacing_below: small, tooltip: '', visible: false}
+    type: GridPanel
+  layout_properties: {grid_position: 'YHVWVZ,KALZDF'}
+  name: card_1
+  properties: {col_widths: '{}', role: card}
+  type: ColumnPanel
+container:
+  properties: {col_widths: '{}'}
+  type: ColumnPanel
 is_package: true

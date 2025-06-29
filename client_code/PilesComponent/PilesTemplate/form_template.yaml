@@ -1,241 +1,181 @@
-container:
-  type: ColumnPanel
-  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-    spacing_below: small, background: ''}
 components:
-- type: GridPanel
-  properties: {spacing_above: small, spacing_below: small, background: '#EFFFFF',
-    foreground: '', border: solid black 2px, visible: true, role: null, tooltip: ''}
-  name: grid_panel_1
-  layout_properties: {grid_position: 'BNYZOI,JFOHQH'}
-  components:
-  - type: Link
-    properties: {role: null, url: '', align: center, tooltip: '', border: solid black 2px,
-      foreground: black, visible: true, text: ' EDIT', font_size: 14, wrap_on: mobile,
-      font: '', col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-      spacing_below: small, italic: false, background: '', bold: true, underline: false,
-      icon: 'fa:pencil'}
+- components:
+  - event_bindings: {click: link_edit_click}
+    layout_properties: {col_xs: 0, row: IZULSF, width: 462, width_xs: 6}
     name: link_edit
-    layout_properties: {row: IZULSF, width_xs: 6, col_xs: 0, width: 462}
-    event_bindings: {click: link_edit_click}
-  - type: Link
-    properties: {role: null, url: '', align: center, tooltip: '', border: solid red 2px,
-      foreground: red, visible: true, text: ' DELETE', font_size: 14, wrap_on: mobile,
-      font: '', col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-      spacing_below: small, italic: false, background: '', bold: true, underline: false,
-      icon: 'fa:times'}
-    name: link_delete
+    properties: {align: center, background: '', bold: true, border: solid black 2px, col_spacing: medium, col_widths: '', font: '', font_size: 14, foreground: black, icon: 'fa:pencil', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: ' EDIT', tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+    type: Link
+  - event_bindings: {click: link_delete_click}
     layout_properties:
       col_widths: {}
+      col_xs: 6
       grid_position: VAEIBS,NTFSYR
       row: IZULSF
-      width_xs: 6
-      col_xs: 6
       width: 462
-    event_bindings: {click: link_delete_click}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: ' Pile ID (Stake Number):', font_size: 14, font: '', spacing_above: none,
-      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+      width_xs: 6
+    name: link_delete
+    properties: {align: center, background: '', bold: true, border: solid red 2px, col_spacing: medium, col_widths: '', font: '', font_size: 14, foreground: red, icon: 'fa:times', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: ' DELETE', tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+    type: Link
+  - layout_properties: {col_xs: 0, grid_position: 'XXHYIN,DTAEHH', row: SVFSPT, width: 551, width_xs: 7}
     name: label_1
-    layout_properties: {grid_position: 'XXHYIN,DTAEHH', row: SVFSPT, width_xs: 7,
-      col_xs: 0, width: 551}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: '', font_size: 14, font: '', spacing_above: none, icon_align: left,
-      spacing_below: none, italic: false, background: yellow, bold: true, underline: false,
-      icon: ''}
-    name: lb_stake_digits
-    layout_properties:
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: 14, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: ' Pile ID (Stake Number):', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties:
       col_widths: {}
+      col_xs: 7
       grid_position: STNZLZ,EELIQH
       row: SVFSPT
-      width_xs: 5
-      col_xs: 7
       width: 385
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: ' Pile Location (Farm/Area):', font_size: null, font: '',
-      spacing_above: none, icon_align: left, spacing_below: none, italic: false, background: '',
-      bold: false, underline: false, icon: ''}
-    name: label_1_copy
-    layout_properties:
+      width_xs: 5
+    name: lb_stake_digits
+    properties: {align: left, background: yellow, bold: true, border: '', font: '', font_size: 14, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties:
       col_widths: {}
+      col_xs: 0
       grid_position: SBXUPS,MCIRZW
       row: RNMYSQ
-      width_xs: 7
-      col_xs: 0
       width: 551
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: '', font_size: null, font: '', spacing_above: none, icon_align: left,
-      spacing_below: none, italic: false, background: '', bold: false, underline: false,
-      icon: ''}
+      width_xs: 7
+    name: label_1_copy
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: ' Pile Location (Farm/Area):', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {col_xs: 7, row: RNMYSQ, width: 385, width_xs: 5}
     name: lb_location
-    layout_properties: {row: RNMYSQ, width_xs: 5, col_xs: 7, width: 385}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: ' Stake Latitude, Longitude:', font_size: null, font: '',
-      spacing_above: none, icon_align: left, spacing_below: none, italic: false, background: '',
-      bold: false, underline: false, icon: ''}
-    name: label_1_copy_2
-    layout_properties:
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties:
       col_widths: {}
+      col_xs: 0
       grid_position: XNQEAV,SPXEQM
       row: MRQBIQ
-      width_xs: 7
-      col_xs: 0
       width: 551
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: '', font_size: null, font: '', spacing_above: none, icon_align: left,
-      spacing_below: none, italic: false, background: '', bold: false, underline: false,
-      icon: ''}
-    name: lb_lat_long
-    layout_properties:
+      width_xs: 7
+    name: label_1_copy_2
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: ' Stake Latitude, Longitude:', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties:
       col_widths: {}
+      col_xs: 7
       grid_position: SWWFGG,ITXLJW
       row: MRQBIQ
       width_xs: 5
-      col_xs: 7
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: ' Pile Creation Date and Time:', font_size: null, font: '',
-      spacing_above: none, icon_align: left, spacing_below: none, italic: false, background: '',
-      bold: false, underline: false, icon: ''}
+    name: lb_lat_long
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {col_xs: 0, row: ZKGIEI, width: 551, width_xs: 7}
     name: lb_lb_date_create_text
-    layout_properties: {row: ZKGIEI, width_xs: 7, col_xs: 0, width: 551}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: '', font_size: null, font: '', spacing_above: none, icon_align: left,
-      spacing_below: none, italic: false, background: '', bold: false, underline: false,
-      icon: ''}
-    name: lb_date_create
-    layout_properties:
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: ' Pile Creation Date and Time:', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties:
       col_widths: {}
+      col_xs: 7
       grid_position: XCUBEO,QTMQBD
       row: ZKGIEI
       width_xs: 5
-      col_xs: 7
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: ' Pile Creation Date and Time:', font_size: null, font: '',
-      spacing_above: none, icon_align: left, spacing_below: none, italic: false, background: '',
-      bold: false, underline: false, icon: ''}
-    name: lb_lb_date_create_date
-    layout_properties:
+    name: lb_date_create
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties:
       col_widths: {}
+      col_xs: 0
       grid_position: DGWYZT,QGECDP
       row: HCOMYO
-      width_xs: 7
-      col_xs: 0
       width: 551
-  - type: DatePicker
-    properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
-      placeholder: (NOT SET), border: '', enabled: false, foreground: '', visible: false,
-      font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
-      date: '', min_date: '', background: '', bold: false, underline: false, format: ''}
+      width_xs: 7
+    name: lb_lb_date_create_date
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: ' Pile Creation Date and Time:', tooltip: '', underline: false, visible: false}
+    type: Label
+  - event_bindings: {change: date_pile_created_change}
+    layout_properties: {col_xs: 7, row: HCOMYO, width: 385, width_xs: 5}
     name: date_pile_created
-    layout_properties: {row: HCOMYO, width_xs: 5, col_xs: 7, width: 385}
-    event_bindings: {change: date_pile_created_change}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: ' Pile Modification Date and Time:', font_size: null, font: '',
-      spacing_above: none, icon_align: left, spacing_below: none, italic: false, background: '',
-      bold: false, underline: false, icon: ''}
-    name: label_3_copy
-    layout_properties:
+    properties: {align: left, background: '', bold: false, border: '', date: '', enabled: false, font: '', font_size: null, foreground: '', format: '', italic: false, max_date: '', min_date: '', pick_time: true, placeholder: (NOT SET), role: null, spacing_above: none, spacing_below: none, tooltip: '', underline: false, visible: false}
+    type: DatePicker
+  - layout_properties:
       col_widths: {}
+      col_xs: 0
       grid_position: NQCAUQ,TXMAZX
       row: QENFUE
-      width_xs: 7
-      col_xs: 0
       width: 551
-  - type: DatePicker
-    properties: {role: null, align: left, max_date: '', pick_time: true, tooltip: '',
-      placeholder: (NOT SET), border: '', enabled: false, foreground: '', visible: true,
-      font_size: null, font: '', spacing_above: none, spacing_below: none, italic: false,
-      date: '', min_date: '', background: '', bold: false, underline: false, format: ''}
-    name: date_pile_modified
-    layout_properties:
+      width_xs: 7
+    name: label_3_copy
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: ' Pile Modification Date and Time:', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties:
       col_widths: {}
+      col_xs: 7
       grid_position: CQLQBE,JRXMWE
       row: QENFUE
       width_xs: 5
-      col_xs: 7
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: ' Charcoal Content (Recorded):', font_size: null, font: '',
-      spacing_above: none, icon_align: left, spacing_below: none, italic: false, background: '',
-      bold: false, underline: false, icon: ''}
-    name: label_1_copy_3
-    layout_properties:
+    name: date_pile_modified
+    properties: {align: left, background: '', bold: false, border: '', date: '', enabled: false, font: '', font_size: null, foreground: '', format: '', italic: false, max_date: '', min_date: '', pick_time: true, placeholder: (NOT SET), role: null, spacing_above: none, spacing_below: none, tooltip: '', underline: false, visible: true}
+    type: DatePicker
+  - layout_properties:
       col_widths: {}
+      col_xs: 0
       grid_position: KAPJHZ,UHQHDH
       row: RARMLV
-      width_xs: 7
-      col_xs: 0
       width: 551
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: (unrecorded) kg, font_size: 14, font: '', spacing_above: none,
-      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: lb_pile_charcoal_content
-    layout_properties:
+      width_xs: 7
+    name: label_1_copy_3
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: ' Charcoal Content (Recorded):', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties:
       col_widths: {}
+      col_xs: 7
       grid_position: URRKVT,VTETMF
       row: RARMLV
-      width_xs: 5
-      col_xs: 7
       width: 385
-  - type: TextArea
-    properties: {role: null, align: left, height: '', tooltip: '', placeholder: (Optional Notes Here),
-      border: solid black 1px, enabled: false, foreground: '', visible: true, text: '',
-      font_size: null, auto_expand: false, font: '', spacing_above: small, spacing_below: small,
-      italic: false, background: '', bold: false, underline: false}
+      width_xs: 5
+    name: lb_pile_charcoal_content
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: 14, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: (unrecorded) kg, tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {col_xs: 0, row: AYBHOI, width: 948, width_xs: 12}
     name: notes_stake_pile
-    layout_properties: {row: AYBHOI, width_xs: 12, col_xs: 0, width: 948}
-  - type: Image
-    properties: {role: null, vertical_align: center, height: '200', tooltip: '', border: '',
-      foreground: '', visible: false, display_mode: shrink_to_fit, spacing_above: small,
-      source: '', spacing_below: small, background: '', horizontal_align: center}
+    properties: {align: left, auto_expand: false, background: '', bold: false, border: solid black 1px, enabled: false, font: '', font_size: null, foreground: '', height: '', italic: false, placeholder: (Optional Notes Here), role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+    type: TextArea
+  - event_bindings: {mouse_down: img_stake_pile_mouse_down}
+    layout_properties: {col_xs: 0, row: CNNDWN, width: 966, width_xs: 12}
     name: img_stake_pile
-    layout_properties: {row: CNNDWN, width_xs: 12, col_xs: 0, width: 966}
-    event_bindings: {mouse_down: img_stake_pile_mouse_down}
-  - type: FileLoader
+    properties: {background: '', border: '', display_mode: shrink_to_fit, foreground: '', height: '200', horizontal_align: center, role: null, source: '', spacing_above: small, spacing_below: small, tooltip: '', vertical_align: center, visible: false}
+    type: Image
+  - event_bindings: {change: file_loader_1_change}
+    layout_properties: {col_xs: 0, row: WMKOSH, width: 966, width_xs: 12}
+    name: file_loader_1
     properties:
-      role: null
-      show_state: true
       align: center
-      tooltip: ''
-      border: ''
-      file_types: null
-      enabled: true
-      files: []
-      foreground: ''
-      visible: false
-      text: Set / Replace Pile Image
-      font_size: null
-      font: ''
-      spacing_above: small
-      icon_align: left
-      spacing_below: small
-      italic: false
-      file: null
       background: ''
       bold: false
-      underline: false
-      multiple: false
+      border: ''
+      enabled: true
+      file: null
+      file_types: null
+      files: []
+      font: ''
+      font_size: null
+      foreground: ''
       icon: fa:upload
-    name: file_loader_1
-    layout_properties: {row: WMKOSH, width_xs: 12, col_xs: 0, width: 966}
-    event_bindings: {change: file_loader_1_change}
-- type: Spacer
-  properties: {visible: true, spacing_above: none, spacing_below: none, height: 24,
-    tooltip: ''}
+      icon_align: left
+      italic: false
+      multiple: false
+      role: null
+      show_state: true
+      spacing_above: small
+      spacing_below: small
+      text: Set / Replace Pile Image
+      tooltip: ''
+      underline: false
+      visible: false
+    type: FileLoader
+  layout_properties: {grid_position: 'BNYZOI,JFOHQH'}
+  name: grid_panel_1
+  properties: {background: '#EFFFFF', border: solid black 2px, foreground: '', role: null, spacing_above: small, spacing_below: small, tooltip: '', visible: true}
+  type: GridPanel
+- layout_properties: {col_xs: 0, grid_position: 'OYTETS,DEPDUC', row: GDDKQP, width_xs: 12}
   name: spacer_1
-  layout_properties: {row: GDDKQP, width_xs: 12, col_xs: 0, grid_position: 'OYTETS,DEPDUC'}
+  properties: {height: 24, spacing_above: none, spacing_below: none, tooltip: '', visible: true}
+  type: Spacer
+container:
+  properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: null, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+  type: ColumnPanel
 is_package: true

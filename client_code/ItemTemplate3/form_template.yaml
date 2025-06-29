@@ -1,213 +1,164 @@
-container:
-  type: ColumnPanel
-  properties: {col_widths: '{}'}
 components:
-- type: GridPanel
-  properties: {}
-  name: grid_panel_1
-  layout_properties: {grid_position: 'ZVWRAU,OPEUBA'}
-  components:
-  - type: Image
-    properties: {role: null, vertical_align: center, height: 245, tooltip: '', border: '',
-      foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: none,
-      source: '', spacing_below: small, background: '', horizontal_align: center}
+- components:
+  - layout_properties: {col_xs: 1, grid_position: 'OYVZHP,YMASMB', row: WYPGUW, width: 946, width_xs: 10}
     name: image_1
-    layout_properties: {grid_position: 'OYVZHP,YMASMB', row: WYPGUW, width_xs: 10,
-      col_xs: 1, width: 946}
-  - type: FileLoader
+    properties: {background: '', border: '', display_mode: shrink_to_fit, foreground: '', height: 245, horizontal_align: center, role: null, source: '', spacing_above: none, spacing_below: small, tooltip: '', vertical_align: center, visible: true}
+    type: Image
+  - layout_properties: {col_xs: 1, grid_position: 'HTFUDF,LYJKQL', row: HTQVHG, width: 946, width_xs: 10}
+    name: file_loader_1
     properties:
+      align: center
+      background: ''
+      bold: false
+      border: ''
+      enabled: true
+      file: null
+      file_types: null
+      files: []
+      font: ''
+      font_size: null
+      foreground: ''
+      icon: fa:upload
+      icon_align: left
+      italic: false
+      multiple: false
       role: primary-color
       show_state: true
-      align: center
-      tooltip: ''
-      border: ''
-      file_types: null
-      enabled: true
-      files: []
-      foreground: ''
-      visible: true
+      spacing_above: none
+      spacing_below: small
       text: UPDATE PHOTO OF PILE STAKE
-      font_size: null
-      font: ''
-      spacing_above: none
-      icon_align: left
-      spacing_below: small
-      italic: false
-      file: null
+      tooltip: ''
+      underline: false
+      visible: true
+    type: FileLoader
+  - layout_properties: {col_xs: 0, row: YQOOTJ, width: 458, width_xs: 5}
+    name: label_2
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: small, text: 'OPERATIONS LOCATION:', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {col_xs: 5, row: YQOOTJ, width: 132.667, width_xs: 6}
+    name: dd_op_loc
+    properties:
+      align: full
       background: ''
       bold: false
-      underline: false
-      multiple: false
-      icon: fa:upload
-    name: file_loader_1
-    layout_properties: {grid_position: 'HTFUDF,LYJKQL', row: HTQVHG, width_xs: 10,
-      col_xs: 1, width: 946}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'OPERATIONS LOCATION:', font_size: null, font: '', spacing_above: none,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
-    name: label_2
-    layout_properties: {row: YQOOTJ, width_xs: 5, col_xs: 0, width: 458}
-  - type: DropDown
-    properties:
-      role: null
-      align: full
-      tooltip: ''
-      placeholder: ''
       border: ''
       enabled: true
-      foreground: ''
-      items: []
-      visible: true
-      font_size: null
       font: ''
+      font_size: null
+      foreground: ''
+      include_placeholder: false
+      italic: false
+      items: []
+      placeholder: ''
+      role: null
       spacing_above: none
       spacing_below: small
-      italic: false
-      background: ''
-      bold: false
+      tooltip: ''
       underline: false
-      include_placeholder: false
-    name: dd_op_loc
-    layout_properties: {row: YQOOTJ, width_xs: 6, col_xs: 5, width: 132.667}
-  - type: Link
-    properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: 'theme:Primary
-        500', visible: true, text: '', font_size: 16, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: none, icon_align: left, col_widths: '', spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:pencil'}
+      visible: true
+    type: DropDown
+  - layout_properties: {col_xs: 11, row: YQOOTJ, width: 51.3333, width_xs: 1}
     name: link_op_loc
-    layout_properties: {row: YQOOTJ, width_xs: 1, col_xs: 11, width: 51.3333}
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'STAKE NUMBER:', font_size: null, font: '', spacing_above: none,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+    properties: {align: center, background: '', bold: false, border: '', col_spacing: medium, col_widths: '', font: '', font_size: 16, foreground: 'theme:Primary 500', icon: 'fa:pencil', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: small, text: '', tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+    type: Link
+  - layout_properties: {col_xs: 0, grid_position: 'OMBMLV,EZBRBV', row: EJNDIO, width: 376.667, width_xs: 5}
     name: label_1
-    layout_properties: {grid_position: 'OMBMLV,EZBRBV', row: EJNDIO, width_xs: 5,
-      col_xs: 0, width: 376.667}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: none, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: small, text: 'STAKE NUMBER:', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {col_xs: 5, grid_position: 'OMBMLV,GMZEVN', row: EJNDIO, width: 376.667, width_xs: 6}
     name: tb_stake_num
-    layout_properties: {grid_position: 'OMBMLV,GMZEVN', row: EJNDIO, width_xs: 6,
-      col_xs: 5, width: 376.667}
-  - type: Link
-    properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: 'theme:Primary
-        500', visible: true, text: '', font_size: 16, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: none, icon_align: left, col_widths: '', spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:pencil'}
-    name: link_stake_num
-    layout_properties:
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: none, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: true}
+    type: TextBox
+  - layout_properties:
       col_widths: {}
+      col_xs: 11
       grid_position: BYDWSX,XWPXHD
       row: EJNDIO
-      width_xs: 1
-      col_xs: 11
       width: 51.3333
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'LATITUDE:', font_size: null, font: '', spacing_above: none,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+      width_xs: 1
+    name: link_stake_num
+    properties: {align: center, background: '', bold: false, border: '', col_spacing: medium, col_widths: '', font: '', font_size: 16, foreground: 'theme:Primary 500', icon: 'fa:pencil', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: small, text: '', tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+    type: Link
+  - layout_properties: {col_xs: 0, row: IBZPHB, width: 295.333, width_xs: 5}
     name: label_3
-    layout_properties: {row: IBZPHB, width_xs: 5, col_xs: 0, width: 295.333}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: none, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: small, text: 'LATITUDE:', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {col_xs: 5, row: IBZPHB, width: 376.667, width_xs: 6}
     name: tb_lat
-    layout_properties: {row: IBZPHB, width_xs: 6, col_xs: 5, width: 376.667}
-  - type: Link
-    properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: 'theme:Primary
-        500', visible: true, text: '', font_size: 16, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: none, icon_align: left, col_widths: '', spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:pencil'}
-    name: link_lat
-    layout_properties:
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: none, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: true}
+    type: TextBox
+  - layout_properties:
       col_widths: {}
+      col_xs: 11
       grid_position: JWOMVJ,HTOPSK
       row: IBZPHB
-      width_xs: 1
-      col_xs: 11
       width: 51.3333
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'LONGITUDE:', font_size: null, font: '', spacing_above: none,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+      width_xs: 1
+    name: link_lat
+    properties: {align: center, background: '', bold: false, border: '', col_spacing: medium, col_widths: '', font: '', font_size: 16, foreground: 'theme:Primary 500', icon: 'fa:pencil', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: small, text: '', tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+    type: Link
+  - layout_properties: {col_xs: 0, row: KPOQKH, width: 132.667, width_xs: 5}
     name: label_4
-    layout_properties: {row: KPOQKH, width_xs: 5, col_xs: 0, width: 132.667}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: none, type: text, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: small, text: 'LONGITUDE:', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {col_xs: 5, row: KPOQKH, width: 376.667, width_xs: 6}
     name: tb_lon
-    layout_properties: {row: KPOQKH, width_xs: 6, col_xs: 5, width: 376.667}
-  - type: Link
-    properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: 'theme:Primary
-        500', visible: true, text: '', font_size: 16, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: none, icon_align: left, col_widths: '', spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:pencil'}
-    name: link_lon
-    layout_properties:
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: none, spacing_below: small, text: '', tooltip: '', type: text, underline: false, visible: true}
+    type: TextBox
+  - layout_properties:
       col_widths: {}
+      col_xs: 11
       grid_position: CPLFLB,AZYKIH
       row: KPOQKH
-      width_xs: 1
-      col_xs: 11
       width: 51.3333
-  - type: Label
-    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'DATE PILE CREATED:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+      width_xs: 1
+    name: link_lon
+    properties: {align: center, background: '', bold: false, border: '', col_spacing: medium, col_widths: '', font: '', font_size: 16, foreground: 'theme:Primary 500', icon: 'fa:pencil', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: small, text: '', tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+    type: Link
+  - layout_properties: {col_xs: 0, row: ERPDRL, width: 376.667, width_xs: 5}
     name: label_5
-    layout_properties: {row: ERPDRL, width_xs: 5, col_xs: 0, width: 376.667}
-  - type: DatePicker
-    properties: {}
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: 'DATE PILE CREATED:', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {col_xs: 5, grid_position: 'KHDWFA,GFFAQH', row: ERPDRL, width_xs: 6}
     name: dp_create
-    layout_properties: {grid_position: 'KHDWFA,GFFAQH', row: ERPDRL, width_xs: 6,
-      col_xs: 5}
-  - type: Link
-    properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: 'theme:Primary
-        500', visible: true, text: '', font_size: 16, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: none, icon_align: left, col_widths: '', spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:pencil'}
-    name: link_create_date
-    layout_properties:
+    properties: {}
+    type: DatePicker
+  - layout_properties:
       col_widths: {}
+      col_xs: 11
       grid_position: XBJYYS,EVENGP
       row: ERPDRL
       width_xs: 1
-      col_xs: 11
-  - type: Label
-    properties: {text: 'DATE PILE CLOSED:'}
+    name: link_create_date
+    properties: {align: center, background: '', bold: false, border: '', col_spacing: medium, col_widths: '', font: '', font_size: 16, foreground: 'theme:Primary 500', icon: 'fa:pencil', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: small, text: '', tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+    type: Link
+  - layout_properties: {col_xs: 0, row: RZMKDL, width: 376.667, width_xs: 5}
     name: label_6
-    layout_properties: {row: RZMKDL, width_xs: 5, col_xs: 0, width: 376.667}
-  - type: DatePicker
-    properties: {}
-    name: dp_close
-    layout_properties:
+    properties: {text: 'DATE PILE CLOSED:'}
+    type: Label
+  - layout_properties:
       col_widths: {}
+      col_xs: 5
       grid_position: NHZBQI,KVYLNI
       row: RZMKDL
       width_xs: 6
-      col_xs: 5
-  - type: Link
-    properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: 'theme:Primary
-        500', visible: true, text: '', font_size: 16, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: none, icon_align: left, col_widths: '', spacing_below: small,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:pencil'}
-    name: link_close_date
-    layout_properties:
+    name: dp_close
+    properties: {}
+    type: DatePicker
+  - layout_properties:
       col_widths: {}
+      col_xs: 11
       grid_position: EONARR,GQZNPB
       row: RZMKDL
       width_xs: 1
-      col_xs: 11
+    name: link_close_date
+    properties: {align: center, background: '', bold: false, border: '', col_spacing: medium, col_widths: '', font: '', font_size: 16, foreground: 'theme:Primary 500', icon: 'fa:pencil', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: small, text: '', tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+    type: Link
+  layout_properties: {grid_position: 'ZVWRAU,OPEUBA'}
+  name: grid_panel_1
+  properties: {}
+  type: GridPanel
+container:
+  properties: {col_widths: '{}'}
+  type: ColumnPanel
 is_package: true

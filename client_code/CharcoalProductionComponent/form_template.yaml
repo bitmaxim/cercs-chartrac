@@ -1,16 +1,13 @@
-container:
-  type: ColumnPanel
-  properties: {col_widths: '{}'}
 components:
-- type: Label
-  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-    visible: true, text: ' CHARCOAL PRODUCTION', font_size: 28, font: '', spacing_above: small,
-    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-    underline: false, icon: 'fa:balance-scale'}
+- layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
   name: label_1
-  layout_properties: {grid_position: 'GPWPEF,GVJMGJ'}
-- type: ColumnPanel
-  properties: {}
+  properties: {align: center, background: '', bold: false, border: '', font: '', font_size: 28, foreground: '', icon: 'fa:balance-scale', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: ' CHARCOAL PRODUCTION', tooltip: '', underline: false, visible: true}
+  type: Label
+- layout_properties: {grid_position: 'HVPIST,BIOERL'}
   name: cp_def
-  layout_properties: {grid_position: 'HVPIST,BIOERL'}
+  properties: {}
+  type: ColumnPanel
+container:
+  properties: {col_widths: '{}'}
+  type: ColumnPanel
 is_package: true

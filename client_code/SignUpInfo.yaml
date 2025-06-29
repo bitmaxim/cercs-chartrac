@@ -1,13 +1,15 @@
-container:
-  type: HtmlTemplate
-  properties: {tooltip: '', background: '', foreground: '', border: '', visible: true,
-    role: null, html: '<center style="font-size: 1em; color: #888; margin: 0.75em
-      2em 0.75em 2em;">
-
-      This progressive web application<br>is developed exclusively for<br>biochar
-      and charcoal producers.<br><br>Visit <a href="https://cercs.io#register" target="_blank">https://cercs.io</a><br>
-      to sign up and start using<br>CERCS&trade; CharTrac today.
-
-      </center>'}
 components: []
+container:
+  properties:
+    background: ''
+    border: ''
+    foreground: ''
+    html: |-
+      <center style="font-size: 1em; color: #888; margin: 0.75em 2em 0.75em 2em;">
+      This progressive web application<br>is developed exclusively for<br>biochar and charcoal producers.<br><br>Visit <a href="https://cercs.io#register" target="_blank">https://cercs.io</a><br> to sign up and start using<br>CERCS&trade; CharTrac today.
+      </center>
+    role: null
+    tooltip: ''
+    visible: true
+  type: HtmlTemplate
 custom_component: true

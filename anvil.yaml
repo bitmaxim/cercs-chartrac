@@ -1,781 +1,775 @@
+allow_embedding: true
+db_schema:
+  assetcategories:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: AssetCatID
+      type: string
+    - admin_ui: {width: 200}
+      name: AssetCatName
+      type: string
+    server: full
+    title: AssetCategories
+  assetsregistered:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: Operation
+      target: operations
+      type: link_single
+    - admin_ui: {width: 200}
+      name: AssetType
+      target: assettypes
+      type: link_single
+    - admin_ui: {width: 200}
+      name: OpAssetID
+      type: string
+    - admin_ui: {width: 200}
+      name: AssetMemName
+      type: string
+    - admin_ui: {width: 200}
+      name: AssetRegDate
+      type: date
+    - admin_ui: {width: 200}
+      name: GPSLat
+      type: string
+    - admin_ui: {width: 200}
+      name: GPSLon
+      type: string
+    - admin_ui: {width: 200}
+      name: AssetImg1
+      type: media
+    - admin_ui: {width: 200}
+      name: AssetImg2
+      type: media
+    server: full
+    title: AssetsRegistered
+  assettypes:
+    client: search
+    columns:
+    - admin_ui: {width: 143.667}
+      name: AssetTypeID
+      type: string
+    - admin_ui: {width: 268.333666}
+      name: AssetTypeName
+      type: string
+    - admin_ui: {width: 200}
+      name: AssetCategory
+      target: assetcategories
+      type: link_single
+    server: full
+    title: AssetTypes
+  biomassconfigurations:
+    client: full
+    columns:
+    - admin_ui: {width: 200}
+      name: ConfigurationID
+      type: string
+    - admin_ui: {width: 200}
+      name: ConfigurationName
+      type: string
+    - admin_ui: {width: 200}
+      name: BiomassID
+      target: biomasstypes
+      type: link_single
+    - admin_ui: {width: 200}
+      name: PFORM1
+      type: number
+    - admin_ui: {width: 200}
+      name: PFORM2
+      type: number
+    - admin_ui: {width: 200}
+      name: PFORM3
+      type: number
+    - admin_ui: {width: 200}
+      name: PFORM4
+      type: number
+    - admin_ui: {width: 200}
+      name: PFORM5
+      type: number
+    - admin_ui: {width: 200}
+      name: PFORM6
+      type: number
+    - admin_ui: {order: -1, width: 200}
+      name: OPNAME
+      target: operations
+      type: link_single
+    server: full
+    title: BiomassConfigurations
+  biomassformtypes:
+    client: full
+    columns:
+    - admin_ui: {width: 200}
+      name: FormID
+      type: string
+    - admin_ui: {width: 200}
+      name: FormType
+      type: string
+    server: full
+    title: BiomassFormTypes
+  biomasstypes:
+    client: full
+    columns:
+    - admin_ui: {width: 200}
+      name: BiomassID
+      type: string
+    - admin_ui: {width: 259.66666599999996}
+      name: BiomassName
+      type: string
+    - admin_ui: {width: 200}
+      name: FORM1
+      target: biomassformtypes
+      type: link_single
+    - admin_ui: {width: 200}
+      name: FORM2
+      target: biomassformtypes
+      type: link_single
+    - admin_ui: {width: 200}
+      name: FORM3
+      target: biomassformtypes
+      type: link_single
+    - admin_ui: {width: 200}
+      name: FORM4
+      target: biomassformtypes
+      type: link_single
+    - admin_ui: {width: 200}
+      name: FORM5
+      target: biomassformtypes
+      type: link_single
+    - admin_ui: {width: 200}
+      name: FORM6
+      target: biomassformtypes
+      type: link_single
+    server: full
+    title: BiomassTypes
+  charcoalcollection:
+    client: none
+    columns:
+    - admin_ui: {width: 98.66666599999999}
+      name: txt_date
+      type: string
+    - admin_ui: {width: 102.66666599999999}
+      name: txt_time
+      type: string
+    - admin_ui: {width: 109.66666599999999}
+      name: fn_char_collector
+      type: string
+    - admin_ui: {width: 120.66666599999999}
+      name: ln_char_collector
+      type: string
+    - admin_ui: {width: 224.666666}
+      name: txt_email
+      type: string
+    - admin_ui: {width: 89.66666599999999}
+      name: txt_route
+      type: string
+    - admin_ui: {width: 88.66666599999999}
+      name: txt_hh
+      type: string
+    - admin_ui: {width: 88.33336600000001}
+      name: txt_lat
+      type: string
+    - admin_ui: {width: 102.66666599999999}
+      name: txt_lon
+      type: string
+    - admin_ui: {width: 81.333666}
+      name: char_weight
+      type: number
+    - admin_ui: {width: 600.6566660000001}
+      name: hash
+      type: string
+    - admin_ui: {width: 200}
+      name: Emitted
+      type: bool
+    server: full
+    title: CharcoalCollection
+  charcoalcollectors:
+    client: none
+    columns:
+    - admin_ui: {width: 118.66666599999999}
+      name: CC_ID
+      type: number
+    - admin_ui: {width: 200}
+      name: fn
+      type: string
+    - admin_ui: {width: 200}
+      name: ln
+      type: string
+    - admin_ui: {width: 200}
+      name: email
+      type: string
+    - admin_ui: {width: 200}
+      name: available
+      type: bool
+    server: full
+    title: CharcoalCollectors
+  counties:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: CountyName
+      type: string
+    - admin_ui: {width: 200}
+      name: State
+      target: statesprovinces
+      type: link_single
+    - admin_ui: {width: 200}
+      name: Country
+      target: countries
+      type: link_single
+    server: full
+    title: Counties
+  countries:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: CountryCode
+      type: string
+    - admin_ui: {width: 200}
+      name: CountryName
+      type: string
+    server: full
+    title: Countries
+  dataintegrity:
+    client: full
+    columns:
+    - admin_ui: {width: 200}
+      name: Project
+      target: operations
+      type: link_single
+    - admin_ui: {width: 263.66666599999996}
+      name: Location
+      type: string
+    - admin_ui: {width: 471}
+      name: FileName
+      type: string
+    - admin_ui: {width: 200}
+      name: MediaObj
+      type: media
+    server: full
+    title: DataIntegrity
+  files:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: path
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: file
+      type: media
+    - admin_ui: {order: 2, width: 200}
+      name: file_version
+      type: string
+    server: full
+    title: Files
+  locationsregistered:
+    client: full
+    columns:
+    - admin_ui: {width: 145}
+      name: LocationType
+      type: string
+    - admin_ui: {width: 200}
+      name: Operation
+      target: operations
+      type: link_single
+    - admin_ui: {width: 200}
+      name: RegisteringUser
+      target: users
+      type: link_single
+    - admin_ui: {width: 232}
+      name: ShortName
+      type: string
+    - admin_ui: {width: 315}
+      name: Description
+      type: string
+    - admin_ui: {width: 200}
+      name: Latitude
+      type: string
+    - admin_ui: {width: 200}
+      name: Longitude
+      type: string
+    - admin_ui: {width: 200}
+      name: DateRegistered
+      type: string
+    - admin_ui: {width: 200}
+      name: Photo1
+      type: media
+    - admin_ui: {width: 200}
+      name: Photo2
+      type: media
+    - admin_ui: {width: 427}
+      name: NamePhoto1
+      type: string
+    - admin_ui: {width: 414}
+      name: NamePhoto2
+      type: string
+    server: full
+    title: LocationsRegistered
+  locationtypes:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: LocationTypeID
+      type: string
+    - admin_ui: {width: 385}
+      name: LocationType
+      type: string
+    - admin_ui: {width: 200}
+      name: ProjectTypes
+      target: operationtypes
+      type: link_multiple
+    server: full
+    title: LocationTypes
+  measurements:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: Project
+      target: operations
+      type: link_single
+    - admin_ui: {width: 200}
+      name: User
+      target: users
+      type: link_single
+    - admin_ui: {width: 200}
+      name: RecordDate
+      type: date
+    - admin_ui: {width: 200}
+      name: CreatedDate
+      type: datetime
+    - admin_ui: {width: 200}
+      name: Cumulative
+      type: number
+    - admin_ui: {width: 200}
+      name: RunWeight
+      type: number
+    - admin_ui: {width: 200}
+      name: FinalVal
+      type: number
+    server: full
+    title: Measurements
+  operationowners:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: OOID
+      type: string
+    - admin_ui: {width: 200}
+      name: AppDateOrig
+      type: date
+    - admin_ui: {width: 200}
+      name: AppDateLast
+      type: date
+    - admin_ui: {width: 200}
+      name: AppCount
+      type: number
+    - admin_ui: {width: 200}
+      name: OOName
+      type: string
+    - admin_ui: {width: 200}
+      name: OOStreet
+      type: string
+    - admin_ui: {width: 200}
+      name: Community
+      type: string
+    - admin_ui: {width: 200}
+      name: OOCity
+      type: string
+    - admin_ui: {width: 200}
+      name: OOCounty
+      target: counties
+      type: link_single
+    - admin_ui: {width: 200}
+      name: OOStateProv
+      target: statesprovinces
+      type: link_single
+    - admin_ui: {width: 200}
+      name: OOZIPPC
+      type: string
+    - admin_ui: {width: 200}
+      name: OOCountry
+      target: countries
+      type: link_single
+    - admin_ui: {width: 200}
+      name: OOEmail
+      type: string
+    - admin_ui: {width: 200}
+      name: OOPhone
+      type: string
+    server: full
+    title: OperationOwners
+  operations:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: OpID
+      type: string
+    - admin_ui: {width: 200}
+      name: OpOwner
+      target: operationowners
+      type: link_single
+    - admin_ui: {width: 233}
+      name: OpTitle
+      type: string
+    - admin_ui: {width: 317}
+      name: OpDesc
+      type: string
+    - admin_ui: {width: 200}
+      name: OpRegDate
+      type: date
+    - admin_ui: {width: 200}
+      name: OpStartDate
+      type: date
+    - admin_ui: {width: 200}
+      name: OpEndDate
+      type: date
+    - admin_ui: {width: 200}
+      name: OpType
+      target: operationtypes
+      type: link_single
+    - admin_ui: {width: 200}
+      name: OpManager
+      target: users
+      type: link_single
+    - admin_ui: {width: 200}
+      name: Community
+      type: string
+    - admin_ui: {width: 200}
+      name: City
+      type: string
+    - admin_ui: {width: 200}
+      name: OpCounty
+      target: counties
+      type: link_single
+    - admin_ui: {width: 200}
+      name: OpState
+      target: statesprovinces
+      type: link_single
+    - admin_ui: {width: 200}
+      name: OpCountry
+      target: countries
+      type: link_single
+    - admin_ui: {width: 200}
+      name: OpDBIntegrityIssue
+      type: bool
+    server: full
+    title: Operations
+  operationsusers:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: Operation
+      target: operations
+      type: link_single
+    - admin_ui: {width: 200}
+      name: User
+      target: users
+      type: link_single
+    - admin_ui: {width: 200}
+      name: AssocID
+      type: string
+    - admin_ui: {width: 200}
+      name: Role
+      target: userroles
+      type: link_single
+    server: full
+    title: OperationsUsers
+  operationtypes:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: OpTypeID
+      type: string
+    - admin_ui: {width: 587}
+      name: OpTypeDesc
+      type: string
+    server: full
+    title: OperationTypes
+  piles:
+    client: full
+    columns:
+    - admin_ui: {width: 162}
+      name: OpLocation
+      target: locationsregistered
+      type: link_single
+    - admin_ui: {width: 120}
+      name: StakeDigits
+      type: string
+    - admin_ui: {width: 169}
+      name: Latitude
+      type: string
+    - admin_ui: {width: 134}
+      name: Longitude
+      type: string
+    - admin_ui: {width: 128}
+      name: DateString
+      type: string
+    - admin_ui: {width: 113}
+      name: TimeString
+      type: string
+    - admin_ui: {width: 200}
+      name: Recorder
+      target: users
+      type: link_single
+    - admin_ui: {width: 258}
+      name: DateTimeCreated
+      type: datetime
+    - admin_ui: {width: 200}
+      name: DateTimeUpdated
+      type: datetime
+    - admin_ui: {width: 200}
+      name: DateTimeClosed
+      type: datetime
+    - admin_ui: {width: 200}
+      name: Image
+      type: media
+    - admin_ui: {width: 200}
+      name: ImageName
+      type: string
+    server: full
+    title: Piles
+  signatures:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: loc_id
+      type: string
+    - admin_ui: {width: 200}
+      name: fn
+      type: string
+    - admin_ui: {width: 200}
+      name: ln
+      type: string
+    - admin_ui: {width: 200}
+      name: sig
+      type: media
+    - admin_ui: {order: 4, width: 200}
+      name: line1
+      type: string
+    - admin_ui: {order: 5, width: 200}
+      name: line2
+      type: string
+    - admin_ui: {order: 6, width: 200}
+      name: line3
+      type: string
+    server: full
+    title: Signatures
+  statesprovinces:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: Country
+      target: countries
+      type: link_single
+    - admin_ui: {width: 200}
+      name: StateProvinceName
+      type: string
+    - admin_ui: {width: 200}
+      name: Abbreviation
+      type: string
+    server: full
+    title: StatesProvinces
+  userduties:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: DutyID
+      type: string
+    - admin_ui: {width: 288.66666599999996}
+      name: DutyTitle
+      type: string
+    server: full
+    title: UserDuties
+  userroles:
+    client: search
+    columns:
+    - admin_ui: {width: 297.66666599999996}
+      name: Role
+      type: string
+    - admin_ui: {width: 200}
+      name: Hierarchy
+      type: number
+    - admin_ui: {width: 200}
+      name: DDOrder
+      type: number
+    server: full
+    title: UserRoles
+  users:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: email
+      type: string
+    - admin_ui: {width: 200}
+      name: first_name
+      type: string
+    - admin_ui: {width: 200}
+      name: last_name
+      type: string
+    - admin_ui: {width: 100}
+      name: enabled
+      type: bool
+    - admin_ui: {width: 200}
+      name: is_developer
+      type: bool
+    - admin_ui: {width: 200}
+      name: is_restricted
+      type: bool
+    - admin_ui: {width: 205.333666}
+      name: signed_up
+      type: datetime
+    - admin_ui: {width: 524.666666}
+      name: password_hash
+      type: string
+    - admin_ui: {width: 200}
+      name: confirmed_email
+      type: bool
+    - admin_ui: {width: 223.666666}
+      name: email_confirmation_key
+      type: string
+    - admin_ui: {width: 200}
+      name: last_login
+      type: datetime
+    - admin_ui: {width: 200}
+      name: remembered_logins
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: api_key
+      type: string
+    - admin_ui: {width: 200}
+      name: n_password_failures
+      type: number
+    server: full
+    title: Users
+  userspreauth:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: PreAuthDateTime
+      type: datetime
+    - admin_ui: {width: 200}
+      name: HoursPreAuthValid
+      type: number
+    - admin_ui: {width: 200}
+      name: CERCSInvCode
+      type: string
+    - admin_ui: {width: 200}
+      name: Grantor
+      target: users
+      type: link_single
+    - admin_ui: {width: 200}
+      name: GranteeOp
+      target: operations
+      type: link_single
+    - admin_ui: {width: 200}
+      name: GranteeFN
+      type: string
+    - admin_ui: {width: 200}
+      name: GranteeLN
+      type: string
+    - admin_ui: {width: 200}
+      name: GranteeEmail
+      type: string
+    - admin_ui: {width: 200}
+      name: GranteeRole
+      target: userroles
+      type: link_single
+    server: full
+    title: UsersPreAuth
+  vendata:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: RouteHH
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: Latitude
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      name: Longitude
+      type: string
+    - admin_ui: {order: 3, width: 200}
+      name: DataCollector
+      type: string
+    - admin_ui: {order: 4, width: 200}
+      name: OperatorName
+      type: string
+    - admin_ui: {order: 5, width: 200}
+      name: CookstoveID
+      type: string
+    - admin_ui: {order: 6, width: 200}
+      name: BiomassFuelType
+      type: string
+    - admin_ui: {order: 7, width: 200}
+      name: Weight
+      type: number
+    - admin_ui: {order: 8, width: 200}
+      name: Image
+      type: media
+    - admin_ui: {order: 9, width: 200}
+      name: ImageFN
+      type: string
+    - admin_ui: {order: 10, width: 200}
+      name: DateCC
+      type: string
+    - admin_ui: {order: 11, width: 200}
+      name: TimeCC
+      type: string
+    server: full
+    title: VenData
 dependencies:
 - app_id: FOKWWK77MH3NQR7W
   version: {dev: false}
 - app_id: C6ZZPAPN4YYF5NVJ
   version: {dev: false}
+metadata: {description: A progressive web application for charcoal operations and data collection., logo_img: 'asset:CT300px.png', title: CERCS CharTrac}
+name: CERCS CharTrac
+package_name: CERCS_CharTrac
+renamed: true
+runtime_options: {client_version: '3', server_spec: null, server_version: python3-full, version: 2}
 services:
-- source: /runtime/services/tables.yml
-  client_config: {}
+- client_config: {}
   server_config: {auto_create_missing_columns: false}
-- source: /runtime/services/anvil/users.yml
-  client_config: {email_from_address: accounts@cercs.io, require_secure_passwords: true,
-    share_login_status: true, use_email: true, allow_remember_me: true, allow_signup: true,
-    enable_automatically: false, confirm_email: true, remember_me_days: 365, use_google: false,
-    use_facebook: false}
+  source: /runtime/services/tables.yml
+- client_config: {allow_remember_me: true, allow_signup: true, confirm_email: true, email_from_address: accounts@cercs.io, enable_automatically: false, remember_me_days: 365, require_secure_passwords: true, share_login_status: true, use_email: true, use_facebook: false, use_google: false}
   server_config:
-    user_table: users
     email_content:
-      confirm_address: {html: '<p>Thanks for registering your CERCS CharTrac account.
-          Please click the following link to confirm that this is your account:
-
+      confirm_address:
+        html: |-
+          <p>Thanks for registering your CERCS CharTrac account. Please click the following link to confirm that this is your account:
 
           <p>{{confirm_link}}
 
-
           <p>Thanks,
+          <p>The CERCS Team
+        subject: Confirm your CERCS CharTrac email address
+      reset_password:
+        html: |-
+          <p>Hi there,
 
-          <p>The CERCS Team', subject: Confirm your CERCS CharTrac email address}
-      reset_password: {html: '<p>Hi there,
-
-
-          <p>You have requested a password reset for your CERCS CharTrac account email,
-          {{email}}. To reset your password, click the link below:
-
+          <p>You have requested a password reset for your CERCS CharTrac account email, {{email}}. To reset your password, click the link below:
 
           <p>{{reset_link}}
 
-
-          <p>This link will expire in ten minutes.', subject: Reset your CERCS CharTrac account password}
+          <p>This link will expire in ten minutes.
+        subject: Reset your CERCS CharTrac account password
     email_from_address: accounts@chartrac.com
-- source: /runtime/services/google.yml
-  client_config: {}
+    user_table: users
+  source: /runtime/services/anvil/users.yml
+- client_config: {}
   server_config: {}
-- source: /runtime/services/facebook.yml
-  client_config: {}
+  source: /runtime/services/google.yml
+- client_config: {}
   server_config: {}
-- source: /runtime/services/anvil/secrets.yml
-  client_config: {}
+  source: /runtime/services/facebook.yml
+- client_config: {}
   server_config: {}
-- source: /runtime/services/anvil/email.yml
-  client_config: {}
+  source: /runtime/services/anvil/secrets.yml
+- client_config: {}
   server_config: {}
-- source: /runtime/services/anvil/files.yml
-  client_config: {}
+  source: /runtime/services/anvil/email.yml
+- client_config: {}
   server_config: {file_table: files}
-startup: {type: module, module: StartUp}
-package_name: CERCS_CharTrac
-allow_embedding: true
-name: CERCS CharTrac
-runtime_options: {version: 2, client_version: '3', server_version: python3-full, server_spec: null}
-metadata: {description: A progressive web application for charcoal operations and data collection.,
-  logo_img: 'asset:CT300px.png', title: CERCS CharTrac}
-db_schema:
-  userduties:
-    title: UserDuties
-    client: none
-    server: full
-    columns:
-    - name: DutyID
-      admin_ui: {width: 200}
-      type: string
-    - name: DutyTitle
-      admin_ui: {width: 288.66666599999996}
-      type: string
-  locationtypes:
-    title: LocationTypes
-    client: search
-    server: full
-    columns:
-    - name: LocationTypeID
-      admin_ui: {width: 200}
-      type: string
-    - name: LocationType
-      admin_ui: {width: 385}
-      type: string
-    - name: ProjectTypes
-      admin_ui: {width: 200}
-      type: link_multiple
-      target: operationtypes
-  measurements:
-    title: Measurements
-    client: none
-    server: full
-    columns:
-    - name: Project
-      admin_ui: {width: 200}
-      type: link_single
-      target: operations
-    - name: User
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
-    - name: RecordDate
-      admin_ui: {width: 200}
-      type: date
-    - name: CreatedDate
-      admin_ui: {width: 200}
-      type: datetime
-    - name: Cumulative
-      admin_ui: {width: 200}
-      type: number
-    - name: RunWeight
-      admin_ui: {width: 200}
-      type: number
-    - name: FinalVal
-      admin_ui: {width: 200}
-      type: number
-  signatures:
-    title: Signatures
-    client: search
-    server: full
-    columns:
-    - name: loc_id
-      admin_ui: {width: 200}
-      type: string
-    - name: fn
-      admin_ui: {width: 200}
-      type: string
-    - name: ln
-      admin_ui: {width: 200}
-      type: string
-    - name: sig
-      admin_ui: {width: 200}
-      type: media
-    - name: line1
-      admin_ui: {order: 4, width: 200}
-      type: string
-    - name: line2
-      admin_ui: {order: 5, width: 200}
-      type: string
-    - name: line3
-      admin_ui: {order: 6, width: 200}
-      type: string
-  assetsregistered:
-    title: AssetsRegistered
-    client: search
-    server: full
-    columns:
-    - name: Operation
-      admin_ui: {width: 200}
-      type: link_single
-      target: operations
-    - name: AssetType
-      admin_ui: {width: 200}
-      type: link_single
-      target: assettypes
-    - name: OpAssetID
-      admin_ui: {width: 200}
-      type: string
-    - name: AssetMemName
-      admin_ui: {width: 200}
-      type: string
-    - name: AssetRegDate
-      admin_ui: {width: 200}
-      type: date
-    - name: GPSLat
-      admin_ui: {width: 200}
-      type: string
-    - name: GPSLon
-      admin_ui: {width: 200}
-      type: string
-    - name: AssetImg1
-      admin_ui: {width: 200}
-      type: media
-    - name: AssetImg2
-      admin_ui: {width: 200}
-      type: media
-  biomasstypes:
-    title: BiomassTypes
-    client: full
-    server: full
-    columns:
-    - name: BiomassID
-      admin_ui: {width: 200}
-      type: string
-    - name: BiomassName
-      admin_ui: {width: 259.66666599999996}
-      type: string
-    - name: FORM1
-      admin_ui: {width: 200}
-      type: link_single
-      target: biomassformtypes
-    - name: FORM2
-      admin_ui: {width: 200}
-      type: link_single
-      target: biomassformtypes
-    - name: FORM3
-      admin_ui: {width: 200}
-      type: link_single
-      target: biomassformtypes
-    - name: FORM4
-      admin_ui: {width: 200}
-      type: link_single
-      target: biomassformtypes
-    - name: FORM5
-      admin_ui: {width: 200}
-      type: link_single
-      target: biomassformtypes
-    - name: FORM6
-      admin_ui: {width: 200}
-      type: link_single
-      target: biomassformtypes
-  locationsregistered:
-    title: LocationsRegistered
-    client: full
-    server: full
-    columns:
-    - name: LocationType
-      admin_ui: {width: 145}
-      type: string
-    - name: Operation
-      admin_ui: {width: 200}
-      type: link_single
-      target: operations
-    - name: RegisteringUser
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
-    - name: ShortName
-      admin_ui: {width: 232}
-      type: string
-    - name: Description
-      admin_ui: {width: 315}
-      type: string
-    - name: Latitude
-      admin_ui: {width: 200}
-      type: string
-    - name: Longitude
-      admin_ui: {width: 200}
-      type: string
-    - name: DateRegistered
-      admin_ui: {width: 200}
-      type: string
-    - name: Photo1
-      admin_ui: {width: 200}
-      type: media
-    - name: Photo2
-      admin_ui: {width: 200}
-      type: media
-    - name: NamePhoto1
-      admin_ui: {width: 427}
-      type: string
-    - name: NamePhoto2
-      admin_ui: {width: 414}
-      type: string
-  files:
-    client: none
-    server: full
-    columns:
-    - name: path
-      admin_ui: {order: 0, width: 200}
-      type: string
-    - name: file
-      admin_ui: {order: 1, width: 200}
-      type: media
-    - name: file_version
-      admin_ui: {order: 2, width: 200}
-      type: string
-    title: Files
-  operationsusers:
-    title: OperationsUsers
-    client: search
-    server: full
-    columns:
-    - name: Operation
-      admin_ui: {width: 200}
-      type: link_single
-      target: operations
-    - name: User
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
-    - name: AssocID
-      admin_ui: {width: 200}
-      type: string
-    - name: Role
-      admin_ui: {width: 200}
-      type: link_single
-      target: userroles
-  statesprovinces:
-    title: StatesProvinces
-    client: search
-    server: full
-    columns:
-    - name: Country
-      admin_ui: {width: 200}
-      type: link_single
-      target: countries
-    - name: StateProvinceName
-      admin_ui: {width: 200}
-      type: string
-    - name: Abbreviation
-      admin_ui: {width: 200}
-      type: string
-  charcoalcollection:
-    title: CharcoalCollection
-    client: none
-    server: full
-    columns:
-    - name: txt_date
-      admin_ui: {width: 98.66666599999999}
-      type: string
-    - name: txt_time
-      admin_ui: {width: 102.66666599999999}
-      type: string
-    - name: fn_char_collector
-      admin_ui: {width: 109.66666599999999}
-      type: string
-    - name: ln_char_collector
-      admin_ui: {width: 120.66666599999999}
-      type: string
-    - name: txt_email
-      admin_ui: {width: 224.666666}
-      type: string
-    - name: txt_route
-      admin_ui: {width: 89.66666599999999}
-      type: string
-    - name: txt_hh
-      admin_ui: {width: 88.66666599999999}
-      type: string
-    - name: txt_lat
-      admin_ui: {width: 88.33336600000001}
-      type: string
-    - name: txt_lon
-      admin_ui: {width: 102.66666599999999}
-      type: string
-    - name: char_weight
-      admin_ui: {width: 81.333666}
-      type: number
-    - name: hash
-      admin_ui: {width: 600.6566660000001}
-      type: string
-    - name: Emitted
-      admin_ui: {width: 200}
-      type: bool
-  assetcategories:
-    title: AssetCategories
-    client: search
-    server: full
-    columns:
-    - name: AssetCatID
-      admin_ui: {width: 200}
-      type: string
-    - name: AssetCatName
-      admin_ui: {width: 200}
-      type: string
-  users:
-    title: Users
-    client: none
-    server: full
-    columns:
-    - name: email
-      admin_ui: {width: 200}
-      type: string
-    - name: first_name
-      admin_ui: {width: 200}
-      type: string
-    - name: last_name
-      admin_ui: {width: 200}
-      type: string
-    - name: enabled
-      admin_ui: {width: 100}
-      type: bool
-    - name: is_developer
-      admin_ui: {width: 200}
-      type: bool
-    - name: is_restricted
-      admin_ui: {width: 200}
-      type: bool
-    - name: signed_up
-      admin_ui: {width: 205.333666}
-      type: datetime
-    - name: password_hash
-      admin_ui: {width: 524.666666}
-      type: string
-    - name: confirmed_email
-      admin_ui: {width: 200}
-      type: bool
-    - name: email_confirmation_key
-      admin_ui: {width: 223.666666}
-      type: string
-    - name: last_login
-      admin_ui: {width: 200}
-      type: datetime
-    - name: remembered_logins
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: api_key
-      admin_ui: {width: 200}
-      type: string
-    - name: n_password_failures
-      admin_ui: {width: 200}
-      type: number
-  userspreauth:
-    title: UsersPreAuth
-    client: none
-    server: full
-    columns:
-    - name: PreAuthDateTime
-      admin_ui: {width: 200}
-      type: datetime
-    - name: HoursPreAuthValid
-      admin_ui: {width: 200}
-      type: number
-    - name: CERCSInvCode
-      admin_ui: {width: 200}
-      type: string
-    - name: Grantor
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
-    - name: GranteeOp
-      admin_ui: {width: 200}
-      type: link_single
-      target: operations
-    - name: GranteeFN
-      admin_ui: {width: 200}
-      type: string
-    - name: GranteeLN
-      admin_ui: {width: 200}
-      type: string
-    - name: GranteeEmail
-      admin_ui: {width: 200}
-      type: string
-    - name: GranteeRole
-      admin_ui: {width: 200}
-      type: link_single
-      target: userroles
-  countries:
-    title: Countries
-    client: search
-    server: full
-    columns:
-    - name: CountryCode
-      admin_ui: {width: 200}
-      type: string
-    - name: CountryName
-      admin_ui: {width: 200}
-      type: string
-  counties:
-    title: Counties
-    client: search
-    server: full
-    columns:
-    - name: CountyName
-      admin_ui: {width: 200}
-      type: string
-    - name: State
-      admin_ui: {width: 200}
-      type: link_single
-      target: statesprovinces
-    - name: Country
-      admin_ui: {width: 200}
-      type: link_single
-      target: countries
-  operationtypes:
-    title: OperationTypes
-    client: search
-    server: full
-    columns:
-    - name: OpTypeID
-      admin_ui: {width: 200}
-      type: string
-    - name: OpTypeDesc
-      admin_ui: {width: 587}
-      type: string
-  assettypes:
-    title: AssetTypes
-    client: search
-    server: full
-    columns:
-    - name: AssetTypeID
-      admin_ui: {width: 143.667}
-      type: string
-    - name: AssetTypeName
-      admin_ui: {width: 268.333666}
-      type: string
-    - name: AssetCategory
-      admin_ui: {width: 200}
-      type: link_single
-      target: assetcategories
-  userroles:
-    title: UserRoles
-    client: search
-    server: full
-    columns:
-    - name: Role
-      admin_ui: {width: 297.66666599999996}
-      type: string
-    - name: Hierarchy
-      admin_ui: {width: 200}
-      type: number
-    - name: DDOrder
-      admin_ui: {width: 200}
-      type: number
-  vendata:
-    client: none
-    server: full
-    columns:
-    - name: RouteHH
-      admin_ui: {order: 0, width: 200}
-      type: string
-    - name: Latitude
-      admin_ui: {order: 1, width: 200}
-      type: string
-    - name: Longitude
-      admin_ui: {order: 2, width: 200}
-      type: string
-    - name: DataCollector
-      admin_ui: {order: 3, width: 200}
-      type: string
-    - name: OperatorName
-      admin_ui: {order: 4, width: 200}
-      type: string
-    - name: CookstoveID
-      admin_ui: {order: 5, width: 200}
-      type: string
-    - name: BiomassFuelType
-      admin_ui: {order: 6, width: 200}
-      type: string
-    - name: Weight
-      admin_ui: {order: 7, width: 200}
-      type: number
-    - name: Image
-      admin_ui: {order: 8, width: 200}
-      type: media
-    - name: ImageFN
-      admin_ui: {order: 9, width: 200}
-      type: string
-    - name: DateCC
-      admin_ui: {order: 10, width: 200}
-      type: string
-    - name: TimeCC
-      admin_ui: {order: 11, width: 200}
-      type: string
-    title: VenData
-  biomassformtypes:
-    title: BiomassFormTypes
-    client: full
-    server: full
-    columns:
-    - name: FormID
-      admin_ui: {width: 200}
-      type: string
-    - name: FormType
-      admin_ui: {width: 200}
-      type: string
-  operationowners:
-    title: OperationOwners
-    client: none
-    server: full
-    columns:
-    - name: OOID
-      admin_ui: {width: 200}
-      type: string
-    - name: AppDateOrig
-      admin_ui: {width: 200}
-      type: date
-    - name: AppDateLast
-      admin_ui: {width: 200}
-      type: date
-    - name: AppCount
-      admin_ui: {width: 200}
-      type: number
-    - name: OOName
-      admin_ui: {width: 200}
-      type: string
-    - name: OOStreet
-      admin_ui: {width: 200}
-      type: string
-    - name: Community
-      admin_ui: {width: 200}
-      type: string
-    - name: OOCity
-      admin_ui: {width: 200}
-      type: string
-    - name: OOCounty
-      admin_ui: {width: 200}
-      type: link_single
-      target: counties
-    - name: OOStateProv
-      admin_ui: {width: 200}
-      type: link_single
-      target: statesprovinces
-    - name: OOZIPPC
-      admin_ui: {width: 200}
-      type: string
-    - name: OOCountry
-      admin_ui: {width: 200}
-      type: link_single
-      target: countries
-    - name: OOEmail
-      admin_ui: {width: 200}
-      type: string
-    - name: OOPhone
-      admin_ui: {width: 200}
-      type: string
-  charcoalcollectors:
-    title: CharcoalCollectors
-    client: none
-    server: full
-    columns:
-    - name: CC_ID
-      admin_ui: {width: 118.66666599999999}
-      type: number
-    - name: fn
-      admin_ui: {width: 200}
-      type: string
-    - name: ln
-      admin_ui: {width: 200}
-      type: string
-    - name: email
-      admin_ui: {width: 200}
-      type: string
-    - name: available
-      admin_ui: {width: 200}
-      type: bool
-  dataintegrity:
-    title: DataIntegrity
-    client: full
-    server: full
-    columns:
-    - name: Project
-      admin_ui: {width: 200}
-      type: link_single
-      target: operations
-    - name: Location
-      admin_ui: {width: 263.66666599999996}
-      type: string
-    - name: FileName
-      admin_ui: {width: 471}
-      type: string
-    - name: MediaObj
-      admin_ui: {width: 200}
-      type: media
-  piles:
-    title: Piles
-    client: full
-    server: full
-    columns:
-    - name: OpLocation
-      admin_ui: {width: 162}
-      type: link_single
-      target: locationsregistered
-    - name: StakeDigits
-      admin_ui: {width: 120}
-      type: string
-    - name: Latitude
-      admin_ui: {width: 169}
-      type: string
-    - name: Longitude
-      admin_ui: {width: 134}
-      type: string
-    - name: DateString
-      admin_ui: {width: 128}
-      type: string
-    - name: TimeString
-      admin_ui: {width: 113}
-      type: string
-    - name: Recorder
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
-    - name: DateTimeCreated
-      admin_ui: {width: 258}
-      type: datetime
-    - name: DateTimeUpdated
-      admin_ui: {width: 200}
-      type: datetime
-    - name: DateTimeClosed
-      admin_ui: {width: 200}
-      type: datetime
-    - name: Image
-      admin_ui: {width: 200}
-      type: media
-    - name: ImageName
-      admin_ui: {width: 200}
-      type: string
-  biomassconfigurations:
-    title: BiomassConfigurations
-    client: full
-    server: full
-    columns:
-    - name: ConfigurationID
-      admin_ui: {width: 200}
-      type: string
-    - name: ConfigurationName
-      admin_ui: {width: 200}
-      type: string
-    - name: BiomassID
-      admin_ui: {width: 200}
-      type: link_single
-      target: biomasstypes
-    - name: PFORM1
-      admin_ui: {width: 200}
-      type: number
-    - name: PFORM2
-      admin_ui: {width: 200}
-      type: number
-    - name: PFORM3
-      admin_ui: {width: 200}
-      type: number
-    - name: PFORM4
-      admin_ui: {width: 200}
-      type: number
-    - name: PFORM5
-      admin_ui: {width: 200}
-      type: number
-    - name: PFORM6
-      admin_ui: {width: 200}
-      type: number
-    - name: OPNAME
-      admin_ui: {order: -1, width: 200}
-      type: link_single
-      target: operations
-  operations:
-    title: Operations
-    client: search
-    server: full
-    columns:
-    - name: OpID
-      admin_ui: {width: 200}
-      type: string
-    - name: OpOwner
-      admin_ui: {width: 200}
-      type: link_single
-      target: operationowners
-    - name: OpTitle
-      admin_ui: {width: 233}
-      type: string
-    - name: OpDesc
-      admin_ui: {width: 317}
-      type: string
-    - name: OpRegDate
-      admin_ui: {width: 200}
-      type: date
-    - name: OpStartDate
-      admin_ui: {width: 200}
-      type: date
-    - name: OpEndDate
-      admin_ui: {width: 200}
-      type: date
-    - name: OpType
-      admin_ui: {width: 200}
-      type: link_single
-      target: operationtypes
-    - name: OpManager
-      admin_ui: {width: 200}
-      type: link_single
-      target: users
-    - name: Community
-      admin_ui: {width: 200}
-      type: string
-    - name: City
-      admin_ui: {width: 200}
-      type: string
-    - name: OpCounty
-      admin_ui: {width: 200}
-      type: link_single
-      target: counties
-    - name: OpState
-      admin_ui: {width: 200}
-      type: link_single
-      target: statesprovinces
-    - name: OpCountry
-      admin_ui: {width: 200}
-      type: link_single
-      target: countries
-    - name: OpDBIntegrityIssue
-      admin_ui: {width: 200}
-      type: bool
-renamed: true
+  source: /runtime/services/anvil/files.yml
+startup: {module: StartUp, type: module}

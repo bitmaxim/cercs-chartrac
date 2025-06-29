@@ -1,182 +1,129 @@
-is_package: true
-container:
-  type: HtmlTemplate
-  properties: {html: '@theme:standard-page.html'}
-  event_bindings: {show: form_show}
 components:
-- type: ColumnPanel
-  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-    spacing_below: none, background: ''}
-  name: content_panel
+- components: []
   layout_properties: {slot: default}
-  components: []
-- type: FlowPanel
-  properties: {}
-  name: navbar_links
-  layout_properties: {slot: nav-right}
-  components:
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: Status, border: '', foreground: 'theme:Black',
-      visible: false, text: '', font_size: 22, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
-      italic: false, background: 'theme:White', bold: false, underline: false, icon: 'fa:list-alt'}
+  name: content_panel
+  properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: null, spacing_above: small, spacing_below: none, tooltip: '', visible: true, wrap_on: mobile}
+  type: ColumnPanel
+- components:
+  - event_bindings: {click: click_status}
+    layout_properties: {}
     name: link_status
+    properties: {align: left, background: 'theme:White', bold: false, border: '', col_spacing: medium, col_widths: '', font: '', font_size: 22, foreground: 'theme:Black', icon: 'fa:list-alt', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: Status, underline: false, url: '', visible: false, wrap_on: mobile}
+    type: Link
+  - event_bindings: {click: click_login_logout}
     layout_properties: {}
-    event_bindings: {click: click_status}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: Login, border: '', foreground: 'theme:Black',
-      visible: true, text: '', font_size: 22, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
-      italic: false, background: 'theme:White', bold: false, underline: false, icon: 'fa:sign-in'}
     name: link_login_logout
-    layout_properties: {}
-    event_bindings: {click: click_login_logout}
-- type: Label
-  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
-    text: CERCS™ CharTrac, font_size: 16, font: '', spacing_above: small, icon_align: left,
-    spacing_below: small, italic: false, background: '', bold: false, underline: false,
-    icon: ''}
+    properties: {align: left, background: 'theme:White', bold: false, border: '', col_spacing: medium, col_widths: '', font: '', font_size: 22, foreground: 'theme:Black', icon: 'fa:sign-in', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: Login, underline: false, url: '', visible: true, wrap_on: mobile}
+    type: Link
+  layout_properties: {slot: nav-right}
+  name: navbar_links
+  properties: {}
+  type: FlowPanel
+- layout_properties: {slot: title}
   name: lb_title
-  layout_properties: {slot: title}
-- type: ColumnPanel
-  properties: {role: clnav, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: mobile, col_spacing: small, spacing_above: small, col_widths: '{}', spacing_below: small,
-    background: ''}
-  name: cp_left_nav
-  layout_properties: {slot: left-nav}
-  components:
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Open Operation, font_size: null, wrap_on: mobile, font: '',
-      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '',
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:folder'}
-    name: link_oo
+  properties: {align: left, background: '', bold: false, border: '', font: '', font_size: 16, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: CERCS™ CharTrac, tooltip: '', underline: false, visible: true}
+  type: Label
+- components:
+  - event_bindings: {click: link_oo_click}
     layout_properties: {grid_position: 'PJGTQK,LCOFAM'}
-    event_bindings: {click: link_oo_click}
-  - type: DropDown
+    name: link_oo
+    properties: {align: left, background: '', bold: false, border: '', col_spacing: medium, col_widths: '', font: '', font_size: null, foreground: '', icon: 'fa:folder', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Open Operation, tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+    type: Link
+  - event_bindings: {change: dd_sp_change}
+    layout_properties: {grid_position: 'RSHVCF,KHHIFG'}
+    name: dd_sp
     properties:
-      role: null
       align: full
-      tooltip: ''
-      placeholder: (Select Phase)
-      border: ''
-      enabled: true
-      foreground: ''
-      items: ['']
-      visible: false
-      font_size: null
-      font: ''
-      spacing_above: small
-      spacing_below: small
-      italic: false
       background: ''
       bold: false
-      underline: false
+      border: ''
+      enabled: true
+      font: ''
+      font_size: null
+      foreground: ''
       include_placeholder: true
-    name: dd_sp
-    layout_properties: {grid_position: 'RSHVCF,KHHIFG'}
-    event_bindings: {change: dd_sp_change}
-  - type: Spacer
-    properties: {visible: false, spacing_above: none, spacing_below: none, height: 7,
-      tooltip: ''}
+      italic: false
+      items: ['']
+      placeholder: (Select Phase)
+      role: null
+      spacing_above: small
+      spacing_below: small
+      tooltip: ''
+      underline: false
+      visible: false
+    type: DropDown
+  - layout_properties: {grid_position: 'KBANZE,NEROUZ', row_background: 'theme:Gray 200'}
     name: spacer_1
-    layout_properties: {grid_position: 'KBANZE,NEROUZ', row_background: 'theme:Gray
-        200'}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: (Create New), font_size: null, wrap_on: mobile, font: '',
-      col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '{}',
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: 'fa:file-o'}
-    name: link_ds_new
+    properties: {height: 7, spacing_above: none, spacing_below: none, tooltip: '', visible: false}
+    type: Spacer
+  - components: []
     layout_properties: {grid_position: 'JRBDVZ,FYRQUL'}
-    components: []
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: none,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
-    name: link_ds_0
-    layout_properties: {grid_position: 'XDXGZF,ZQLPHS'}
-    components: []
+    name: link_ds_new
+    properties: {align: left, background: '', bold: false, border: '', col_spacing: medium, col_widths: '{}', font: '', font_size: null, foreground: '', icon: 'fa:file-o', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: (Create New), tooltip: '', underline: false, url: '', visible: false, wrap_on: mobile}
+    type: Link
+  - components: []
     event_bindings: {click: link_ds_0_click}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: none,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
-    name: link_ds_1
-    layout_properties: {grid_position: 'ESISNS,WOBSFK'}
+    layout_properties: {grid_position: 'XDXGZF,ZQLPHS'}
+    name: link_ds_0
+    properties: {align: left, background: '', bold: false, border: '', col_spacing: medium, col_widths: '{}', font: '', font_size: null, foreground: '', icon: 'fa:file', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: (Blank), tooltip: '', underline: false, url: '', visible: false, wrap_on: mobile}
+    type: Link
+  - components: []
     event_bindings: {click: link_ds_1_click}
-    components: []
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '', spacing_below: none,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
-    name: link_ds_2
+    layout_properties: {grid_position: 'ESISNS,WOBSFK'}
+    name: link_ds_1
+    properties: {align: left, background: '', bold: false, border: '', col_spacing: medium, col_widths: '{}', font: '', font_size: null, foreground: '', icon: 'fa:file', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: (Blank), tooltip: '', underline: false, url: '', visible: false, wrap_on: mobile}
+    type: Link
+  - event_bindings: {click: link_ds_2_click}
     layout_properties: {grid_position: 'RTQVFJ,CALTRG'}
-    event_bindings: {click: link_ds_2_click}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: none,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
-    name: link_ds_3
-    layout_properties: {grid_position: 'JAXDPW,HNAJPA'}
-    components: []
+    name: link_ds_2
+    properties: {align: left, background: '', bold: false, border: '', col_spacing: medium, col_widths: '', font: '', font_size: null, foreground: '', icon: 'fa:file', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: (Blank), tooltip: '', underline: false, url: '', visible: false, wrap_on: mobile}
+    type: Link
+  - components: []
     event_bindings: {click: link_ds_3_click}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '', spacing_below: none,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
-    name: link_ds_4
+    layout_properties: {grid_position: 'JAXDPW,HNAJPA'}
+    name: link_ds_3
+    properties: {align: left, background: '', bold: false, border: '', col_spacing: medium, col_widths: '{}', font: '', font_size: null, foreground: '', icon: 'fa:file', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: (Blank), tooltip: '', underline: false, url: '', visible: false, wrap_on: mobile}
+    type: Link
+  - event_bindings: {click: link_ds_4_click}
     layout_properties: {grid_position: 'XMHCCO,KEVSCM'}
-    event_bindings: {click: link_ds_4_click}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '', spacing_below: none,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
-    name: link_ds_5
+    name: link_ds_4
+    properties: {align: left, background: '', bold: false, border: '', col_spacing: medium, col_widths: '', font: '', font_size: null, foreground: '', icon: 'fa:file', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: (Blank), tooltip: '', underline: false, url: '', visible: false, wrap_on: mobile}
+    type: Link
+  - event_bindings: {click: link_ds_5_click}
     layout_properties: {grid_position: 'LFQGPT,FMHAHI'}
-    event_bindings: {click: link_ds_5_click}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: none,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
-    name: link_ds_6
-    layout_properties: {grid_position: 'YSBKVE,BKYNOI'}
+    name: link_ds_5
+    properties: {align: left, background: '', bold: false, border: '', col_spacing: medium, col_widths: '', font: '', font_size: null, foreground: '', icon: 'fa:file', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: (Blank), tooltip: '', underline: false, url: '', visible: false, wrap_on: mobile}
+    type: Link
+  - components: []
     event_bindings: {click: link_ds_6_click}
-    components: []
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: none,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
-    name: link_ds_7
-    layout_properties: {grid_position: 'EJEUJC,EWWYXH'}
+    layout_properties: {grid_position: 'YSBKVE,BKYNOI'}
+    name: link_ds_6
+    properties: {align: left, background: '', bold: false, border: '', col_spacing: medium, col_widths: '{}', font: '', font_size: null, foreground: '', icon: 'fa:file', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: (Blank), tooltip: '', underline: false, url: '', visible: false, wrap_on: mobile}
+    type: Link
+  - components: []
     event_bindings: {click: link_ds_7_click}
-    components: []
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '', spacing_below: none,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
-    name: link_ds_8
+    layout_properties: {grid_position: 'EJEUJC,EWWYXH'}
+    name: link_ds_7
+    properties: {align: left, background: '', bold: false, border: '', col_spacing: medium, col_widths: '{}', font: '', font_size: null, foreground: '', icon: 'fa:file', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: (Blank), tooltip: '', underline: false, url: '', visible: false, wrap_on: mobile}
+    type: Link
+  - event_bindings: {click: link_ds_8_click}
     layout_properties: {grid_position: 'OVQPVE,THUAGZ'}
-    event_bindings: {click: link_ds_8_click}
-  - type: Link
-    properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-      visible: false, text: (Blank), font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
-      spacing_above: small, icon_align: left, col_widths: '{}', spacing_below: none,
-      italic: false, background: '', bold: false, underline: false, icon: 'fa:file'}
-    name: link_ds_9
-    layout_properties: {grid_position: 'SNRQUH,KZTJSV'}
+    name: link_ds_8
+    properties: {align: left, background: '', bold: false, border: '', col_spacing: medium, col_widths: '', font: '', font_size: null, foreground: '', icon: 'fa:file', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: (Blank), tooltip: '', underline: false, url: '', visible: false, wrap_on: mobile}
+    type: Link
+  - components: []
     event_bindings: {click: link_ds_9_click}
-    components: []
+    layout_properties: {grid_position: 'SNRQUH,KZTJSV'}
+    name: link_ds_9
+    properties: {align: left, background: '', bold: false, border: '', col_spacing: medium, col_widths: '{}', font: '', font_size: null, foreground: '', icon: 'fa:file', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: (Blank), tooltip: '', underline: false, url: '', visible: false, wrap_on: mobile}
+    type: Link
   event_bindings: {}
+  layout_properties: {slot: left-nav}
+  name: cp_left_nav
+  properties: {background: '', border: '', col_spacing: small, col_widths: '{}', foreground: '', role: clnav, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+  type: ColumnPanel
+container:
+  event_bindings: {show: form_show}
+  properties: {html: '@theme:standard-page.html'}
+  type: HtmlTemplate
+is_package: true
